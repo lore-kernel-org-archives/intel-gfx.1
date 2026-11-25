@@ -2,71 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EFFB606A68B
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD75606A6A2
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=OqDcfKpS
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=Au1x/Qfi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D824510F047;
-	Mon, 30 Nov 2026 13:59:05 +0000 (UTC)
-X-Greylist: delayed 574 seconds by postgrey-1.36 at gabe;
- Thu, 26 Nov 2026 08:33:48 UTC
-Received: from smtp.ideco.ru (smtp.ideco.ru [51.250.56.165])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7CC9C10E77A;
- Thu, 26 Nov 2026 08:33:48 +0000 (UTC)
-Received: from [169.254.254.254] (localhost [127.0.0.1])
- by smtp.ideco.ru (Postfix) with ESMTP id 8EC5A202F55B;
- Thu, 26 Nov 2026 13:24:55 +0500 (+05)
-Received: from fedora (5cfcd9fa.dynamic.mv.ru [92.252.217.250])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp.ideco.ru (Postfix) with ESMTPSA id 4432420378BD;
- Thu, 26 Nov 2026 13:16:34 +0500 (+05)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.ideco.ru 4432420378BD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ideco.ru; s=ics;
- t=1795680998; bh=LbkIXOmap6GC+YXtWNvPVcnSMTU3cle+PSX8H0JOaH8=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=OqDcfKpSiGruDmI/noSXA/xbnAyhF8ZNYydIvkybxK8U1U1Jdl7pOJjx1uzi5A8PC
- gqSHBl+IIzzxAK1sKo6FjzCS5iR8JF52rbEuc/gEYrhi6e0tuJwD13lGITrdn//p1y
- auPYLj1FnNPJCcstGEvlhOuP6jCcm6+QVfkCTnPMlk0dIOL7WlpBG6GnmuD+YYWk66
- qEy/RCxoZZEmUPXqfreDMKnrUedOrod9+mBlTgoVaQVyP2JUiUVhV0hL7nTcKifEq3
- Zfju5Jt2ucuD4xQGEPvDtF643tPmVVhUlfvTYxTloBB32qjuZUzRNui2RNXQqB2fEN
- Lth5CxWAkRTXg==
-From: Alex Kazinsky <a.kazinsky@ideco.ru>
-To: Harry Wentland <harry.wentland@amd.com>
-Cc: Alex Kazinsky <a.kazinsky@ideco.ru>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, Alex Hung <alex.hung@amd.com>,
- Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
- Fangzhi Zuo <jerry.zuo@amd.com>, George Zhang <george.zhang@amd.com>,
- Adrian Betschart <adrian.betschart@cinemaone.ch>,
- Alex Huang <Alex.Huang2@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
- Albert Esteve <aesteve@redhat.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Stanislav Lisovskiy <stanislav.lisovskiy@intel.com>,
- Hans Verkuil <hverkuil@kernel.org>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, lvc-project@linuxtesting.org
-Subject: [PATCH 3/5] drm/connector: Propagate content type property creation
- errors
-Date: Thu, 26 Nov 2026 12:15:58 +0400
-Message-ID: <20261126081602.2901498-4-a.kazinsky@ideco.ru>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
-References: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F92210F055;
+	Mon, 30 Nov 2026 13:59:06 +0000 (UTC)
+X-Greylist: delayed 1073 seconds by postgrey-1.36 at gabe;
+ Wed, 25 Nov 2026 16:38:43 UTC
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D9E010FA1E;
+ Wed, 25 Nov 2026 16:38:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+ In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+ Content-Transfer-Encoding:Content-ID:Content-Description;
+ bh=MFjp1Epxvbzt1A9g4t7Y/jDE3CxQAavGU4RMdlNgNPA=; b=Au1x/Qfixdt8Oeg5ELWQmTzZ7d
+ wr1MiZso849kQQI90RjKYgtWlHvOsL4sUODQa+yJU/QJtei3+nwrCl8XPzyxSYVWxD0jEkv9ZHfHG
+ OmNUZEcDaNBk4Nn1E9cP7BuRGcZNEM6J6xtS4Ket7/m79g97o7hU8kn2wKyFBLeu8gwPpXcQdviQ+
+ Hln2JCas14QUSmhfJsWIjqhstDco/PUWJlhmY/+248fQXkeCIGO5O9nEwcb7Q1W2v+0HrcyzdyrIT
+ XwITUgiGSX5J7ehQY0B1lclNs46kSXv1DsiPlzDA2AP0RSCXykcJrKqmOyVKoOLO8j21CyIPiZYaT
+ T4+/q8fw==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+ id 1xWFjN-00000000vNZ-3XTu; Wed, 25 Nov 2026 13:20:25 -0300
+Message-ID: <9afd33b0951849b9a48c5a0783d76fde@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, David
+ Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>,
+ linux-mm@kvack.org, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
+ <tiwai@suse.com>, linux-sound@vger.kernel.org, Jens Axboe
+ <axboe@kernel.dk>, linux-block@vger.kernel.org, Marcel Holtmann
+ <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ linux-bluetooth@vger.kernel.org, Willem de Bruijn
+ <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>,
+ David Heidelberg <david@ixit.cz>, oe-linux-nfc@lists.linux.dev, Chas
+ Williams <3chas3@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, Helge Deller
+ <deller@gmx.de>, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, MPT-FusionLinux.pdl@broadcom.com, "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K.
+ Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org, Miquel Raynal
+ <miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, Vignesh
+ Raghavendra <vigneshr@ti.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
+ linux-mtd@lists.infradead.org, Neill Kapron <nkapron@google.com>, Andrey
+ Konovalov <andreyknvl@gmail.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, Juergen Gross
+ <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>,
+ xen-devel@lists.xenproject.org, Hans de Goede <hansg@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, "Michael S. Tsirkin" <mst@redhat.com>, Eugenio
+ =?utf-8?Q?P=C3=A9rez?= <eperezma@redhat.com>, Sean Christopherson
+ <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, Jan Kara <jack@suse.cz>,
+ linux-fsdevel@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>,
+ linux-ext4@vger.kernel.org, Mike Marshall <hubcap@omnibond.com>,
+ devel@lists.orangefs.org, Namjae Jeon <linkinjeon@kernel.org>,
+ linux-cifs@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu
+ <chao@kernel.org>, linux-f2fs-devel@lists.sourceforge.net, Florian
+ Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
+ list <bcm-kernel-feedback-list@broadcom.com>, Tzung-Bi Shih
+ <tzungbi@kernel.org>, Benson Leung <bleung@chromium.org>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
+ <alexander.deucher@amd.com>, Christian =?utf-8?Q?K=C3=B6nig?=
+ <christian.koenig@amd.com>,
+ amd-gfx@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
+ <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
+ intel-gfx@lists.freedesktop.org, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 10/12] docs: ioctl-number: update FS entries
+In-Reply-To: <20261119053514.255348-11-rdunlap@infradead.org>
+References: <20261119053514.255348-1-rdunlap@infradead.org>
+ <20261119053514.255348-11-rdunlap@infradead.org>
+Date: Wed, 25 Nov 2026 13:20:25 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:58:59 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -79,104 +96,21 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIM_ADSP_ALL,
+	DKIM_INVALID,DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_connector_attach_content_type_property() returns success even when
-drm_mode_create_content_type_property() fails. The property is safely
-left unattached, but callers cannot detect the failure.
+Randy Dunlap <rdunlap@infradead.org> writes:
 
-Propagate the creation error and document the return value. Check the
-result in the Intel HDMI and DP/LSPCON paths and in AMDGPU, logging the
-failure while preserving initialization without the optional property.
+> Update the list of files where filesystem ioctls are defined and update
+> the ranges of function numbers that are used.
+>
+> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+> ---
+> v2: address sashiko review comment (ext4 00-2F range referred to
+>     the wrong file name)
 
-Fixes: 50525c332b55 ("drm: content-type property for HDMI connector")
-Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
----
- .../amd/display/amdgpu_dm/amdgpu_dm_connector.c  |  3 ++-
- drivers/gpu/drm/drm_connector.c                  | 16 +++++++++++-----
- drivers/gpu/drm/i915/display/intel_dp.c          |  3 ++-
- drivers/gpu/drm/i915/display/intel_hdmi.c        |  3 ++-
- 4 files changed, 17 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 8a039ef6e4b7..3d163c2fc106 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3325,7 +3325,8 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_HDMIA) {
- 		/* Content Type is currently only implemented for HDMI. */
--		drm_connector_attach_content_type_property(&aconnector->base);
-+		if (drm_connector_attach_content_type_property(&aconnector->base))
-+			drm_err(adev_to_drm(adev), "Failed to attach content type property\n");
- 	}
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_HDMIA) {
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 51e616f5aa5e..5ab121860050 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -2253,14 +2253,20 @@ EXPORT_SYMBOL(drm_connector_attach_dp_subconnector_property);
-  *
-  * Called by a driver the first time a HDMI connector is made.
-  *
-- * Returns: %0
-+ * Returns:
-+ * Zero on success, negative errno on failure.
-  */
- int drm_connector_attach_content_type_property(struct drm_connector *connector)
- {
--	if (!drm_mode_create_content_type_property(connector->dev))
--		drm_object_attach_property(&connector->base,
--					   connector->dev->mode_config.content_type_property,
--					   DRM_MODE_CONTENT_TYPE_NO_DATA);
-+	int ret;
-+
-+	ret = drm_mode_create_content_type_property(connector->dev);
-+	if (ret)
-+		return ret;
-+
-+	drm_object_attach_property(&connector->base,
-+				   connector->dev->mode_config.content_type_property,
-+				   DRM_MODE_CONTENT_TYPE_NO_DATA);
- 	return 0;
- }
- EXPORT_SYMBOL(drm_connector_attach_content_type_property);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 47741957935a..768cb02f22fb 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -7012,7 +7012,8 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
- 
- 	/* Register HDMI colorspace for case of lspcon */
- 	if (intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata)) {
--		drm_connector_attach_content_type_property(&connector->base);
-+		if (drm_connector_attach_content_type_property(&connector->base))
-+			drm_err(connector->base.dev, "Failed to attach content type property\n");
- 		intel_attach_hdmi_colorspace_property(&connector->base);
- 	} else {
- 		intel_attach_dp_colorspace_property(&connector->base);
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-index b6fa1a1558b8..83daf6d1af4a 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -2719,7 +2719,8 @@ intel_hdmi_add_properties(struct intel_hdmi *intel_hdmi, struct drm_connector *_
- 	intel_attach_aspect_ratio_property(&connector->base);
- 
- 	intel_attach_hdmi_colorspace_property(&connector->base);
--	drm_connector_attach_content_type_property(&connector->base);
-+	if (drm_connector_attach_content_type_property(&connector->base))
-+		drm_err(connector->base.dev, "Failed to attach content type property\n");
- 
- 	if (DISPLAY_VER(display) >= 10)
- 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
--- 
-2.56.0
-
-
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
