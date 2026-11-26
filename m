@@ -2,28 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E22606A31C
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B64E606A336
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=d0PanxCk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9BB3610E09D;
-	Mon, 30 Nov 2026 13:02:24 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9231610E09D;
- Mon, 30 Nov 2026 13:02:23 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============0371932948063467391=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id E281A10E83F;
+	Mon, 30 Nov 2026 13:59:00 +0000 (UTC)
+Received: from smtp.ideco.ru (smtp.ideco.ru [51.250.56.165])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7E677112156;
+ Thu, 26 Nov 2026 08:33:48 +0000 (UTC)
+Received: from [169.254.254.254] (localhost [127.0.0.1])
+ by smtp.ideco.ru (Postfix) with ESMTP id 9B4D32032485;
+ Thu, 26 Nov 2026 13:24:09 +0500 (+05)
+Received: from fedora (5cfcd9fa.dynamic.mv.ru [92.252.217.250])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.ideco.ru (Postfix) with ESMTPSA id B69B22035D4B;
+ Thu, 26 Nov 2026 13:16:12 +0500 (+05)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.ideco.ru B69B22035D4B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ideco.ru; s=ics;
+ t=1795680983; bh=eMdjIFXeUiWFK7ttfGJTTy2lE233TLypjz/ZlMAU4Jw=;
+ h=From:To:Cc:Subject:Date;
+ b=d0PanxCkmwPs26fLt3+AElLEVuwDTbKTzXjM4y+6T+wLV77y++AWAnu6+yF9UnBsP
+ tXRrIozVJy0q3UTFmjuqqMyjwjSB7NYFkaKzrA87hA8H5Tuj2IjegHeRMKbOBBNj8M
+ xpZq4hxgBKrkNy0F6W4trGOR3jGamrQpMBa6wnXtSMQzFm8ELqUyJ1c4jZnSHuOxbX
+ oVHImU6qydB5FKbEf1LsUELeEnDcXHbGclM6UFAFIX1arKwwAKl5DLFqrJkRbtqe0T
+ m+eKDHIJYhQHNAqEFRMeOqKgR5WyA1PBGB8r5/4qVMMrd67MBl9JQYCZ+PFO/8APjz
+ wgueYD5VHMPeg==
+From: Alex Kazinsky <a.kazinsky@ideco.ru>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Alex Kazinsky <a.kazinsky@ideco.ru>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Emil Velikov <emil.velikov@collabora.com>,
+ Oleg Vasilev <oleg.vasilev@intel.com>, Jeevan B <jeevan.b@intel.com>,
+ dri-devel@lists.freedesktop.org, lvc-project@linuxtesting.org,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Eric Anholt <eric@anholt.net>, Jesse Barnes <jbarnes@virtuousgeek.org>,
+ Dave Airlie <airlied@redhat.com>, nouveau@lists.freedesktop.org,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, Alex Hung <alex.hung@amd.com>,
+ Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+ Fangzhi Zuo <jerry.zuo@amd.com>, George Zhang <george.zhang@amd.com>,
+ Adrian Betschart <adrian.betschart@cinemaone.ch>,
+ Alex Huang <Alex.Huang2@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Albert Esteve <aesteve@redhat.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Stanislav Lisovskiy <stanislav.lisovskiy@intel.com>,
+ Hans Verkuil <hverkuil@kernel.org>, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Patrik Jakobsson <patrik.r.jakobsson@gmail.com>, Lu Yao <yaolu@kylinos.cn>,
+ Jani Nikula <jani.nikula@intel.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>,
+ =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Rajat Jain <rajatja@google.com>, Hans de Goede <hansg@kernel.org>,
+ Mario Limonciello <Mario.limonciello@dell.com>,
+ Emil Velikov <emil.l.velikov@gmail.com>
+Subject: [PATCH 0/5] drm/connector: Handle connector property allocation
+ failures
+Date: Thu, 26 Nov 2026 12:15:55 +0400
+Message-ID: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/guc=3A_Fix_reque?=
- =?utf-8?q?sts_of_a_banned_context_never_completing_=28rev5=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Javier MV" <javiermv@gmail.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 13:02:23 -0000
-Message-ID: <179604374359.10301.6633750197600217101@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261119145709.6735-1-javiermv@gmail.com>
-In-Reply-To: <20261119145709.6735-1-javiermv@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Mon, 30 Nov 2026 13:58:59 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,288 +84,61 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0371932948063467391==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+This series improves allocation failure handling in DRM connector property
+helpers and their callers.
 
-== Series Details ==
+Patches 1, 2, 4 and 5 prevent NULL properties from reaching property attach
+or update paths. Patch 3 propagates content type property creation errors
+and reports failures in the Intel and AMDGPU callers while preserving
+initialization without this optional property.
 
-Series: drm/i915/guc: Fix requests of a banned context never completing (rev5)
-URL   : https://patchwork.freedesktop.org/series/178201/
-State : success
+Patch 4 reuses the Nouveau cleanup added by patch 2. Please apply the
+series in order.
 
-== Summary ==
+Validation performed during development on the previous base:
+- Compiled the affected DRM core and driver translation units using the
+  existing x86 kernel configuration, including Nouveau, Intel display,
+  AMDGPU, Radeon and GMA500 paths.
+- Checked the diffs with git diff --check and scripts/checkpatch.pl.
+- Exercised the extracted privacy-screen creation and provider functions
+  with userspace stubs for allocation failures, rollback, retry,
+  idempotence and provider reference ownership.
 
-CI Bug Log - changes from CI_DRM_19634 -> Patchwork_178201v5
-====================================================
+No full kernel link, hardware testing or in-kernel allocation fault
+injection was performed.
 
-Summary
--------
+Alex Kazinsky (5):
+  drm/connector: Check DP subconnector property before attaching it
+  drm/connector: Handle DVI-I property allocation failures
+  drm/connector: Propagate content type property creation errors
+  drm/connector: Handle scaling mode property allocation failures
+  drm/connector: Handle privacy-screen property allocation failures
 
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/index.html
-
-Participating hosts (39 -> 38)
-------------------------------
-
-  Additional (1): bat-adlp-9 
-  Missing    (2): bat-dg2-13 bat-atsm-1 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_178201v5 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@gem_lmem_swapping@parallel-random-engines:
-    - bat-adlp-9:         NOTRUN -> [SKIP][1] ([i915#4613]) +3 other tests skip
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@gem_lmem_swapping@parallel-random-engines.html
-
-  * igt@gem_tiled_pread_basic@basic:
-    - bat-adlp-9:         NOTRUN -> [SKIP][2] ([i915#15656])
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@gem_tiled_pread_basic@basic.html
-
-  * igt@i915_pm_rps@basic-api:
-    - bat-adlp-9:         NOTRUN -> [SKIP][3] ([i915#6621])
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@i915_pm_rps@basic-api.html
-
-  * igt@i915_selftest@live@late_gt_pm:
-    - fi-cfl-8109u:       [PASS][4] -> [DMESG-WARN][5] ([i915#13735]) +80 other tests dmesg-warn
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
-
-  * igt@intel_hwmon@hwmon-read:
-    - bat-adlp-9:         NOTRUN -> [SKIP][6] ([i915#7707]) +1 other test skip
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@intel_hwmon@hwmon-read.html
-
-  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
-    - bat-adlp-9:         NOTRUN -> [SKIP][7] ([i915#4103]) +1 other test skip
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
-
-  * igt@kms_force_connector_basic@force-load-detect:
-    - bat-adlp-9:         NOTRUN -> [SKIP][8] ([i915#17452])
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_force_connector_basic@force-load-detect.html
-
-  * igt@kms_pipe_crc_basic@read-crc:
-    - fi-cfl-8109u:       [PASS][9] -> [DMESG-WARN][10] ([i915#13735] / [i915#15673]) +49 other tests dmesg-warn
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-
-  * igt@kms_pm_backlight@basic-brightness:
-    - bat-adlp-9:         NOTRUN -> [SKIP][11] ([i915#9812])
-   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_pm_backlight@basic-brightness.html
-
-  * igt@kms_psr@psr-primary-page-flip:
-    - bat-adlp-9:         NOTRUN -> [SKIP][12] ([i915#1072] / [i915#9732]) +3 other tests skip
-   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_psr@psr-primary-page-flip.html
-
-  * igt@kms_setmode@basic-clone-single-crtc:
-    - bat-adlp-9:         NOTRUN -> [SKIP][13] ([i915#3555])
-   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_setmode@basic-clone-single-crtc.html
-
-  * igt@prime_vgem@basic-fence-read:
-    - bat-adlp-9:         NOTRUN -> [SKIP][14] ([i915#17448] / [i915#3291] / [i915#3708]) +2 other tests skip
-   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@prime_vgem@basic-fence-read.html
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][15] -> [DMESG-WARN][16] ([i915#13400])
-   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/bat-rpls-4/igt@vgem_basic@unload.html
-   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-#### Possible fixes ####
-
-  * igt@i915_pm_rpm@module-reload:
-    - bat-rpls-4:         [DMESG-WARN][17] ([i915#13400]) -> [PASS][18]
-   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-
-  
-  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
-  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
-  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
-  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
-  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
-  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
-  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
-  [i915#3708]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3708
-  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
-  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
-  [i915#6621]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621
-  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
-  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
-  [i915#9812]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9812
+ drivers/gpu/drm/amd/amdgpu/amdgpu_display.c   |  6 +-
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   |  3 +-
+ drivers/gpu/drm/drm_connector.c               | 94 ++++++++++++++-----
+ drivers/gpu/drm/gma500/cdv_device.c           |  2 -
+ drivers/gpu/drm/gma500/framebuffer.c          | 17 ++--
+ drivers/gpu/drm/gma500/psb_drv.c              |  4 +-
+ drivers/gpu/drm/gma500/psb_drv.h              |  2 +-
+ drivers/gpu/drm/i915/display/intel_dp.c       |  3 +-
+ drivers/gpu/drm/i915/display/intel_hdmi.c     |  3 +-
+ drivers/gpu/drm/nouveau/nouveau_display.c     | 11 ++-
+ drivers/gpu/drm/radeon/radeon_display.c       |  6 +-
+ include/drm/drm_connector.h                   |  2 +-
+ 12 files changed, 107 insertions(+), 46 deletions(-)
 
 
-Build changes
--------------
-
-  * Linux: CI_DRM_19634 -> Patchwork_178201v5
-
-  CI-20190529: 20190529
-  CI_DRM_19634: 0b5346358f32a8db281b9cb68e953dda79c9c1b0 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9213: 9213
-  Patchwork_178201v5: 0b5346358f32a8db281b9cb68e953dda79c9c1b0 @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/index.html
-
---===============0371932948063467391==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+-- 
+2.56.0
 
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/guc: Fix requests of a banned context never completing (rev5)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/178201/">https://patchwork.freedesktop.org/series/178201/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19634 -&gt; Patchwork_178201v5</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/index.html</p>
-<h2>Participating hosts (39 -&gt; 38)</h2>
-<p>Additional (1): bat-adlp-9 <br />
-  Missing    (2): bat-dg2-13 bat-atsm-1 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_178201v5 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_tiled_pread_basic@basic:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@i915_pm_rps@basic-api:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@i915_pm_rps@basic-api.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621">i915#6621</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@i915_selftest@live@late_gt_pm:</p>
-<ul>
-<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +80 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@intel_hwmon@hwmon-read:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_force_connector_basic@force-load-detect:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@read-crc:</p>
-<ul>
-<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) +49 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_backlight@basic-brightness:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9812">i915#9812</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-primary-page-flip:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_psr@psr-primary-page-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_setmode@basic-clone-single-crtc:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@prime_vgem@basic-fence-read:</p>
-<ul>
-<li>bat-adlp-9:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-adlp-9/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3708">i915#3708</a>) +2 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@i915_pm_rpm@module-reload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19634/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_178201v5/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19634 -&gt; Patchwork_178201v5</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19634: 0b5346358f32a8db281b9cb68e953dda79c9c1b0 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9213: 9213<br />
-  Patchwork_178201v5: 0b5346358f32a8db281b9cb68e953dda79c9c1b0 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============0371932948063467391==--
