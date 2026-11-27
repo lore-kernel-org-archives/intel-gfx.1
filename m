@@ -2,183 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D097C606A68A
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28261606A339
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nzjcr1Jv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LKOHgg+K
+	dkim=pass (2048-bit key, unprotected) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=OE53mCew
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0736010F079;
-	Mon, 30 Nov 2026 13:59:13 +0000 (UTC)
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 459DD10FCFF
- for <intel-gfx@lists.freedesktop.org>; Wed, 25 Nov 2026 15:06:33 +0000 (UTC)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6APELqjI016166
- for <intel-gfx@lists.freedesktop.org>; Wed, 25 Nov 2026 15:06:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- F8Fmq8LWA4bhtyNOLWl2S9LNOHs1l6eqA9F+R8NUX+A=; b=Nzjcr1JvAe8O3y2M
- nRk02gsmzckXBcRxfri+XHtkdUIEszeIzfFyQQgR/BocgtLFL+n+eCBxHRzQ6Yfq
- qFzg8RINXEMwOvBf0/oUkncHMiBTksHiHC9BqK7fPOJQt+fer1msKMHomuVFo02M
- HWlOZeJFWN/NORls8UyWol1U9y/9hHAW4fZgccoU7/Sbqi2bbTFG+4vjo+f4z3En
- x0PMMHwz77Py3aOkFJX8N0yFo4LC9oqXKJIiDzifeX/5Vv+KdoJ8lIpcubq7K9D4
- SMLEBhZdEr0PMudXVoqY9KyOzziQXsPFG/RnejlYfRIxAoE94rHnRlkzkztqvvLf
- 0Vovvw==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com
- [209.85.215.200])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j61ahr6b7-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <intel-gfx@lists.freedesktop.org>; Wed, 25 Nov 2026 15:06:32 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id
- 41be03b00d2f7-cdd9fa2a558so4660455a12.0
- for <intel-gfx@lists.freedesktop.org>; Wed, 25 Nov 2026 07:06:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795619191; cv=none;
- d=google.com; s=arc-20260327;
- b=hdAvKGdf97b0lHOgZw4gmiIzAB1BXkM/IRhcSLFqJa76McwfVW4qQbflqcfaRcVe6K
- 4+qCE+FnEf+CpTdErTt7+CSqIEjaguCdKwp/nGjQxI7SqBdS9fCSgYXdfBb7V7kpB3z9
- H6CPboOwtuuom6jLSWe9sqZbIsfFlOaifYdH8tnTNZ5F8FeAeFRtwp5quNOvlpLxlKfg
- M/d0oMvI+mHaRQtsX1gXrPZW5METUQLjLc9Pt0qNzLD7c56yQjsJ/tFn3IwG5T4pxCX7
- SQjR2+XX6IclcwI7Gtet+AAfaeCY9yf5ifdYC4Sswwf5AAwiKRgOLTYCTo0vgsz38VxA
- 3ilw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=F8Fmq8LWA4bhtyNOLWl2S9LNOHs1l6eqA9F+R8NUX+A=;
- fh=7UZaL7i6RIrzUY8jI15pGktKExMyobENlOz8IJYS6qU=;
- b=gEni+g3HDxDDhJNnq2e37L4WwVwzbXjWlOU51n2EhxhhEdXCUQAReLmtTXBcVocV+e
- zzLv1/HGZ/XI2Niju2MJS8VwciFY++1YKGWIbnzcdUoV53MPD6g+N9UF05Z891utrNVb
- PpcjWCDrRvToKSYi4IUTwBykSXaolCnpbaaT5Rmbg7Nap8CXfYDyXsX1S9u/NynCOYl3
- kpWlhgbxxWz4dvGcV7G5l0+Uy/g+nNcL5seH+VPR8cc4PtPXxjT6V9M/8PuEpupszZis
- 2golAyyyQnq0NsTnC8XKFoVBhAYR40l0DTIWVIqfexcOV4m6APvEGcCwpl7BXnAHhTTo
- 8/5Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1795619191; x=1796223991;
- darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=F8Fmq8LWA4bhtyNOLWl2S9LNOHs1l6eqA9F+R8NUX+A=;
- b=LKOHgg+KdWCctoOv0j2Eq1G6cUhv5JGMYcQ1UH6aVjx/k0ozjJZQE064GenQG0q6Yh
- swDnmgn87wVsjAJE+AeSIpVJ/HOL3lCIoyhs/qRbxmRzCjX3FkVz0/aO9H5rkgscbb/X
- reccwXdkwe9ivAFCzgmm6VPY+SbLGdKGLdA1E1/L01mWzc/+ziKTIro6w43K0WboEfk1
- gIqWDOkQ2W3U48SS27IThP2WCf6lNNdua9URd4IUzPBLpSWDl+UmFeOT4hFeD3mFog75
- Ug52AVKZgSQ/+xR4HUKbiGHVuwtP/UHlExT1XT7UsTrwgCy+4vsdi8y1ARNCu0KciJjR
- F1iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795619191; x=1796223991;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=F8Fmq8LWA4bhtyNOLWl2S9LNOHs1l6eqA9F+R8NUX+A=;
- b=U4fkly1lsd1wHfmxqgbH1MnoZFho1JpCQmpd7GdFGAZE0DFR8qi8u/BsQffAVCPo1m
- bIJwuEIYhl5bDnc5ovW2yvWFlmFjj809eaahO2z64ur4uBzBZ/Xsk/2rombNwKzxxpw2
- 0uuJgmeDxIPO+xPvWpwW3uHAEt9PjP3nPKu8qANDdgGTg525zpxG+w2RMNMcg6Yin5Wh
- t5Pk4v7R8OxXZa0aQlwwTXvi0dcxBR+2ONYojqsdJRFQodyaK33mewzyKW0uXEpNCglT
- yLKFg67WstenWd69QPBBeiNf1iEmZJUUsJ4nJZ9kWsM4MxPLqrY7WLuJmqGacbp6qqyC
- MXyg==
-X-Forwarded-Encrypted: i=1;
- AL+hErFIKLL57PrtEK3+m+QevV4A941mHl3pb4OHjxGJiYU5Nz1b5bxtMJ6vHKuQTQhqiEnhwldsMFqIQ0E=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+X8OUkd7WCMNpZbO3UsjQTAjO7uCqNonRRowzJVZWIo1Xeot2I
- hyIZr8BDEdiFVfx5wBZZKTtWffMCDK3R1M905FI3jwtpwvgmVIg6HOFnxj1ZlfVPj2BEt/j3EQF
- C3uA1jAYsec087k0WbNax0HJtG0zEYfJ7A+hMkR9+nQfh9EljFzuAOAiXUOsJTS3uX1HcB3o1y6
- xrsBV9G3+V4uPqiJJYbEsZSrVHVT4opibqZmApKY5wLH/wvg==
-X-Gm-Gg: AZFdTZcL0en1AohKOJUquoazokrJPZ8axfmUUHszsM5t464+TfcZtsTrFWV8e5qm4db
- 1IMBo9ROb3bIA2rpzS12o5RWJwIcM5Zp1tDUetj6UQSKbg8D1BIx9CblzkSyGi4N2zGgr1bOh5f
- aCXJ/DGlRovqC+JBQgjGBny2shFWBQFJp3x07+smrefwmcHHNytGt0v4G/BQ==
-X-Received: by 2002:a05:6300:8095:b0:3dd:a196:69e4 with SMTP id
- adf61e73a8af0-4014d14d2d3mr16907582637.63.1795619191472; 
- Wed, 25 Nov 2026 07:06:31 -0800 (PST)
-X-Received: by 2002:a05:6300:8095:b0:3dd:a196:69e4 with SMTP id
- adf61e73a8af0-4014d14d2d3mr16907537637.63.1795619190966; Wed, 25 Nov 2026
- 07:06:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1104C10F08E;
+	Mon, 30 Nov 2026 13:59:18 +0000 (UTC)
+Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de
+ [91.216.248.212])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7B63112B58;
+ Fri, 27 Nov 2026 15:00:27 +0000 (UTC)
+From: Andre Eikmeyer <dev@deq.rocks>
+X-Lima-ML-UUID: be8926f0-53f7-4e49-afc6-deafbaf5e0c6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
+ s=securedbylima-20251205; t=1795791625;
+ bh=uZFyBbuyMu6Q9xrtJRjlB0ZIJBs2x9cl6bdnwyfzNWI=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=OE53mCewgz9FxqJAMqkL85YVdwIcn6arhiTGcMwuK83w1YUOnHYxayXyylQN9Yxsy
+ qwldsDFxnZw67lwTJYTKANzTIvTkcYIZBb1XgJT5LlD2pkvKW+B0/A3R4R6Q9LoXce
+ H0ZQ2zX75xNxm1rXUfAtV+jdE/BGklHKa8AQyAiuDzvnx59VfWCsIGvlVnNTDlzb9D
+ j0aBRQmLg5vwtW8Td4xohKT9ZfobCXr3fQdPL20cIKxMSmcf9uSJ/xaPFox6JsZliz
+ hFSb8soUVfhdBtuuAxemRwoklrQpUvr+bmHgHQ7Z4wbCfJhZokRqxgvmBGKkzREL0n
+ NYBtd6/pB3fLQ==
+To: jani.nikula@linux.intel.com, rodrigo.vivi@intel.com,
+ joonas.lahtinen@linux.intel.com, tursulin@ursulin.net
+Cc: airlied@gmail.com, simona@ffwll.ch, hansg@kernel.org,
+ ilpo.jarvinen@linux.intel.com, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/i915/backlight: restore the gmux brightness on dual
+ GPU T2 MacBook Pros
+Date: Fri, 27 Nov 2026 16:00:21 +0100
+Message-ID: <20261127150021.285379-1-dev@deq.rocks>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261108100926.28950-1-dev@deq.rocks>
+References: <20261108100926.28950-1-dev@deq.rocks>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261117173738.1073856-1-Frank.Li@oss.nxp.com>
-In-Reply-To: <20261117173738.1073856-1-Frank.Li@oss.nxp.com>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Wed, 25 Nov 2026 16:06:19 +0100
-X-Gm-Features: Aa3M54qxdRmYOsZoBrTl4IfLXTc7pY51UNG7OdOGBQV2sjgdmvbFz8dtj3UY-KM
-Message-ID: <CAPx+jO8oqBcGCSUReJJVMjsnQg+xCv_X8LhFVaGk0NDuOqmEiw@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] PM: runtime: fix stub pm_runtime_get_if_active()
- for !CONFIG_PM
-To: Frank.Li@oss.nxp.com
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Jacek Lawrynowicz <jacek.lawrynowicz@linux.intel.com>,
- Alex Elder <elder@kernel.org>, Guan-Yu Lin <guanyulin@google.com>,
- Mathias Nyman <mathias.nyman@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrzej Kacprowski <Andrzej.Kacprowski@intel.com>,
- Maciej Falkowski <maciej.falkowski@linux.intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- "David S. Miller" <davem@davemloft.net>, Will Deacon <will@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Connor Abbott <cwabbott0@gmail.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- Bingbu Cao <bingbu.cao@intel.com>,
- "open list:POWER MANAGEMENT CORE" <linux-pm@vger.kernel.org>,
- open list <linux-kernel@vger.kernel.org>, imx@lists.linux.dev,
- Frank Li <Frank.Li@nxp.com>, Alex Elder <elder@riscstar.com>,
- Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>,
- Karol Wachowski <karol.wachowski@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Guenter Roeck <linux@roeck-us.net>, linux-usb@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, linux-hwmon@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-staging@lists.linux.dev, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: 7clh4FEJ0Rlpy4NXZHrgQUIPh7G3EzVk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI1MDA2MCBTYWx0ZWRfXyJUjszP6hI0F
- XYMllr4xtAXTbtUHXO7dTr1W8MYgUUKWMudlEh0oYXt2HTzq59A2cZgAWtGzsduWrbYqZf4amao
- KO3qI+NFN8SEZ4iAJGYm0S1Hq2RPDrs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI1MDA2MCBTYWx0ZWRfX9rvPQ3bofUgD
- wzpX8pYSYuWN4m9UYvwD1clSuHtRRK1bcTyNB5aBqEvRbtSnPgjp1WqHWBUwRkmvqHH0Bab12Je
- UW2hYX0p/gbHMCtOyk3WC7hUQC37+z9WD6FqgQtXqNLRW9MLdB9CEse1Droomh3eI7Eu5deasIz
- Qtu9vs16IyzEjMAgJYC2znM9no+9Cg++nnUMSReBGJGxseEKFFZ+AsXjgdAYSON8M1WjtV/Ss/H
- yA5oyiOEQMu6UO+YVYvDaha2KcUxiGWMXdv19UeyOdlKK2GmEBmk++2JkaabuogdEMppFXhgghL
- ZeNhtWfqeH2AGfh/C1JGuelcqNxRM0VhzG5VEfmwoEk/hn6gozvCZTvDBmYfQPKb3TMdcOjQcLC
- ilQBK6j7Exl5XayxmA+TxP+LvcV/7aTPV0UtoPj66uwMJ51KD3raTb3sQ1XEmRIuNXRrqWELJRZ
- 7gTbDh1hOXpQfsEFStg==
-X-Proofpoint-ORIG-GUID: 7clh4FEJ0Rlpy4NXZHrgQUIPh7G3EzVk
-X-Authority-Analysis: v=2.4 cv=BbxNQbt2 c=1 sm=1 tr=0 ts=6b06f978 cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=8AirrxEcAAAA:8 a=ee_2aqc6AAAA:8 a=VwQbUJbxAAAA:8
- a=ag1SF4gXAAAA:8 a=QyXUC8HyAAAA:8 a=GFqr32JmAAAA:8 a=pGLkceISAAAA:8
- a=7CQSdrXTAAAA:8 a=tA7aZXjiAAAA:8 a=EUspDBNiAAAA:8 a=_jlGtV7tAAAA:8
- a=1XWaLZrsAAAA:8 a=e5mUnYsNAAAA:8 a=JfrnYn6hAAAA:8 a=f3U7k-wd2kzf4Rf19YkA:9
- a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22 a=ST-jHhOKWsTCqRlWije3:22
- a=VOpmJXOdbJOWo2YY3GeN:22 a=Yupwre4RP9_Eg_Bd0iYG:22 a=f02Ha7HRcztGgdyUxOxW:22
- a=a-qgeE7W1pNrGK8U0ZQC:22 a=kIIFJ0VLUOy1gFZzwZHL:22 a=nlm17XC03S6CtCLSeiRr:22
- a=Vxmtnl_E_bksehYqCbjh:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-25_04,2026-11-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 bulkscore=0 adultscore=0 suspectscore=0 impostorscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 phishscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611250060
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:58:59 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -191,163 +53,22 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 17, 2026 at 6:37=E2=80=AFPM <Frank.Li@oss.nxp.com> wrote:
->
-> From: Frank Li <Frank.Li@nxp.com>
->
-> When CONFIG_PM is not enabled, should be treated as if runtime PM were
-> enabled for the device and the runtime status is active.
->
-> It's a subtle distinction but the previous behavior returned -EINVAL, whi=
-ch
-> means "runtime PM is disabled for the device"
->
-> __pm_runtime_resume() returns 1 (called by pm_runtime_get()).
-> pm_runtime_get_if_active() is the try-and-get version of pm_runtime_get()=
-.
-> stub pm_runtime_active() also returns true. So pm_runtime_get_if_active()
-> should return the same value as the stub pm_runtime_get(), which is 1.
->
-> Analysis of all callers and their behavior with old (-EINVAL) vs new (1):
->
-> Pattern A: if (!pm_runtime_get_if_active(dev)) -- no impact
->   Both -EINVAL and 1 are non-zero, so !ret is false in both cases.
->   Callers: drivers/accel/ethosu/ethosu_perfmon.c,
->            drivers/gpu/drm/msm/adreno/a6xx_gmu.c,
->            drivers/gpu/drm/msm/msm_perfcntr.c,
->            drivers/gpu/drm/v3d/v3d_mmu.c,
->            drivers/gpu/drm/v3d/v3d_perfmon.c (x4),
->            drivers/media/i2c/gc08a3.c gc05a2.c og0ve1b.c ov6211.c,
->            drivers/media/i2c/ccs/ccs-core.c s5kjn1.c lm3560.c (x2),
->            drivers/media/i2c/s5k3m5.c thp7312.c imx283.c ov64a40.c,
->            drivers/media/pci/intel/ipu6/ipu6-buttress.c,
->            sound/hda/core/device.c
->
-> Pattern B: if (!ret) after get -- no impact
->   Both -EINVAL and 1 are non-zero, !ret is false in both cases.
->   drivers/gpu/drm/amd/pm/amdgpu_pm.c (comment says "allow access"
->     in kernels without CONFIG_PM), drivers/pci/pci.c
->
-> Pattern C: ret > 0 / ret <=3D 0 / ret !=3D 1 checks -- FIXED
->   drivers/usb/core/offload.c: checks (!=3D 1), old -EINVAL caused
->     -EBUSY even with !CONFIG_PM. Fixed: now returns 1, proceeds.
->   drivers/accel/ivpu/ivpu_job.c: drm_WARN_ON(<=3D 0), old -EINVAL
->     spuriously triggered WARN. Fixed: 1 > 0, no warn.
->   drivers/gpu/drm/i915/intel_runtime_pm.c: checks (<=3D 0), old
->     -EINVAL triggered error path. Fixed: 1 > 0, correct path.
->   drivers/accel/ivpu/ivpu_sysfs.c: (> 0), old skipped freq read.
->     Fixed: proceeds correctly without CONFIG_PM.
->   drivers/gpu/drm/xe/xe_pm.c: wraps (> 0), all xe callers
->     (xe_bo.c, xe_shrinker.c, xe_vsec.c, xe_ggtt.c, xe_guc_ct.c,
->     xe_pxp.c) now correctly treat !CONFIG_PM as active.
->   drivers/net/ipa/ipa_smp2p.c: power_on =3D (> 0), now correctly true.
->   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c: (> 0), now correctly
->     executes stall register update.
->   drivers/staging/media/ipu7/ipu7-buttress.c: active (<=3D 0) early
->     return now skipped, correctly proceeds.
->
-> Pattern D: explicit -EINVAL check
->   drivers/hwmon/prom21-xhci.c: checks (> 0) then (=3D=3D -EINVAL).
->     Old: took -EINVAL fallback. New: takes (> 0) fast path.
->     Both succeed when CONFIG_PM is disabled; functionally equivalent.
->   drivers/hwmon/eic7700-pvt.c: call is guarded by IS_ENABLED(CONFIG_PM),
->     stub is never reached. No impact.
->
-> Fixes: c0ef3df8dbaef ("PM: runtime: Simplify pm_runtime_get_if_active() u=
-sage")
-> Fixes: bd3d245b0fef5 ("usb: core: use dedicated spinlock for offload stat=
-e")
-> Fixes: 7806bad76ac39 ("accel/ivpu: Prevent runtime suspend during context=
- abort work")
-> Fixes: 1524c28b99527 ("accel/ivpu: Show NPU frequency in sysfs")
-> Fixes: 46edb0a3eb16c ("drm/xe: Fix xe_pm_runtime_get_if_active return")
-> Fixes: a71aeff3dd0a7 ("net: ipa: kill IPA clock reference count")
-> Fixes: 70892277ca2db ("iommu/arm-smmu-qcom: Make set_stall work when the =
-device is on")
-> Fixes: 9ad65684b9285 ("media: staging/ipu7: Ignore interrupts when device=
- is suspended")
-> Acked-by: Alex Elder <elder@riscstar.com>
-> Signed-off-by: Frank Li <Frank.Li@nxp.com>
+Hi,
 
-Reviewed-by: Ulf Hansson <ulfh@kernel.org
+gentle ping on this patch.
 
-Kind regards
-Uffe
+The Intel CI reported VerificationFailed for it, but only because my
+address is not on the CI allowlist, so it wasn't tested. Could
+someone with Patchwork access click retest on
 
-> ---
-> Change in v3
-> - fix drm/xe fixes tag hash (sashiko)
-> - drop i915 fix tag because guard by CONFIG_PM (sashiko)
-> - fix net ipa fixes tag hash (sashiko)
-> - Add c0ef3df8dbae ("PM: runtime: Simplify pm_runtime_get_if_active() usa=
-ge" (sashiko)
->
-> Change in v2
-> - add fixes tag for patten C.
-> - add Alex Elder ack tags
-> - change subject to fix stub pm_runtime_get_if_active()
->
-> Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Cc: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
-> Cc: Karol Wachowski <karol.wachowski@linux.intel.com>
-> Cc: Oded Gabbay <ogabbay@kernel.org>
-> Cc: Jani Nikula <jani.nikula@linux.intel.com>
-> Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> Cc: Tvrtko Ursulin <tursulin@ursulin.net>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: "Thomas Hellstrom" <thomas.hellstrom@linux.intel.com>
-> Cc: David Airlie <airlied@gmail.com>
-> Cc: Simona Vetter <simona@ffwll.ch>
-> Cc: Alex Elder <elder@kernel.org>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: "Joerg Roedel" <joro@8bytes.org>
-> Cc: Rob Clark <robin.clark@oss.qualcomm.com>
-> Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
-> Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
-> Cc: Guenter Roeck <linux@roeck-us.net>
-> Cc: Guan-Yu Lin <guanyulin@google.com>
-> Cc: Mathias Nyman <mathias.nyman@linux.intel.com>
-> Cc: linux-pm@vger.kernel.org
-> Cc: linux-usb@vger.kernel.org
-> Cc: dri-devel@lists.freedesktop.org
-> Cc: intel-gfx@lists.freedesktop.org
-> Cc: intel-xe@lists.freedesktop.org
-> Cc: linux-hwmon@vger.kernel.org
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: iommu@lists.linux.dev
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-media@vger.kernel.org
-> Cc: linux-staging@lists.linux.dev
-> Cc: netdev@vger.kernel.org
-> Cc: imx@lists.linux.dev
-> ---
->  include/linux/pm_runtime.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/include/linux/pm_runtime.h b/include/linux/pm_runtime.h
-> index 64921b10ac74f..de9e7518ecef2 100644
-> --- a/include/linux/pm_runtime.h
-> +++ b/include/linux/pm_runtime.h
-> @@ -280,7 +280,7 @@ static inline int pm_runtime_get_if_in_use(struct dev=
-ice *dev)
->  }
->  static inline int pm_runtime_get_if_active(struct device *dev)
->  {
-> -       return -EINVAL;
-> +       return 1;
->  }
->  static inline int __pm_runtime_set_status(struct device *dev,
->                                             unsigned int status) { return=
- 0; }
-> --
-> 2.43.0
+  https://patchwork.freedesktop.org/series/178109/
+  https://patchwork.freedesktop.org/series/178113/
+
+Andre
