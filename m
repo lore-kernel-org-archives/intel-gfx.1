@@ -2,73 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F995606A31C
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hG2968an
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8E4606A31C
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 14:43:14 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BAE2B10F0E1;
-	Mon, 30 Nov 2026 14:24:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D4A810F0FA;
- Mon, 30 Nov 2026 14:24:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796048670; x=1827584670;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=8rFO2bhVpjfDhBznIo9zzFELdXr7i1wX9mpGhGnNUuc=;
- b=hG2968anQrbe7qfsVOZBjDNiVBgCsBNQgsRE+KF+fdAnPVyFBqfIg4HQ
- nwW5kqrzlHaQFd9vMTKLxidYE2jqOpMFGqWMmtsk8a4SRlh6Xcj5j3Uu6
- UtGlNUqxiYZa2IQNPCOVoP63EsVULtuVr7JV9AvEEUh++5t8IQ4xiLP1Y
- kO8OgRohafg/9iKy7oKTNdvxdeyg3iqKRjfNil/mG96wylIL0V7zTWdr4
- scWNg2bMsRHP3sJezbHM4HB82EkPe1qVyaoHMUmTDtVdYmGbDemVN2BAE
- sCZbJOoM12ccgTNs1+Mb6s9+z3PLALcB1F6LWr3QMgpuGCo5UI5SU859j A==;
-X-CSE-ConnectionGUID: 9FuPm3aiRGGYlLTQqYji8A==
-X-CSE-MsgGUID: H49EVDNkSw66hy7OnS676Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769265"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4769265"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:28 -0800
-X-CSE-ConnectionGUID: KnmDJs8yTCODIWdJ2eOCdQ==
-X-CSE-MsgGUID: IMSmQjKMRoKaAel9Jb5e1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12943711"
-Received: from amilburn-desk.amilburn-desk (HELO
- kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:22 -0800
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: kai.vehmanen@linux.intel.com, Jani Nikula <jani.nikula@linux.intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
- Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
- Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Takashi Iwai <tiwai@suse.de>,
- Jani Nikula <jani.nikula@intel.com>
-Subject: [PATCH v2 2/2] drm/i915/audio: Populate ELD Port_ID
-Date: Mon, 30 Nov 2026 16:23:52 +0200
-Message-ID: <20261130142352.635531-3-kai.vehmanen@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A82E410F0F0;
+	Mon, 30 Nov 2026 14:43:13 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 566FD10F0E8;
+ Mon, 30 Nov 2026 14:43:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/selfte?=
+ =?utf-8?q?sts=3A_add_missing_newlines_to_SLPC_errors?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Artem Novak" <artem122novak@gmail.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Mon, 30 Nov 2026 14:43:12 -0000
+Message-ID: <179604979234.11319.11868671546335173898@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261126231718.65690-1-artem122novak@gmail.com>
+In-Reply-To: <20261126231718.65690-1-artem122novak@gmail.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,51 +34,24 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i915 never fills in the ELD Port_ID field, so it is always zero, and
-the ELDs of identical monitors connected to different outputs are
-byte-identical. Userspace then cannot tell which HDMI/DP PCM belongs to
-which DRM connector without toggling the connector audio property.
+== Series Details ==
 
-Use drm_eld_set_port_id() when computing the audio config, so the value
-reaches the audio driver through every path: the audio component
-get_eld() callback, the hardware ELD buffer, SDVO and LPE audio.
+Series: drm/i915/selftests: add missing newlines to SLPC errors
+URL   : https://patchwork.freedesktop.org/series/180018/
+State : failure
 
-The value is fixed for the lifetime of the connector, so it does not
-cause extra audio re-enables when the ELD is compared across commits,
-and state readout stays consistent because it is copied from the
-programmed ELD.
+== Summary ==
 
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16693
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
-Acked-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
----
- drivers/gpu/drm/i915/display/intel_audio.c | 2 ++
- 1 file changed, 2 insertions(+)
+Series author address 'artem122novak@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
+If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
+Exception occurred during validation, bailing out!
+Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/194915/ (on built-in)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319..3277e67748ee 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -881,6 +881,8 @@ bool intel_audio_compute_config(struct intel_encoder *encoder,
- 	crtc_state->eld[6] = drm_av_sync_delay(connector, adjusted_mode) / 2;
- 	mutex_unlock(&connector->eld_mutex);
- 
-+	drm_eld_set_port_id(crtc_state->eld, connector);
-+
- 	return true;
- }
- 
--- 
-2.43.0
 
