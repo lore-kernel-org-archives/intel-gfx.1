@@ -2,55 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21F0606A31C
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 04:56:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CB9606A325
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 04:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LO62oUs3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LdR+G5ef
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6389F10E880;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9D29210E888;
 	Mon, 30 Nov 2026 04:56:28 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 236E310E6AF;
- Mon, 30 Nov 2026 04:56:22 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABF1010E767;
+ Mon, 30 Nov 2026 04:56:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796014582; x=1827550582;
+ t=1796014573; x=1827550573;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=rFFmwCem9qysT5E4xDPJuhyYDqzNxzLVoy4gwPci3j4=;
- b=LO62oUs3edzw49DiV/wVL1C+BIIccalLPS9RoCffT14qVOpEK9chwfDk
- QG6Az5R9kJnibJWzn5GvsGZgLL5HweboSzgeGpw7JfJc+P6JOa6vARp7m
- 3StjfVS53UJITqbxJ0rbPi1jwqbAD0KLYcfxXQSNrgyBYXbHuHzH93piu
- PFcETNSZThmEeBpDXcMWaJCTnZkRIzN1LXiqOcH4d+c30SkoJrpOvcxbQ
- fAXqsL8DrClAS73tFyGjzi7tUMCavHrwgqvaYQJ3EQr+Kum+oOOwjLx0A
- HJbdQse9kqCmWsB02nnVSuln2ADnA5CCxj0RH82PIQDR6NXKDScHCnghO w==;
-X-CSE-ConnectionGUID: KQCnv3rlTyOjftKeqrHBkA==
-X-CSE-MsgGUID: Cu38XSVTR+arBrSNbtmkiA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4829629"
+ bh=ZcUtgjEs7DyAwbIWJteHn4xaO5LmSjneBld/Y6WJ0pg=;
+ b=LdR+G5ef6mdoPuzyhaNktiu5X09sTcB7vHeiACqXltBCQxMQLakk64jw
+ KAUdO4mPYMhka/yS1xNqe+vsOAn0GV37IKxcB5c9EGbT8YdKuuN3KwW+5
+ 2qr+IxDNEIlIg7kBBbaRgK4CjEVmp5902j1qjrK06jnsHo9WaYGgeBvp6
+ 42N8GE6OLuT5phhF7uNI/TrlwmoBf73FTtSiL3Sb8MW9umBJt9trLpoFl
+ CQVkVAghpRLJHQE75DqOF4ZBPGyjqdaKTLX9r9mhp8w5ot1POtD4/xFc+
+ mIZWN0sLwmgaPRZnTh1eTpJH1Ay6Jcifa4PSj3I4KimZUspw05Vx40/8F Q==;
+X-CSE-ConnectionGUID: EHVDz8rOROWZH64id7CaeQ==
+X-CSE-MsgGUID: WoYGtJ3MQeWCpR5XnQXtdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4829614"
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4829629"
+   d="scan'208";a="4829614"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Nov 2026 20:56:19 -0800
-X-CSE-ConnectionGUID: pPt1hbqnQ5GTbifLTB5e/w==
-X-CSE-MsgGUID: jLuTvDJpR5Wrt6HNqLZC/Q==
+ 29 Nov 2026 20:56:11 -0800
+X-CSE-ConnectionGUID: yOIq0YuvRjm6RvCDZvOBew==
+X-CSE-MsgGUID: ENpqS3zdSgGyrAtc8zNvjA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12839571"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12839554"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 20:56:18 -0800
+ by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 20:56:11 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH 14/14] drm/i915/dp: Add a debugfs knob to disable the MSA
- placement WA
-Date: Mon, 30 Nov 2026 10:02:47 +0530
-Message-ID: <20261130043253.2165877-15-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH 09/14] drm/i915/dp: Prune uncompressed modes failing the MSA WA
+Date: Mon, 30 Nov 2026 10:02:42 +0530
+Message-ID: <20261130043253.2165877-10-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
 References: <20261130043253.2165877-1-chaitanya.kumar.borah@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,80 +66,138 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a per-connector "intel_msa_wa_enable" debugfs file, set by default, to
-allow disabling Wa_14027342164 at runtime. This makes it possible to
-reproduce the issue the WA addresses, to verify the WA, and to debug in
-case a sink does not tolerate it.
+Prune the uncompressed modes for which the MSA placement WA would fail
+with the maximum link configuration, by raising the Data M/N above 1.0
+or by needing more H. Active than the mode has for the Audio Hblank
+Early.
 
-The WA is evaluated during the link configuration and mode validation, so
-the new setting takes effect on the next modeset of the connector.
+Similarly to the link configuration selection, consider the mode
+supported if the WA passes with any pipe bpp fitting the link
+configuration. The WA result isn't monotonic in the bpp, as positioning
+the end of line within the last TU depends on it, so the minimum bpp
+failing the WA doesn't imply the same for a higher bpp.
 
-The file is created only for non-MST DP connectors, since the WA doesn't
-apply to eDP or MST.
+Without an atomic state use the sink's audio capability to determine
+whether the WA applies. The check doesn't depend on the number of joined
+pipes, so do it only once, before iterating over the joiner candidates.
 
+No functional changes, since the MSA placement WA isn't enabled yet.
+
+Bspec: 68922
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display_debugfs.c | 5 +++++
- drivers/gpu/drm/i915/display/intel_display_types.h   | 3 +++
- drivers/gpu/drm/i915/display/intel_dp.c              | 4 +++-
- 3 files changed, 11 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 72 +++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-index 3289535650aa..70950ce8d6cf 100644
---- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-@@ -1356,6 +1356,11 @@ void intel_connector_debugfs_add(struct intel_connector *connector)
- 				    connector, &i915_joiner_fops);
- 	}
- 
-+	if (connector_type == DRM_MODE_CONNECTOR_DisplayPort && !connector->mst.dp) {
-+		debugfs_create_bool("intel_msa_wa_enable", 0644, root,
-+				    &intel_attached_dp(connector)->msa_wa_enable);
-+	}
-+
- 	if (connector_type == DRM_MODE_CONNECTOR_DSI ||
- 	    connector_type == DRM_MODE_CONNECTOR_eDP ||
- 	    connector_type == DRM_MODE_CONNECTOR_DisplayPort ||
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index d1d775314d6d..c81600765d68 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -1970,6 +1970,9 @@ struct intel_dp {
- 	bool force_dsc_fractional_bpp_en;
- 	int force_dsc_bpc;
- 
-+	/* Wa_14027342164 (MSA placement) enabled, can be cleared for testing */
-+	bool msa_wa_enable;
-+
- 	bool hobl_failed;
- 	bool hobl_active;
- 
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 0bd08087a9c4..83d7aceacbc3 100644
+index 4d286fef7748..78b0ff0ae182 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1837,7 +1837,8 @@ static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_mst,
+@@ -1858,6 +1858,64 @@ static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
+ 					   link_bpp_x16, dsc, &m_n) == 0;
+ }
+ 
++/* Without an atomic state use the sink's audio capability */
++static bool intel_dp_msa_wa_mode_needed(struct intel_dp *intel_dp,
++					const struct intel_connector *connector,
++					int link_rate)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
++	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
++
++	return intel_dp_msa_wa_needed(intel_dp, false, link_rate) &&
++	       intel_dp_port_has_audio(display, encoder->port) &&
++	       connector->base.display_info.has_audio;
++}
++
++static bool intel_dp_msa_wa_mode_config_valid(const struct drm_display_mode *mode,
++					      int clock, int link_rate, int lane_count,
++					      int link_bpp_x16, int dsc_slice_count)
++{
++	struct intel_link_m_n m_n = {};
++	int active_bits = intel_dp_msa_wa_active_bits(mode->hdisplay, link_bpp_x16,
++						      lane_count, dsc_slice_count);
++
++	/* With DSC FEC is always enabled on 8b/10b */
++	return __intel_dp_msa_wa_compute_m_n(mode->hdisplay, mode->htotal, clock,
++					     link_rate, lane_count, active_bits,
++					     !!dsc_slice_count, &m_n) == 0;
++}
++
++/*
++ * Similarly to the link configuration selection, the uncompressed mode is
++ * valid if the WA passes with any pipe bpp fitting the link configuration.
++ */
++static bool intel_dp_msa_wa_mode_valid_uncompressed(struct intel_dp *intel_dp,
++						    const struct intel_connector *connector,
++						    const struct drm_display_mode *mode,
++						    enum intel_output_format output_format,
++						    int clock, int link_rate, int lane_count,
++						    int max_rate)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
++	int sink_bpc = connector->base.display_info.bpc ? : 8;
++	int max_bpp = min(intel_display_max_pipe_bpp(display), sink_bpc * 3);
++	int bpp;
++
++	for (bpp = intel_dp_min_bpp(output_format); bpp <= max_bpp; bpp += 2 * 3) {
++		int link_bpp_x16 = intel_dp_output_format_link_bpp_x16(output_format, bpp);
++
++		if (intel_dp_link_required(link_rate, lane_count, clock, mode->hdisplay,
++					   link_bpp_x16, 0) > max_rate)
++			break;
++
++		if (intel_dp_msa_wa_mode_config_valid(mode, clock, link_rate, lane_count,
++						      link_bpp_x16, 0))
++			return true;
++	}
++
++	return false;
++}
++
+ static int intel_dp_mso_pixel_clock(struct intel_dp *intel_dp, int pixel_clock)
  {
- 	struct intel_display *display = to_intel_display(intel_dp);
+ 	if (!intel_dp->mso_link_count)
+@@ -1941,6 +1999,8 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+ 	struct intel_dp_link_config max_bw_config;
+ 	u16 dsc_max_compressed_bpp = 0;
+ 	enum drm_mode_status status;
++	bool msa_wa_uncompressed_valid;
++	bool msa_wa_needed;
+ 	bool dsc = false;
+ 	int num_joined_pipes;
+ 	int link_bpp_x16;
+@@ -1963,6 +2023,13 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+ 					   target_clock, mode->hdisplay,
+ 					   link_bpp_x16, 0);
  
--	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
-+	if (!intel_dp->msa_wa_enable ||
-+	    !intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
- 		return false;
- 
++	msa_wa_needed = intel_dp_msa_wa_mode_needed(intel_dp, connector, max_link_clock);
++	msa_wa_uncompressed_valid = !msa_wa_needed ||
++		intel_dp_msa_wa_mode_valid_uncompressed(intel_dp, connector, mode,
++							output_format, target_clock,
++							max_link_clock, max_lanes,
++							max_rate);
++
  	/*
-@@ -8084,6 +8085,7 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
- 		return false;
+ 	 * We cannot determine the required pipe‑join count before knowing whether
+ 	 * DSC is needed, nor can we determine DSC need without knowing the pipe
+@@ -2026,6 +2093,11 @@ intel_dp_mode_valid_format(struct intel_connector *connector,
+ 			continue;
+ 		}
  
- 	intel_dp->reset_link_params = true;
-+	intel_dp->msa_wa_enable = true;
- 
- 	/* Preserve the current hw state. */
- 	intel_dp->DP = intel_de_read(display, intel_dp->output_reg);
++		if (!dsc && !msa_wa_uncompressed_valid) {
++			status = MODE_CLOCK_HIGH;
++			continue;
++		}
++
+ 		status = intel_mode_valid_max_plane_size(display, mode, num_joined_pipes);
+ 		if (status != MODE_OK)
+ 			continue;
 -- 
 2.50.1
 
