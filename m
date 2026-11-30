@@ -2,90 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110CB606A696
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E928A606A330
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 14:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0nBNQOb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ex143Rmm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6942510F098;
-	Mon, 30 Nov 2026 13:59:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32DF710E356;
- Fri, 27 Nov 2026 18:22:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 95463609FD;
- Fri, 27 Nov 2026 18:22:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795803725;
- b=GzfNzhyR/28gtvbaiBTK1GLk8jxzh8dmSr0+3fB/CemrIsD5gIYhzdR0KEqfdDYhWz1U
- x9LwqAFFqJnGpUGVL+SO/4KjVBMf4oC0V47EjGwmsvkntt1INZxodHbbd+kAH4JKXV1kV
- 0CObw5Y5gkp4BC0TY1/RrTjLOpjMuhgqRNCD3iu6HycI1EMS6s2g4rDgsMB3gMRZ+Tcg/
- BbytcAQCH7aRjnRvWngSyqUngdc6KnhZwbsFkbEJOkcWsM0UWET5gI3bAv8f1amjAF3zA
- JbUn+9ESlUj52+lVAsLrBlhtFF1Y+uQXhml/rCLNQeRo+RPy96hKCeiVaKvDjlgz4Uw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795803725;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=VO2MI/YunwrxUfZfJWsCAxUoYcyw7ievfDccX9DC3Mo=;
- b=VHRaBGW4dM/jfOjVf0whePhYd3dfLF6roLMWoGT7TiLlp7jNcJtAa4MP3i74/W6JAEwX
- ddUPFMkvgT3muFBSMl2gs9KNoR/hhvLDwwoBwv1pkG/vJ9kCFBvLx92bAx1jHGGzHxblw
- cKMtV76as9lfv8jjlEOP85k3RSd1djVZ68hDGQWKWIQ8EtlfVr+l2GACrpnfx4h3McbEL
- Jgx4sZRsQ6/ovyF72nfghk6UOVfi1+vac7sPuac4NHRiHjWK1LiA4VXu1lCySo9d2qK0y
- dJZk9bI42k9ffHL6ssDIfLTbh1sE31fJXo069zK/1FX7FuFgsLxq73MhZFOiphrg/UA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C2D821F00897;
- Fri, 27 Nov 2026 18:22:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795803725;
- bh=VO2MI/YunwrxUfZfJWsCAxUoYcyw7ievfDccX9DC3Mo=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=m0nBNQObplJws0Ityly9un82+TYnIh4QMtuKCtBV3dYUX+FGKkdtG/QuTY0JsKUHj
- AAm+M0KVUNNhZYe3nzmvY5iy1fsiO4wdJa/o8kK7SyeFrCeOqhiOpcFQJeDMrSRpUd
- 9BTWcbnU33c+MVoDefAPZFHKpQ8b0Rcv+egO/EmKnNhPQqzmO/FfO6kfZ7nkde0sLl
- FBhDXNCCH7xCIe7iLGPbSDTljH4iEMhto2ZvpewA5WtiXpaozWeFuIhhTPDitLh688
- eGJ4ZM9yT5pWHZ+Mz/YyaxrW4ilt+6N+8yk3um+1+aZMIbm9+v85Ohhp3yEWAhbXsa
- dS+WUpVP5bDlQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 4F3CC4DD0A;
- Fri, 27 Nov 2026 18:22:01 +0000 (UTC)
-From: Ani Aggarwal via B4 Relay <devnull+antiani100.gmail.com@kernel.org>
-Date: Fri, 27 Nov 2026 10:21:52 -0800
-Subject: [PATCH] drm/i915/psr: Add quirk to ignore PSR setup time on Dell
- XPS 15 9520
+	by gabe.freedesktop.org (Postfix) with ESMTP id 78B9310F0FC;
+	Mon, 30 Nov 2026 14:24:22 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ADC1510E8D1;
+ Mon, 30 Nov 2026 14:24:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796048651; x=1827584651;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=b5kJrgIGMTTVwwZ2Qh2SU5fNtT4UWs588wCJiTA0JRQ=;
+ b=Ex143Rmm8eSmwU2G5zgsPVFPmFkTOBeVip/rHoMIVNHSt0hi7DQ7nJ96
+ 1rKFHYwZSYeit+NUnSMM5PfkdKTC4U5h0ZpCHi7ZHtBAEsPb4cu20RJAi
+ wpSSJsWFboKosbifg65R4twXuftl7CL1YS8wEaWxF0g46txx7FJ0LkDXS
+ l6H1gGtKSyGGR93hae1Hhjn1oXXhL8e4YTSgKpv3xIc1ZFn9ghvjSEDdC
+ b70SQ0pk/ldd4K33yR5gNnhLebfp84dHXy/fumsXD6eNX/b0jH5QQnobu
+ s/b6mx/bJnvVK/w9rp4OZqXIh5iq0VSxgnEown2Evd9wjibHaZpu+I7ky A==;
+X-CSE-ConnectionGUID: Mdfx78DTQdeKibdhqu4Rag==
+X-CSE-MsgGUID: uyEhtEZ+STulhDeBvc4oKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769167"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4769167"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:24:10 -0800
+X-CSE-ConnectionGUID: 1EKmnDDDQ2qkITvDppBFlA==
+X-CSE-MsgGUID: uF68sGieSEiZsleTFZikFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12943668"
+Received: from amilburn-desk.amilburn-desk (HELO
+ kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 30 Nov 2026 06:24:05 -0800
+From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: kai.vehmanen@linux.intel.com, Jani Nikula <jani.nikula@linux.intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ =?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
+ Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
+Date: Mon, 30 Nov 2026 16:23:50 +0200
+Message-ID: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CQAxFr0K6tpGpYKJXMS6YoUCNDJN2MCSEu
- wu6fD//vRWMVdjgXqyg/BGTKe7gTgWEoYk9o7Q7A5V0dY4qXJLdaioxmaJxnhNmGRkDVe2ldhQ
- 68rDLSbmT5Rd+PP9ss39xyEftePjGGL02MQzHNKn0Es+tjigx8xsjLxm27Qum12K/ogAAAA==
-X-Change-ID: 20261124-xps9520-psr-setup-time-c24d3512cf2b
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, stable@vger.kernel.org, 
- Ani Aggarwal <antiani100@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795803721; l=4349;
- i=antiani100@gmail.com; s=20261125; h=from:subject:message-id;
- bh=318c4BOjroDNrkIKKte4IuzP8nHEwhcDbXg4u+A0OqA=;
- b=kke/ZkF1cQ+rI/ACJJ74rhj0beBUuKU0hWmQSckrVUM/VjiyuIVg2l/HwJXBAy/LKaNVtH5Xt
- bLBST0JCmlMDzOvTwEhm/PxeyXF4eMthSxW+/r6mphGGJ1Zh+C76PMI
-X-Developer-Key: i=antiani100@gmail.com; a=ed25519;
- pk=lKco5sHiv9Mkqd7wU58OKQWw9dm6Hv4Pe7jGlp3eSsw=
-X-Endpoint-Received: by B4 Relay for antiani100@gmail.com/20261125 with
- auth_id=1668
-X-Original-From: Ani Aggarwal <antiani100@gmail.com>
-Content-Transfer-Encoding: 7bit
-X-Mailman-Approved-At: Mon, 30 Nov 2026 13:58:59 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,126 +76,66 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: antiani100@gmail.com
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ani Aggarwal <antiani100@gmail.com>
+The ELD Port_ID field (bytes 8..15 of the baseline block) is typically
+zero on Linux today: drm_edid_to_eld() leaves it empty and no in-tree driver
+fills it in. amdgpu, radeon and nouveau pass the raw connector->eld to
+the audio component. On the amdgpu DC Azalia register path the value
+is a hardcoded constant, the same for every port.
+Only closed display drivers fill the value.
 
-The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
-Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
-3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
-528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
-vertical blank of about 243 us. intel_psr_entry_setup_frames()
-therefore rejects PSR on this display version 13 (ADL-P) platform:
+Pipewire added support for "Port_ID" in merge request:
+https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
 
-  PSR condition failed: PSR setup time (330 us) too long
+As a result, when two identical monitors are connected their ELDs are
+byte-identical, and userspace (e.g. PipeWire/WirePlumber) cannot
+passively tell which HDMI/DP PCM belongs to which DRM connector.
 
-so the panel never gets PSR, DC5/DC6 are never entered and the package
-does not go below PC3 with the panel on.
+This series adds a DRM helper that fills Port_ID with a common layout,
+and uses it in i915:
 
-Forcing the check to pass (a 220 us setup time, which fits the vblank)
-lets PSR1 enable. The sink enters self refresh on a static screen, no
-PSR aux or sink errors were seen, and idle package C-state residency
-moves from PC2/PC3 to PC6 and PC8.
+  bits 63:48 - PCI domain of the DRM device
+  bits 47:32 - PCI bus/device/function of the DRM device
+  bits 31:0  - DRM connector object ID
 
-Before display version 20 the setup time is only compared with the
-vblank length and is not programmed into the hardware, so add a DPCD
-quirk for this machine and panel that skips the check.
+The upper half follows the layout documented for the AMD Azalia sink
+info registers (dce_audio.c: "PORT_ID1 = 16bit BDF"). The aim is for
+this to become a convention other drivers can opt into. For drivers
+that copy connector->eld to the audio component (amdgpu DM, radeon,
+nouveau), adopting it would be a one-line change. Comments from the
+AMD and nouveau folks on whether the layout works for them are very
+welcome.
 
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
-Cc: stable@vger.kernel.org
-Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
----
-Tested on 6.18.64 with this backported; build-tested with W=1 on
-drm-intel-next.
+An alternative would be to fill Port_ID directly in drm_edid_to_eld(),
+so every driver gets it without changes. I went with an opt-in helper
+to avoid changing the ELD contents seen by all drivers and existing
+userspace at once.
 
-This is my first patch, please let me know if I need to change anything!
----
- drivers/gpu/drm/i915/display/intel_psr.c    |  9 +++++++++
- drivers/gpu/drm/i915/display/intel_quirks.c | 16 ++++++++++++++++
- drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
- 3 files changed, 26 insertions(+)
+The value is exposed to userspace via the ALSA ELD control and
+/proc/asound/cardX/eld#Y.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 438cb1502..5a7a35bfb 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -1347,6 +1347,15 @@ static int intel_psr_entry_setup_frames(struct intel_dp *intel_dp,
- 		return -ETIME;
- 	}
- 
-+	/*
-+	 * Before display version 20 the setup time is only checked against
-+	 * the vblank length, never programmed, so a quirk can skip the check
-+	 * for panels that report a setup time they don't need.
-+	 */
-+	if (DISPLAY_VER(display) < 20 &&
-+	    intel_has_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME))
-+		return 0;
-+
- 	if (intel_usecs_to_scanlines(adjusted_mode, psr_setup_time) >
- 	    adjusted_mode->crtc_vtotal - adjusted_mode->crtc_vdisplay - 1) {
- 		if (DISPLAY_VER(display) >= 20) {
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-index ec3a79c87..cce29a9b6 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
- 	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
- }
- 
-+static void quirk_ignore_psr_setup_time(struct intel_dp *intel_dp)
-+{
-+	struct intel_display *display = to_intel_display(intel_dp);
-+
-+	intel_set_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME);
-+	drm_info(display->drm, "Applying ignore PSR setup time quirk\n");
-+}
-+
- static void quirk_disable_psr2(struct intel_display *display)
- {
- 	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-@@ -303,6 +311,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
- 		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
- 		.hook = quirk_disable_edp_panel_replay,
- 	},
-+	/* Dell XPS 15 9520 with the 3.5K OLED panel */
-+	{
-+		.device = 0x46a6,
-+		.subsystem_vendor = 0x1028,
-+		.subsystem_device = 0x0b19,
-+		.sink_oui = SINK_OUI(0xba, 0x41, 0x59),
-+		.hook = quirk_ignore_psr_setup_time,
-+	},
- 	/* Dell XPS 16 DA16260 */
- 	{
- 		.device = DEVICE_ID_ANY,
-diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-index c64d0fc39..1d05fd439 100644
---- a/drivers/gpu/drm/i915/display/intel_quirks.h
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-@@ -25,6 +25,7 @@ enum intel_quirk_id {
- 	QUIRK_DISABLE_PSR2,
- 	QUIRK_ENABLE_DPCD_BACKLIGHT,
- 	QUIRK_ALLOW_EDP_JOINER,
-+	QUIRK_IGNORE_PSR_SETUP_TIME,
- };
- 
- void intel_init_quirks(struct intel_display *display);
+Changes in V2:
+- rebased on top of latest drm-misc-next
+- added reviewed/acked-by received so far
 
----
-base-commit: accacc0e5e1f1446af365770e88d344b7786ac82
-change-id: 20261124-xps9520-psr-setup-time-c24d3512cf2b
+Kai Vehmanen (2):
+  drm/eld: Add drm_eld_set_port_id() helper
+  drm/i915/audio: Populate ELD Port_ID
 
-Best regards,
---  
-Ani Aggarwal <antiani100@gmail.com>
+ drivers/gpu/drm/drm_eld.c                  | 42 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_audio.c |  2 ++
+ include/drm/drm_eld.h                      |  3 ++
+ 3 files changed, 47 insertions(+)
 
+
+base-commit: 4991c2c80fb984b50c3b405bc4f4472d21dee049
+-- 
+2.43.0
 
