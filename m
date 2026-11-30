@@ -2,28 +2,30 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8E4606A31C
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 14:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A48606A333
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 18:28:17 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A82E410F0F0;
-	Mon, 30 Nov 2026 14:43:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C0A810F33E;
+	Mon, 30 Nov 2026 18:28:17 +0000 (UTC)
 Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 566FD10F0E8;
- Mon, 30 Nov 2026 14:43:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0154910F33E;
+ Mon, 30 Nov 2026 18:28:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/selfte?=
- =?utf-8?q?sts=3A_add_missing_newlines_to_SLPC_errors?=
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/displa?=
+ =?utf-8?q?y=3A_hold_frontbuffer_ref_across_dirtyfb_fence_callback_=28rev2?=
+ =?utf-8?q?=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Artem Novak" <artem122novak@gmail.com>
+To: "Bin Luo (University of Electronic Science and Technology of China)"
+ <luob87709@gmail.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 14:43:12 -0000
-Message-ID: <179604979234.11319.11868671546335173898@8b00d9f022d5>
+Date: Mon, 30 Nov 2026 18:28:15 -0000
+Message-ID: <179606329599.12861.4708079068407159397@8b00d9f022d5>
 X-Patchwork-Hint: ignore
-References: <20261126231718.65690-1-artem122novak@gmail.com>
-In-Reply-To: <20261126231718.65690-1-artem122novak@gmail.com>
+References: <20261126060818.1654-1-luob87709@gmail.com>
+In-Reply-To: <20261126060818.1654-1-luob87709@gmail.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -43,15 +45,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 == Series Details ==
 
-Series: drm/i915/selftests: add missing newlines to SLPC errors
-URL   : https://patchwork.freedesktop.org/series/180018/
+Series: drm/i915/display: hold frontbuffer ref across dirtyfb fence callback (rev2)
+URL   : https://patchwork.freedesktop.org/series/180017/
 State : failure
 
 == Summary ==
 
-Series author address 'artem122novak@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
+Series author address 'luob87709@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
 If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
 Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/194915/ (on built-in)
+Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/194919/ (on built-in)
 
 
