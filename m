@@ -2,28 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB488606A320
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 22:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EE6606A31A
+	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 22:15:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDR0q6Ae
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7B21510F4E0;
-	Mon, 30 Nov 2026 22:04:52 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32F6B10F4EA;
- Mon, 30 Nov 2026 22:04:51 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7470836705461838956=="
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm=3A_Populate_ELD_Port?=
- =?utf-8?q?=5FID_to_identify_audio_endpoints_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Kai Vehmanen" <kai.vehmanen@linux.intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 30 Nov 2026 22:04:51 -0000
-Message-ID: <179607629120.13736.16531912197778324498@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 026C510F0C9;
+	Mon, 30 Nov 2026 22:15:44 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 94B0A10F0C9
+ for <intel-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 22:15:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 2D47341FBB;
+ Mon, 30 Nov 2026 22:15:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08941F00896;
+ Mon, 30 Nov 2026 22:15:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796076938;
+ bh=SQxj4GuFHV7C40MBrceQWZ89x7lLK4SDivopzM31Uy4=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=fDR0q6AeWy+R7fhCD1e9zVbta5USTDmSYNyeqQw+jheQeZkJU6S7evsuxs61UeE7w
+ 1hs0aXe/Z9tgyo4GQokzD6PMHSaY8VNIGnCSRNKb5xiM+DgVeAvgKGJqOdmvtq1ge3
+ LQbv23Y7EAl4TBqQ+qEJxLNNSC/nXweFds9AgkVuZS0kR99bCwz/ymi86QO64rrs50
+ QkIkEbMtPpRqnr+YOyeHGI+wQm2LsMRECPvcgXcFIk4XPpAx8is5eN8e8+H61u573D
+ 3iNCcSrIzPZykKrjJmxzP/t61O6fTTmmDw8AUL0ZRe8PvpdXNKMFXYxcZF7X742xbt
+ 0x/rrnKIUYQ3w==
+Message-ID: <sashiko-outbox-242092@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/i915/pxp: access the component data under lock
+ when sending IO messages
+To: "Daniele Ceraolo Spurio" <daniele.ceraolospurio@intel.com>,
+ intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261130220020.278579-5-daniele.ceraolospurio@intel.com>
+References: <20261130220020.278579-4-daniele.ceraolospurio@intel.com>
+ <20261130220020.278579-5-daniele.ceraolospurio@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 22:15:37 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,239 +49,98 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
---===============7470836705461838956==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] drm/i915/pxp: unlocked pxp_component read before locking
+  tee_mutex [1]
+--
 
-== Series Details ==
+commit 42cfbb60a511aa2cd5a38a2e1ac5e01feec04a77
+Author: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-Series: drm: Populate ELD Port_ID to identify audio endpoints (rev2)
-URL   : https://patchwork.freedesktop.org/series/177885/
-State : success
+drm/i915/pxp: access the component data under lock when sending IO messages
 
-== Summary ==
+This commit moves the read of pxp->pxp_component inside pxp->tee_mutex in
+intel_pxp_tee_io_message() to avoid racing with component unbind.
 
-CI Bug Log - changes from CI_DRM_19641 -> Patchwork_177885v2
-====================================================
+> diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i=
+915/pxp/intel_pxp_tee.c
+> index 1784153f0cf85..a42b786b56126 100644
+> --- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+> +++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+> @@ -61,11 +61,13 @@ static int intel_pxp_tee_io_message(struct intel_pxp =
+*pxp,
+>  				    u32 *msg_out_rcv_size)
+>  {
+>  	struct drm_i915_private *i915 =3D pxp->ctrl_gt->i915;
+> -	struct i915_pxp_component *pxp_component =3D pxp->pxp_component;
+> +	struct i915_pxp_component *pxp_component;
+>  	int ret =3D 0;
+> =20
+>  	mutex_lock(&pxp->tee_mutex);
+> =20
+> +	pxp_component =3D pxp->pxp_component;
+> +
+>  	/*
+>  	 * The binding of the component is asynchronous from i915 probe, so we
+>  	 * can't be sure it has happened.
 
-Summary
--------
+[Severity: Critical]
+This problem wasn't introduced by this patch, but does
+intel_pxp_tee_stream_message() have the same unlocked pxp->pxp_component
+read [1] before acquiring pxp->tee_mutex?
 
-  **SUCCESS**
+drivers/gpu/drm/i915/pxp/intel_pxp_tee.c:intel_pxp_tee_stream_message() {
+    ...
+	struct i915_pxp_component *pxp_component =3D pxp->pxp_component;
+	unsigned int offset =3D 0;
+	struct scatterlist *sg;
+	int ret;
 
-  No regressions found.
+	if (msg_in_len > max_msg_size || msg_out_len > max_msg_size)
+		return -ENOSPC;
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/index.html
+	mutex_lock(&pxp->tee_mutex);
 
-Participating hosts (37 -> 37)
-------------------------------
+	if (unlikely(!pxp_component || !pxp_component->ops->gsc_command)) {
+    ...
+}
 
-  Additional (1): bat-jsl-5 
-  Missing    (1): bat-dg2-13 
+If mei_pxp_remove() unbinds the component and frees comp_master after
+pxp_component is read on entry to intel_pxp_tee_stream_message() but
+before pxp->tee_mutex is locked, intel_pxp_tee_stream_message() checks the
+stale local pointer and dereferences freed memory when calling
+pxp_component->ops->gsc_command():
 
-Known issues
-------------
+CPU0                                  CPU1
+                                      intel_pxp_tee_stream_message()
+                                        pxp_component =3D pxp->pxp_componen=
+t;
+mei_pxp_remove()
+  component_master_del()
+    i915_pxp_tee_component_unbind()
+      mutex_lock(&pxp->tee_mutex);
+      pxp->pxp_component =3D NULL;
+      mutex_unlock(&pxp->tee_mutex);
+  kfree(comp_master);
+                                        mutex_lock(&pxp->tee_mutex);
+                                        if (!pxp_component || ...)
+                                        pxp_component->ops->gsc_command(...)
+                                          <-- use-after-free
 
-  Here are the changes found in Patchwork_177885v2 that come from known issues:
+[1] https://sashiko.dev/#/bug/linux-af0f5760-e7bb-43e3-9b35-d6b6f63dcfde
 
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@gem_huc_copy@huc-copy:
-    - bat-jsl-5:          NOTRUN -> [SKIP][1] ([i915#2190])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@gem_huc_copy@huc-copy.html
-
-  * igt@gem_lmem_swapping@basic:
-    - bat-jsl-5:          NOTRUN -> [SKIP][2] ([i915#4613]) +3 other tests skip
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@gem_lmem_swapping@basic.html
-
-  * igt@intel_hwmon@hwmon-write:
-    - bat-jsl-5:          NOTRUN -> [SKIP][3] ([i915#7707]) +1 other test skip
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@intel_hwmon@hwmon-write.html
-
-  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
-    - bat-jsl-5:          NOTRUN -> [SKIP][4] ([i915#4103]) +1 other test skip
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
-
-  * igt@kms_dsc@dsc-basic:
-    - bat-jsl-5:          NOTRUN -> [SKIP][5] ([i915#16361])
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_dsc@dsc-basic.html
-
-  * igt@kms_force_connector_basic@force-load-detect:
-    - bat-jsl-5:          NOTRUN -> [SKIP][6] ([i915#17452])
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_force_connector_basic@force-load-detect.html
-
-  * igt@kms_pm_backlight@basic-brightness:
-    - bat-jsl-5:          NOTRUN -> [SKIP][7] ([i915#15205])
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_pm_backlight@basic-brightness.html
-
-  * igt@kms_psr@psr-sprite-plane-onoff:
-    - bat-jsl-5:          NOTRUN -> [SKIP][8] ([i915#1072]) +3 other tests skip
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_psr@psr-sprite-plane-onoff.html
-
-  * igt@kms_setmode@basic-clone-single-crtc:
-    - bat-jsl-5:          NOTRUN -> [SKIP][9] ([i915#3555])
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_setmode@basic-clone-single-crtc.html
-
-  
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][10] ([i915#13400]) -> [PASS][11]
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19641/bat-rpls-4/igt@vgem_basic@unload.html
-   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#15205]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15205
-  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
-  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
-  [i915#2190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190
-  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
-  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
-  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
-  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19641 -> Patchwork_177885v2
-
-  CI-20190529: 20190529
-  CI_DRM_19641: fcf3d055e92824c5a7a05dcd1d063fdf0477da9c @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9219: 9219
-  Patchwork_177885v2: fcf3d055e92824c5a7a05dcd1d063fdf0477da9c @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/index.html
-
---===============7470836705461838956==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm: Populate ELD Port_ID to identify audio endpoints (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177885/">https://patchwork.freedesktop.org/series/177885/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19641 -&gt; Patchwork_177885v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/index.html</p>
-<h2>Participating hosts (37 -&gt; 37)</h2>
-<p>Additional (1): bat-jsl-5 <br />
-  Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_177885v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@gem_huc_copy@huc-copy:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@gem_huc_copy@huc-copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190">i915#2190</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@gem_lmem_swapping@basic:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@gem_lmem_swapping@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@intel_hwmon@hwmon-write:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@intel_hwmon@hwmon-write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_dsc@dsc-basic:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_force_connector_basic@force-load-detect:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_backlight@basic-brightness:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15205">i915#15205</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a>) +3 other tests skip</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_setmode@basic-clone-single-crtc:</p>
-<ul>
-<li>bat-jsl-5:          NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-jsl-5/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19641/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177885v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19641 -&gt; Patchwork_177885v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19641: fcf3d055e92824c5a7a05dcd1d063fdf0477da9c @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9219: 9219<br />
-  Patchwork_177885v2: fcf3d055e92824c5a7a05dcd1d063fdf0477da9c @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============7470836705461838956==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130220020.2785=
+79-4-daniele.ceraolospurio@intel.com?part=3D1
