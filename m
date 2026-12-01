@@ -2,28 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4CE606A335
-	for <intel-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 15:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDB8606A32A
+	for <intel-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 15:59:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m3hHhp1+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 40F5510FA19;
-	Tue,  1 Dec 2026 15:30:06 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96A7610FA16;
- Tue,  1 Dec 2026 15:30:05 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7609461276258916867=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id EDBD610FA4A;
+	Tue,  1 Dec 2026 15:59:06 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65E0310FA4A;
+ Tue,  1 Dec 2026 15:59:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796140740; x=1827676740;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=1j+j6kFPDgHJUTGxtOeZ7+HXfqUVzZMNlSwXkwWlcwc=;
+ b=m3hHhp1+Y3rWehhZDZX5XzMpIQvsClV/2e9hd9gCC7sgrnDWvWJt6LT8
+ K9BeZzc20g6aoc1mMAoWnQzCVRtkBwBCFuRw0REevWtWQAoGacHknwCsy
+ lIzEnfxDttaYhesUpbATfohR0+4J2/5bM1zaDDSRAjXUdKqIKIBsh2E6Y
+ a2lwaqbnSgXlrBivQ/y0CV3p3D4O3+vKC4EdoCKk2KuPYj+9Pz+ODUXoy
+ l4B8epP3XN8txEJ1QafGMx26MM4zmRH6WTWEW5gsgQk1dy4RXSX/9Oa0q
+ XIGG6Bp/ssSapExQSn+lowhzJdCqkCKXgheQNA8Eli0bnTMrM27YZbnQk Q==;
+X-CSE-ConnectionGUID: GtTtC/8rTKuUv1/3V2HbTQ==
+X-CSE-MsgGUID: +e0VRO9YTROOGGItOYB+pQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028001"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5028001"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:00 -0800
+X-CSE-ConnectionGUID: Qt6j4no8S8igXJ7hsZgX9Q==
+X-CSE-MsgGUID: 6YB/agvITV+xmVNNZqKL5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13250838"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.21])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:58:52 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 00/15] PCI: Resource release fixes and improvements
+Date: Tue,  1 Dec 2026 17:58:24 +0200
+Message-ID: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/hdcp=3A_Call_drm?=
- =?utf-8?q?=5Fconnector=5Flist=5Fiter=5Fend=28=29_on_early_return?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Tzung-Bi Shih" <tzungbi@kernel.org>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 15:30:05 -0000
-Message-ID: <179613900560.18813.3969399826915435391@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261201085340.1471343-1-tzungbi@kernel.org>
-In-Reply-To: <20261201085340.1471343-1-tzungbi@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,132 +78,77 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7609461276258916867==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi all,
 
-== Series Details ==
+Releasing a PCI resource does not care what resides underneath it. A
+released bridge window takes its children along, including regions
+requested by drivers, which can corrupt the resource tree once the
+window and its resources are assigned elsewhere.
 
-Series: drm/i915/hdcp: Call drm_connector_list_iter_end() on early return
-URL   : https://patchwork.freedesktop.org/series/180142/
-State : success
+This series makes pci_release_resource() refuse resources with children
+and adds pci_release_resource_tree() that releases only PCI resources.
+The check and the release are done under resource_lock, which the
+resource core now exposes. Exposing resource_lock is probably the most
+debatable part; an alternative to this would be to pass check and
+release callbacks to a new resource core function.
 
-== Summary ==
+The first 5 patches are related fixes.
 
-CI Bug Log - changes from CI_DRM_19647 -> Patchwork_180142v1
-====================================================
+The most immediate effect of these changes is for driver initiated BAR
+resize which could fail if there are any extra resources underneath
+the one to be resized. My impression is that this is not the case with
+any of the GPU drivers using BAR resize but it would be good still that
+GPU people take a look and test as needed.
 
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/index.html
-
-Participating hosts (38 -> 37)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_180142v1 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live@active:
-    - fi-bsw-nick:        [PASS][1] -> [DMESG-FAIL][2] ([i915#14808]) +1 other test dmesg-fail
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19647/fi-bsw-nick/igt@i915_selftest@live@active.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/fi-bsw-nick/igt@i915_selftest@live@active.html
-
-  
-  [i915#14808]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14808
+The series is a prerequisite for sizing already assigned bridge windows.
 
 
-Build changes
--------------
+The resource fitting and assignment algorithm self-race conditions due
+to insufficient locking are out-of-scope. They are fixed by this series:
 
-  * Linux: CI_DRM_19647 -> Patchwork_180142v1
+https://lore.kernel.org/linux-pci/20261125230925.2441-1-ilpo.jarvinen@linux.intel.com/
 
-  CI-20190529: 20190529
-  CI_DRM_19647: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9220: 9220
-  Patchwork_180142v1: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/index.html
-
---===============7609461276258916867==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+... and another (unsubmitted) series on top of that to bring
+pci_assign_resource() and pci_bus_alloc_resource() under the same lock.
 
 
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
+Ilpo Järvinen (15):
+  PCI: Release all resources before restoring them in BAR resize
+    rollback
+  PCI: Set new BAR Size only after releasing the BARs for BAR resize
+  PCI: Abort BAR resize only if saving the resized BAR fails
+  PCI: Consistently use Header Type to detect bridge headers
+  resource: Check that the resource is in the tree when releasing it
+  resource: Add KUnit test for releasing a resource not in the tree
+  resource: Add release_leaf_resource()
+  resource: Add KUnit test for release_leaf_resource()
+  PCI: Do not release resources with children in pci_release_resource()
+  resource: Rename next_resource() and for_each_resource()
+  resource: Make resource_lock and resource tree traversal available
+  resource: Add release_resource_locked()
+  PCI: Split pci_resource_post_release() out of pci_release_resource()
+  PCI: Add iterators for devices and resources in bus windows
+  PCI: Release only PCI resources when releasing a resource tree
+
+ drivers/pci/bus.c       |  33 +++++++++++
+ drivers/pci/pci.h       |  23 ++++++++
+ drivers/pci/setup-bus.c |  66 ++++++++++++++-------
+ drivers/pci/setup-res.c | 124 +++++++++++++++++++++++++++++++++++++---
+ include/linux/ioport.h  |  23 ++++++++
+ kernel/resource.c       |  75 +++++++++++++++++-------
+ kernel/resource_kunit.c |  44 ++++++++++++++
+ 7 files changed, 339 insertions(+), 49 deletions(-)
 
 
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/hdcp: Call drm_connector_list_iter_end() on early return</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180142/">https://patchwork.freedesktop.org/series/180142/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+-- 
+2.47.3
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19647 -&gt; Patchwork_180142v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/index.html</p>
-<h2>Participating hosts (38 -&gt; 37)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_180142v1 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@i915_selftest@live@active:<ul>
-<li>fi-bsw-nick:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19647/fi-bsw-nick/igt@i915_selftest@live@active.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180142v1/fi-bsw-nick/igt@i915_selftest@live@active.html">DMESG-FAIL</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/14808">i915#14808</a>) +1 other test dmesg-fail</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19647 -&gt; Patchwork_180142v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19647: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9220: 9220<br />
-  Patchwork_180142v1: 84c2801ba68c91f613802f666010676d07847116 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============7609461276258916867==--
