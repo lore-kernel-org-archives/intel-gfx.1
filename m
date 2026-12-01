@@ -2,150 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3CBF606A320
-	for <intel-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 22:56:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DE3z03xS
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FEE606A329
+	for <intel-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 00:29:20 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B49910E0D2;
-	Mon, 30 Nov 2026 22:55:59 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A07A510E0D2
- for <intel-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 22:55:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796079353; x=1827615353;
- h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=A//rmUeg6hEocXrQaJPktbK8V6//VlidG4rnCxmNaF0=;
- b=DE3z03xSzFnAH//ANmfusbRq3VvnD71pjb9ROQNz6gnLYOvJaSa1NlaF
- dYfD68lSNurkK9kNTlNPhanYPLIxbWKO1TFTeJcUTVvx+qQq6EH8BJCNc
- LOqlcEGVggBxFmA6nd5BDiBJAS5QZOJ6mYOFdt3hQJIIJCmHuDhOn7ERH
- 8Kspq9AXnyYGfJZhMQrlQKJ64hodfgr11q6LbXmIFMGpY90Kf2vpvY3tE
- 1Ys1apyvLmsDWsQZ1t8y++Wl1ZkpqVyg7GoZpJQLIorVo7SRpskYH/mTR
- Emmu9Tn9SCNtNp6Yk0Uv95BxXM2zkaanb+Q/e3km5CBEBPDn3uajYomWs g==;
-X-CSE-ConnectionGUID: dzZYZpkwRciEEjHLAOyX0A==
-X-CSE-MsgGUID: Mj0Xwcg5SMiRhXGNGzXyaA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839564"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4839564"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 14:55:53 -0800
-X-CSE-ConnectionGUID: iYNju+BNT0i4Y7NyZoyjxg==
-X-CSE-MsgGUID: iwFOvImBSO61qfABK0xTXQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; d="scan'208";a="13195481"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 14:55:52 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:55:51 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 14:55:51 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.23) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 14:55:51 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J1DxngBOjUQmbUaPFC8E3ywVK1n3OccLz67UB0JyvEjIxEpVfdPhVsu9LkKSFevF0GiUfAkUyv04JIfLaLaepk1R79sycKSDLyL2+u2ebFwnC23L7nCrT90nzFJZV2QzIIwoHLieafpr6fA7QTwyHKNdkrZ0ijM3uq7ZLbbrUq9o2MK65YceMSs+giijgqsK84SGaEaZib7fV1sfEtqJD7by3/NdxvxnHB5Vh3JVbbOMBOSv9XXOmY1SpH2po4CZKd/qaMuhpfMaBPuyvEJljAdLoTmRIPWb3Gzm9E6+87sdYfDJvbSX71ynxXkwFVD51G3IhmMfzv9i8jqCfTdbuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A//rmUeg6hEocXrQaJPktbK8V6//VlidG4rnCxmNaF0=;
- b=akasKGED1AQPHfJSgzIHnf+5zdpXACe2bhVQDHeKhIKM9VgM4U3MdLIhB2kGAJthg5ZRRYojDrPTQDsDGkaYNQJgNBNJ9jlEfflxG74ITfVthh/QSko2TnssOSIBT7ITKmJmfaSIdxUXG6FlR2bPs6cu0HKyJHARpeeHs8PIM8V3B8A+P6xdy4cVKCskYd8mzJ7RzDgE8qwBHtxY/E8C8NFmqW94I2lzW5q2JaSJuVZA1vywwgaORxvsoPfe0p5dJPYsjKT4t+lpq6iYIzsx0vffCN1hxS6zyYU8r6mVhGNk7gDbIi8+EzBWUVSBefRLF+RNzS12gNcYNBT6of2vcg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- SA1PR11MB9852.namprd11.prod.outlook.com (2603:10b6:806:4da::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 22:55:50 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 22:55:50 +0000
-Date: Mon, 30 Nov 2026 17:55:47 -0500
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-CC: <intel-gfx@lists.freedesktop.org>, Martin Hodo <martin.hodo@intel.com>,
- Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
-Subject: Re: [PATCH 1/2] drm/i915/pxp: access the component data under lock
- when sending IO messages
-Message-ID: <aw3-88OZJLMnqa8h@intel.com>
-References: <20261130220020.278579-4-daniele.ceraolospurio@intel.com>
- <20261130220020.278579-5-daniele.ceraolospurio@intel.com>
- <aw37ijh3J42bxrmH@intel.com>
- <3d73ea51-f670-45d1-b6d5-97fe5298e830@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3d73ea51-f670-45d1-b6d5-97fe5298e830@intel.com>
-X-ClientProxiedBy: SJ0PR13CA0143.namprd13.prod.outlook.com
- (2603:10b6:a03:2c6::28) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8441710E041;
+	Tue,  1 Dec 2026 00:29:20 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 122D610E041;
+ Tue,  1 Dec 2026 00:29:20 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6943205114649400906=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|SA1PR11MB9852:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8cf95f93-8716-4bd8-db2f-08df4f351434
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|6133799003|10067099003|56012099006|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: CYH09kNFMsq0/oP4iTgE1i+rtHehWA9CYLsI7QOKOpF+Ik0h+kpKoxIsj5XQ/a54Lqk09CUiT9K4t3T/bKLBruENIW1iYQLbNv87pgXnjMxvP0rcZ3FvxyQQ3WhLdkMZKnvPJzPspPHhk/cOdNfvpcgJVy1pgO7PETiulHNmvO+bebxoh+ov++myPpKsSXtHAilLjx0upTqPpsj5gAZBbXqWdiPoJMUoXyca+KhNl7GZywk82faKFU2WC+yKQEZl5P4d/65rbE0uQFMXBYUICUDHhJAMdEaiTzpXxXVwIF6OL5Iahk2vyyCmUQU0bDElJdXvRug094TeIF8cvI6s0xMFqBzeUEEupOdKaXVUvD4qS+frSzN2/wODitHIGu7vVlBjeEoJGqBujwIhaKGlBUZHfowbX9iAksVvBXrrYycTeZ6CFPRV+I1U/818aoegQfcvzmABy6Qd1V0p4cdg/6ifCrwF37u7ERf1h5XEcTqrC+pFZmhNixsDwY8Ge3Y9bMFQEdZAk/C0tays4DDYTw1fH+YGLju7Vj85aXvErzNZS5WNo/yPhg9OZNvWsfwwP8IU7NBriScw2BazxohLkl5Kxnk/1JipaVwd1oJOFZ0/baMSKaxYSP8Szew3NNyqDKzWjPGOE/V2K0TVukVYz5UW6ehQgNPfVZrGynytIY0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR11MB5990.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(6133799003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pGUPe43pY+bvuf6jVlWqNUcrAVDwD2/Cd3ykavWP31W0380ImJ/etyFWTWOP?=
- =?us-ascii?Q?wPvTIKd187WPNC7dGX9a8fg7Z1RyLBFJ8bWPUgzKLkRSvg4G2aKYovZzN6hp?=
- =?us-ascii?Q?DMluOQ8nZ13Ip2Lk1L9+TkdlXcO423wh7UKQ1TqP72kX/Y/WkSQmB7NXfqO4?=
- =?us-ascii?Q?2wfS6yZAWkZOEXRFI0A21zPRUheSZQVxedG4Dei47eabdAN+94k0XOfJdnV+?=
- =?us-ascii?Q?3PpYKskrtKaCj9mRmcwnsGCiIYnT+zjdlyB+3QIaLhxZLhRCZDSp1DKjT0q/?=
- =?us-ascii?Q?AidbYaGCvgd4lqwvBgAGUKxiihn8n5z+SlKN5CaJFoi6ISbi+hJ8ToHV9YJy?=
- =?us-ascii?Q?zKiegvtnQuBHdDVeAKMR3I6SKUubhABEZ6fbEO7n7zdZVabsVuUep7yE8g6m?=
- =?us-ascii?Q?Yk1xCUMjfk1uVPWDbvvhzsbgrgzCjssfAWIdHm9666vKkhC03ViAHEeC9OK5?=
- =?us-ascii?Q?oLVI1Tyo9o9x+9fD7FE1m6nbKyn4OihaLuE3IEKIdwTuFt+niFP62xYj+26W?=
- =?us-ascii?Q?QzephgSNTckK6fM3rBl5F+axRK9GxMF3JjhkuUAD0/PvfHlD8dufJBcRcD1D?=
- =?us-ascii?Q?+XKgOs1Q86f6/nTg4FrB5T3jFKiNUt4UusD09npQldbjvrmkoUPfYHi3j8qr?=
- =?us-ascii?Q?lDsNB/czRPd8V+5/8GnubIQNPVePuuw5Y4eW5jpL8urCp1LeRcu0tJp/MO8i?=
- =?us-ascii?Q?omlN2r6DrCJW31kc5FEXCh6czTyknUi3o3H1dnyX4oP2LBKQQJH7iN7s/eQT?=
- =?us-ascii?Q?fCGeatnNNkfGaarLECGeZ0bbJGGY88cPVRc/NreXG/may6Hlzog0zmoo5By0?=
- =?us-ascii?Q?iWN2LVvRNn65pGBUFepxksuFdR+LsL82v+r64HbYjeKNK6CPTH+XZOPsGsKN?=
- =?us-ascii?Q?6gk50IrIYLJ0RRbLVHMw7w1qtByQ3HyhGl7vNFY//4RcJxeQ+M5WK/7TOfQa?=
- =?us-ascii?Q?nCiiBaYVD59a4dcwlyuQUPdai/xuyF4jGB/FNiEJTnZIIyAV2mMs8P3V9eBg?=
- =?us-ascii?Q?d5DM4ZgPWaYN+pbmIgIX7jFv2O6MyJOUYAUYU5V3qI5+JjuOANlRNpOQcrrq?=
- =?us-ascii?Q?CnaszD02PIT4TgKhIYQL2v6JGW8hwwur8k4JLNbywjb+DGIi3/zmnaIp71Kg?=
- =?us-ascii?Q?oQw5bVc4al4TrnGtenD82D9VKcPHxLPwFM+a37dLDA53WGqtFZqiiXO43qg+?=
- =?us-ascii?Q?KBNb8jM8RMbs9w+CT/qqyIMlHF8JloN8X1oV/189ES+0/dF0d9b82KZYLpqq?=
- =?us-ascii?Q?Jg4xxV57T4JcdhKP8Ny2+/i3eq/zg0ygnzi91gcODPtBpaM8q5S+S3NMDbGR?=
- =?us-ascii?Q?d0FpXR8d9zYh/Eo4wKwWQOlHrJu/u/OHJyRolhgkw7rGSqJjJGgOVtNeexci?=
- =?us-ascii?Q?8DAi2B3AUmFvRoHePLLwlD79kmKvsNEecbnaFlN3CRaVG2FEGMWT3l8+Mwcf?=
- =?us-ascii?Q?mjsnlv9duSe/jl/LnFc1Ag0LSSZvxbdoz/6eT69xBaqluWBg8yqrgf4WmeuI?=
- =?us-ascii?Q?BTrshJgxM7dHASyuVlwmur2qA721Ai2j7STP+s2+OGc5V3JWMuHqv8i1cju+?=
- =?us-ascii?Q?o4jSrGOlgOmaxyV4M46UGu4qU/TDPNCfHiuWXj90xmU09m+sQaveqS/qJgyg?=
- =?us-ascii?Q?CgrwVnyH2Shn7NmG8CliYjL+DrFOZSikh3k8iFf83szsCpw4d/lc95RnIkBC?=
- =?us-ascii?Q?Nh3r69V0RBoFhhsSN8iG8y5al7KE/XVYW2mnL4nLEEA8ojdN06ihzt/qd6Ao?=
- =?us-ascii?Q?OmCnNyjjMw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: D5OXWPyqgdvI4I6rQjqb4vS/8vOiya9jm26cLBAI/dAeR0NJl5+lTC7NWpFqCZy6oAy7Yewt98fEtPTWxD/jBIX+8Nqgkk+6Xu1A8XgVWToT8vQV62xzYQcDR2Xdb4DIidyxU7QPu3C+siMBhL+71DbqAUN8TAO9Iu6En3vNJIMJlqw2lBx3jpjxH0KbnKV++g7wIT3rz//B7wEJyx8NERx9lsvm60P2bgK2W0UbRTls20S6ZSdqp3h6pqmbFuBrm3sWl658ODxwRstJ+AemR3ikYaWoDpyvS6rc9GXjT0CT9TO2N6WRhja0fsvAoMxR48UaeIprddq8ChyLOqQicw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8cf95f93-8716-4bd8-db2f-08df4f351434
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:55:50.2836 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8oACVBjgeQ8XhlxZGfRRBXpOx3+BNDYbdhFuJzf197t2gboCtI76rZoD1zHpayqW2Ih8R+Sva8m/54oze5QYzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB9852
-X-OriginatorOrg: intel.com
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_Only_access_the_PXP_compo?=
+ =?utf-8?q?nent_pointer_under_lock?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Tue, 01 Dec 2026 00:29:20 -0000
+Message-ID: <179608496006.14462.17271477640189204970@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261130220020.278579-4-daniele.ceraolospurio@intel.com>
+In-Reply-To: <20261130220020.278579-4-daniele.ceraolospurio@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -156,75 +34,263 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 02:47:24PM -0800, Ceraolo Spurio, Daniele wrote:
-> 
-> 
-> On 11/30/2026 2:41 PM, Rodrigo Vivi wrote:
-> > On Mon, Nov 30, 2026 at 10:00:22PM +0000, Daniele Ceraolo Spurio wrote:
-> > > The memory accessed by the pointer can be cleared if the component
-> > > module is unloaded (which requires a privileged user to do). The
-> > > component unbind flow takes the lock before clearing the pointer, so
-> > > accessing the pointer under the lock is safe.
-> > > 
-> > > Discovered using AI-assisted static analysis confirmed by Intel Product
-> > > Security.
-> > > 
-> > > Reported-by: Martin Hodo <martin.hodo@intel.com>
-> > > Fixes: cbbd3764b239 ("drm/i915/pxp: Create the arbitrary session after boot")
-> > > Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-> > > Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-> > > Cc: Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
-> > > ---
-> > >   drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 4 +++-
-> > >   1 file changed, 3 insertions(+), 1 deletion(-)
-> > > 
-> > > diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-> > > index 1784153f0cf8..a42b786b5612 100644
-> > > --- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-> > > +++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-> > > @@ -61,11 +61,13 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
-> > >   				    u32 *msg_out_rcv_size)
-> > >   {
-> > >   	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
-> > > -	struct i915_pxp_component *pxp_component = pxp->pxp_component;
-> > > +	struct i915_pxp_component *pxp_component;
-> > why the line above pxp->ctrl_gt->i915 is safe and this is not?
-> 
-> The pxp pointer is fine, the issue is with the pxp->pxp_component pointer
-> itself, because the mei_pxp component unbind flow clears that pointer (under
-> lock). The mei_pxp unbind flow normally doesn't run when the driver is
-> active, but a user can trigger it explicitly with an rmmod of the component.
-> I tried to explain this in the commit message, but I can reword it if it
-> isn't clear.
+--===============6943205114649400906==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Ah right. I had indeed misunderstood the commit message. Mentions there to the
-mei_pxp might be good. i.e. that the pointer is cleared by the mei_pxp unbind
-or something like that...
+== Series Details ==
 
-For both patches:
+Series: Only access the PXP component pointer under lock
+URL   : https://patchwork.freedesktop.org/series/180111/
+State : success
 
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+== Summary ==
 
-> 
-> Daniele
-> 
-> > 
-> > >   	int ret = 0;
-> > >   	mutex_lock(&pxp->tee_mutex);
-> > > +	pxp_component = pxp->pxp_component;
-> > > +
-> > >   	/*
-> > >   	 * The binding of the component is asynchronous from i915 probe, so we
-> > >   	 * can't be sure it has happened.
-> > > -- 
-> > > 2.53.0
-> > > 
-> 
+CI Bug Log - changes from CI_DRM_19642 -> Patchwork_180111v1
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/index.html
+
+Participating hosts (38 -> 38)
+------------------------------
+
+  Additional (1): bat-adls-6 
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180111v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - bat-adls-6:         NOTRUN -> [SKIP][1] ([i915#4613]) +3 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html
+
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][2] ([i915#15656])
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@gem_tiled_pread_basic@basic.html
+
+  * igt@intel_hwmon@hwmon-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][3] ([i915#7707]) +1 other test skip
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@intel_hwmon@hwmon-read.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - bat-adls-6:         NOTRUN -> [SKIP][4] ([i915#4103]) +1 other test skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+
+  * igt@kms_dsc@dsc-basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][5] ([i915#16361])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-adls-6:         NOTRUN -> [SKIP][6] ([i915#17452])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pm_backlight@basic-brightness:
+    - bat-adls-6:         NOTRUN -> [SKIP][7] ([i915#5354])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html
+
+  * igt@kms_psr@psr-primary-mmap-gtt:
+    - bat-adls-6:         NOTRUN -> [SKIP][8] ([i915#1072] / [i915#9732]) +3 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-adls-6:         NOTRUN -> [SKIP][9] ([i915#3555])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][10] ([i915#17448] / [i915#3291]) +2 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@prime_vgem@basic-fence-read.html
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][11] -> [DMESG-WARN][12] ([i915#13400])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19642/bat-rpls-4/igt@vgem_basic@unload.html
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_selftest@live:
+    - bat-rplp-1:         [DMESG-WARN][13] -> [PASS][14] +1 other test pass
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19642/bat-rplp-1/igt@i915_selftest@live.html
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-rplp-1/igt@i915_selftest@live.html
+
+  
+  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19642 -> Patchwork_180111v1
+
+  CI-20190529: 20190529
+  CI_DRM_19642: b1dba423f4b9cff12b57116be25b4fcf182943ec @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9220: 9220
+  Patchwork_180111v1: b1dba423f4b9cff12b57116be25b4fcf182943ec @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/index.html
+
+--===============6943205114649400906==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>Only access the PXP component pointer under lock</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180111/">https://patchwork.freedesktop.org/series/180111/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19642 -&gt; Patchwork_180111v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/index.html</p>
+<h2>Participating hosts (38 -&gt; 38)</h2>
+<p>Additional (1): bat-adls-6 <br />
+  Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180111v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-mmap-gtt:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-adls-6/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19642/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@i915_selftest@live:<ul>
+<li>bat-rplp-1:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19642/bat-rplp-1/igt@i915_selftest@live.html">DMESG-WARN</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180111v1/bat-rplp-1/igt@i915_selftest@live.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19642 -&gt; Patchwork_180111v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19642: b1dba423f4b9cff12b57116be25b4fcf182943ec @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9220: 9220<br />
+  Patchwork_180111v1: b1dba423f4b9cff12b57116be25b4fcf182943ec @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============6943205114649400906==--
