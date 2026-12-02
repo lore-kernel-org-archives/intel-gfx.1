@@ -2,55 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC0D606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 14:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2B39606A322
+	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 14:58:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V4Lyh/1E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WtqRtN/P
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CEC7D11226F;
-	Wed,  2 Dec 2026 14:55:35 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F6E111227B;
- Wed,  2 Dec 2026 14:55:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 688F8112287;
+	Wed,  2 Dec 2026 14:58:35 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC78410E906;
+ Wed,  2 Dec 2026 14:58:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796223329; x=1827759329;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=9xuRK2uYxmiOKQr2axk6Eviz6T9BYjYMWQIuNRxK/Pw=;
- b=V4Lyh/1E1q1ik0ImlX5SnOyiJZq+ZYnQHZa856zOXV1mlqnCUiHbeppF
- rHy2pehfCodRjF3H3V+Wqv2wBS9geG5dwN/hwGn1ER/0xAdE03Z4zKFRS
- JPc/+PPIxwfC876qk3hroESlDaHqylORtxX0jnBTqIOHM4uojBEHpQY6d
- AJPxFOml/DZ9i3PuHoU3Et/MU7OU9PPZnokR6aBeyXOGJ084eEi+9zwLl
- s4tNqH/wa6NJ0X0+McJAymUE/MNBuPcnZyZmDlV9tmca3DKSsjFMrf8jG
- TiEaqTVnGurCTIhWftwfCh7PgUQPsdFutHHeXvXmWMhGgVBjyyB17PE7i Q==;
-X-CSE-ConnectionGUID: 0X4H70/xTWGyo+xJe8XRVg==
-X-CSE-MsgGUID: 7T0lHKRTRcuwV2tMwtKVoQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5157032"
+ t=1796223509; x=1827759509;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=oibc0Gw4CoUmhN460KLNIp42t6tWhOerdDgssuQQ5ts=;
+ b=WtqRtN/P2u7w99NjMN4WT1OkwtoMGItfIjzfd9WBBTfG3OrEOKaw5tNa
+ F3sxek0lxr4T4rsUKZOuuKNcMwSClx3v6LwlObTiO30e5V1KzzQAyiG9P
+ unVgaMAse6MXhPGuxTveNhp3LybIogUaWEKtaFlrLwt3vCKlZbV6IvQpf
+ MtT9EZEbNGw5L5miEIZ+/CLAoGMlQQDaZbTKnVX8eTWErTBqOlFqduslx
+ CKNm9EAMwmhXr/OvtnAVtnYCbIVuPdCXP/I6ayX5NoZoAaqEbAGrJI41t
+ RJpeAqWeILUmvIi4XJTRS53jzbsNwMHOSR4vv1JVkzGxBq8T9j94pPeX7 g==;
+X-CSE-ConnectionGUID: eivH+30uTgCRT1NEiE+qGQ==
+X-CSE-MsgGUID: XXvkK5F1RKG2XRstJXiZLQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5152105"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5157032"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 06:55:28 -0800
-X-CSE-ConnectionGUID: YeJZJeQjTfGbx/dzt+hn2Q==
-X-CSE-MsgGUID: bMYDeeh2R1e2YqZEymd0eA==
+   d="scan'208";a="5152105"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 06:58:29 -0800
+X-CSE-ConnectionGUID: D9xuRhKiQXeqD9lb3GDk0g==
+X-CSE-MsgGUID: aRXgSVadQACJmACkctkMhQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13635496"
-Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa005.fm.intel.com with ESMTP; 02 Dec 2026 06:55:27 -0800
-From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: Swati Sharma <swati2.sharma@intel.com>,
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH 5/5] drm/i915/color: Disable 3D LUT when its plane is disabled
-Date: Wed,  2 Dec 2026 20:02:25 +0530
-Message-ID: <20261202143225.3049308-6-chaitanya.kumar.borah@intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202143225.3049308-1-chaitanya.kumar.borah@intel.com>
-References: <20261202143225.3049308-1-chaitanya.kumar.borah@intel.com>
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13927969"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.105])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 02 Dec 2026 06:58:27 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: jani.nikula@intel.com
+Subject: [PATCH 00/11] drm/i915/dsi: improve VBT sequence block parsing
+Date: Wed,  2 Dec 2026 16:58:13 +0200
+Message-ID: <cover.1796223381.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -63,99 +64,35 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Swati Sharma <swati2.sharma@intel.com>
+Add some improvements to bounds checking during VBT sequence block
+parsing.
 
-LUT_3D_CTL is only written from the update path of the plane bound to
-the 3D LUT, so disabling that plane leaves the LUT enabled. That has no
-visible effect, since the LUT only applies to that plane's pixels and
-the next update of the plane rewrites LUT_3D_CTL from its new state,
-but it leaves the LUT enabled with no plane to drive it.
+Jani Nikula (11):
+  drm/i915/dsi: don't modify data pointer in mipi_exec_send_packet()
+  drm/i915/dsi: use payload_size name in mipi_exec_gpio()
+  drm/i915/dsi: return parsed length from mipi_exec_*
+  drm/i915/dsi: focus on the happy day scenario path, handle errors
+    first
+  drm/i915/dsi: add error handling to element execution
+  drm/i915/dsi: pass operation size to exec hooks
+  drm/i915/dsi: add bounds checks to mipi_exec_send_packet()
+  drm/i915/dsi: add bounds checks to mipi_exec_delay()
+  drm/i915/dsi: add bounds checks to mipi_exec_gpio()
+  drm/i915/dsi: add bounds checks to mipi_exec_i2c()
+  drm/i915/dsi: add bounds checks to mipi_exec_spi()
 
-Clear the 3D LUT control register when the plane bound to it is
-disabled.
+ drivers/gpu/drm/i915/display/intel_dsi_vbt.c | 163 ++++++++++++-------
+ 1 file changed, 101 insertions(+), 62 deletions(-)
 
-Fixes: 65db7a1f9cf7 ("drm/i915/color: Add 3D LUT to color pipeline")
-Signed-off-by: Swati Sharma <swati2.sharma@intel.com>
-Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
----
- drivers/gpu/drm/i915/display/intel_color.c         | 12 ++++++++++++
- drivers/gpu/drm/i915/display/intel_color.h         |  4 ++++
- drivers/gpu/drm/i915/display/skl_universal_plane.c |  2 ++
- 3 files changed, 18 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index c5cb415594ca..cd611593277d 100644
---- a/drivers/gpu/drm/i915/display/intel_color.c
-+++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -27,6 +27,7 @@
- #include "i9xx_plane_regs.h"
- #include "intel_color.h"
- #include "intel_color_regs.h"
-+#include "intel_crtc.h"
- #include "intel_de.h"
- #include "intel_display_types.h"
- #include "intel_display_utils.h"
-@@ -4293,6 +4294,17 @@ void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 		glk_lut_3d_commit(dsb, crtc, !!plane_state->hw.lut_3d);
- }
- 
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(plane);
-+	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
-+
-+	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
-+		glk_lut_3d_commit(dsb, crtc, false);
-+}
-+
- static void
- intel_color_load_plane_csc_matrix(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state)
-diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
-index 02ef30390558..9c7da2d2d77b 100644
---- a/drivers/gpu/drm/i915/display/intel_color.h
-+++ b/drivers/gpu/drm/i915/display/intel_color.h
-@@ -13,6 +13,7 @@ struct intel_crtc_state;
- struct intel_crtc;
- struct intel_display;
- struct intel_dsb;
-+struct intel_plane;
- struct intel_plane_state;
- struct drm_property_blob;
- enum pipe;
-@@ -49,6 +50,9 @@ void intel_color_plane_program_pipeline(struct intel_dsb *dsb,
- 					const struct intel_plane_state *plane_state);
- void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state);
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state);
- bool intel_color_crtc_has_3dlut(struct intel_display *display, enum pipe pipe);
- bool intel_color_plane_has_3dlut(struct intel_display *display,
- 				 enum pipe pipe, enum plane_id plane_id);
-diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-index def4798f8502..e4f720569ca6 100644
---- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
-+++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-@@ -925,6 +925,8 @@ icl_plane_disable_arm(struct intel_dsb *dsb,
- 
- 	icl_plane_disable_sel_fetch_arm(dsb, plane, crtc_state);
- 
-+	intel_color_plane_disable_arm(dsb, plane, crtc_state);
-+
- 	if (plane_has_normalizer(plane))
- 		intel_de_write_dsb(display, dsb,
- 				   PLANE_PIXEL_NORMALIZE(plane->pipe, plane->id), 0);
+base-commit: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af
 -- 
-2.50.1
+2.47.3
 
