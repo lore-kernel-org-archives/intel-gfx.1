@@ -2,28 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14664606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 12:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF270606A323
+	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 12:53:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLMkNy+b
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9889710E584;
-	Wed,  2 Dec 2026 12:42:30 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9021410E584;
- Wed,  2 Dec 2026 12:42:29 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7899915702945680502=="
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/gt=3A_Adjust_usa?=
- =?utf-8?q?ge_of_SFC=5FDONE_registers_on_Gen_12_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Krzysztof Karas" <krzysztof.karas@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 02 Dec 2026 12:42:29 -0000
-Message-ID: <179621534958.25740.2303310625307173545@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261202104311.796860-1-krzysztof.karas@intel.com>
-In-Reply-To: <20261202104311.796860-1-krzysztof.karas@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B0B510E4F6;
+	Wed,  2 Dec 2026 12:53:15 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A03B210E56C
+ for <intel-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 12:53:09 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0E703416FC;
+ Wed,  2 Dec 2026 12:53:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF741F00896;
+ Wed,  2 Dec 2026 12:53:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796215988;
+ bh=kIWXeRuQWIct9yu6cA3P/yydvy+n8hAGaw24hkj1gsw=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=LLMkNy+bRL4xm0lc3sXxHQqu7TEmTJM4oNpucm8eh38yRYlVNoPTsy8qaiQYns8//
+ VL+DsWApWwgslTCTVEPwaFQmz6OVWtYU45rJolxXSvswpZeMGaHUxq4fvetLoGLwl/
+ zwVyWwu+N8gk+zLJM8FmKlhIK/VpW0iR6dcZSKGDNQauq+TEJn3+g7t+kXdDnm9Loa
+ 3rZe6mEWH65QvJHaK9O65ocxi/de3FJ8jM5oXoOeCTjVnj/Mu+2l4E6sxlGH2IOsho
+ MQ+dh9TYM3sHD7Xb0WDIj9S6Lsfo8jM6Mrl0lMMk1gRTw8mf1nqfhtKu58hqANnk4O
+ PHccn7D4zdktg==
+Message-ID: <sashiko-outbox-245812@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/i915/panel: anchor to highest vrefresh fixed mode
+ without a VRR reference
+To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>,
+ intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261202123523.1181723-1-cengjianeng@huaqin.corp-partner.google.com>
+References: <20261202123523.1181723-1-cengjianeng@huaqin.corp-partner.google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:53:08 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,132 +48,116 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
---===============7899915702945680502==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/i915/panel: resolution check in
+  intel_panel_fixed_mode_vrr() breaks pfit
+- [Medium] drm/i915/panel: highest-vrefresh pick in
+  intel_panel_fixed_mode_vrr() issues
+--
 
-== Series Details ==
+commit d8dd1559a8bbd09428dc3a244bd9e5fd5dc86f8d
+Author: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
 
-Series: drm/i915/gt: Adjust usage of SFC_DONE registers on Gen 12 (rev2)
-URL   : https://patchwork.freedesktop.org/series/177819/
-State : success
+drm/i915/panel: anchor to highest vrefresh fixed mode without a VRR referen=
+ce
 
-== Summary ==
+This commit updates intel_panel_fixed_mode_vrr() to select the highest
+vrefresh fixed mode of the requested resolution when vrr_ref_mode is NULL.
 
-CI Bug Log - changes from CI_DRM_19652 -> Patchwork_177819v2
-====================================================
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..3a6ed5c5a8d8a 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
+> @@ -115,6 +115,27 @@ intel_panel_fixed_mode_vrr(struct intel_connector *c=
+onnector,
+>  		    !is_vrr_compatible(fixed_mode, vrr_ref_mode))
+>  			continue;
+> =20
+> +		/*
+> +		 * Without a vrr_ref_mode (pipe newly enabled, or a seamless
+> +		 * update without a compatible reference) always anchor at the
+> +		 * highest vrefresh mode of the requested resolution. VRR can
+> +		 * only stretch the vblank down, so picking the closest mode
+> +		 * would anchor the pipe to a lower clock family, and a
+> +		 * subsequent seamless switch to a higher vrefresh would need a
+> +		 * full modeset and blink the panel.
+> +		 */
+> +		if (!vrr_ref_mode) {
+> +			if (fixed_mode->hdisplay !=3D mode->hdisplay ||
+> +			    fixed_mode->vdisplay !=3D mode->vdisplay)
+> +				continue;
 
-Summary
--------
+[Severity: High]
+Won't comparing fixed_mode against mode->hdisplay and mode->vdisplay reject
+every entry in connector->panel.fixed_modes when userspace requests a
+non-native resolution to be scaled by the panel fitter?
 
-  **SUCCESS**
+is_alt_fixed_mode() only adds fixed modes matching the preferred mode's
+native hdisplay and vdisplay, and intel_panel_compute_config() runs before
+intel_pfit_compute_config() to replace the requested mode in adjusted_mode
+with a native panel fixed mode.  With this check, any non-native scaled
+mode causes intel_panel_fixed_mode_vrr() to return NULL and fall back to
+intel_panel_compute_config_fixed_rr(), which fails with -EINVAL whenever
+the requested refresh rate is more than 1 Hz away from a fixed mode (and
+otherwise picks the closest-vrefresh fixed mode without VRR vtotal
+adjustment).
 
-  No regressions found.
+> +
+> +			if (!best_mode || fixed_mode_vrefresh >
+> +			    drm_mode_vrefresh(best_mode))
+> +				best_mode =3D fixed_mode;
+> +
+> +			continue;
+> +		}
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html
+[Severity: Medium]
+In intel_panel_compute_config_vrr(), vrr_ref_mode is NULL on every commit
+with state->base.allow_modeset =3D=3D true as well as on the !allow_modeset
+fallback.  Does unconditionally picking the highest-vrefresh fixed mode
+whenever vrr_ref_mode is NULL cause several unintended regressions?
 
-Participating hosts (38 -> 37)
-------------------------------
+First, commit 4a2bdf0c87c7 ("drm/i915/panel: Attempt VRR based refresh rate
+change for !allow_modeset") kept closest-vrefresh selection when
+allow_modeset is true so lower-clock fixed modes can be used to save power;
+always anchoring to the highest-vrefresh mode makes lower-clock fixed modes
+in the VRR range unreachable, and breaks fastboot takeover if BIOS booted
+the panel in a lower-clock fixed mode.
 
-  Missing    (1): bat-dg2-13 
+Second, on panels with VRR-compatible fixed modes sharing the same clock,
+an allow_modeset=3Dtrue commit at a lower refresh rate will synthesize vtot=
+al
+from the integer vrefresh of the highest-vrefresh mode, whereas a later
+allow_modeset=3Dfalse commit (where vrr_ref_mode is non-NULL) picks the exa=
+ct
+lower-vrefresh EDID fixed mode via is_best_fixed_mode().  When a
+!allow_modeset commit has no compatible reference and falls back to
+vrr_ref_mode =3D=3D NULL, switching to a different clock family still fails
+intel_pipe_config_compare() and returns -EINVAL.
 
-Known issues
-------------
+Third, intel_panel_mode_valid() validates target_clock against
+intel_panel_fixed_mode() (closest vrefresh), so intel_panel_fixed_mode_vrr()
+can now pick a highest-vrefresh fixed mode whose clock was not validated for
+the requested mode and exceeds link or dotclock limits.
 
-  Here are the changes found in Patchwork_177819v2 that come from known issues:
+Finally, because intel_vrr_compute_guardband() clamps vrr.guardband to
+intel_vrr_max_guardband() (which shrinks with a shorter vblank at the
+highest refresh rate) and intel_pipe_config_compare() checks vrr.guardband
+on fastset, anchoring at the highest-vrefresh fixed mode still requires a
+full modeset when switching to the highest refresh rate whenever
+vrr.guardband changes.
 
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@i915_pm_rpm@module-reload:
-    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2] +1 other test pass
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19652/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19652 -> Patchwork_177819v2
-
-  CI-20190529: 20190529
-  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9221: 9221
-  Patchwork_177819v2: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html
-
---===============7899915702945680502==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/gt: Adjust usage of SFC_DONE registers on Gen 12 (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177819/">https://patchwork.freedesktop.org/series/177819/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19652 -&gt; Patchwork_177819v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html</p>
-<h2>Participating hosts (38 -&gt; 37)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_177819v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@i915_pm_rpm@module-reload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19652/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a> +1 other test pass</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19652 -&gt; Patchwork_177819v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9221: 9221<br />
-  Patchwork_177819v2: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============7899915702945680502==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202123523.1181=
+723-1-cengjianeng@huaqin.corp-partner.google.com?part=3D1
