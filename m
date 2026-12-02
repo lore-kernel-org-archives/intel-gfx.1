@@ -2,64 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537D0606A32F
-	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 17:49:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XNybjP3X
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10311606A322
+	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 18:23:27 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D8ADC10E906;
-	Wed,  2 Dec 2026 17:49:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5C93910E0A1;
- Wed,  2 Dec 2026 17:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796233742; x=1827769742;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=7uCndPyozRbR+Oz9Gv1GAI57s8hwtm8RDaoU6dp0wuo=;
- b=XNybjP3X2Jb8kGc71rYfML0sE3zcI0BE428jLm+jyw1+Aet0FGlOWtsq
- qey6N+mEW7o9mPpvpYPVETsz2+Bl2TF5EuXZbmFV5V/2NkNxc7NQfU4Di
- Y/ZIOFhuT6iD/YY2QBrwi49zWRIX8yDF4Tel4CCIh8SzJNfJ6Hhv4vAYP
- icVNNeRpuvQ9qyV7YP/ta0Dzp955Lo8tFxWtf/nhEaOh+T0eJYtfA/q1t
- AQFcBdhn2QmmLRCiqumPHMryAjzptXSohQCy79g1UGRuSaekcaK2r33KW
- ULC4V/eRTsN4p5wu/isevicD/XmvAiddtgOXCWtPx/6ZQ+Xkqi53Kv3Oh w==;
-X-CSE-ConnectionGUID: 1GPd2rIrSie//XN+pFMF7A==
-X-CSE-MsgGUID: W08XEIWnTV6xPTjdh1Qe2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5082744"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5082744"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 09:49:01 -0800
-X-CSE-ConnectionGUID: yf4owR3xQta7iR0PQKuesg==
-X-CSE-MsgGUID: Nttkn8m8SgOLUo+ry8LQaw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; d="scan'208";a="13529703"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.240])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 09:48:59 -0800
-Date: Wed, 2 Dec 2026 19:48:54 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Hanson Wang <hanson.wang@ugreen.com>
-Cc: intel-gfx@lists.freedesktop.org, jani.nikula@linux.intel.com,
- rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v2 RESEND] drm/i915/display: Refresh global state after
- non-atomic sanitization
-Message-ID: <axBaBuybsl-pgyVW@intel.com>
-References: <20261126020213.3412946-1-hanson.wang@ugreen.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id A016510E5EF;
+	Wed,  2 Dec 2026 18:23:26 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 31AB010E0A1;
+ Wed,  2 Dec 2026 18:23:26 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============1865900407996790213=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261126020213.3412946-1-hanson.wang@ugreen.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dsi=3A_improve_V?=
+ =?utf-8?q?BT_sequence_block_parsing_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Jani Nikula" <jani.nikula@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 18:23:26 -0000
+Message-ID: <179623580619.28009.16737116957573382071@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <cover.1796223381.git.jani.nikula@intel.com>
+In-Reply-To: <cover.1796223381.git.jani.nikula@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -70,179 +34,158 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Nov 26, 2026 at 10:02:13AM +0800, Hanson Wang wrote:
-> Hardware state readout accounts firmware planes in the global bandwidth
-> state before sanitization. skl_dbuf_sanitize() may subsequently disable
-> those planes through intel_plane_disable_noatomic(), which clears the
-> CRTC-local plane data but leaves the global bandwidth entries unchanged.
-> A later atomic check can see identical, already cleared old and new
-> CRTC-local inputs and skip the global update. The stale data rate and
-> plane count then remain part of the QGV bandwidth check.
-> 
-> The issue was reproduced on an N5105 system running mainline.
-> After DBUF sanitization had cleared pipe B's local plane state,
-> the global bandwidth state still accounted for 196000 kB/s and
-> one plane.
-> 
-> Add intel_display_update_hw_state() to group the existing bandwidth,
-> DBUF bandwidth and CDCLK state updates. Keep the initial update after
-> hardware readout, and repeat it after intel_wm_sanitize(), once the
-> non-atomic CRTC and plane sanitization is complete. Update DBUF bandwidth
-> before CDCLK, which derives a minimum clock requirement from that state.
-> 
-> Also refresh the global state after intel_initial_plane_config(): failure
-> to reconstruct a BIOS framebuffer can disable a primary plane after the
-> main sanitization sequence has finished.
-> 
-> Reuse the existing accounting helpers so logically enabled but inactive
-> CRTCs retain their memory bandwidth reservations.
-> 
-> Fixes: 15512021eb39 ("drm/i915: Workaround broken BIOS DBUF configuration on TGL/RKL")
-> Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> Link: https://lore.kernel.org/intel-gfx/20261118033312.902366-1-hanson.wang@ugreen.com
-> Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
+--===============1865900407996790213==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Thanks. Pushed to drm-intel-next.
+== Series Details ==
 
-> ---
-> Resend v2 as a new thread at Ville's request so Patchwork can
-> pick it up correctly and CI can run. No changes from v2.
-> 
-> Changes in v2:
-> - Add intel_display_update_hw_state() as suggested by Ville, reusing
->   the existing BW, DBUF bandwidth and CDCLK update helpers.
-> - Refresh global accounting after the complete modeset sanitization
->   sequence, including intel_wm_sanitize(), instead of adding per-CRTC
->   update helpers to intel_plane_disable_noatomic().
-> - Also cover non-atomic plane disable on BIOS framebuffer takeover
->   failure in intel_initial_plane_config().
-> - Preserve the initial readout update and the existing intermediate
->   CRTC-disable bookkeeping used during sanitization.
-> - Add a Fixes tag for the DBUF sanitization path.
-> 
-> Testing:
-> - W=1 compilation of both changed C files for i915 and Xe display.
-> - Strict checkpatch passed.
-> - Boot-tested v2 on an affected N5105 system with HDMI connected,
->   based on 666539eecdf4 (7.4.0-rc3+). The original DBUF sanitization
->   path was reproduced, and pipe B's global accounting changed from
->   196000 kB/s and one plane to 0 kB/s and zero planes after
->   intel_wm_sanitize().
-> - Post-boot inspection confirmed that pipe B contributed no bandwidth
->   or planes to the global BW and DBUF bandwidth states. Subsequent
->   QGV checks no longer included the stale contribution.
-> - This was a v1-to-v2 boot test, not an unpatched-versus-patched
->   comparison.
-> - The original high-bandwidth workload, HDMI hotplug, suspend/resume,
->   cold boot, enabled-but-inactive transitions and BIOS framebuffer
->   reconstruction failure were not tested with v2.
-> 
->  .../drm/i915/display/intel_initial_plane.c    |  4 ++++
->  .../drm/i915/display/intel_modeset_setup.c    | 24 ++++++++++++++++---
->  .../drm/i915/display/intel_modeset_setup.h    |  1 +
->  3 files changed, 26 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_initial_plane.c b/drivers/gpu/drm/i915/display/intel_initial_plane.c
-> index 7427f41e4d7e..022798baf7e0 100644
-> --- a/drivers/gpu/drm/i915/display/intel_initial_plane.c
-> +++ b/drivers/gpu/drm/i915/display/intel_initial_plane.c
-> @@ -15,6 +15,7 @@
->  #include "intel_fb.h"
->  #include "intel_frontbuffer.h"
->  #include "intel_initial_plane.h"
-> +#include "intel_modeset_setup.h"
->  #include "intel_parent.h"
->  #include "intel_plane.h"
->  
-> @@ -237,4 +238,7 @@ void intel_initial_plane_config(struct intel_display *display)
->  
->  		plane_config_fini(display, plane_config);
->  	}
-> +
-> +	/* Failure to reconstruct the BIOS framebuffer may disable a plane. */
-> +	intel_display_update_hw_state(display);
->  }
-> diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.c b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-> index 6aed88173770..bb8f3acd3595 100644
-> --- a/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-> +++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-> @@ -14,6 +14,7 @@
->  #include "i9xx_wm.h"
->  #include "intel_atomic.h"
->  #include "intel_bw.h"
-> +#include "intel_cdclk.h"
->  #include "intel_cmtg.h"
->  #include "intel_color.h"
->  #include "intel_crtc.h"
-> @@ -37,6 +38,22 @@
->  #include "intel_wm.h"
->  #include "skl_watermark.h"
->  
-> +/**
-> + * intel_display_update_hw_state - synchronize global display accounting
-> + * @display: display instance
-> + *
-> + * Update the global state from the current CRTC and plane state during
-> + * hardware state setup, with atomic commits excluded. Call this again
-> + * after non-atomic sanitization has changed the local state.
-> + */
-> +void intel_display_update_hw_state(struct intel_display *display)
-> +{
-> +	intel_bw_update_hw_state(display);
-> +	/* CDCLK requirements depend on the DBUF bandwidth state. */
-> +	intel_dbuf_bw_update_hw_state(display);
-> +	intel_cdclk_update_hw_state(display);
-> +}
-> +
->  static void intel_crtc_disable_noatomic_begin(struct intel_crtc *crtc,
->  					      struct drm_modeset_acquire_ctx *ctx)
->  {
-> @@ -877,9 +894,7 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
->  	if (DISPLAY_VER(display) >= 9)
->  		intel_wm_get_hw_state(display);
->  
-> -	intel_bw_update_hw_state(display);
-> -	intel_dbuf_bw_update_hw_state(display);
-> -	intel_cdclk_update_hw_state(display);
-> +	intel_display_update_hw_state(display);
->  
->  	intel_pmdemand_init_pmdemand_params(display, pmdemand_state);
->  }
-> @@ -995,6 +1010,9 @@ void intel_modeset_setup_hw_state(struct intel_display *display,
->  		intel_wm_get_hw_state(display);
->  	intel_wm_sanitize(display);
->  
-> +	/* Sanitization may have disabled planes without an atomic commit. */
-> +	intel_display_update_hw_state(display);
-> +
->  	for_each_intel_crtc(display, crtc) {
->  		struct intel_crtc_state *crtc_state =
->  			to_intel_crtc_state(crtc->base.state);
-> diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.h b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
-> index f5e6f3ae9572..28a9165f7fca 100644
-> --- a/drivers/gpu/drm/i915/display/intel_modeset_setup.h
-> +++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.h
-> @@ -9,6 +9,7 @@
->  struct drm_modeset_acquire_ctx;
->  struct intel_display;
->  
-> +void intel_display_update_hw_state(struct intel_display *display);
->  void intel_modeset_setup_hw_state(struct intel_display *display,
->  				  struct drm_modeset_acquire_ctx *ctx);
->  
-> 
-> base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
-> -- 
-> 2.34.1
+Series: drm/i915/dsi: improve VBT sequence block parsing (rev3)
+URL   : https://patchwork.freedesktop.org/series/180310/
+State : success
 
--- 
-Ville Syrjälä
-Intel
+== Summary ==
+
+CI Bug Log - changes from CI_DRM_19653 -> Patchwork_180310v3
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/index.html
+
+Participating hosts (39 -> 38)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180310v3 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@i915_selftest@live@sanitycheck:
+    - fi-kbl-7567u:       [PASS][1] -> [DMESG-WARN][2] ([i915#13735]) +46 other tests dmesg-warn
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_busy@basic@flip:
+    - fi-kbl-7567u:       [PASS][3] -> [DMESG-WARN][4] ([i915#13735] / [i915#180])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - fi-kbl-7567u:       [PASS][5] -> [DMESG-WARN][6] ([i915#13735] / [i915#15673] / [i915#180]) +52 other tests dmesg-warn
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19653 -> Patchwork_180310v3
+
+  CI-20190529: 20190529
+  CI_DRM_19653: a334437751e824069fca9dde813b6d0014f9a7a4 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9222: 9222
+  Patchwork_180310v3: a334437751e824069fca9dde813b6d0014f9a7a4 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/index.html
+
+--===============1865900407996790213==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dsi: improve VBT sequence block parsing (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180310/">https://patchwork.freedesktop.org/series/180310/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19653 -&gt; Patchwork_180310v3</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/index.html</p>
+<h2>Participating hosts (39 -&gt; 38)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180310v3 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +46 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_busy@basic@flip:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19653/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180310v3/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +52 other tests dmesg-warn</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19653 -&gt; Patchwork_180310v3</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19653: a334437751e824069fca9dde813b6d0014f9a7a4 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9222: 9222<br />
+  Patchwork_180310v3: a334437751e824069fca9dde813b6d0014f9a7a4 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============1865900407996790213==--
