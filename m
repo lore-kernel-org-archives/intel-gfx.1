@@ -2,59 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B551606A322
-	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 14:59:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42735606A33D
+	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 15:05:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEf9cfcU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+QATNX0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2CB691122AA;
-	Wed,  2 Dec 2026 14:59:22 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3354D1122AD;
- Wed,  2 Dec 2026 14:59:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796223552; x=1827759552;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=j6O9Rp9AqAkfEJnfpFdjWaZ09dJVyDedHxHVhiXgYas=;
- b=nEf9cfcUDaubh+n1MzK8rK5hDOtcns/I88o72kUqvybNbxXzaYxIQTSf
- PlFivjo9B0u8+tb1kV/LJbWnq026a6DblsGx0ANPx2HPkk7GjPmrI+AYt
- TBFyrBH8ySz7aQN5O4eByNomNK9R6UwdDrr6TWqofjh5zSya0Hm4JZGv9
- kRoIn948XJmGgixo5NEZX2aKImdYhzThbqh5UHHLZEH+UTWdRYzoy9Mnz
- 9SRrFCkFCMJ6gNFJ3FCI7vBoyO9VCY8yL2W18I78pTDaW7ujdKW9moc5l
- 3+EnGdgm7R+nWkn1xmjiMWPqjJZuKTWJkxHbl3CDrktHNV/0C9FrqMUjh Q==;
-X-CSE-ConnectionGUID: 9WHvliSZSKSHa8P0EZBRqw==
-X-CSE-MsgGUID: ubjqBpk9QYCVCqhaSZCh/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5226094"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5226094"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 06:59:10 -0800
-X-CSE-ConnectionGUID: IP0qYMdQQhamcfHvt68Zdw==
-X-CSE-MsgGUID: 2OUum7agRMye1xN7tJMl6g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="13762843"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.105])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 06:59:09 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: jani.nikula@intel.com
-Subject: [PATCH 10/11] drm/i915/dsi: add bounds checks to mipi_exec_i2c()
-Date: Wed,  2 Dec 2026 16:58:23 +0200
-Message-ID: <db082d229aa214c8e346eab3a58a1e19c32134e5.1796223381.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796223381.git.jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF88B10EA5E;
+	Wed,  2 Dec 2026 15:05:08 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0EF8610EA74;
+ Wed,  2 Dec 2026 15:05:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id A53514128A;
+ Wed,  2 Dec 2026 15:05:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D1B1F000C1;
+ Wed,  2 Dec 2026 15:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796223901;
+ bh=lg4HxqY50MSi4ymZPcT1ob4PLXZXrFa6YF1SXBodnoE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Z+QATNX0O4FuEOGULj4pgCCuzb9LWippJ8jHDJx/kPCTiVB+XQavIWf49G/idEitD
+ 1OAupkW9plgQ5sA/WwEMyzLDzwxYV17oxM7raJ7a1kZWiN1coUybv/kg0xKok5dr7R
+ CMOSTEeh80HMlxdFjKuhZuoahfrlBhZyuAV7B6vY8eXjcoFYfe3+GmhcEHiBZUv18/
+ STwO8IaXL9mHtFk30RfnnBGE9lFmEE/L+By9vy9wJcBMvZWMrFzXY27fxQQLHRFw04
+ NAGqkGFE1qStlEuYxajqhPpvSaaQZNWx5tvV+TsFi/BkmxdbMWxDp+7Ph6fMnWohnB
+ EPiU47Bg4py1A==
+Message-ID: <sashiko-outbox-246047@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 11/11] drm/i915/dsi: add bounds checks to mipi_exec_spi()
+To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <d25b3271a089cc83bae51ba9c3337e53020c3d4c.1796223381.git.jani.nikula@intel.com>
 References: <cover.1796223381.git.jani.nikula@intel.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+ <d25b3271a089cc83bae51ba9c3337e53020c3d4c.1796223381.git.jani.nikula@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 15:05:00 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,53 +48,50 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Use the	passed in size to check	for bounds.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/dsi: data[5] read before bounds check in
+  mipi_exec_spi()
+--
 
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/i915/display/intel_dsi_vbt.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+commit ec35016de2189ce711a37c74efe2dacb73e72ce9
+Author: Jani Nikula <jani.nikula@intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
-index f9c731978313..6b4896119db6 100644
---- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
-+++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
-@@ -502,12 +502,22 @@ static int mipi_exec_i2c(struct intel_dsi *intel_dsi, const u8 *data, int size)
- 	struct i2c_adapter *adapter;
- 	struct i2c_msg msg;
- 	int ret;
--	u8 vbt_i2c_bus_num = *(data + 2);
--	u16 target_addr = *(u16 *)(data + 3);
--	u8 reg_offset = *(data + 5);
--	u8 payload_size = *(data + 6);
-+	u8 vbt_i2c_bus_num, reg_offset;
-+	int payload_size;
-+	u16 target_addr;
- 	u8 *payload_data;
- 
-+	if (size && size < 7)
-+		return -EINVAL;
-+
-+	vbt_i2c_bus_num = data[2];
-+	target_addr = *(u16 *)(&data[3]);
-+	reg_offset = data[5];
-+	payload_size = data[6];
-+
-+	if (size && size < payload_size + 7)
-+		return -EINVAL;
-+
- 	drm_dbg_kms(display->drm, "bus %d target-addr 0x%02x reg 0x%02x data %*ph\n",
- 		    vbt_i2c_bus_num, target_addr, reg_offset, payload_size, data + 7);
- 
--- 
-2.47.3
+drm/i915/dsi: add bounds checks to mipi_exec_spi()
 
+This commit adds bounds checks on the passed-in buffer size in
+mipi_exec_spi() before skipping the SPI element.
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c b/drivers/gpu/d=
+rm/i915/display/intel_dsi_vbt.c
+> index 6b4896119db6e..90e5ab8f5fd5e 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
+> @@ -562,6 +562,14 @@ static int mipi_exec_spi(struct intel_dsi *intel_dsi=
+, const u8 *data, int size)
+>  	struct intel_display *display =3D to_intel_display(&intel_dsi->base);
+>  	int payload_size =3D data[5];
+> =20
+> +	if (size && size < 6)
+> +		return -EINVAL;
+> +
+> +	payload_size =3D data[5];
+
+[Severity: Medium]
+Does initializing payload_size to data[5] at its declaration still read
+data[5] before the size < 6 check?  A truncated SPI element at the end of
+the VBT sequence buffer with 0 < size < 6 will still read out of bounds.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796223381.gi=
+t.jani.nikula@intel.com?part=3D11
