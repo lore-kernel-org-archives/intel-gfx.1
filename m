@@ -2,54 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B37606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 11:50:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L2vIxy0R
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14664606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 12:42:31 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1250B10E4C0;
-	Wed,  2 Dec 2026 11:50:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D43AA10E4C0;
- Wed,  2 Dec 2026 11:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796212218; x=1827748218;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=v8XIhywTApdG129VV1kszMUAEwGzArhHB99Jt3jdAM4=;
- b=L2vIxy0RDLsaBk6liqFSQiwnZlhdFKcTAIkpW1uNBiWR3DwRJMDO0NfF
- /pfDc+3yttqswAe+4elO4+jDZ8c4Y4MHkOoDm0lZG/nDIIrpa4CCBWmMN
- Rug1lmB8lUpeeI4XMLcE3UbNhnDPrbOVhC00lBr19jCCRqHqMutnVau57
- p6YFLMEqsHOEjSJ4ts1k0tlZcvmauhfBdYFVvRO3ovAvrLyNvb5nNZj+7
- xqjcL/TbzPnJNVFn/w17aYN3OU5YueXy3dkcxpEmKG6LvF0KdtAjAhRVc
- nHyO/vH8wx7XVe3hxHUBRbeqfbhQPey0NlWautVFxNA55hF2LeRkklbv+ g==;
-X-CSE-ConnectionGUID: CUfzouB+S3W426x6OMzObA==
-X-CSE-MsgGUID: gKWoIuXpQ0KStWcLXnk+Ng==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4988488"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4988488"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Dec 2026 03:49:35 -0800
-X-CSE-ConnectionGUID: zXzZJJAsT965bW+5ju6S1A==
-X-CSE-MsgGUID: zmQBKP/PRDOE2u4Weglw7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; d="scan'208";a="15476496"
-Received: from display-adls.igk.intel.com ([10.211.131.198])
- by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 03:49:34 -0800
-From: Mika Kahola <mika.kahola@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: imre.deak@intel.com,
-	Mika Kahola <mika.kahola@intel.com>
-Subject: [PATCH] drm/i915/display: Select AUX path before power-up
-Date: Wed,  2 Dec 2026 11:49:32 +0000
-Message-ID: <20261202114932.3985646-1-mika.kahola@intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9889710E584;
+	Wed,  2 Dec 2026 12:42:30 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9021410E584;
+ Wed,  2 Dec 2026 12:42:29 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7899915702945680502=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/gt=3A_Adjust_usa?=
+ =?utf-8?q?ge_of_SFC=5FDONE_registers_on_Gen_12_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Krzysztof Karas" <krzysztof.karas@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 02 Dec 2026 12:42:29 -0000
+Message-ID: <179621534958.25740.2303310625307173545@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261202104311.796860-1-krzysztof.karas@intel.com>
+In-Reply-To: <20261202104311.796860-1-krzysztof.karas@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,67 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Select the AUX I/O path before requesting power on LT PHY platforms, and
-clear the selection on disable.
+--===============7899915702945680502==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-BSpec: 68967
-Signed-off-by: Mika Kahola <mika.kahola@intel.com>
----
- .../drm/i915/display/intel_display_power_well.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+== Series Details ==
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_power_well.c b/drivers/gpu/drm/i915/display/intel_display_power_well.c
-index cc91eafb30f8..71ccf14ad67e 100644
---- a/drivers/gpu/drm/i915/display/intel_display_power_well.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_power_well.c
-@@ -1941,18 +1941,25 @@ static void xelpdp_aux_power_well_enable(struct intel_display *display,
- 					 struct i915_power_well *power_well)
- {
- 	enum aux_ch aux_ch = i915_power_well_instance(power_well)->xelpdp.aux_ch;
-+	struct intel_digital_port *dig_port = aux_ch_to_digital_port(display, aux_ch);
- 	enum phy phy = icl_aux_pw_to_phy(display, power_well);
-+	bool is_tbt = dig_port && intel_tc_port_in_tbt_alt_mode(dig_port);
- 
- 	if (icl_aux_pw_is_tc_phy(display, power_well))
--		icl_tc_port_assert_ref_held(display, power_well,
--					    aux_ch_to_digital_port(display, aux_ch));
-+		icl_tc_port_assert_ref_held(display, power_well, dig_port);
- 
- 	/*
- 	 * This is the same register the AUX engine is driven through, so
--	 * mask Send Busy out of the read-modify-write.  Otherwise, if a
-+	 * mask Send Busy out of the read-modify-writes. Otherwise, if a
- 	 * transaction is still in flight, we'd write Send Busy back as 1
- 	 * and trigger the transaction again.
- 	 */
-+	if (HAS_LT_PHY(display))
-+		intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-+			     DP_AUX_CH_CTL_TBT_IO |
-+			     DP_AUX_CH_CTL_SEND_BUSY,
-+			     is_tbt ? DP_AUX_CH_CTL_TBT_IO : 0);
-+
- 	intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
- 		     XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
- 		     DP_AUX_CH_CTL_SEND_BUSY,
-@@ -1981,6 +1988,10 @@ static void xelpdp_aux_power_well_disable(struct intel_display *display,
- 	enum aux_ch aux_ch = i915_power_well_instance(power_well)->xelpdp.aux_ch;
- 	enum phy phy = icl_aux_pw_to_phy(display, power_well);
- 
-+	if (HAS_LT_PHY(display))
-+		intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
-+			     DP_AUX_CH_CTL_TBT_IO | DP_AUX_CH_CTL_SEND_BUSY, 0);
-+
- 	/* don't write Send Busy back as 1, see the enable path */
- 	intel_de_rmw(display, XELPDP_DP_AUX_CH_CTL(display, aux_ch),
- 		     XELPDP_DP_AUX_CH_CTL_POWER_REQUEST |
--- 
-2.43.0
+Series: drm/i915/gt: Adjust usage of SFC_DONE registers on Gen 12 (rev2)
+URL   : https://patchwork.freedesktop.org/series/177819/
+State : success
 
+== Summary ==
+
+CI Bug Log - changes from CI_DRM_19652 -> Patchwork_177819v2
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html
+
+Participating hosts (38 -> 37)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_177819v2 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@i915_pm_rpm@module-reload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2] +1 other test pass
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19652/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19652 -> Patchwork_177819v2
+
+  CI-20190529: 20190529
+  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9221: 9221
+  Patchwork_177819v2: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html
+
+--===============7899915702945680502==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/gt: Adjust usage of SFC_DONE registers on Gen 12 (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177819/">https://patchwork.freedesktop.org/series/177819/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19652 -&gt; Patchwork_177819v2</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/index.html</p>
+<h2>Participating hosts (38 -&gt; 37)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_177819v2 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@i915_pm_rpm@module-reload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19652/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177819v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19652 -&gt; Patchwork_177819v2</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19652: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9221: 9221<br />
+  Patchwork_177819v2: f3d42599b0d5ff1026ecf893970c3c7a9aa5a1af @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============7899915702945680502==--
