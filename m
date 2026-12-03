@@ -2,61 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7126B606A322
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 20:11:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C947A606A322
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 20:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cinokh92
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eh7KTEYo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 15462112B98;
-	Thu,  3 Dec 2026 20:11:36 +0000 (UTC)
-X-Greylist: delayed 426 seconds by postgrey-1.36 at gabe;
- Thu, 03 Dec 2026 20:11:30 UTC
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 225F1112B98
- for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 20:11:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5228C10E3A8;
+	Thu,  3 Dec 2026 20:17:44 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30D6310E3A8
+ for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 20:17:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796328690; x=1827864690;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=ga4vQS0rKdVz3wQI3zIbBHLcmQMi6+L8bcS5Oihzl5M=;
- b=cinokh92zAwJ34SLkNLjS+HqqVUjFwS7ZvhepmSnEqE0HHkG1qjM/2BL
- ZjK4kBXKX+KOiTUNM5daALwGTGt766L0MG0quE8lCxvMJbl4j6cUFCsPV
- 0E4fbrp3/Ruuu9fI7owHmci7ZU4Fo1boiBhCsTbSKfetLht2+4stD14qP
- ruGbHh94N7rqTVZjSoHKt0Dz9cbhBL+v92ufoK4VWmoRbehRYHQc5f24j
- wpuQoXLwri5f+Pm8raue5nQZHObBNzx4aNN7LZS2OAgOPuzWfPh2kd0uK
- jtIM/nSBqMVtB0K338Ce6gP1BHcZVTZ3ZzRJcXZ1gKrN7rhVip57aSqw+ A==;
-X-CSE-ConnectionGUID: cKo2RTfWSOut8U1ELgBqBw==
-X-CSE-MsgGUID: gDvReq8OQsS8Pn46hNx0yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="6687"
+ t=1796329059; x=1827865059;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version:content-transfer-encoding;
+ bh=slWsZi6h1lFJWp7Pp2akYiLaSE3aRIMUdofpAwtMpQQ=;
+ b=eh7KTEYoNjFanTVdSoj+R9xNe7wmdpWJg9ivn82GGjjqmPvVd0wbYl4z
+ wgxRERuozwZY8cU9H8VWNy01Kvq9xSzm4D/nKtDxMb24G+dKW+YBonawk
+ YeVvlTajDixCig0dV31BgPXSOFvL2IN96FQd6uExR/mKkcP94QelmwU/n
+ MWnYCul1l5Mcd+dE8jnO1G3OVa7qFqZrTJom4375TBolDdPBSqcFCkreH
+ zCG51IJJv7s6wF/YytQqHkYsKrO0lFzFmDQhI7NI6d2Z5p1PujDw+FSYE
+ EyoTiH2+BDx628i2w7BioyKu1lAHWmH4UboupiO75jxg9PHpM8XlnnH+v w==;
+X-CSE-ConnectionGUID: IskEmwjyQbGCdr3lLKuQDQ==
+X-CSE-MsgGUID: 0Ex/l3bpSSaCDOEdQTi95w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5300192"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="6687"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:04:25 -0800
-X-CSE-ConnectionGUID: hqlbiyTyTDmxqI1Uw0GPjw==
-X-CSE-MsgGUID: UCWkkZNATRytjXF79QI2Wg==
+   d="scan'208";a="5300192"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 12:17:38 -0800
+X-CSE-ConnectionGUID: GZx4F82mSzGagT9cRpGD8Q==
+X-CSE-MsgGUID: cPihFdeJSp6GCHUkRjaO0Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15657386"
-Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
+   d="scan'208";a="14181353"
+Received: from ncintean-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.190])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 12:04:23 -0800
-Date: Thu, 3 Dec 2026 21:04:16 +0100
-From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 5/9] drm/i915/hdcp: Pass the full atomic state to
- intel_hdcp_atomic_check()
-Message-ID: <g2j5ubelcvkpauvt4nexkdx3cx6sfm57l3ypryiaaade7kez5n@js2quue2fx47>
-References: <20261123225139.23087-1-ville.syrjala@linux.intel.com>
- <20261123225139.23087-6-ville.syrjala@linux.intel.com>
+ 03 Dec 2026 12:17:35 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>, Andi Shyti
+ <andi.shyti@kernel.org>
+Cc: Krzysztof Karas <krzysztof.karas@intel.com>,
+ intel-gfx@lists.freedesktop.org, Andi Shyti <andi.shyti@linux.intel.com>,
+ Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>, Sebastian
+ Brzezinka <sebastian.brzezinka@intel.com>, Krzysztof Niemiec
+ <krzysztof.niemiec@intel.com>
+Subject: Re: [PATCH 1/2] drm/i915: Annotate flexible array members that
+ require minimal changes
+In-Reply-To: <axGD1LfzHXu2AjEu@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261119143510.2971237-1-krzysztof.karas@intel.com>
+ <20261119143510.2971237-2-krzysztof.karas@intel.com>
+ <av8LS_GQwNClLaJ0@intel.com> <axF8wAS78LjjX44o@zenone.zhora.eu>
+ <axGD1LfzHXu2AjEu@intel.com>
+Date: Thu, 03 Dec 2026 22:17:32 +0200
+Message-ID: <79087f83a6f20acb55ed37cbee3bc11876e63a82@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123225139.23087-6-ville.syrjala@linux.intel.com>
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,104 +75,53 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 12:51:35AM GMT, Ville Syrjala wrote:
-> From: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> 
-> Stop looking at the connector_state->state footgun in
-> intel_hdcp_atomic_check(). Pass the full atomic state
-> from the caller instead.
-> 
-> The connector_state->state pointer is only valid up to
-> swap_state() after which it becomes NULL. In this case
-> the code only gets called during atomic_check() so we
-> do know that the pointer is valid, but it's best to never
-> use it since other people, unaware of the danger, might
-> blindly mimic the same approach elsewhere.
+On Thu, 03 Dec 2026, Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com=
+> wrote:
+> On Thu, Dec 03, 2026 at 03:33:52PM +0100, Andi Shyti wrote:
+>> Hi Ville,
+>>=20
+>> > > @@ -492,12 +494,14 @@ init_bdb_block(struct intel_display *display,
+>> > >  	if (section_id =3D=3D BDB_MIPI_SEQUENCE && *(const u8 *)block >=3D=
+ 3)
+>> > >  		block_size +=3D 5;
+>> > >=20=20
+>> > > -	entry =3D kzalloc_flex(*entry, data, max(min_size, block_size) + 3=
+);
+>> > > +	data_size =3D max(min_size, block_size) + 3;
+>> > > +	entry =3D kzalloc_flex(*entry, data, data_size);
+>> > >  	if (!entry) {
+>> > >  		kfree(temp_block);
+>> > >  		return;
+>> > >  	}
+>> > >=20=20
+>> > > +	entry->data_size =3D data_size;
+>> >=20
+>> > Are we actually going to do something with this, or what's point?
+>>=20
+>> if you are referring to the use of the __counted_by() annotation,
+>> the point is that it adds some direction to the compiler for
+>> better and safer bounds checking and that's a more modern way for
+>> handling flexible arrays.
+>>=20
+>> Krzysztof's series is just a clean up, there is no functional
+>> change.
+>
+> The commit message explains none of it. And if the compiler does
+> something magical with it then I'd expect to see an asm snippet
+> or something to show it.
 
-for same reason, shouldn't we get rid of  'crtc = connector->base.state->crtc;'
-from intel_hdcp_force_14_show() as well?
-
-if comment does not apply:
-
-Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+And, looping back to the original comment, there's no point in adding a
+new __counted_by() member to a struct if it's not used for *anything*.
 
 BR,
-Michał
+Jani.
 
-> 
-> Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> ---
->  drivers/gpu/drm/i915/display/intel_atomic.c | 2 +-
->  drivers/gpu/drm/i915/display/intel_hdcp.c   | 6 +++---
->  drivers/gpu/drm/i915/display/intel_hdcp.h   | 4 +++-
->  3 files changed, 7 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
-> index b042c3cc78e1..8badcd4c04ae 100644
-> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
-> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-> @@ -124,7 +124,7 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
->  		to_intel_digital_connector_state(old_state);
->  	struct drm_crtc_state *crtc_state;
->  
-> -	intel_hdcp_atomic_check(conn, old_state, new_state);
-> +	intel_hdcp_atomic_check(state, conn, old_state, new_state);
->  
->  	if (!new_state->crtc)
->  		return 0;
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.c b/drivers/gpu/drm/i915/display/intel_hdcp.c
-> index dad0c854e4fa..1eb740243bba 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hdcp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_hdcp.c
-> @@ -2684,7 +2684,8 @@ void intel_hdcp_cleanup(struct intel_connector *connector)
->  	mutex_unlock(&hdcp->mutex);
->  }
->  
-> -void intel_hdcp_atomic_check(struct drm_connector *connector,
-> +void intel_hdcp_atomic_check(struct drm_atomic_commit *state,
-> +			     struct drm_connector *connector,
->  			     struct drm_connector_state *old_state,
->  			     struct drm_connector_state *new_state)
->  {
-> @@ -2703,8 +2704,7 @@ void intel_hdcp_atomic_check(struct drm_connector *connector,
->  		return;
->  	}
->  
-> -	crtc_state = drm_atomic_get_new_crtc_state(new_state->state,
-> -						   new_state->crtc);
-> +	crtc_state = drm_atomic_get_new_crtc_state(state, new_state->crtc);
->  	/*
->  	 * Fix the HDCP uapi content protection state in case of modeset.
->  	 * FIXME: As per HDCP content protection property uapi doc, an uevent()
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.h b/drivers/gpu/drm/i915/display/intel_hdcp.h
-> index 00f2b265ab4a..09a344823460 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hdcp.h
-> +++ b/drivers/gpu/drm/i915/display/intel_hdcp.h
-> @@ -10,6 +10,7 @@
->  
->  #define HDCP_ENCRYPT_STATUS_CHANGE_TIMEOUT_MS	50
->  
-> +struct drm_atomic_commit;
->  struct drm_connector;
->  struct drm_connector_state;
->  struct drm_printer;
-> @@ -22,7 +23,8 @@ struct intel_encoder;
->  struct intel_hdcp_shim;
->  enum port;
->  
-> -void intel_hdcp_atomic_check(struct drm_connector *connector,
-> +void intel_hdcp_atomic_check(struct drm_atomic_commit *state,
-> +			     struct drm_connector *connector,
->  			     struct drm_connector_state *old_state,
->  			     struct drm_connector_state *new_state);
->  int intel_hdcp_init(struct intel_connector *connector,
-> -- 
-> 2.56.1
-> 
+--=20
+Jani Nikula, Intel
