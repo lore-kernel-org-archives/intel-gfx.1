@@ -2,59 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CB2606A332
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:28:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D03D606A330
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a/kfGcvo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpUL/Vlk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 123B311292E;
-	Thu,  3 Dec 2026 14:28:34 +0000 (UTC)
-X-Greylist: delayed 430 seconds by postgrey-1.36 at gabe;
- Thu, 03 Dec 2026 14:28:27 UTC
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9AAD311292E;
- Thu,  3 Dec 2026 14:28:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796308108; x=1827844108;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=s67bfZ9pa3TmR/ACoUBZiBOFNzPA2OoqQIm8XYrL/a0=;
- b=a/kfGcvomV9kz6L8p1XxWdqaC88sSS7S+iCDB5g8CugfOVWkd+jUEVcW
- 0YsXCopQstrg72vplZ8RPsB17qSN+AZ6VFMfJgp1D7Pe8ZkkzJ4X7xVJ7
- k6VVFb0mqXioz0DE0rOoR6SqPxountEtx3Hy09leEgqHCaKEdC1TJcm7X
- nS6TAXQ8yb97A0lawstkO60gOvIy18a4TVuc3/l59ul1dk+K14EenJRwz
- u6HGiNtDV/tETxq/T9dYKO5onVn+pJYO+QtHJsfWBiFX0J9MPe1+M3/7L
- NWUmzm9mKeWCTgGX5kR9430ZgyYo/EqM4CcNmN9IbNm+0GvdN6UkhNHsN Q==;
-X-CSE-ConnectionGUID: 7IVmF7piSAKQ9KyoBP7KFQ==
-X-CSE-MsgGUID: mwqMz6y3SGaGf0wZCNWSbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="3219"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="3219"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 06:21:15 -0800
-X-CSE-ConnectionGUID: 0hiBCRhNQ62O+0Psx+H6KA==
-X-CSE-MsgGUID: alR6WKJwTGOdgr2Jlj4Qfw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14062601"
-Received: from szadworn-mobl.ger.corp.intel.com (HELO
- jhogande-mobl3.intel.com) ([10.245.246.212])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 06:21:14 -0800
-From: =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
-Subject: [PATCH] drm/i915/psr: Allow PSR1 with joiner on display ver 35+
-Date: Thu,  3 Dec 2026 16:21:01 +0200
-Message-ID: <20261203142101.2040686-1-jouni.hogander@intel.com>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id A226C112952;
+	Thu,  3 Dec 2026 14:34:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 78C91112958
+ for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 14:33:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 340364543F;
+ Thu,  3 Dec 2026 14:33:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324621F000C1;
+ Thu,  3 Dec 2026 14:33:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796308436;
+ bh=kS1fsBpQvQl4MO4zEXh/s+buGb9HDP3YIeRaiCR1Wlk=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=WpUL/VlkBGCthfq+5CruTb2ApV4m89uF6jyhImrODeYT5/D8a8E/Nnfs3h/EbjXY/
+ J9DiCMSRGmX9cMP2pf1DXeGb53mczDSoF2y/KxjKLAfN6piCnaVqhvLdn2JlgOhC+g
+ lt4semuPSSldElWzZ8jGiobbEtYGUGd3bWbrwAk80O3LvQuzmQfdqfVWPdIHxJBqLp
+ UKx2wsmmdb//l+bC7Q3rRyitSuyyX1vWChdPYvQOUWcWEROwoHOfU6lGKeLqOuC7Hr
+ cd9zTi3OoIbcQ7wTaSohXEQgrFTcJYQsG6F/UPFoHar08vV+7j0bwAJfLbQeDIzLBR
+ rlYls7DpzkhOw==
+Date: Thu, 3 Dec 2026 15:33:52 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Cc: Krzysztof Karas <krzysztof.karas@intel.com>, 
+ intel-gfx@lists.freedesktop.org, Andi Shyti <andi.shyti@linux.intel.com>, 
+ Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
+ Sebastian Brzezinka <sebastian.brzezinka@intel.com>, 
+ Krzysztof Niemiec <krzysztof.niemiec@intel.com>
+Subject: Re: [PATCH 1/2] drm/i915: Annotate flexible array members that
+ require minimal changes
+Message-ID: <axF8wAS78LjjX44o@zenone.zhora.eu>
+References: <20261119143510.2971237-1-krzysztof.karas@intel.com>
+ <20261119143510.2971237-2-krzysztof.karas@intel.com>
+ <av8LS_GQwNClLaJ0@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <av8LS_GQwNClLaJ0@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,50 +57,37 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow PSR1 with joined pipes on display version 35+, including
-fallback from selective update.
+Hi Ville,
 
-Bspec: 68934
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
----
- drivers/gpu/drm/i915/display/intel_psr.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> > @@ -492,12 +494,14 @@ init_bdb_block(struct intel_display *display,
+> >  	if (section_id == BDB_MIPI_SEQUENCE && *(const u8 *)block >= 3)
+> >  		block_size += 5;
+> >  
+> > -	entry = kzalloc_flex(*entry, data, max(min_size, block_size) + 3);
+> > +	data_size = max(min_size, block_size) + 3;
+> > +	entry = kzalloc_flex(*entry, data, data_size);
+> >  	if (!entry) {
+> >  		kfree(temp_block);
+> >  		return;
+> >  	}
+> >  
+> > +	entry->data_size = data_size;
+> 
+> Are we actually going to do something with this, or what's point?
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index d3c7d18feff46..6c68d63a2c550 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -1909,8 +1909,9 @@ void intel_psr_compute_config(struct intel_dp *intel_dp,
- 
- 	crtc_state->has_sel_update = intel_sel_update_config_valid(crtc_state, conn_state);
- 
--	/* Plain PSR1 is not supported with joiner. */
--	if (crtc_state->joiner_pipes && !crtc_state->has_panel_replay &&
-+	/* Plain PSR1 is not supported with joiner before display version 35. */
-+	if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes &&
-+	    !crtc_state->has_panel_replay &&
- 	    !crtc_state->has_sel_update) {
- 		drm_dbg_kms(display->drm,
- 			    "PSR disabled, PSR1 not supported with joiner\n");
-@@ -4762,8 +4763,8 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
- 		crtc_state->enable_psr2_su_region_et = false;
- 		crtc_state->enable_psr2_sel_fetch = false;
- 
--		/* Plain PSR1 is not supported with joiner. */
--		if (crtc_state->joiner_pipes)
-+		/* Plain PSR1 is not supported with joiner before display version 35. */
-+		if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes)
- 			crtc_state->has_psr = false;
- 	}
- 
--- 
-2.53.0
+if you are referring to the use of the __counted_by() annotation,
+the point is that it adds some direction to the compiler for
+better and safer bounds checking and that's a more modern way for
+handling flexible arrays.
 
+Krzysztof's series is just a clean up, there is no functional
+change.
+
+Andi
