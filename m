@@ -2,57 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEDF606A322
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 17:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9855F606A322
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 17:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Bd+E1/6X
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCJOQ9FR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18AA7112AB5;
-	Thu,  3 Dec 2026 17:05:00 +0000 (UTC)
-X-Greylist: delayed 427 seconds by postgrey-1.36 at gabe;
- Thu, 03 Dec 2026 17:04:53 UTC
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB9AE112AB5
- for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 17:04:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3678E10E7A7;
+	Thu,  3 Dec 2026 17:10:34 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E6ECA10E153;
+ Thu,  3 Dec 2026 17:10:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796317494; x=1827853494;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=u2EoWoSPBs9ilDWIeRqrFLwTPwp9zan6jGcf8dZ/r28=;
- b=Bd+E1/6XJJ0lN0Ru9etpg6Q3HmF8yVHnsb5M6ymWBdLtsq8rYpnFqwRF
- Rs8uJYi/ekGiwhEXZNyHE6RspzYZHDmFJf9O4DLOwRSMPWz1OtS5YPLnm
- OsegOuk1FptIDe69s2JTIhss+17jRO2tLAH4qUF+2e378ISjD+n2qBc8T
- enq73FW70HLvSxVm0VfwH2/lY9FmMQ3cpJeqBV28jOZ6PL9KYeWbIkINb
- 70kJXodiNFpgk3RL63uueCNeqzG/T7psed0xyVoHZDRPWdOYm0K3OdFYr
- 5KSQ7oLIayJTMPozruYrggouc+O+MOUk2sYEt2RSo5m1qKrekN+pCjsQW w==;
-X-CSE-ConnectionGUID: 43S4upl6R7GB/SUH6rm7IA==
-X-CSE-MsgGUID: E1hAeXuNQqmGz629I5MrUA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="4978"
+ t=1796317805; x=1827853805;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=IvCZ7RMrqkp9FXzSBNm5d7e1DduLylDVoQ0m0dnndWM=;
+ b=ZCJOQ9FRxyBXAT/UQqWJODlWJLhmO+EUsJBzZRLRHKSkDG7c+Hfy+uoT
+ 1lQilxgxPcF5c+GZrq4KwkJyqToCHkltFL7hSDpCOxVtvsikC32DlQn7Y
+ fvP7OzpmWBCXl0HbiRkxAa6PK0E1CiL0+deCrktcH+CgXqfaaFABDZLZD
+ q5EqHbsf3wDCFYTjA9bTdich3pV0qXdnKPkr8CJ8DsttXmbTdxJVGo+fy
+ gfnL4Q9EHFbI+SKa0ySt2ObrBgRO0I7GKzXceS8IYcZNPw5Zm8Nnc3+r8
+ w6NFAy4xMF00lmb2pArM3hbIQL6tCXCk6T5lPUkYbJrKjd/I1fhjp+kfR A==;
+X-CSE-ConnectionGUID: p+SzD5S1Txmz9oZkbsN47w==
+X-CSE-MsgGUID: FEugiwImSOm9Tdo/ji+RvQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5148593"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="4978"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 08:57:44 -0800
-X-CSE-ConnectionGUID: 30Sr4M1HT+21eeqtnWG/Qg==
-X-CSE-MsgGUID: FDM8a0xtSceo8p5LmEujeA==
+   d="scan'208";a="5148593"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 09:10:01 -0800
+X-CSE-ConnectionGUID: OC655rmSQRuD8K+fetbsXA==
+X-CSE-MsgGUID: c9H+oBUDTlKb8vPT+eNcTQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="15521420"
-Received: from rabbit.fm.intel.com ([10.36.54.170])
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13653228"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.117])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 08:57:42 -0800
-From: Jonathan Cavitt <jonathan.cavitt@intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: alex.zuo@intel.com, jonathan.cavitt@intel.com,
- joonas.lahtinen@linux.intel.com, krzysztof.karas@intel.com
-Subject: [PATCH v3] drm/i915/gem: Explicitly return error value from
- eb_relocate helpers
-Date: Fri,  4 Dec 2026 00:57:41 +0800
-Message-ID: <20261203165741.2928732-1-jonathan.cavitt@intel.com>
-X-Mailer: git-send-email 2.43.0
+ 03 Dec 2026 09:09:58 -0800
+Date: Thu, 3 Dec 2026 19:09:53 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: ville.syrjala@intel.com, rodrigo.vivi@intel.com,
+ jani.nikula@linux.intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: Re: [PATCH RESEND v3] drm/i915/display: Handle struct
+ drm_plane_state.ignore_damage_clips
+Message-ID: <axGiYfUocY3jjzAP@intel.com>
+References: <20261124084108.528317-1-tzimmermann@suse.de>
+ <axGPkHDdBjGRyfjK@intel.com>
+ <6ff6d43b-fa7e-475b-b15c-6854f7da189d@suse.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <6ff6d43b-fa7e-475b-b15c-6854f7da189d@suse.de>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,170 +76,123 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Static analysis issue:
+On Thu, Dec 03, 2026 at 05:44:19PM +0100, Thomas Zimmermann wrote:
+> Hi
+> 
+> Am 03.12.26 um 16:49 schrieb Ville Syrjälä:
+> > On Tue, Nov 24, 2026 at 09:40:01AM +0100, Thomas Zimmermann wrote:
+> >> Call drm_atomic_helper_check_plane_damage() in plane_atomic_check()
+> >> before copying the damage information to guarantees that ignore_damage_clips
+> >> from struct drm_plane_state has the correct value. Although i915 does not
+> >> directly modify or use the flag, DRM's damage iterator will soon rely on
+> >> it.
+> >>
+> >> As a side effect, if the CRTC has been marked for a full modeset before
+> >> the call to drm_atomic_helper_check_plane_damage() happens, the plane now
+> >> ignores all damage clips and does a full update.
+> >>
+> >> Git commit 35ed38d58257 ("drm: Allow drivers to indicate the damage
+> >> helpers to ignore damage clips") introduced ignore_damage_clips to
+> >> selectively ignore damage clipping for certain framebuffer changes. The
+> >> mode-setting pipeline can disabled damage clippings for an atomic commit
+> >> by setting ignore_damage_clips in struct drm_plane_state. The atomic
+> >> commit will then do a full display update.
+> >>
+> >> Future directions: there's currently a multitude of options that affect
+> >> damage clipping; with different places seeing different state. In order
+> >> to unify this, drm_atomic_helper_check_plane_state() will soon evaluate
+> >> all options in a single place and set ignore_damage_clips accordingly. All
+> >> later stages of the mode-setting pipeline will only look at this field.
+> >>
+> >> v3:
+> >> - fix the call to drm_atomic_helper_check_plane_state()
+> >> - use primary-CRTC's plane state (Sashiko)
+> >> - note full-plane updates in commit description
+> >> v2:
+> >> - move _check_plane_damage() before reading damage first time (Sashiko)
+> >> - expand commit description
+> >>
+> >> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+> >> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+> >> ---
+> >>   drivers/gpu/drm/i915/display/intel_plane.c | 10 +++++++++-
+> >>   1 file changed, 9 insertions(+), 1 deletion(-)
+> >>
+> >> diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+> >> index d23de0f34e4b..058e92f383e4 100644
+> >> --- a/drivers/gpu/drm/i915/display/intel_plane.c
+> >> +++ b/drivers/gpu/drm/i915/display/intel_plane.c
+> >> @@ -955,7 +955,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+> >>   		intel_atomic_get_new_plane_state(state, plane);
+> >>   	const struct intel_plane_state *old_plane_state =
+> >>   		intel_atomic_get_old_plane_state(state, plane);
+> >> -	const struct intel_plane_state *new_primary_crtc_plane_state;
+> >> +	struct intel_plane_state *new_primary_crtc_plane_state;
+> >>   	const struct intel_plane_state *old_primary_crtc_plane_state;
+> >>   	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
+> >>   	const struct intel_crtc_state *old_crtc_state =
+> >> @@ -978,6 +978,14 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+> >>   		old_primary_crtc_plane_state = old_plane_state;
+> >>   	}
+> >>   
+> >> +	/*
+> >> +	 * Prepare plane-damage state before using it; do this on all
+> >> +	 * display versions to keep the underlying DRM plane state in
+> >> +	 * good shape.
+> >> +	 */
+> >> +	drm_atomic_helper_check_plane_damage(&state->base,
+> >> +					     &new_primary_crtc_plane_state->uapi);
+> > This seems to be making assumptions about what the
+> > hardware/driver aims to do with the damage. And we don't
+> > even know yet whether a full modeset is going to happen
+> > or not, so this more or less just adding checks that we
+> > anyway have to repeat later.
+> >
+> > I also really dislike the fact that the helper is now messing
+> > with the actual uapi provided blob. IMO nothing but the
+> > direct uapi facing code should ever mutate the uapi state.
+> >
+> > In general I think the entire damage helper is rather
+> > overengineered. All we really want is a trivial
+> >
+> > for_each_damage_rect
+> > 	drm_rect_union()
+> >
+> > to get the full uapi damage, and then we can do with it as
+> > we wish. I have a local branch where I'm rewriting our PSR
+> > selective fetch stuff and there I used just such a simple
+> > approach.
+> >
+> > So, I suspect this wouldn't actually break anything, but
+> > it's not really doing anything useful either. And as
+> > mentioned I think the "mutate the uapi state in the helper"
+> > approach is very wrong.
+> 
+> That's not working now and it never will. The damage is nothing more 
+> than a hint from userspace. We already have plenty of exceptions, as you 
+> know. And the worst part is that state is currently inconsistent across 
+> different steps of the modeset.  Specifically when we commit a state, we 
+> should already know what to do. Instead the damage-handling code keeps 
+> on evaluating the old plane state to detect damage. The current 
+> situation is quite a mess.
+> 
+> If you really want something special for i915, maybe fork the damage 
+> logic. All the other drivers would be better off with a refactored approach.
 
-The current implementations of the eb_relocate_vma and
-eb_relocate_vma_slow functions cast the return value of
-eb_relocate_entry to a signed long in order to determine if an error has
-occurred.  This is because the return value of eb_relocate_entry is a
-u64 offset value on a success and a negative error value on a failure.
+I think what you want is just the usual derived vs. uapi state
+approach where you move the unionized damage drm_rect into 
+drm_plane_state. Have the helper fill that and have the drivers
+just use it. Then you can adjust that via some helpers during
+atomic_check() if you need to, without having to mess with the
+uapi state.
 
-It is improper to perform a cast like this, so just have
-eb_relocate_entry (and, by extension, its helper function
-relocate_entry) return the error value, storing the offset separately in
-a passed u64 pointer.
-
-Interestingly, this value is only used for non-error-checking purposes
-in the eb_relocate_vma case.  We can simplify the eb_relocate_vma_slow
-case by allowing the passed u64 pointer to be NULL because of this.
-
-v2:
-- Modify commit message (Karas)
-- Reorder error and offset cases in eb_relocate_vma, as offset and
-  error are now uncorrelated (jcavitt)
-- Fix uninitialized read issue (jcavitt)
-
-v3:
-- Rebase and fix spelling errors
-
-Signed-off-by: Jonathan Cavitt <jonathan.cavitt@intel.com>
-Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: Krzysztof Karas <krzysztof.karas@intel.com>
----
- .../gpu/drm/i915/gem/i915_gem_execbuffer.c    | 48 +++++++++----------
- 1 file changed, 24 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-index 7ed23dc392b8..2d5fd0d73f12 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-@@ -1377,11 +1377,12 @@ static void clflush_write32(u32 *addr, u32 value, unsigned int flushes)
- 	}
- }
- 
--static u64
-+static int
- relocate_entry(struct i915_vma *vma,
- 	       const struct drm_i915_gem_relocation_entry *reloc,
- 	       struct i915_execbuffer *eb,
--	       const struct i915_vma *target)
-+	       const struct i915_vma *target,
-+	       u64 *pin_offset)
- {
- 	u64 target_addr = relocation_target(reloc, target);
- 	u64 offset = reloc->offset;
-@@ -1406,13 +1407,16 @@ relocate_entry(struct i915_vma *vma,
- 		goto repeat;
- 	}
- 
--	return target->node.start | UPDATE;
-+	if (pin_offset)
-+		*pin_offset = target->node.start | UPDATE;
-+	return 0;
- }
- 
--static u64
-+static int
- eb_relocate_entry(struct i915_execbuffer *eb,
- 		  struct eb_vma *ev,
--		  const struct drm_i915_gem_relocation_entry *reloc)
-+		  const struct drm_i915_gem_relocation_entry *reloc,
-+		  u64 *offset)
- {
- 	struct drm_i915_private *i915 = eb->i915;
- 	struct eb_vma *target;
-@@ -1509,7 +1513,7 @@ eb_relocate_entry(struct i915_execbuffer *eb,
- 	ev->flags &= ~EXEC_OBJECT_ASYNC;
- 
- 	/* and update the user's relocation entry */
--	return relocate_entry(ev->vma, reloc, eb, target->vma);
-+	return relocate_entry(ev->vma, reloc, eb, target->vma, offset);
- }
- 
- static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
-@@ -1520,6 +1524,7 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
- 	struct drm_i915_gem_relocation_entry __user *urelocs =
- 		u64_to_user_ptr(entry->relocs_ptr);
- 	unsigned long remain = entry->relocation_count;
-+	int err = 0;
- 
- 	if (unlikely(remain > N_RELOC(INT_MAX)))
- 		return -EINVAL;
-@@ -1551,22 +1556,20 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
- 		copied = __copy_from_user_inatomic(r, urelocs, count * sizeof(r[0]));
- 		pagefault_enable();
- 		if (unlikely(copied)) {
--			remain = -EFAULT;
-+			err = -EFAULT;
- 			goto out;
- 		}
- 
- 		remain -= count;
- 		do {
--			u64 offset = eb_relocate_entry(eb, ev, r);
--			int err;
-+			u64 offset = 0;
-+
-+			err = eb_relocate_entry(eb, ev, r, &offset);
-+			if (err)
-+				goto out;
- 
- 			if (likely(offset == 0))
- 				continue;
--
--			if ((s64)offset < 0) {
--				remain = (int)offset;
--				goto out;
--			}
- 			/*
- 			 * Write back the presumed offset. We hold the
- 			 * objects' dma_resv locks here, so this must not
-@@ -1603,12 +1606,13 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
- 				remain = -EFAULT;
- 				goto out;
- 			}
-+			err = 0;
- 		} while (r++, --count);
- 		urelocs += ARRAY_SIZE(stack);
- 	} while (remain);
- out:
- 	reloc_cache_reset(&eb->reloc_cache, eb);
--	return remain;
-+	return err;
- }
- 
- static int
-@@ -1618,18 +1622,14 @@ eb_relocate_vma_slow(struct i915_execbuffer *eb, struct eb_vma *ev)
- 	struct drm_i915_gem_relocation_entry *relocs =
- 		u64_to_ptr(typeof(*relocs), entry->relocs_ptr);
- 	unsigned int i;
--	int err;
-+	int err = 0;
- 
- 	for (i = 0; i < entry->relocation_count; i++) {
--		u64 offset = eb_relocate_entry(eb, ev, &relocs[i]);
--
--		if ((s64)offset < 0) {
--			err = (int)offset;
--			goto err;
--		}
-+		err = eb_relocate_entry(eb, ev, &relocs[i], NULL);
-+		if (err)
-+			break;
- 	}
--	err = 0;
--err:
-+
- 	reloc_cache_reset(&eb->reloc_cache, eb);
- 	return err;
- }
 -- 
-2.43.0
-
+Ville Syrjälä
+Intel
