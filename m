@@ -2,42 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D82606A322
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 18:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DB5606A32C
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 18:27:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvJa9fFY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OUEiitdD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E2A410E81F;
-	Thu,  3 Dec 2026 18:08:33 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 89FDC10E964
- for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 18:08:27 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B4E3F625A9;
- Thu,  3 Dec 2026 18:08:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3101F000C1;
- Thu,  3 Dec 2026 18:08:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796321306;
- bh=B7LwpZJAl3MGO1zqmQAD/x/npR4sV2ME4xxryAhUW0g=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=UvJa9fFYVcu02UI2O/s0ZutKJnPJbEU0q0M24x4AXGM5Kto09p9SgyncrIqadx+Ou
- mA4Q/DblGeXi/HMSMCAFz772YRkLW1N18zXea4n2H92ipFFX2TJlAt44xnFYvhdxna
- jd+MlS1SDqFGH202Al6JNbP/cABNwhvFMY0EcoHhTgBPhAgRxW5RSz0OGcKJBsLTsV
- gMf8Fw6TEvqNTxerJU+Cgo7UO+HwbLTSzBdMoJR7HUy9Iro2zlLprDdhzzDNGkCFJK
- pe/qYMQzYAN1Z1Qe+PgF0CYsCp8PqV6EfQ4oIJlAz+1HEJJOwA1ervbVe3HbibwSXQ
- Djc99aZe2QQgQ==
-Message-ID: <sashiko-outbox-248341@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/i915/gem: Explicitly return error value from
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8939D10E7EC;
+	Thu,  3 Dec 2026 18:27:20 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1543F10E569
+ for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 18:27:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796322434; x=1827858434;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=MMkzE3Nm2qhGuGdG0Cq+JGywH3gAYv7Mt8T5LlUdNFA=;
+ b=OUEiitdD/WHjlMLgHRiIWsgpo634rixV3K5JNlsKYSHEv5H8L28cmpzu
+ Naq05qTpiZMj6sEn8IdRFeOZBbMu1NFGLdp4gqeoogDga33jn/oBgdiNJ
+ s8PN4/YgvOT+xR3xuJExuQMXn9IXYlrl08GZuF+TF5CNCG/MO1mknBLOI
+ RiE+aeUe3LYkpctSAK2tgSyKZKGyIdHawfDRyF/oOoeXEU6ddBZV7wm55
+ N22/B8SaWY7gA1j2/+Z9iBIp+g0LFPcMrWOvqav59drbFq6LN7AlwGzXu
+ WMEYWNDPJAFUK4awm5OWOJS+ZsqE2dbk4M9mKmmIO4Fotc3ywMZYrPooF Q==;
+X-CSE-ConnectionGUID: KIIkyAbqSr+U+vr5TqvVLg==
+X-CSE-MsgGUID: KKIVbTInSey+ZgXHmKl6sQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5304850"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5304850"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 10:27:13 -0800
+X-CSE-ConnectionGUID: gRiQ+QA5QbCQmqljQSf3BQ==
+X-CSE-MsgGUID: sXcyQbV8QDWpt/cCE/HWFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="13709221"
+Received: from rabbit.fm.intel.com ([10.36.54.170])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 10:27:13 -0800
+From: Jonathan Cavitt <jonathan.cavitt@intel.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: alex.zuo@intel.com, jonathan.cavitt@intel.com,
+ joonas.lahtinen@linux.intel.com, krzysztof.karas@intel.com
+Subject: [PATCH v4] drm/i915/gem: Explicitly return error value from
  eb_relocate helpers
-To: "Jonathan Cavitt" <jonathan.cavitt@intel.com>,
- intel-gfx@lists.freedesktop.org
-In-Reply-To: <20261203165741.2928732-1-jonathan.cavitt@intel.com>
-References: <20261203165741.2928732-1-jonathan.cavitt@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:08:25 +0000
+Date: Fri,  4 Dec 2026 02:27:12 +0800
+Message-ID: <20261203182712.2952545-1-jonathan.cavitt@intel.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,67 +62,189 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/gem: stale remain =3D -EFAULT in eb_relocate_vma()
---
+Static analysis issue:
 
-commit 6d5dcf84817706043cd50b98c302e38dfccdf3a7
-Author: Jonathan Cavitt <jonathan.cavitt@intel.com>
+The current implementations of the eb_relocate_vma and
+eb_relocate_vma_slow functions cast the return value of
+eb_relocate_entry to a signed long in order to determine if an error has
+occurred.  This is because the return value of eb_relocate_entry is a
+u64 offset value on a success and a negative error value on a failure.
 
-drm/i915/gem: Explicitly return error value from eb_relocate helpers
+It is improper to perform a cast like this, so just have
+eb_relocate_entry (and, by extension, its helper function
+relocate_entry) return the error value, storing the offset separately in
+a passed u64 pointer.
 
-This commit changes relocate_entry() and eb_relocate_entry() to return an
-int error code and pass the offset back through a u64 pointer argument.
-It updates eb_relocate_vma() and eb_relocate_vma_slow() to check the
-returned error directly instead of casting the offset to a signed type.
+Interestingly, this value is only used for non-error-checking purposes
+in the eb_relocate_vma case.  We can simplify the eb_relocate_vma_slow
+case by allowing the passed u64 pointer to be NULL because of this.
 
-> diff --git a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c b/drivers/gpu=
-/drm/i915/gem/i915_gem_execbuffer.c
-> index c41e1b9a40bca..d3272bf17bb04 100644
-> --- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-> +++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
+v2:
+- Modify commit message (Karas)
+- Reorder error and offset cases in eb_relocate_vma, as offset and
+  error are now uncorrelated (jcavitt)
+- Fix uninitialized read issue (jcavitt)
 
-[ ... ]
+v3:
+- Rebase and fix spelling errors
 
-> @@ -1599,12 +1602,13 @@ static int eb_relocate_vma(struct i915_execbuffer=
- *eb, struct eb_vma *ev)
->  				remain =3D -EFAULT;
->  				goto out;
->  			}
-> +			err =3D 0;
->  		} while (r++, --count);
->  		urelocs +=3D ARRAY_SIZE(stack);
->  	} while (remain);
->  out:
->  	reloc_cache_reset(&eb->reloc_cache, eb);
-> -	return remain;
-> +	return err;
->  }
+v4:
+- Separate put_user error handling (Sashiko)
 
-[Severity: Low]
-Should remain =3D -EFAULT be updated now that the out label returns err
-instead of remain?
+Signed-off-by: Jonathan Cavitt <jonathan.cavitt@intel.com>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: Krzysztof Karas <krzysztof.karas@intel.com>
+---
+ .../gpu/drm/i915/gem/i915_gem_execbuffer.c    | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
-Even though the put_user() error check is disabled with && 0, assigning
--EFAULT to unsigned long remain is now a dead store and leaves the
-disabled error path inconsistent with the rest of eb_relocate_vma().
+diff --git a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
+index 7ed23dc392b8..6ee05869661f 100644
+--- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
+@@ -1377,11 +1377,12 @@ static void clflush_write32(u32 *addr, u32 value, unsigned int flushes)
+ 	}
+ }
+ 
+-static u64
++static int
+ relocate_entry(struct i915_vma *vma,
+ 	       const struct drm_i915_gem_relocation_entry *reloc,
+ 	       struct i915_execbuffer *eb,
+-	       const struct i915_vma *target)
++	       const struct i915_vma *target,
++	       u64 *pin_offset)
+ {
+ 	u64 target_addr = relocation_target(reloc, target);
+ 	u64 offset = reloc->offset;
+@@ -1406,13 +1407,16 @@ relocate_entry(struct i915_vma *vma,
+ 		goto repeat;
+ 	}
+ 
+-	return target->node.start | UPDATE;
++	if (pin_offset)
++		*pin_offset = target->node.start | UPDATE;
++	return 0;
+ }
+ 
+-static u64
++static int
+ eb_relocate_entry(struct i915_execbuffer *eb,
+ 		  struct eb_vma *ev,
+-		  const struct drm_i915_gem_relocation_entry *reloc)
++		  const struct drm_i915_gem_relocation_entry *reloc,
++		  u64 *offset)
+ {
+ 	struct drm_i915_private *i915 = eb->i915;
+ 	struct eb_vma *target;
+@@ -1509,7 +1513,7 @@ eb_relocate_entry(struct i915_execbuffer *eb,
+ 	ev->flags &= ~EXEC_OBJECT_ASYNC;
+ 
+ 	/* and update the user's relocation entry */
+-	return relocate_entry(ev->vma, reloc, eb, target->vma);
++	return relocate_entry(ev->vma, reloc, eb, target->vma, offset);
+ }
+ 
+ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+@@ -1520,6 +1524,7 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 	struct drm_i915_gem_relocation_entry __user *urelocs =
+ 		u64_to_user_ptr(entry->relocs_ptr);
+ 	unsigned long remain = entry->relocation_count;
++	int err = 0;
+ 
+ 	if (unlikely(remain > N_RELOC(INT_MAX)))
+ 		return -EINVAL;
+@@ -1551,22 +1556,21 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 		copied = __copy_from_user_inatomic(r, urelocs, count * sizeof(r[0]));
+ 		pagefault_enable();
+ 		if (unlikely(copied)) {
+-			remain = -EFAULT;
++			err = -EFAULT;
+ 			goto out;
+ 		}
+ 
+ 		remain -= count;
+ 		do {
+-			u64 offset = eb_relocate_entry(eb, ev, r);
+-			int err;
++			u64 offset = 0;
++			int put_err;
++
++			err = eb_relocate_entry(eb, ev, r, &offset);
++			if (err)
++				goto out;
+ 
+ 			if (likely(offset == 0))
+ 				continue;
+-
+-			if ((s64)offset < 0) {
+-				remain = (int)offset;
+-				goto out;
+-			}
+ 			/*
+ 			 * Write back the presumed offset. We hold the
+ 			 * objects' dma_resv locks here, so this must not
+@@ -1588,7 +1592,7 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 			 */
+ 			offset = gen8_canonical_addr(offset & ~UPDATE);
+ 			pagefault_disable();
+-			err = put_user(offset, &urelocs[r - stack].presumed_offset);
++			put_err = put_user(offset, &urelocs[r - stack].presumed_offset);
+ 			pagefault_enable();
+ 
+ 			/*
+@@ -1599,8 +1603,8 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 			 * want. See commit 97a37c919f62 ("drm/i915/gem: Ignore
+ 			 * readonly failures when updating relocs")
+ 			 */
+-			if (unlikely(err) && 0) {
+-				remain = -EFAULT;
++			if (unlikely(put_err) && 0) {
++				err = -EFAULT;
+ 				goto out;
+ 			}
+ 		} while (r++, --count);
+@@ -1608,7 +1612,7 @@ static int eb_relocate_vma(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 	} while (remain);
+ out:
+ 	reloc_cache_reset(&eb->reloc_cache, eb);
+-	return remain;
++	return err;
+ }
+ 
+ static int
+@@ -1618,18 +1622,14 @@ eb_relocate_vma_slow(struct i915_execbuffer *eb, struct eb_vma *ev)
+ 	struct drm_i915_gem_relocation_entry *relocs =
+ 		u64_to_ptr(typeof(*relocs), entry->relocs_ptr);
+ 	unsigned int i;
+-	int err;
++	int err = 0;
+ 
+ 	for (i = 0; i < entry->relocation_count; i++) {
+-		u64 offset = eb_relocate_entry(eb, ev, &relocs[i]);
+-
+-		if ((s64)offset < 0) {
+-			err = (int)offset;
+-			goto err;
+-		}
++		err = eb_relocate_entry(eb, ev, &relocs[i], NULL);
++		if (err)
++			break;
+ 	}
+-	err = 0;
+-err:
++
+ 	reloc_cache_reset(&eb->reloc_cache, eb);
+ 	return err;
+ }
+-- 
+2.43.0
 
-Reusing the outer err for put_user() also forces the manual err =3D 0 reset
-so a put_user() failure does not leak out of the loop.  Keeping a separate
-local variable for put_user() and setting err =3D -EFAULT in the disabled
-branch would avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203165741.2928=
-732-1-jonathan.cavitt@intel.com?part=3D1
