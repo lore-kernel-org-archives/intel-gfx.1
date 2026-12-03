@@ -2,59 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70607606A32C
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 13:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CB2606A332
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:28:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P1AOrhuE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a/kfGcvo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 03E5910E51B;
-	Thu,  3 Dec 2026 13:31:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B2351128B8;
- Thu,  3 Dec 2026 13:31:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 123B311292E;
+	Thu,  3 Dec 2026 14:28:34 +0000 (UTC)
+X-Greylist: delayed 430 seconds by postgrey-1.36 at gabe;
+ Thu, 03 Dec 2026 14:28:27 UTC
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9AAD311292E;
+ Thu,  3 Dec 2026 14:28:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796304710; x=1827840710;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=9BXa1KqKFqT2MOOC5TShEzzvz0FNIPp8cm93X3VuC/4=;
- b=P1AOrhuEMgqThqh3dzs0Fqf3G02axvMkbdhyE3AmiEkCSbhepiSr5ISm
- t3cvajLque2GI4Hxube6b/v936omS5mpuMfHuHM4V754xNMh5h3CtjcZE
- //E2xGgNGLabBqhOjDMNSNoUUVoScblLyZFZ4BvMqJBi5qLZXuD0wjq00
- 4zt47RgMbF5jqprnTbrwOgv6pKCZI6c1m/E0RYANgJmDg8jmjR8Zn6XBv
- 3hY0LVV0qEQuraSBoWXRWOvCj40GicEVJfRJl7WRBrewmF3Oh4qmrRex4
- jyJhvYBg1t2i6MCNR4bZps8iJgo+n13Bi+qqtUlVShBP/OKzIrQs1TGGq w==;
-X-CSE-ConnectionGUID: BWONL/pOQty43cd7vo189Q==
-X-CSE-MsgGUID: H1pt68FqSMS6iFN2oqIbTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5151771"
+ t=1796308108; x=1827844108;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=s67bfZ9pa3TmR/ACoUBZiBOFNzPA2OoqQIm8XYrL/a0=;
+ b=a/kfGcvomV9kz6L8p1XxWdqaC88sSS7S+iCDB5g8CugfOVWkd+jUEVcW
+ 0YsXCopQstrg72vplZ8RPsB17qSN+AZ6VFMfJgp1D7Pe8ZkkzJ4X7xVJ7
+ k6VVFb0mqXioz0DE0rOoR6SqPxountEtx3Hy09leEgqHCaKEdC1TJcm7X
+ nS6TAXQ8yb97A0lawstkO60gOvIy18a4TVuc3/l59ul1dk+K14EenJRwz
+ u6HGiNtDV/tETxq/T9dYKO5onVn+pJYO+QtHJsfWBiFX0J9MPe1+M3/7L
+ NWUmzm9mKeWCTgGX5kR9430ZgyYo/EqM4CcNmN9IbNm+0GvdN6UkhNHsN Q==;
+X-CSE-ConnectionGUID: 7IVmF7piSAKQ9KyoBP7KFQ==
+X-CSE-MsgGUID: mwqMz6y3SGaGf0wZCNWSbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="3219"
 X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5151771"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:44 -0800
-X-CSE-ConnectionGUID: 4bBVHmrzQ0KNDh/pfZLBtg==
-X-CSE-MsgGUID: aoZRzJHsSBa1lP4NoUhWYQ==
+   d="scan'208";a="3219"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 06:21:15 -0800
+X-CSE-ConnectionGUID: 0hiBCRhNQ62O+0Psx+H6KA==
+X-CSE-MsgGUID: alR6WKJwTGOdgr2Jlj4Qfw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14015106"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.132])
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; d="scan'208";a="14062601"
+Received: from szadworn-mobl.ger.corp.intel.com (HELO
+ jhogande-mobl3.intel.com) ([10.245.246.212])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 03 Dec 2026 05:31:43 -0800
-From: Jani Nikula <jani.nikula@intel.com>
+ 03 Dec 2026 06:21:14 -0800
+From: =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
-Cc: jani.nikula@intel.com
-Subject: [PATCH 8/8] drm/xe: remove compat i915 headers
-Date: Thu,  3 Dec 2026 15:31:00 +0200
-Message-ID: <c37070196cd9b3843350669addb0ae7b4b4ac160.1796304421.git.jani.nikula@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796304421.git.jani.nikula@intel.com>
-References: <cover.1796304421.git.jani.nikula@intel.com>
+Cc: =?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>
+Subject: [PATCH] drm/i915/psr: Allow PSR1 with joiner on display ver 35+
+Date: Thu,  3 Dec 2026 16:21:01 +0200
+Message-ID: <20261203142101.2040686-1-jouni.hogander@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Type: text/plain; charset=UTF-8
+Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7, 02160 Espoo
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -75,46 +74,42 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
----
- drivers/gpu/drm/xe/Makefile                            | 3 +--
- drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h | 6 ------
- 2 files changed, 1 insertion(+), 8 deletions(-)
- delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
+Allow PSR1 with joined pipes on display version 35+, including
+fallback from selective update.
 
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index 3c06c3a5bc99..f766e5965172 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -216,7 +216,6 @@ endif
+Bspec: 68934
+Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_psr.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index d3c7d18feff46..6c68d63a2c550 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -1909,8 +1909,9 @@ void intel_psr_compute_config(struct intel_dp *intel_dp,
  
- # i915 Display compat #defines and #includes
- subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
--	-I$(src)/compat-i915-headers \
- 	-I$(srctree)/drivers/gpu/drm/i915/display/
+ 	crtc_state->has_sel_update = intel_sel_update_config_valid(crtc_state, conn_state);
  
- # Display code specific to xe
-@@ -253,7 +252,7 @@ obj-$(CONFIG_DRM_XE_KUNIT_TEST) += tests/
- # header test
- hdrtest_find_args := -not -path xe_rtp_helpers.h
- ifneq ($(CONFIG_DRM_XE_DISPLAY),y)
--	hdrtest_find_args += -not -path display/\* -not -path compat-i915-headers/\* -not -path xe_display.h
-+	hdrtest_find_args += -not -path display/\* -not -path xe_display.h
- endif
+-	/* Plain PSR1 is not supported with joiner. */
+-	if (crtc_state->joiner_pipes && !crtc_state->has_panel_replay &&
++	/* Plain PSR1 is not supported with joiner before display version 35. */
++	if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes &&
++	    !crtc_state->has_panel_replay &&
+ 	    !crtc_state->has_sel_update) {
+ 		drm_dbg_kms(display->drm,
+ 			    "PSR disabled, PSR1 not supported with joiner\n");
+@@ -4762,8 +4763,8 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+ 		crtc_state->enable_psr2_su_region_et = false;
+ 		crtc_state->enable_psr2_sel_fetch = false;
  
- always-$(CONFIG_DRM_XE_WERROR) += \
-diff --git a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h b/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-deleted file mode 100644
-index 723279c975b1..000000000000
---- a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-+++ /dev/null
-@@ -1,6 +0,0 @@
--/* SPDX-License-Identifier: MIT */
--/*
-- * Copyright © 2023 Intel Corporation
-- */
--
--#include "../../i915/i915_reg_defs.h"
+-		/* Plain PSR1 is not supported with joiner. */
+-		if (crtc_state->joiner_pipes)
++		/* Plain PSR1 is not supported with joiner before display version 35. */
++		if (DISPLAY_VER(display) < 35 && crtc_state->joiner_pipes)
+ 			crtc_state->has_psr = false;
+ 	}
+ 
 -- 
-2.47.3
+2.53.0
 
