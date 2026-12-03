@@ -2,55 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B167E606A32C
-	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 08:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEB606A32C
+	for <intel-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 08:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H/btniZt
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hr/l1XXf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CFA610E103;
-	Thu,  3 Dec 2026 08:29:22 +0000 (UTC)
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A665610E103
- for <intel-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 08:29:16 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id C85F61A1800;
- Thu,  3 Dec 2026 08:29:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 9B120604ED;
- Thu,  3 Dec 2026 08:29:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id E837711EA0AE6; Thu, 03 Dec 2026 09:29:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796286553; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=syNTwcgxDvlihfyBmgnYuLhHcn8aShX5tJWOYAm7WCM=;
- b=H/btniZtnQ6pMsOD0Oifc21GZ3e0A3DrZL/vfatOIaHaoa474sbT/yW+Gbx383Eia4HySO
- 1V+ioEillMTRyA2x6xYMXFSofPV6CupR4biBftrcEpb1cwBS9V+O719tofIke6zod5zmA5
- XIp+VUFPw5P8032C2QJCzNsBnwGzKvtJxu5LRE5C5oX/fZ4TTmUveZO+Znvh2qSlrKvZCi
- gHzZtQibFh0bC01SJyem8OBxDKz6/fLzS9/KkLVgprWempIGZZ24xXmtQ0ksHp8/l/KbhR
- N8fGDYf6W861gyVX4K+FJWoVN8xtlGrGDnnmcI/6DM5SjBNYfdcZ/szgIIf32w==
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F19910FF6F;
+	Thu,  3 Dec 2026 08:45:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5497D10FF6F;
+ Thu,  3 Dec 2026 08:45:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796287523; x=1827823523;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=kLjS75DwGnbVrsLYwTfRgj3E6pZgzove4z9PAQGeMuw=;
+ b=Hr/l1XXfJjWlHSsx30taGG0Ph5WqWd/LzmGdMcKHmNvj0yeDVDGsmibo
+ l0+HqPJp7MFW/NH7/Ki1eTVD4fPUp/BpI8UoN1XMHl4tHsOGjQCTu3/X5
+ JMGMua4Iuf07WTsmLCtHh37uDj7xo7z9T3Tu0Wdnihkf94YfxGHrodtoz
+ DuGxypEM56DifYJcg/LEFjMevwVzzFmYzpiM90QLzZ9fW3Z/HJ+h61vjr
+ usOQ7big/CfETnxm/vwTGCa5E9GQWri5hperUWzuvXSH+tnwq+GpOYzQ1
+ Cs8LVhoDXCNYiTTkhydokeMFWYdUZBvGxG5UJp9c5x6U56WcAwZumKEYs Q==;
+X-CSE-ConnectionGUID: HfrcvrLaQZaZJXru9GlB6g==
+X-CSE-MsgGUID: kHdgNM3wQmavWXNCVZ6n7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5205665"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5205665"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 00:45:22 -0800
+X-CSE-ConnectionGUID: IwkOo+3mS9+UGNXVM1SK5w==
+X-CSE-MsgGUID: Tbu++xp4RfC+sQCwvrM7bA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; d="scan'208";a="15399706"
+Received: from display-adls.igk.intel.com ([10.211.131.198])
+ by fmviesa012.fm.intel.com with ESMTP; 03 Dec 2026 00:45:21 -0800
+From: Mika Kahola <mika.kahola@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: jouni.hogander@intel.com,
+	Mika Kahola <mika.kahola@intel.com>
+Subject: [PATCH v2] drm/i915/display: Leave the PSR frame change to the joiner
+ primary
+Date: Thu,  3 Dec 2026 08:45:18 +0000
+Message-ID: <20261203084518.179927-1-mika.kahola@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 09:29:07 +0100
-Message-Id: <DNAYFRWZU3KN.1DOUVH72FOTK5@bootlin.com>
-To: "Mark Brown" <broonie@kernel.org>, "Dave Airlie" <airlied@redhat.com>,
- "DRI" <dri-devel@lists.freedesktop.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: linux-next: manual merge of the drm tree with the
- drm-misc-fixes tree
-Cc: "Intel Graphics" <intel-gfx@lists.freedesktop.org>, "Linux Kernel
- Mailing List" <linux-kernel@vger.kernel.org>, "Linux Next Mailing List"
- <linux-next@vger.kernel.org>, "Luca Ceresoli" <luca.ceresoli@bootlin.com>,
- "Osama Abdelkader" <osama.abdelkader@gmail.com>, "Simona Vetter"
- <simona.vetter@ffwll.ch>, "Stefan Ghetu" <stefan.ghetu@nxp.com>, "Maarten
- Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>
-X-Mailer: aerc 0.22.0
-References: <axAaSgBp9AknfglS@sirena.org.uk>
-In-Reply-To: <axAaSgBp9AknfglS@sirena.org.uk>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,94 +62,68 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Mark,
+With PSR2 on joined pipes the secondary's DSB also sends the trans push
+and polls the PSR2 status of the primary's transcoder. The poll gets no
+response and the DSB times out:
 
-+Cc drm-misc maintainers (Maarten, Maxime, Thomas)
+ [CRTC:354:pipe B] DSB 0 response timeout
+ [CRTC:354:pipe B] DSB 0 timed out waiting for idle (current head=0x140, head=0x0, tail=0x180)
 
-On Wed Dec 2, 2026 at 2:16 PM CET, Mark Brown wrote:
-> Hi all,
->
-> Today's linux-next merge of the drm tree got a conflict in:
->
->   drivers/gpu/drm/panel/panel-raydium-rm68200.c
->
-> between commit:
->
->   69623df21da0b ("drm/panel: raydium-rm68200: Set prepare_prev_first")
->
-> from the drm-misc-fixes tree and commit:
->
->   9ebe0565cf49d ("drm/panel: Use managed helpers in Novatek and Raydium p=
-anels")
->
-> from the drm tree.
+Both are per transcoder and the primary already does them. Skip them
+on the secondary. Do it in intel_vrr_send_push() and
+intel_psr_wait_for_idle_dsb() so that the color DSB and the MMIO commit
+are covered too. The color DSB of the secondary fails the same way:
 
-This has happened already after I pushed to drm-misc-fixes commits
-conflicting with drm-misc-next [0].
+ [CRTC:354:pipe B] DSB 1 response timeout
 
-And just as last time:
+v2: Use intel_crtc_is_joiner_secondary() (Ville)
+    Check inside intel_vrr_send_push() and
+    intel_psr_wait_for_idle_dsb() (Sashiko)
 
- * I am sorry about the annoyance
- * I had used dim following the correct procedure as far as I know it [1]
-   to apply the patch
- * I had followed the documented procedure to fix the conflict [2]
- * I'd be happy to know what I should do differently
+Signed-off-by: Mika Kahola <mika.kahola@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_psr.c | 4 ++++
+ drivers/gpu/drm/i915/display/intel_vrr.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-Additionally I volunteer to fix the process documentation when I know what
-to fix.
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index d3c7d18feff4..7576017ec57d 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -3514,6 +3514,10 @@ void intel_psr_wait_for_idle_dsb(struct intel_dsb *dsb,
+ 	if (!new_crtc_state->has_psr || new_crtc_state->has_panel_replay)
+ 		return;
+ 
++	/* The joined pipes drive one transcoder, so wait once from the primary. */
++	if (intel_crtc_is_joiner_secondary(new_crtc_state))
++		return;
++
+ 	if (new_crtc_state->has_sel_update)
+ 		_psr2_ready_for_pipe_update_locked(new_crtc_state, dsb);
+ 	else
+diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
+index e59345bd1d33..dc207b7b7e9c 100644
+--- a/drivers/gpu/drm/i915/display/intel_vrr.c
++++ b/drivers/gpu/drm/i915/display/intel_vrr.c
+@@ -773,6 +773,10 @@ void intel_vrr_send_push(struct intel_dsb *dsb,
+ 	if (!crtc_state->vrr.enable && !intel_psr_use_trans_push(crtc_state))
+ 		return;
+ 
++	/* The joined pipes drive one transcoder, so push once from the primary. */
++	if (intel_crtc_is_joiner_secondary(crtc_state))
++		return;
++
+ 	if (dsb)
+ 		intel_dsb_nonpost_start(dsb);
+ 
+-- 
+2.43.0
 
-Otherwise, I guess this is bound to happen again. :(
-
-[0] https://lore.kernel.org/all/abq4YV8QgsmpUoHI@sirena.org.uk/
-[1] https://gitlab.freedesktop.org/drm/maintainer-tools/-/blob/94101f796143=
-e7be8d3f584123c529498d8eb375/committer/getting-started.rst?anubis_answer=3D=
-mango#basic-usage
-[2] https://drm.pages.freedesktop.org/maintainer-tools/committer/conflict-r=
-esolution.html
-
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
->
-> diff --cc drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> index cc87f587ca78f,07de94ee45606..0000000000000
-> --- a/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> +++ b/drivers/gpu/drm/panel/panel-raydium-rm68200.c
-> @@@ -360,14 -343,13 +343,15 @@@ static int rm68200_probe(struct mipi_ds
->   	if (ret)
->   		return ret;
->
->  +	ctx->panel.prepare_prev_first =3D true;
->  +
-> - 	drm_panel_add(&ctx->panel);
-> + 	ret =3D devm_drm_panel_add(dev, &ctx->panel);
-> + 	if (ret)
-> + 		return ret;
->
-> - 	ret =3D mipi_dsi_attach(dsi);
-> + 	ret =3D devm_mipi_dsi_attach(dev, dsi);
->   	if (ret < 0) {
->   		dev_err(dev, "mipi_dsi_attach() failed: %d\n", ret);
-> - 		drm_panel_remove(&ctx->panel);
->   		return ret;
->   	}
-
-This resolution looks correct, and I'm pretty sure it's exactly the same I
-did and I expect to be in drm-rerere.
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
