@@ -2,49 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB70606A322
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31195606A322
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:32:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FGquRL3J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImmRZmoX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6AEAD10ECF5;
-	Fri,  4 Dec 2026 23:19:59 +0000 (UTC)
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com
- [45.254.49.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1EB2112F7A
- for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 13:36:42 +0000 (UTC)
-Received: from user.localdomain (unknown [223.80.110.101])
- by smtp.qiye.163.com (Hmail) with ESMTP id 6fc2e4d91;
- Fri, 4 Dec 2026 21:31:28 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: zhenyuw.linux@gmail.com
-Cc: zhi.wang.linux@gmail.com, jani.nikula@linux.intel.com,
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- ping.a.gao@intel.com, intel-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- matthew.auld@intel.com, thomas.hellstrom@linux.intel.com
-Subject: [PATCH 2/2] drm/i915/selftests: Fix potential instance ID leak
-Date: Fri,  4 Dec 2026 21:31:12 +0800
-Message-Id: <20261204133112.1953285-3-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
-References: <20261204133112.1953285-1-202300460064@mail.sdu.edu.cn>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa24140b26003a2kunm2a13d2ba44894
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
- tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0oYVh9KThhCTRgYGU1DHVYeHw
- 5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
- Y+
-DKIM-Signature: a=rsa-sha256;
- b=FGquRL3Jl4RBxctmaNIjswBHTSKuORVdIWX5KrBOx70gfPwKIssvvqn+bQw/JqgRdmx6nlHUhnRCkdYNC4US5vIwMQGTqopX6F7v+srD49pWm8ZGUdQxUZkN5F7I6v+zZxsY+GMYUtvozSnWOhnA++Ar8Z7cQPcBh5nFz8kgPck=;
- c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1; 
- bh=JbvKBVvXmC+fqfZazh2JtNjU6ue3bk0Yw+FqCA+nLTs=;
- h=date:mime-version:subject:message-id:from;
-X-Mailman-Approved-At: Fri, 04 Dec 2026 23:19:56 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id C5A3510ECD1;
+	Fri,  4 Dec 2026 23:32:08 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 109C310ECD1
+ for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:32:02 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 4F94A60112;
+ Fri,  4 Dec 2026 23:32:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BED1F0093B;
+ Fri,  4 Dec 2026 23:32:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796427121;
+ bh=JqJr1fV8oJ9CVbGEutvK4/Esg0Hup5R5ohnkqmIgoH8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ImmRZmoXzNzLncbzEcgOZ4nv9+Dl7CXAW/pO7/VHWeQXaKy8VQYvICycOxzsH7OoT
+ m58g+4J3Rk0OnCV44bWPeRD81Mzx7IZXMlm7jznjlSPttmMhhrIkZGDubbJQ4+3wUa
+ Ut9l2Gwi3CzNe5HV0DbW1PparTBiRo6LyA1rFgmZ6/kkU9nPuv27/orkEb7K5hNxqr
+ 72wn1CLhhb9LNC/DtU0rPc4bYa5CC/waE7ggE6tUJbV7QMoj6NtXKbPAetEpRC1qB/
+ vL849ajHMgGbkdhDlVGuthn07D4cE/R9y4gkldljqkO+lVMYOaClFBqcDVgDlUq9gA
+ Z/fp94fJki9Jg==
+Message-ID: <sashiko-outbox-250809@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/i915/cdclk: Ignore the DPLL0 override bit on
+ SKL/derivatives
+To: "Ville Syrjala" <ville.syrjala@linux.intel.com>,
+ intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 23:32:00 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,76 +48,77 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-mock_region_create() reserves an ID before creating the memory region.
-Early construction failures do not call the release callback, leaking
-that ID. Later memtest failures do call release, so unconditionally
-freeing the ID again in the caller would double-free it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915: skl_ddi_dpll0_get_hw_state() reads override bit,
+  breaking fastset
+--
 
-Keep ID ownership in the caller during construction and transfer it to
-the normal release callback only after successful creation.
+commit d965d59fcd0d0125b022c064ac6a5c54491c339f
+Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 
-This issue was found by our static analysis tool under development.
+drm/i915/cdclk: Ignore the DPLL0 override bit on SKL/derivatives
 
-Fixes: d148738923fd ("drm/i915/ttm Initialize the ttm device and memory managers")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/gpu/drm/i915/selftests/mock_region.c | 22 ++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+This commit stops checking DPLL_CTRL1_OVERRIDE(SKL_DPLL0) in
+skl_dpll0_update() so that SKL/derivative systems where the GOP leaves
+that bit clear do not trigger a warning and CDCLK sanitization.
 
-diff --git a/drivers/gpu/drm/i915/selftests/mock_region.c b/drivers/gpu/drm/i915/selftests/mock_region.c
-index 6324eb32d4dd..debc1ba29d40 100644
---- a/drivers/gpu/drm/i915/selftests/mock_region.c
-+++ b/drivers/gpu/drm/i915/selftests/mock_region.c
-@@ -102,6 +102,13 @@ static const struct intel_memory_region_ops mock_region_ops = {
- 	.init_object = mock_object_init,
- };
- 
-+/* Construction failures must leave the instance ID with the caller. */
-+static const struct intel_memory_region_ops mock_region_create_ops = {
-+	.init = intel_region_ttm_init,
-+	.release = intel_region_ttm_fini,
-+	.init_object = mock_object_init,
-+};
-+
- struct intel_memory_region *
- mock_region_create(struct drm_i915_private *i915,
- 		   resource_size_t start,
-@@ -110,6 +117,7 @@ mock_region_create(struct drm_i915_private *i915,
- 		   resource_size_t io_start,
- 		   resource_size_t io_size)
- {
-+	struct intel_memory_region *mem;
- 	int instance = ida_alloc_max(&i915->selftest.mock_region_instances,
- 				     TTM_NUM_MEM_TYPES - TTM_PL_PRIV - 1,
- 				     GFP_KERNEL);
-@@ -117,8 +125,14 @@ mock_region_create(struct drm_i915_private *i915,
- 	if (instance < 0)
- 		return ERR_PTR(instance);
- 
--	return intel_memory_region_create(i915, start, size, min_page_size,
--					  io_start, io_size,
--					  INTEL_MEMORY_MOCK, instance,
--					  &mock_region_ops);
-+	mem = intel_memory_region_create(i915, start, size, min_page_size,
-+					 io_start, io_size,
-+					 INTEL_MEMORY_MOCK, instance,
-+					 &mock_region_create_ops);
-+	if (IS_ERR(mem))
-+		ida_free(&i915->selftest.mock_region_instances, instance);
-+	else
-+		mem->ops = &mock_region_ops;
-+
-+	return mem;
- }
--- 
-2.34.1
+> diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm=
+/i915/display/intel_cdclk.c
+> index 0f2f693c78d48..525b37e68fd87 100644
+> --- a/drivers/gpu/drm/i915/display/intel_cdclk.c
+> +++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
+> @@ -1019,11 +1019,14 @@ static void skl_dpll0_update(struct intel_display=
+ *display,
+> =20
+>  	val =3D intel_de_read(display, DPLL_CTRL1);
+> =20
+> +	/*
+> +	 * DPLL_CTRL1_OVERRIDE doesn't seem to do anything
+> +	 * for DPLL0, and the firmware fails to set it on
+> +	 * some systems (eg. HP 17-by0001nw). Ignore it.
+> +	 */
+>  	if (drm_WARN_ON(display->drm,
+> -			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
+> -				DPLL_CTRL1_SSC(SKL_DPLL0) |
+> -				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=3D
+> -			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
+> +			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
+> +			       DPLL_CTRL1_SSC(SKL_DPLL0))))
+>  		return;
 
+[Severity: Medium]
+Does skipping CDCLK sanitization here leave DPLL_CTRL1_OVERRIDE(SKL_DPLL0)
+clear during DPLL state readout and break fastset?
+
+Previously, skl_sanitize_cdclk() reprogrammed DPLL0 with the override bit
+set before intel_modeset_setup_hw_state().  Now skl_ddi_dpll0_get_hw_state()
+reads hw_state->ctrl1 with the 0x3f mask and records bit 0 as 0, while
+skl_ddi_dp_set_dpll_hw_state() always sets DPLL_CTRL1_OVERRIDE(0).
+
+On the first non-internal atomic commit, intel_crtc_check_fastset() calls
+skl_compare_hw_state(), which checks exact ctrl1 equality.  The bit 0
+mismatch rejects fastset and forces a full modeset, or fails with -EINVAL
+when DRM_MODE_ATOMIC_ALLOW_MODESET is not set.
+
+If the GOP also routed a second active pipe to DPLL0 and a commit modesets
+only the eDP CRTC, intel_find_dpll() fails its memcmp() against
+dpll_state[DPLL0].hw_state and causes skl_get_dpll() to return -EINVAL.
+
+Setting DPLL_CTRL1_OVERRIDE(0) in skl_ddi_dpll0_get_hw_state() when reading
+out hw_state->ctrl1 would keep readout, skl_compare_hw_state(), and
+intel_find_dpll() consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204231720.922-=
+1-ville.syrjala@linux.intel.com?part=3D1
