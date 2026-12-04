@@ -2,49 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6086606A322
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 20:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9248A606A322
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 20:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iLeaNhS2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VVzy/lKJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83D1810E068;
-	Fri,  4 Dec 2026 20:07:31 +0000 (UTC)
-Received: from bombadil.infradead.org (bombadil.infradead.org
- [198.137.202.133])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 401BA10E068;
- Fri,  4 Dec 2026 20:07:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
- Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
- Content-ID:Content-Description:In-Reply-To:References;
- bh=MjllkIZUawww2CxjdxVZMgMgzR/YUUiC2LZbll8Z3no=; b=iLeaNhS27r2TwzZRgboPk1J9g5
- T7V4aFoofKKMiFs7RSUJIq2T69RkjlIhYdDrj+ZZVcFrpYNUja2AYyoO2+BFS7xbO5mI90dAXPpWQ
- WndiadedXjfvT9YRpH8nlAB36otVyFf/Mxzrzpd+7xOl2SHoophhx6X68V3viClgBfV58KpbADyui
- zVC5eVy38uotZ6zKW1kSVE6l/nRr5Jk1a+y/QlHAXmF9AxGgb14pnDWTrjqqmpCjWTftN8gDCRapj
- Hec1IW9jQVF4NqbeUEJyGPouxVZdky2vnbaDbB22hOKjJlP8rMcxGCsZrwiEBNQkRB8W3vVjX4yYG
- aTJax+Pw==;
-Received: from [50.53.43.113] (helo=bombadil.infradead.org)
- by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
- id 1xZZYl-00000001Oqs-1Z23; Fri, 04 Dec 2026 20:07:24 +0000
-From: Randy Dunlap <rdunlap@infradead.org>
-To: patches@lists.linux.dev
-Cc: Randy Dunlap <rdunlap@infradead.org>,
- Anshuman Gupta <anshuman.gupta@intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Badal Nilawar <badal.nilawar@intel.com>,
- Uma Shankar <uma.shankar@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- linux-doc@vger.kernel.org
-Subject: [PATCH] Docs/ABI: drm/xe/i2c: repair amc_alert_reason list
-Date: Fri,  4 Dec 2026 12:07:08 -0800
-Message-ID: <20261204200709.1834690-1-rdunlap@infradead.org>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E0BA10EC0F;
+	Fri,  4 Dec 2026 20:49:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6436C10EC8F;
+ Fri,  4 Dec 2026 20:49:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796417394; x=1827953394;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=2ckSc+bLb4JYwpUqvhp4TBuyPSgBVDdsTPNycYxmouA=;
+ b=VVzy/lKJAo+TJcFtrFUl59HxhdMaTUCvGCSlLRCX4geb0JwyjIchlVyi
+ KhixdjKhDeCYqzx5hlGh+K4HSPIcfFBETIr+Lf0urSHRsWrGd1bMeOY9P
+ qQ7hFMnHlCcKmiZH5eeUrfHc7lkdKNUrgOrEToQByzyrJ7qWEIiPlqSuf
+ 1JlGznFejdAZ+pGWQzZ543qBzlnBGdsTesci+00kGJqiBvRMRwvV/xWPG
+ ui11GSvuWUaFQeahAZw+Qx1Q4wKhHyXlsTzV0wgApKCt9jW+1mRORKtGJ
+ r1xHbssImR13+Qm8pSMdc/V20rTAa6ZKzJB9i0MGIbp4ggHVZC6Ngxpxp Q==;
+X-CSE-ConnectionGUID: Sm2xnitLTnafBvbAgK7wMw==
+X-CSE-MsgGUID: kTOyg3nMT+GqPQObYFj6IA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="161218"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="161218"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 12:49:54 -0800
+X-CSE-ConnectionGUID: IdWC28v2RTWP9Gfm5qTrWw==
+X-CSE-MsgGUID: /DyBMmHIReyLBLuJbpum5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14325691"
+Received: from vbelgaum-desk1.fm.intel.com ([10.121.64.203])
+ by fmviesa009.fm.intel.com with ESMTP; 04 Dec 2026 12:49:53 -0800
+From: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	igt-dev@lists.freedesktop.org
+Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
+ Sk Anirban <sk.anirban@intel.com>
+Subject: [PATCH v4 i-g-t 1/2] lib/xe_gt: Add function to toggle efficient freq
+Date: Fri,  4 Dec 2026 12:49:25 -0800
+Message-ID: <20261204204924.2529951-3-vinay.belgaumkar@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -57,54 +62,106 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make a proper list of the alert reasons so that they are presented
-correctly instead of being merged into one line (for "Firmware
-Download" thru the end of the list).
+This writes to the ignore_eff_freq sysfs interface to toggle the use
+of GT efficient frequency. The KMD patch that introduces this
+sysfs is at: https://patchwork.freedesktop.org/series/178352/
 
-Fixes: a7203f33910e ("drm/xe/i2c: Expose AMC alert reason through sysfs")
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+v2: Address review comments (Anirban)
+v3: Doc fixes and skip retries (Anirban), rename from
+use_rpe to ignore_eff_freq.
+v4: Minor comments (Anirban)
+
+Cc: Sk Anirban <sk.anirban@intel.com>
+Reviewed-by: Sk Anirban <sk.anirban@intel.com>
+Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
 ---
-Cc: Anshuman Gupta <anshuman.gupta@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Badal Nilawar <badal.nilawar@intel.com>
-Cc: Uma Shankar <uma.shankar@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: linux-doc@vger.kernel.org
+ lib/xe/xe_gt.c | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/xe/xe_gt.h |  2 ++
+ 2 files changed, 56 insertions(+)
 
- Documentation/ABI/testing/sysfs-driver-intel-xe-amc |   14 +++++-----
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
---- linux-next-20261204.orig/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
-+++ linux-next-20261204/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
-@@ -13,12 +13,12 @@ Description:
- 		Read returns a single line containing one of the following
- 		alert reasons:
+diff --git a/lib/xe/xe_gt.c b/lib/xe/xe_gt.c
+index 1f0b77986..74ca28510 100644
+--- a/lib/xe/xe_gt.c
++++ b/lib/xe/xe_gt.c
+@@ -345,6 +345,60 @@ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq)
+ 	return ret;
+ }
  
--			"none"
-+			- "none"
- 				No AMC alert has been received
--			"unknown"
-+			- "unknown"
- 				AMC alert received but with unknown reason
--			"Firmware Download"
--			"Thermal Trip"
--			"OOB Request"
--			"OOB Reset"
--			"Catastrophic"
-+			- "Firmware Download"
-+			- "Thermal Trip"
-+			- "OOB Request"
-+			- "OOB Reset"
-+			- "Catastrophic"
++/**
++ * xe_gt_set_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ * @val: Value to set ignore_eff_freq
++ *
++ * Set ignore_eff_freq sysfs node.
++ *
++ * Return: success or failure
++ */
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val)
++{
++	int ret;
++	int gt_fd;
++
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_printf(gt_fd, "freq0/ignore_eff_freq", "%u", val);
++	close(gt_fd);
++
++	return ret;
++}
++
++/**
++ * xe_gt_get_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ *
++ * Get ignore_eff_freq. Function will assert if the sysfs node is
++ * not found.
++ *
++ * Return: ignore_eff_freq value
++ */
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id)
++{
++	int ret;
++	int gt_fd;
++	uint32_t ignore_eff_freq;
++
++	igt_debug("Opening attr: freq0/ignore_eff_freq\n");
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_scanf(gt_fd, "freq0/ignore_eff_freq", "%u", &ignore_eff_freq);
++	igt_assert_eq(ret, 1);
++
++	igt_debug("gt%d: ignore_eff_freq %u\n", gt_id, ignore_eff_freq);
++
++	close(gt_fd);
++
++	return ignore_eff_freq;
++}
++
+ /**
+  * xe_gt_get_freq:
+  * @fd: pointer to xe drm fd
+diff --git a/lib/xe/xe_gt.h b/lib/xe/xe_gt.h
+index 9ef15d7dd..4b7109e48 100644
+--- a/lib/xe/xe_gt.h
++++ b/lib/xe/xe_gt.h
+@@ -29,4 +29,6 @@ int xe_gt_count_engines_by_class(int fd, int gt, int class);
+ 
+ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq);
+ uint32_t xe_gt_get_freq(int fd, int gt_id, const char *freq_name);
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id);
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val);
+ #endif
+-- 
+2.53.0
+
