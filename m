@@ -2,28 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF606A32C
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 00:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87935606A322
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 01:04:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BZGSXjQC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D00910E133;
-	Fri,  4 Dec 2026 00:38:13 +0000 (UTC)
-Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5919C10EB92;
- Fri,  4 Dec 2026 00:38:12 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5963203585883678065=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 23F9C10E6E2;
+	Fri,  4 Dec 2026 01:03:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5F8A10E6E2;
+ Fri,  4 Dec 2026 01:03:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796346233; x=1827882233;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=oqtgey4r8kj413hzAu808qcfPEENu5B86jFLHT5rPHQ=;
+ b=BZGSXjQCq/o+1XqV3OPjlhyXgmcVRQA9koDiqFAWaGyJ/AkZYfWFoUYM
+ 9SzwxRtfhRy8M/kU4oGnqcmqb1j1edHaXDlvekCUVlWjQy5E5DMr/UDQb
+ 2fne1jH0512+NnlXTu0GDWeLZ3RX7jXsujh8GSTtx3opK1wq9H83q34a1
+ MtYI63zb2s3f5tojI8jDGwfC6qfg6RU7nGR5FkEuResi0oL5HlkP8UlJn
+ coYoxkWCdNaGSJC0DWUTCKiIpQG3JJFrJzAAdZThiBYo4UJR0E5BU9dKn
+ XuLATnoPHMEYisMPVKA52TbEKf0CixmIUJZGK84zEuPOid4CDYsCKLQZ5 A==;
+X-CSE-ConnectionGUID: OmX5F1YZTXil8xLOVhzj4g==
+X-CSE-MsgGUID: VNEFPzm+Sm6I0ZyPhyq2Mg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5332675"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5332675"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Dec 2026 17:03:19 -0800
+X-CSE-ConnectionGUID: PLcj7J9HQy+2yM647/UwyQ==
+X-CSE-MsgGUID: 0HqOutULT5ardj6s3XCl9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="14320579"
+Received: from vbelgaum-desk1.fm.intel.com ([10.121.64.203])
+ by orviesa009.jf.intel.com with ESMTP; 03 Dec 2026 17:03:19 -0800
+From: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	igt-dev@lists.freedesktop.org
+Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
+ Sk Anirban <sk.anirban@intel.com>
+Subject: [PATCH v3 i-g-t 1/2] lib/xe_gt: Add function to toggle efficient freq
+Date: Thu,  3 Dec 2026 17:03:05 -0800
+Message-ID: <20261204010304.2453454-3-vinay.belgaumkar@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/xe/pm=3A_update_the_p?=
- =?utf-8?q?latforms_supported_for_PM_PME?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Vinod Govindapillai" <vinod.govindapillai@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Fri, 04 Dec 2026 00:38:12 -0000
-Message-ID: <179634469235.38472.6562718537254382370@8b00d9f022d5>
-X-Patchwork-Hint: ignore
-References: <20261203212055.413342-1-vinod.govindapillai@intel.com>
-In-Reply-To: <20261203212055.413342-1-vinod.govindapillai@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,113 +61,106 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============5963203585883678065==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+This writes to the ignore_eff_freq sysfs interface to toggle the use
+of GT efficient frequency. The KMD patch that introduces this
+sysfs is at: https://patchwork.freedesktop.org/series/178352/
 
-== Series Details ==
+v2: Address review comments (Anirban)
+v3: Doc fixes and skip retries (Anirban), renamme from
+use_rpe to ignore_eff_freq.
 
-Series: drm/xe/pm: update the platforms supported for PM PME
-URL   : https://patchwork.freedesktop.org/series/180473/
-State : success
+Cc: Sk Anirban <sk.anirban@intel.com>
+Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+---
+ lib/xe/xe_gt.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/xe/xe_gt.h |  2 ++
+ 2 files changed, 57 insertions(+)
 
-== Summary ==
+diff --git a/lib/xe/xe_gt.c b/lib/xe/xe_gt.c
+index 1f0b77986..a884dfd4d 100644
+--- a/lib/xe/xe_gt.c
++++ b/lib/xe/xe_gt.c
+@@ -345,6 +345,61 @@ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq)
+ 	return ret;
+ }
+ 
++/**
++ * xe_gt_set_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ * @val: Value to set ignore_eff_freq
++ *
++ * Set ignore_eff_freq. Function will assert if the sysfs node is
++ * not found.
++ *
++ * Return: success or failure
++ */
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val)
++{
++	int ret = -EAGAIN;
++	int gt_fd;
++
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_printf(gt_fd, "freq0/ignore_eff_freq", "%u", val);
++	close(gt_fd);
++
++	return ret;
++}
++
++/**
++ * xe_gt_get_ignore_eff_freq:
++ * @fd: Xe drm fd
++ * @gt_id: GT id
++ *
++ * Get ignore_eff_freq. Function will assert if the sysfs node is
++ * not found.
++ *
++ * Return: ignore_eff_freq value
++ */
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id)
++{
++	int ret;
++	int gt_fd;
++	uint32_t ignore_eff_freq;
++
++	igt_debug("Opening attr: freq0/ignore_eff_freq\n");
++	gt_fd = xe_sysfs_gt_open(fd, gt_id);
++	igt_assert_lte(0, gt_fd);
++
++	ret = igt_sysfs_scanf(gt_fd, "freq0/ignore_eff_freq", "%u", &ignore_eff_freq);
++	igt_assert_eq(ret, 1);
++
++	igt_debug("gt%d: ignore_eff_freq %u\n", gt_id, ignore_eff_freq);
++
++	close(gt_fd);
++
++	return ignore_eff_freq;
++}
++
+ /**
+  * xe_gt_get_freq:
+  * @fd: pointer to xe drm fd
+diff --git a/lib/xe/xe_gt.h b/lib/xe/xe_gt.h
+index 9ef15d7dd..4b7109e48 100644
+--- a/lib/xe/xe_gt.h
++++ b/lib/xe/xe_gt.h
+@@ -29,4 +29,6 @@ int xe_gt_count_engines_by_class(int fd, int gt, int class);
+ 
+ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq);
+ uint32_t xe_gt_get_freq(int fd, int gt_id, const char *freq_name);
++uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id);
++int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val);
+ #endif
+-- 
+2.53.0
 
-CI Bug Log - changes from CI_DRM_19666 -> Patchwork_180473v1
-====================================================
-
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180473v1/index.html
-
-Participating hosts (40 -> 38)
-------------------------------
-
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19666 -> Patchwork_180473v1
-
-  CI-20190529: 20190529
-  CI_DRM_19666: f9b8124c80c95744f0510148991dab1a3befffab @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9224: 9224
-  Patchwork_180473v1: f9b8124c80c95744f0510148991dab1a3befffab @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180473v1/index.html
-
---===============5963203585883678065==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe/pm: update the platforms supported for PM PME</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180473/">https://patchwork.freedesktop.org/series/180473/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180473v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180473v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19666 -&gt; Patchwork_180473v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180473v1/index.html</p>
-<h2>Participating hosts (40 -&gt; 38)</h2>
-<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19666 -&gt; Patchwork_180473v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19666: f9b8124c80c95744f0510148991dab1a3befffab @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9224: 9224<br />
-  Patchwork_180473v1: f9b8124c80c95744f0510148991dab1a3befffab @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============5963203585883678065==--
