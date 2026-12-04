@@ -2,63 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D313606A322
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4DF606A333
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=opaTpoIu
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VkBqV0V1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD78B1131DD;
-	Fri,  4 Dec 2026 23:42:41 +0000 (UTC)
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66B651131DD
- for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:36 +0000 (UTC)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-9212335e257so30555956d6.3
- for <intel-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:36 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A38B210ED01;
+	Fri,  4 Dec 2026 23:42:44 +0000 (UTC)
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com
+ [209.85.222.199])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F9421131C8
+ for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
+Received: by mail-qk1-f199.google.com with SMTP id
+ af79cd13be357-9495af07676so208689485a.2
+ for <intel-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427755; x=1797032555;
+ d=google.com; s=20260707; t=1796427758; x=1797032558;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
- b=opaTpoIuvDfAc9wb+uMYdVaA2SbP5fwiPtaJ7Qn+bkurooMT+XZy9iRd71Y6G5hpPb
- NUmeuLY1wCOtXHBQWLW/lAUKQLFtE4W2vCOvW3IakuY59XUIGjMMm1L6Fdr6dkiCrd6n
- +k0hhV0250FfLPlYddPLY/FDPa7qlNFZgidHRuM8myXhym2wtzsoEqqeCcIBGVl10nHK
- IdI+K6uWbWLD//1PnV0ohFW4/nexbkZqYYkd6ai+OY2qAozq3O0WSsikaVMjgzZpQMts
- qP3TwsZ1+77iTD+A/i8OnkSauoHX9OsFytslmZBaZXJ2JTwGs69v0UPMvPYieXCWsnDw
- eixw==
+ :content-type; bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+ b=VkBqV0V1QTpQrozytCeFZll9awfNRsWY0u+WonA3vGP3WDCtrOIH6kASlVqFR3Xx4d
+ Z8vW/M0k/VOoV9v9GPhgPYxNNKfAOZkNaaKduA4kPFxBSG7jSYfQVZG+HrOF8ZEpKalJ
+ O/mQE6dW2bYGpTgv4RvCwCS2JLhvH04K3zSkb4X+e+JyyI/HWa7kv2s6ZnXHwnTqFkLJ
+ zNS8Z2Av0tXU9Ch0RnyjUbt9XABIMu4vA5OfiCq+qoBYg4dNag3xl/Cso29CFn3r0WHi
+ s+DIB/bkPbsLZPMedexWGxnWTCGZX3Dif2MxAgVG4ctlxHRR15Fdq4eFcZ9+cgOPAFz6
+ /Ehw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427755; x=1797032555;
+ d=1e100.net; s=20260707; t=1796427758; x=1797032558;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
- b=mqheAGCSKi7d8Gjnz/hLxqxWGUoyPqcCAe9jRo+d5TguQFw7Sr4JcwEvuFQ1BebURq
- MyZgk2unGGwlKWS/DbrdSotlRAhQYuNJ7dy3ZtE3Em+Pc64LBwd50+An+W+m1YV/UodR
- jn+qY0C0hl4t68dPZmRgdCxjqjm/g0Xw4FIQOWpbpf9fLxlBT1iz0EMiMLqByoQkM8gm
- 3gLFLu25MXj1TUHnvovoPh58QUuT6QOkUP/ZtsfikrxJmVAhAK1boptjig6xD3GYbKCF
- e/VKQjmOnVM6TCKIxLxEUNSbdg25GghWqk5QyTmLl6ZjC53ci2AOfqrGC67hyki5gdQW
- I+9A==
+ bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+ b=s6ATbS1ZGz0UqCUpcdlLC5AAkmLqSB1ek5NqOGRTm9Kk6IOe1+8FdqBegMxQmPlfIB
+ mc4JUn9xTTJnzDaisF9IS5BuG+XLe7gJXyg2RLVq9jAiQyqJTAiSZGB8B2GwbBr8YY5H
+ YtYByeQsQ9ogrU43V59sf+ZKRi8JegYIBs6k9a0AhbXctcZ7xvTnsGoLqPIbYEikY5dN
+ CcRSxFLwcbgjVTYFspAVEkvyIwYl824V/AYAFhECCRh2W/0a9si+2yrD6gsuD8OfLZh4
+ XZDdEw4bWCQIBAK14YHGHq2iisRgYP59Tcl7+mLlIW5BQGHuN09+JFAVoyE3LDsbsjim
+ OSuw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFvLvnw0uEpkbPqREhLNdvXsoflLbfAjdufniofTZrYI0aFZae0AFUNI76sM5xilwsuVpv7fT5V7JU=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHJmgDtVlKeaogSa1auYGaynUBwADXx2LnQAmbErCLNGCfv0fRz
- A7wDnVBeTupXz3yYf9X4+vuCDSHSRrH48KVzQy5i9em/poc9/jZXE+nsT4uqt2DqZzZIU1Dfwq+
- RhGzpZCqr7ZzJgA==
-X-Received: from qvxr3.prod.google.com ([2002:ad4:5763:0:b0:921:d55d:e3d3])
+ AL+hErEaNiK2C3eRJ9jR4wOdKPnPenyQaRET4A4EcewHLyW/cEvtK3JNRtyjqp6MbV6cixE/zN9TazQZ1hI=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+SG7vyEe2R3F2XjYfIRiWl/dG4vNIE9tBtxmM/MaU5hnCBwGbj
+ OOrynt+4ISYg3f9eKZZApj9N44/Bi1/w7YeWd7uC7v+Uhyii8Au7DOUTIaBLtGOkZmigo8+cILA
+ /m/kh2r0g3f7EQg==
+X-Received: from qkbd20.prod.google.com ([2002:a05:620a:31f4:b0:93f:2a4f:d0f6])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
- 6a1803df08f44-921e245b2b5mr60339966d6.23.1796427755080; 
- Fri, 04 Dec 2026 15:42:35 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:34 -0500
-In-Reply-To: <20261111160814.21326-8-mwen@igalia.com>
+ 2002:a05:620a:480b:b0:949:ba11:9612 with SMTP id
+ af79cd13be357-94a82df42dcmr620368985a.69.1796427757992; 
+ Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:37 -0500
+In-Reply-To: <20261111160814.21326-15-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-8-mwen@igalia.com>
+ <20261111160814.21326-15-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234234.2131912-1-gildekel@google.com>
-Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
+Message-ID: <20261204234237.2132669-1-gildekel@google.com>
+Subject: Re: [PATCH v5 14/15] drm/atomic: make
+ drm_atomic_add_affected_colorops() static
 From: Gil Dekel <gildekel@google.com>
 To: Melissa Wen <mwen@igalia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
@@ -100,21 +101,16 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Melissa,
 
-Checked this against i915/xe suspend/resume paths
-(__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
-This helps i915/xe as well, since drm_mode_config_reset() resets all
-colorops on resume while i915/xe planes keep their color_pipeline, with
-no regressions or blob ref leaks spotted.
+Verified there are no remaining callers in i915, xe, vkms, or KUnit
+after 13/15. One tiny commit-message typo inline.
 
-> Depends on skipping drm_atomic_colorop_check() for duplicated state
-> done in previous commit.
+> After refactoring the AMD colorop state lifetime,
+> drm_atomic_add_affected_colorops() is no longer used anywhere but
+> drm_atomic_duplicate_state. Move this helper to drm_atomic_helper.c,
 
-Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
-duplication patch [1]: if tagged for stable, this depends on 06/15's
-state->duplicated skip (and by inspection likely 05/15 on AMD as well,
-though I have not tested AMD).
+Nit: drm_atomic_duplicate_state -> drm_atomic_helper_duplicate_state().
 
-[1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
+With that fixed:
 
 Assisted-by: Gemini
 Assisted-by: Claude:claude-fable-5.2
