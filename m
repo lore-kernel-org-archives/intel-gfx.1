@@ -2,71 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73976606A686
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:37:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mJtuyYUk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAC4606A322
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 11:05:02 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9286F112E61;
-	Fri,  4 Dec 2026 10:37:14 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D3A1A10E743;
- Fri,  4 Dec 2026 10:37:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
- :From:Date:MIME-Version:From:Reply-To;
- bh=H4YV6FlcSUhH2g+nPGcWbwHbVItGo6Z4WAUibrC2UQ8=; t=1796380627; x=2111740627; 
- b=mJtuyYUkN16MQmSOwl3YzUQE7Rbng0uRENxm/qp0WBwMBQqSI8EH092WH/YYwh0/H0fWEh0X0LL
- Cz0bAP+/AowoQEEyqB20So/aM552e13dz7jQbwZpVu62j5HsQOUmsf3bkrLJimRxmjvp+sRJatD0U
- yqf5xqWbr+cgkCByF5XAkNrxNUiq5MFYQJfHVp6dERhpptieT8SIH9VLuqyfjeYbqjCLX10KneJQD
- DnNkqenXOhstrTBSBhYUdS+HG/unLFQJTtnGYx30XWTd7RkWOvDz/kF2VsPCDkiezOPzqvhMfUttc
- r6SzixtGQMibWe6zqnqxdDopgldbR3DKHbOw==;
-Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
- by fanzine2.igalia.com with esmtps 
- (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <mwen@igalia.com>) id 1xZQep-000000021Eb-0VGU;
- Fri, 04 Dec 2026 11:36:51 +0100
-Received: from webmail.service.igalia.com ([192.168.21.45])
- by mail.igalia.com with esmtp (Exim) id 1xZQeo-00000008Ox3-0eaB;
- Fri, 04 Dec 2026 11:36:50 +0100
-Received: from [127.0.0.1] (helo=webmail.igalia.com)
- by webmail.service.igalia.com with esmtp (Exim 4.98.2)
- (envelope-from <mwen@igalia.com>) id 1xZQen-000000016hx-2f5h;
- Fri, 04 Dec 2026 11:36:49 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id CBCAB112ED8;
+	Fri,  4 Dec 2026 11:05:01 +0000 (UTC)
+Received: from 8b00d9f022d5 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0580A112ECE;
+ Fri,  4 Dec 2026 11:05:00 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0612494243593446493=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 04 Dec 2026 09:36:49 -0100
-From: Melissa Wen <mwen@igalia.com>
-To: airlied@gmail.com, alexander.deucher@amd.com, alex.hung@amd.com,
- aurabindo.pillai@amd.com, christian.koenig@amd.com, contact@emersion.fr,
- daniels@collabora.com, harry.wentland@amd.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, mwen@igalia.com,
- sebastian.wick@redhat.com, simona@ffwll.ch, siqueira@igalia.com,
- sunpeng.li@amd.com, tzimmermann@suse.de
-Cc: Uma Shankar <uma.shankar@intel.com>, Chaitanya Kumar Borah
- <chaitanya.kumar.borah@intel.com>, Xaver Hugl <xaver.hugl@gmail.com>, Pekka
- Paalanen <pekka.paalanen@collabora.com>, Matthew Schwartz
- <matthew.schwartz@linux.dev>, amd-gfx@lists.freedesktop.org,
- kernel-dev@igalia.com, Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry
- Baryshkov <lumag@kernel.org>, Sean Paul <sean@poorly.run>, Marijn Suijten
- <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org,
- freedreno@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- louis.chauvet@bootlin.com, John Harrison <John.Harrison@igalia.com>
-Subject: Re: [PATCH v5 00/15] drm/atomic: only add states of active or
- transient active colorops
-In-Reply-To: <20261111160814.21326-1-mwen@igalia.com>
-References: <20261111160814.21326-1-mwen@igalia.com>
-Message-ID: <c99002d616add3aeadfe7dc1cece43fe@igalia.com>
-X-Sender: mwen@igalia.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Score: -48
-X-Spam-Bar: ----
-X-Rspamd-Score: -3.0
-X-Rspamd-Action: no action
-X-Rspamd-Bar: ---
+Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_DP-HDMI_PCON_DSC_fixes_?=
+ =?utf-8?q?=28rev5=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Fri, 04 Dec 2026 11:05:00 -0000
+Message-ID: <179638230001.41671.8173827071441464543@8b00d9f022d5>
+X-Patchwork-Hint: ignore
+References: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
+In-Reply-To: <20261204085746.391918-1-ankit.k.nautiyal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,145 +34,311 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Harry, Chaitanya, or anyone else,
+--===============0612494243593446493==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Any chance you guys can take a look at this series?
-There are some patches still missing acks.
+== Series Details ==
 
-Thanks in advance,
+Series: DP-HDMI PCON DSC fixes (rev5)
+URL   : https://patchwork.freedesktop.org/series/171345/
+State : failure
 
-Melissa
+== Summary ==
 
-On 11-11-2026 15:05, Melissa Wen wrote:
-> This series is a follow-up of what was discussed in [1] and on #wayland
-> IRC channel regarding policy and userspace expectations on changes in
-> colorop properties and the current status of the color pipeline in which
-> the colorop is part of. In short, we agreed that userspace can change
-> properties of colorops that are currently part of an active color
-> pipeline or when the pipeline is switching status in the same commit.
-> However, userspace cannot change colorop properties of inactive color
-> pipeline in the expactation that it will be activated at some point in
-> the future.
-> 
-> Userspace also expects persistence of color pipeline already set, even
-> if it becomes inactive for a while, when activated, colorop settings
-> previouly set should be preserved.
-> 
-> This series uncovered some bugs on IGT tests that were already fixed [2]
-> and applied. The bad merge conflict resolution mentioned in the previous
-> version [v3] is already resolved. On the other hand, when rebasing this
-> series on drm-misc, other issues on AMD KUnit tests appeared due to the
-> introduction of the new FIXED_MATRIX colorop type. As a result, the
-> first two new patches address them.
-> 
-> I also tried to address some Sashiko's complaints on pre-existent issues
-> that affects the stability of this series, but not all since I want to
-> keep a healthy scope for reviews. Now some AMD fixes in this series are
-> attached to the DRM changes, so better apply the whole serie in a single
-> branch and hope that this doesn't get deleted in the event of a merge
-> conflict.
-> 
-> [v1] https://lore.kernel.org/dri-devel/20260526142940.504911-1-mwen@igalia.com/
-> Changes:
-> - define a macro to walk in the color pipeline (Alex H.)
-> - fix checkpatch warning (Alex H.)
-> 
-> [v2] https://lore.kernel.org/dri-devel/20260604180457.1110110-1-mwen@igalia.com/
-> Changes:
-> - [Drop] drm/atomic: duplicate state of all colorops
->   If inactive colorops state are duplicated on resume, the commit will be
->   rejected. 
-> - [New] Four new patches to make AMD driver match the policy of colorop
->   updates only for colorops in active color pipelines plus individual
->   colorop updates. It also tries to untangle COLOR_PIPELINE = Bypass from
->   colorop BYPASS prop = true. I think patches 3-5 can be cherry-picked and
->   applied if it looks correct for AMD, I just included them here for
->   context (for example, Sashiko reported an issue in the previous version
->   of this series).
-> 
-> [v3] https://lore.kernel.org/dri-devel/20260609121230.1358786-1-mwen@igalia.com/
-> Changes:
-> - make drm_atomic_add_affected_colorops static and move to
->   drm_atomic_helper.c (John H.)
-> - skip check when just duplicating state for suspend/resume persistence.
-> - [re-add] drm/atomic: duplicate state of all colorops to preserve all
->   colorop status in a suspend/resume
-> - rewite commit message and better explain what's considered an active
->   colorop (John H.)
-> - [new] drm/atomic: check if an active colorop has a blob if its type
->   requires one
-> - drop the ternary and add just a warn_on since both current callers
->   iterate planes already in the atomic state in AMD's active pipeline
->   check (John H.)
-> - explain the reason to use commited colorop in AMD's active pipeline
->   check (John H.)
-> - [new] drm/amd/display: don't ignore failure on blend colorop setup
-> - [new] drm/amd/display: distinguish colorop setup error from no colorop support
-> 
-> [v4] https://lore.kernel.org/dri-devel/20260811171011.184964-1-mwen@igalia.com/
-> Changes:
-> - Fixes for Kunit tests related to FIXED_MATRIX type
->   - [new] drm/amd/display: Update colorop pipeline tests for new fixed matrix op
->   - [new] drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
-> - Fixes for KUnit tests with the new policy in place:
->   - [new] drm/amd/display: add plane to commit on KUnit cursor mode tests
-> - post-pone making drm_atomic_add_affected_colorops static to a point in this
->   series in which this is not needed by AMD anymore (Harry):
->   - In drm/amd/display: allow individual colorop change, drop the
->     drm_atomic_add_affected_colorops() call from dm_update_plane_state(),
->     since the colorop helpers now fall back to the committed state
->   - [new] drm/atomic: make drm_atomic_add_affected_colorops() static
-> - check colorop type when allowing individual changes (Harry)
-> - update __set_dm_plane_colorop_fixed_matrix to get the commited state if no
->   new state as for other colorop individual changes (Harry)
-> - update KUnit tests accordingly (Harry)
-> - [moved] drm/amd/display: only check colorops of an active color pipeline
-> 
-> [1] https://lore.kernel.org/dri-devel/20260519211111.228303-1-mwen@igalia.com/
-> [2] https://lore.kernel.org/igt-dev/20261021151929.62529-1-mwen@igalia.com/
-> 
-> Best Regards,
-> 
-> Melissa
-> 
-> John Harrison (1):
->   drm/amd/display: Update colorop pipeline tests for new fixed matrix op
-> 
-> Melissa Wen (14):
->   drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
->   drm/atomic: only add states of active or transient active colorops
->   drm/amd/display: add plane to commit on KUnit cursor mode tests
->   drm/amd/display: only check colorops of an active color pipeline
->   drm/atomic: reject colorop update from inactive color pipeline
->   drm/atomic: duplicate state of all colorops
->   drm/atomic: check if an active colorop has a blob if its type requires
->     one
->   drm/amd/display: truly bypass plane colorop 3x4 matrix and hdr mult
->   drm/amd/display: make shaper bypass mode cleaner
->   drm/amd/display: make blnd bypass mode clearer
->   drm/amd/display: don't ignore failure on blend colorop setup
->   drm/amd/display: allow individual colorop changes
->   drm/atomic: make drm_atomic_add_affected_colorops() static
->   drm/amd/display: distinguish colorop setup error from no colorop
->     support
-> 
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  13 -
->  .../amd/display/amdgpu_dm/amdgpu_dm_color.c   | 236 ++++++++----------
->  .../amd/display/amdgpu_dm/amdgpu_dm_cursor.c  |  26 +-
->  .../amdgpu_dm/tests/amdgpu_dm_color_test.c    | 118 +++++----
->  .../amdgpu_dm/tests/amdgpu_dm_colorop_test.c  |   4 +
->  .../amdgpu_dm/tests/amdgpu_dm_cursor_test.c   |  49 ++++
->  drivers/gpu/drm/drm_atomic.c                  | 199 +++++++++++----
->  drivers/gpu/drm/drm_atomic_helper.c           |  59 ++++-
->  drivers/gpu/drm/drm_colorop.c                 |   5 +-
->  include/drm/drm_atomic.h                      |   4 -
->  include/drm/drm_colorop.h                     |   9 +-
->  11 files changed, 456 insertions(+), 266 deletions(-)
+CI Bug Log - changes from CI_DRM_19668 -> Patchwork_171345v5
+====================================================
+
+Summary
+-------
+
+  **FAILURE**
+
+  Serious unknown changes coming with Patchwork_171345v5 absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in Patchwork_171345v5, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/index.html
+
+Participating hosts (39 -> 37)
+------------------------------
+
+  Additional (1): fi-tgl-1115g4 
+  Missing    (3): bat-dg2-13 bat-rpls-4 bat-adls-6 
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in Patchwork_171345v5:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@i915_pm_rpm@module-reload:
+    - fi-skl-6600u:       [PASS][1] -> [INCOMPLETE][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-skl-6600u/igt@i915_pm_rpm@module-reload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-skl-6600u/igt@i915_pm_rpm@module-reload.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in Patchwork_171345v5 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@gem_huc_copy@huc-copy:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][3] ([i915#2190])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@gem_huc_copy@huc-copy.html
+
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][4] ([i915#4613]) +3 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@gem_lmem_swapping@parallel-random-engines.html
+
+  * igt@i915_selftest@live@sanitycheck:
+    - fi-kbl-7567u:       [PASS][5] -> [DMESG-WARN][6] ([i915#13735]) +46 other tests dmesg-warn
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@intel_hwmon@hwmon-read:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][7] ([i915#7707]) +1 other test skip
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@intel_hwmon@hwmon-read.html
+
+  * igt@kms_busy@basic@flip:
+    - fi-kbl-7567u:       [PASS][8] -> [DMESG-WARN][9] ([i915#13735] / [i915#180])
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][10] ([i915#4103]) +1 other test skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic.html
+
+  * igt@kms_dsc@dsc-basic:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][11] ([i915#16361])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][12] ([i915#17452])
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pm_backlight@basic-brightness:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][13] ([i915#12343] / [i915#9812])
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_pm_backlight@basic-brightness.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - fi-kbl-7567u:       [PASS][14] -> [DMESG-WARN][15] ([i915#13735] / [i915#15673] / [i915#180]) +52 other tests dmesg-warn
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  * igt@kms_psr@psr-primary-page-flip:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][16] ([i915#9732]) +3 other tests skip
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_psr@psr-primary-page-flip.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - fi-tgl-1115g4:      NOTRUN -> [SKIP][17] ([i915#3555])
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_setmode@basic-clone-single-crtc.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_selftest@live:
+    - fi-bsw-n3050:       [ABORT][18] ([i915#17765] / [i915#17881]) -> [PASS][19] +1 other test pass
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-bsw-n3050/igt@i915_selftest@live.html
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-bsw-n3050/igt@i915_selftest@live.html
+
+  
+  [i915#12343]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12343
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#17765]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765
+  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#2190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+  [i915#9812]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9812
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19668 -> Patchwork_171345v5
+
+  CI-20190529: 20190529
+  CI_DRM_19668: 60d94dca4747e725c2128a008e0cf8f17a4a0f84 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9224: 9224
+  Patchwork_171345v5: 60d94dca4747e725c2128a008e0cf8f17a4a0f84 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/index.html
+
+--===============0612494243593446493==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>DP-HDMI PCON DSC fixes (rev5)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/171345/">https://patchwork.freedesktop.org/series/171345/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19668 -&gt; Patchwork_171345v5</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with Patchwork_171345v5 absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in Patchwork_171345v5, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/index.html</p>
+<h2>Participating hosts (39 -&gt; 37)</h2>
+<p>Additional (1): fi-tgl-1115g4 <br />
+  Missing    (3): bat-dg2-13 bat-rpls-4 bat-adls-6 </p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in Patchwork_171345v5:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@i915_pm_rpm@module-reload:<ul>
+<li>fi-skl-6600u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-skl-6600u/igt@i915_pm_rpm@module-reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-skl-6600u/igt@i915_pm_rpm@module-reload.html">INCOMPLETE</a></li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_171345v5 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@gem_huc_copy@huc-copy:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@gem_huc_copy@huc-copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2190">i915#2190</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +46 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_busy@basic@flip:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-atomic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12343">i915#12343</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9812">i915#9812</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +52 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-page-flip:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_psr@psr-primary-page-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>fi-tgl-1115g4:      NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-tgl-1115g4/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@i915_selftest@live:<ul>
+<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19668/fi-bsw-n3050/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765">i915#17765</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_171345v5/fi-bsw-n3050/igt@i915_selftest@live.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19668 -&gt; Patchwork_171345v5</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19668: 60d94dca4747e725c2128a008e0cf8f17a4a0f84 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9224: 9224<br />
+  Patchwork_171345v5: 60d94dca4747e725c2128a008e0cf8f17a4a0f84 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============0612494243593446493==--
