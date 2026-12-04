@@ -2,81 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FE9606A322
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 11:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F59606A32D
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 11:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ffwll.ch header.i=@ffwll.ch header.a=rsa-sha256 header.s=google header.b=cMT3K5Y5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gwNiFaEu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A9067112ED2;
-	Fri,  4 Dec 2026 11:06:55 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 25E1110E708
- for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 11:06:48 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4ba013938d7so6736445e9.2
- for <intel-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 03:06:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C69A10E6EB;
+	Fri,  4 Dec 2026 11:41:35 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 19F07112EB2;
+ Fri,  4 Dec 2026 11:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ffwll.ch; s=google; t=1796382407; x=1796987207; darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:mail-followup-to:message-id:subject:cc:to:from:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
- b=cMT3K5Y5G91fskX+3mJTB3IsrGJT2BqTaNW4IYfJnhSSNqip04X7QwX3TdOmfXGKsk
- IjIjchiShKTJdvJRtyfdN7bUXolCCgViO3Qda9B3lta/BETWfRD4+oAtNtLKKUy5mRD3
- BVvx0Q8bHsqeq/GOEBIRbEWi/xY3ojDk487K8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796382407; x=1796987207;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:mail-followup-to:message-id:subject:cc:to:from:date
- :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=LptF2zRIMXCWARwqLJ+dMsvgyegQ8Kk6hjrtcK1dfU4=;
- b=tw8fn1g6SnXYIKxHXFRMslOsuyHcvWLul5LekgmaFYCTX2yhVZRVNKVna7cWf/NZbu
- 7OIBgkIM8t8866Bztq3pWNbglsuI3XUmAePrD3Gep8K7iGrP18tQoFZKzjPewK11LkLo
- aW16LO1ya3sC1R3M/de7oamKvA/5KfHZfQ+Pqoo3a+FKb8CBBlN1tN3lcV5Gnwcn0wnx
- r7KDqRAlc2W0XvWXp1zfg/riMCF5ipS2B2qIObX067o1PoyD7wYkSYQsATOWP7ayl/Wt
- UL8AI4ZgPE5hQM5nNt75nvZb/rY8l8bPA08K8qIOUdy2WphjfXQjzOnllN1/DdnTQsUY
- EOQg==
-X-Gm-Message-State: APuU4Z9YL77DHpbNaHSwH3Q66msdNy6y9cR5lDaERMNIcnDLfbi2F6mr
- FUEYaotd4Lax+X8AP/aQtMuGFWS7Mn/9fmiF/t3idpTrsNxJQYzgSOFGQPUyN/TetZQ=
-X-Gm-Gg: AZFdTZd5LKDrhqygtguTqEUdjg1IBwa2VTmUNDRr8hf8zISTZNfKqxVkgmGwh5u5oy2
- qnyDgzoXWo43quB1jHUWWZJxHXw2DgFU48VTjE9P7s7PYDMq27ixknOplWbN3/45dVhYvSYlu50
- ZnKZMJ/dCUA6xgO1nIzPH35gZpDix5H6zbeFdFckUIXHRcqU73w+oS6lWcQL5q6PpBUsH1+Vp+N
- Q55EdctLzeU+xai/i6ZWqDZknCkWTUDKCt46qfZyb4yQ70qBMR/psZQ3CQy5llu5WZuTezcrz50
- O2HfvwcPGJjBQQQQdv/a1FwQ8hnqFiSZeGQ7C8cZA4+QY92NOBCa1sZuurTDfEn2yhN2MnkRwah
- C3DsYDVWVkoAqkXdfy9L13jkM2SnKAMIAQGOdn9X8+F5EtDs9yPvqFaugRCIVZIZs0s735kJUv2
- LJUQMLblwLT3gIePXhFeSyB0+HLoADCkjkGE3swbXullglWpXmjzLwhdEfYideLZy9F/4c7RtIE
- mYakTxlf60avT0B+K/PbCgD2Rlz3aNP+AsGPcxL1gviy43Bs7La6dEsrJTCuBfVaxQ4oA/twQuX
- FtOXabJQ/IpPpiX7NJ6/YkEddavU2TxuiQmQjbs=
-X-Received: by 2002:a05:600c:470a:b0:4bb:aa4f:c027 with SMTP id
- 5b1f17b1804b1-4bbeb603179mr33919285e9.0.1796382407177; 
- Fri, 04 Dec 2026 03:06:47 -0800 (PST)
-Received: from phenom.ffwll.local ([2a02:168:57f4:0:5485:d4b2:c087:b497])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbea29f9fesm43087835e9.10.2026.12.04.03.06.46
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 03:06:46 -0800 (PST)
-Date: Fri, 4 Dec 2026 12:06:44 +0100
-From: Simona Vetter <simona.vetter@ffwll.ch>
-To: Jani Nikula <jani.nikula@intel.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796384489; x=1827920489;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version;
+ bh=zXg8/DzlGXf4lQlW6jHPay0B8dqxPqyr5N7aDRRDVRQ=;
+ b=gwNiFaEu1bijjKA2kmdHFYtsYs3mQO0lUNbLh/X/BgbR/LXuHP3o5Klj
+ BrAey0WJHfXEkfFBq/D61mlH2iDlCnS7GNF61oMBcWCO8u2aGLp8euyqH
+ PL7qAGGyNhXKxQtvW4/3QsGlDZ7ZkDVexxA5iIEaqzJ3O1/bhG6jnB939
+ o82oKLjhVFkefXrtA6zNCjaaf0ZRQ+RfvkkYbnPbJLKusW+V14NpGpgnG
+ sO4/SOU0bDMEPepgLfxeIhpt0gbzTlxN5WT33U4q721sn7slT+FUt032d
+ lsa5dfDcJQNzNbWcT1Fruz9Es1XEKUBR13Uf2Pbr4oqnahJpdymWAVDaW A==;
+X-CSE-ConnectionGUID: FZdLa8m5TYCz9Oa87yNGkQ==
+X-CSE-MsgGUID: aN8WuSlJQUm59fLXjjhnzw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5301636"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5301636"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 03:41:29 -0800
+X-CSE-ConnectionGUID: fLFVwpN8T5WxvX1jq3RYRg==
+X-CSE-MsgGUID: B6MD6j+NTfCVbXuHEzmHBw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="15708978"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.244])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 03:41:26 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: Simona Vetter <simona.vetter@ffwll.ch>
 Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Dave Airlie <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Dave Airlie
+ <airlied@redhat.com>, Simona Vetter <simona.vetter@ffwll.ch>
 Subject: Re: [PATCH 2/2] CREDITS: Add Jani Nikula
-Message-ID: <axKexJFvaK6OG7Zl@phenom.ffwll.local>
-Mail-Followup-To: Jani Nikula <jani.nikula@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Dave Airlie <airlied@redhat.com>
+In-Reply-To: <axKexJFvaK6OG7Zl@phenom.ffwll.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 References: <20261203204011.28738-1-jani.nikula@intel.com>
  <20261203204011.28738-2-jani.nikula@intel.com>
+ <axKexJFvaK6OG7Zl@phenom.ffwll.local>
+Date: Fri, 04 Dec 2026 13:41:24 +0200
+Message-ID: <ca4d0d1d3ddd0d54a025693a868e2a614f0e7b92@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203204011.28738-2-jani.nikula@intel.com>
-X-Operating-System: Linux phenom 7.3.3+deb14-amd64 
+Content-Type: text/plain
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,57 +69,34 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 03, 2026 at 10:40:11PM +0200, Jani Nikula wrote:
-> As I move on from drm/i915 and Intel display maintainership, it's a good
-> time to add myself to CREDITS.
-> 
-> Cc: Dave Airlie <airlied@redhat.com>
-> Cc: Simona Vetter <simona.vetter@ffwll.ch>
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+On Fri, 04 Dec 2026, Simona Vetter <simona.vetter@ffwll.ch> wrote:
+> Thanks a lot for all the work and care you poured into this, really
+> appreciated working together with you over the past more than a decade!
 
-Acked-by: Simona Vetter <simona.vetter@ffwll.ch>
+Likewise!
 
-Thanks a lot for all the work and care you poured into this, really
-appreciated working together with you over the past more than a decade!
+Reflecting on it, we did achieve some pretty good stuff, expanding first
+from one to two maintainers, and eventually to the whole shared
+maintainer/committer model, with the drm-tip integration tree and the
+tooling around it all.
 
-And all the best for your next endeavour, wherever that may lead you!
+It was a good run.
 
-Cheers, Sima
+> And all the best for your next endeavour, wherever that may lead you!
 
-> ---
->  CREDITS | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/CREDITS b/CREDITS
-> index 226a71e45edc..dd5a1028cda8 100644
-> --- a/CREDITS
-> +++ b/CREDITS
-> @@ -3087,6 +3087,13 @@ S: 2364 Old Trail Drive
->  S: Reston, Virginia 20191
->  S: USA
->  
-> +N: Jani Nikula
-> +E: jani@nikula.dev
-> +D: The drm/i915 driver, DRM subsystem, Sphinx-based documentation system
-> +D: drm/i915 and Intel display maintainer 2014-2026
-> +D: drm-misc maintainer 2016-2017
-> +S: Finland
-> +
->  N: Sekhar Nori
->  E: nori.sekhar@gmail.com
->  D: Maintainer of Texas Instruments DaVinci machine support, contributor
-> -- 
-> 2.47.3
-> 
+Thanks!
+
+
+BR,
+Jani.
+
 
 -- 
-Simona Vetter
-Software Engineer
-http://blog.ffwll.ch
+Jani Nikula, Intel
