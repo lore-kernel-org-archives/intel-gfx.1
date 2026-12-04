@@ -2,64 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 238B4606A32C
-	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D313606A322
+	for <intel-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 23:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X40bWhqG
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=opaTpoIu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB6121131E8;
-	Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95DE31131C9
- for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:33 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93f2373e9b4so176966785a.1
- for <intel-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:33 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD78B1131DD;
+	Fri,  4 Dec 2026 23:42:41 +0000 (UTC)
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
+ [209.85.219.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66B651131DD
+ for <intel-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:36 +0000 (UTC)
+Received: by mail-qv1-f72.google.com with SMTP id
+ 6a1803df08f44-9212335e257so30555956d6.3
+ for <intel-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427752; x=1797032552;
+ d=google.com; s=20260707; t=1796427755; x=1797032555;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
- b=X40bWhqGUQ2vhTTm50+X6RXTVvibqAgYImZpVnJm/IGizGcmbPdB4eXH6oyf/38ZAl
- Fces0i736zQDb6OKYPArs/u37gDCg5iz6RLQS2i36BHKeAKz7fY6aZ1W6/A5Gg22STm0
- M3Vy2OdWUpwKpMkQNTJtgVBnG+PIoLRR0Mff92F+zP8qF2WyFfDX6V6Yr2iQM+1LDuAU
- DDADPefL1z4NhwOFTc7ceJZPn45tmuEEYTVWQM9gxmq49IVVfZnXQraSjnj2RZUdivUd
- Soik2tv7wsYaxL3LWimJgK0XxbJ5Oh0+bmemivQQZdTLUbSFmqX6IH6tBl+l3eHmqEJq
- nSbQ==
+ :content-type; bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
+ b=opaTpoIuvDfAc9wb+uMYdVaA2SbP5fwiPtaJ7Qn+bkurooMT+XZy9iRd71Y6G5hpPb
+ NUmeuLY1wCOtXHBQWLW/lAUKQLFtE4W2vCOvW3IakuY59XUIGjMMm1L6Fdr6dkiCrd6n
+ +k0hhV0250FfLPlYddPLY/FDPa7qlNFZgidHRuM8myXhym2wtzsoEqqeCcIBGVl10nHK
+ IdI+K6uWbWLD//1PnV0ohFW4/nexbkZqYYkd6ai+OY2qAozq3O0WSsikaVMjgzZpQMts
+ qP3TwsZ1+77iTD+A/i8OnkSauoHX9OsFytslmZBaZXJ2JTwGs69v0UPMvPYieXCWsnDw
+ eixw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427752; x=1797032552;
+ d=1e100.net; s=20260707; t=1796427755; x=1797032555;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
- b=OJdgt/ogx8QY2uF8v7T6elqjWIwqwBKA5hlLtZhgKfdVBjeuUKiZ1J9SnPQjqNZl1F
- P/h/oDjqi70ERyw00ZTbfZ/x+0m2zj4SvRuFFzK1hukYyBQjrCNae0aMIPfeCftOtZgD
- XSfkXEnd68UiU2ieQ6pnhJp1ANECeBhg27Y6ZOj+lpMSajr82thxGd8ZpwFr3O57UC2X
- HZCMxhBIEaHvhrGj+a4jSqCdpkS+TwswoZajdOQhsKN3KcKeHuMpJ0DDDugq1io+587w
- Q3dNa7PvR/3rYcrUhXhnmXGpqvnMftZ0g1Ld/kP/Ha9baxaSIDurRL2NnsUdlP6xYopV
- qUaQ==
+ bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
+ b=mqheAGCSKi7d8Gjnz/hLxqxWGUoyPqcCAe9jRo+d5TguQFw7Sr4JcwEvuFQ1BebURq
+ MyZgk2unGGwlKWS/DbrdSotlRAhQYuNJ7dy3ZtE3Em+Pc64LBwd50+An+W+m1YV/UodR
+ jn+qY0C0hl4t68dPZmRgdCxjqjm/g0Xw4FIQOWpbpf9fLxlBT1iz0EMiMLqByoQkM8gm
+ 3gLFLu25MXj1TUHnvovoPh58QUuT6QOkUP/ZtsfikrxJmVAhAK1boptjig6xD3GYbKCF
+ e/VKQjmOnVM6TCKIxLxEUNSbdg25GghWqk5QyTmLl6ZjC53ci2AOfqrGC67hyki5gdQW
+ I+9A==
 X-Forwarded-Encrypted: i=1;
- AL+hErG4yX+bP1qTjyFiv1tv8Cyee11sFssYPev2m5v9iCZCcUAhtnXgBuKp0g3WPnqojQ53jfYiTA4gSow=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+/Kcg7SQI+UjBB7a5XEQPBHqW8EI5HSOcftfX76/f6Se45jhMT
- hTnQDzCG9nrjLwVAJBk9QEpOhuhdEJ6Fwh3/7tZ024bKc2WulJ+PjXgC4Up8BOoVhu3fgkMclym
- efTmm/I645cjQtA==
-X-Received: from qknvm2.prod.google.com ([2002:a05:620a:7182:b0:949:5752:bf6d])
+ AL+hErFvLvnw0uEpkbPqREhLNdvXsoflLbfAjdufniofTZrYI0aFZae0AFUNI76sM5xilwsuVpv7fT5V7JU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHJmgDtVlKeaogSa1auYGaynUBwADXx2LnQAmbErCLNGCfv0fRz
+ A7wDnVBeTupXz3yYf9X4+vuCDSHSRrH48KVzQy5i9em/poc9/jZXE+nsT4uqt2DqZzZIU1Dfwq+
+ RhGzpZCqr7ZzJgA==
+X-Received: from qvxr3.prod.google.com ([2002:ad4:5763:0:b0:921:d55d:e3d3])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id
- af79cd13be357-94a8268864emr589527985a.5.1796427752202; 
- Fri, 04 Dec 2026 15:42:32 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:31 -0500
-In-Reply-To: <20261111160814.21326-4-mwen@igalia.com>
+ 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
+ 6a1803df08f44-921e245b2b5mr60339966d6.23.1796427755080; 
+ Fri, 04 Dec 2026 15:42:35 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:34 -0500
+In-Reply-To: <20261111160814.21326-8-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-4-mwen@igalia.com>
+ <20261111160814.21326-8-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234231.2131404-1-gildekel@google.com>
-Subject: Re: [PATCH v5 03/15] drm/atomic: only add states of active or
- transient active colorops
+Message-ID: <20261204234234.2131912-1-gildekel@google.com>
+Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
 From: Gil Dekel <gildekel@google.com>
 To: Melissa Wen <mwen@igalia.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
@@ -101,57 +100,25 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Melissa,
 
-Checked this against i915/xe (including intel_load_detect's
-drm_atomic_add_affected_planes() call) and it looks good there. A few
-small comments inline.
+Checked this against i915/xe suspend/resume paths
+(__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
+This helps i915/xe as well, since drm_mode_config_reset() resets all
+colorops on resume while i915/xe planes keep their color_pipeline, with
+no regressions or blob ref leaks spotted.
 
-> Only consider affected colorop states those that are part of an active
-> color pipeline or a pipeline that is about to be activated or
-> deactivated in the same atomic commit, i.e., colorop is in the chain of
-> old/new plane color pipeline property. To cover color_pipeline
-> deactivation, remove the condition for plane_state->color_pipeline.
->
-> Signed-off-by: Melissa Wen <mwen@igalia.com>
+> Depends on skipping drm_atomic_colorop_check() for duplicated state
+> done in previous commit.
 
-Should this carry a Fixes tag for the earlier commit adding affected
-colorops with affected planes [1]?
+Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
+duplication patch [1]: if tagged for stable, this depends on 06/15's
+state->duplicated skip (and by inspection likely 05/15 on AMD as well,
+though I have not tested AMD).
 
-> +/*
-> + * This function walks old and new plane state color pipelines and adds all
-> + * colorops in use by @plane to the atomic configuration @state. This is useful
-> + * when an atomic commit needs to check all currently enabled or about to be
-> + * enabled colorop on @plane, e.g. when changing the mode. This also avoids
-> + * including colorop states that are not part of the atomic state.
-
-"avoids including colorop states that are not part of the atomic state"
-reads a bit unclear. Maybe "avoids pulling in colorops from inactive
-pipelines"?
-
-> +	/* Same color pipeline as new; no point walking old. */
-> +	if (new_plane_state->color_pipeline == old_plane_state->color_pipeline)
-> +		return 0;
-> +
-> +	drm_for_each_colorop_in_pipeline(colorop,
-> +					 old_plane_state->color_pipeline) {
-> +		colorop_state = drm_atomic_get_colorop_state(state, colorop);
-> +		if (IS_ERR(colorop_state))
-> +			return PTR_ERR(colorop_state);
-> +	}
-
-Small question: on deactivation (P1 -> 0) during a modeset, is there
-still a consumer that needs the old pipeline's colorop states pulled
-here once drivers fall back to committed state?
-
-> +#define drm_for_each_colorop_in_pipeline(colorop, pipeline) \
-> +	for ((colorop) = (pipeline); (colorop); (colorop) = (colorop)->next)
-
-Worth adding brief kerneldoc here since drivers (i915, vkms, amdgpu)
-will reuse this macro.
-
-[1] https://lore.kernel.org/dri-devel/20260310113238.3495981-3-chaitanya.kumar.borah@intel.com/
+[1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
 
 Assisted-by: Gemini
 Assisted-by: Claude:claude-fable-5.2
+Reviewed-by: Gil Dekel <gildekel@google.com>
 
 Thanks,
 Gil
