@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761AF606A32D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:11:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E101C606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxZld1x6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHHrcxWI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED7ED10E4DB;
-	Mon,  7 Dec 2026 21:11:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DBD410F6EA;
+	Mon,  7 Dec 2026 21:54:39 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7BAE10E4DB;
- Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3CC810F6D6;
+ Mon,  7 Dec 2026 21:54:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 90FDE44639;
- Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FF21F00936;
- Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A77A041149;
+ Mon,  7 Dec 2026 21:54:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3B31F00936;
+ Mon,  7 Dec 2026 21:54:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796677856;
- bh=ica0Jo/c3/qYzcVLUG/W1COSJWnmm25SwwHjpuTkG9M=;
+ s=k20260515; t=1796680473;
+ bh=mnO6cFmDz8d12Bepn4ZsErvV82kdNVelSUOjqqoLdwg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=IxZld1x6u/u4UYYmSiEbRG0tMWvn5Mnmx1GiSQeXQOM8UwlohoJJEJ2Rf6Gl0lsdt
- vgcYgaSPfOEmbazNGdRnpPCHS8knqjwr/kEqiZ3leO7TzoBaVkF4CUxXxmDaVR0MPI
- AYwbYzheua4Xf/sN5fbf/QeGOzPCSsj+poBuofJC1mX6OgpRjI97IXOV4LOH4NtSMS
- iBPGzScDgn+WGRWIBBYc7n4EsPo5rnFiah1e6/4slk4nhACWfj9Tx2Y1PeA8NVnRal
- Y/y7y/ZBg0eXNRpc6b8+WoblTCGfbCc43xm2RPLtK5vCSfZU8PNp6IKMujx83UXED3
- +xCHgtWAFjanQ==
-Message-ID: <sashiko-outbox-255119@kernel.org>
+ b=fHHrcxWIlAQVP+s4pCIBGf7lgNsNB9dxSUOR/Wi+JUa0Jf9UN4OjmY3xLFg+953CF
+ Hp1qB4ri1czUxDnePQWe+VjLZuzztntJ9qF4uV4KKCbuxp3VkFjIpjIH7WVOtAglgT
+ i5HuCp7pVEbKc65jkpghXkkdAjk0VHKkGvCFy8kPamkbLnkc4YO2m3gH22+EqaeMln
+ rljv+M7K5DmKpl5ShdvEfDHI0/jK6uD5tISYa9ZxRVSi8/f59hSlulWZQ2GKc2Cz6p
+ 5DN2co+kDCJUIog/jPMxDZgdBJZEHI885Dy57JcsTh5ktYi6rUp/Yg7zWavr7ZGOv2
+ BHqxxFQ+okxig==
+Message-ID: <sashiko-outbox-255214@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 04/13] drm/xe/display: Distinguish failed system
- suspend recovery
+Subject: Re: [PATCH v2 07/13] drm/i915/hdmi: Add a proxy DDC/I2C adapter for
+ DDI pool connectors
 To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207192418.1584765-5-imre.deak@intel.com>
+In-Reply-To: <20261207192418.1584765-8-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-5-imre.deak@intel.com>
+ <20261207192418.1584765-8-imre.deak@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:10:56 +0000
+Date: Mon, 07 Dec 2026 21:54:32 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,57 +61,95 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/xe/display: unaddressed v1 maintainer request against
-  suspend_failed
+- [Medium] drm/i915/hdmi: hdmi_gmbus_ddc() unlocks proxy bus before AKSV
+  transfer
 --
 
-commit 65d0d89daf8cc429ecb2cc4199c8d59a1762ff91
+commit 7b2e0a489666a03b86aa9000329343a8c36fdc70
 Author: Imre Deak <imre.deak@intel.com>
 
-drm/xe/display: Distinguish failed system suspend recovery
+drm/i915/hdmi: Add a proxy DDC/I2C adapter for DDI pool connectors
 
-This commit adds a suspend_failed parameter to xe_display_pm_resume() so
-the failed-suspend recovery path in xe_device_suspend() is distinguished
-from normal system resume.
+This patch registers a proxy I2C adapter for DDI pool HDMI connectors so
+their DDC adapter stays stable across legacy PHY route changes, using
+the proxy's I2C segment lock to serialize route updates and transfers.
 
-> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
-/display/xe_display.c
-> index 6a179d0683e50..0f35105b7d29c 100644
-> --- a/drivers/gpu/drm/xe/display/xe_display.c
-> +++ b/drivers/gpu/drm/xe/display/xe_display.c
-> @@ -283,7 +283,12 @@ void xe_display_pm_resume_early(struct xe_device *xe)
->  	intel_display_driver_pm_resume_early(display);
->  }
+> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/=
+i915/display/intel_hdmi.c
+> index 977dba7073adf..d922987433747 100644
+> --- a/drivers/gpu/drm/i915/display/intel_hdmi.c
+> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
+
+[ ... ]
+
+> +static struct i2c_adapter *hdmi_gmbus_ddc(struct i2c_adapter *ddc)
+> +{
+> +	struct i2c_adapter *gmbus;
+> +
+> +	if (!intel_hdmi_ddc_is_proxy(ddc))
+> +		return ddc;
+> +
+> +	i2c_lock_bus(ddc, I2C_LOCK_SEGMENT);
+> +	gmbus =3D i2c_to_proxy(ddc)->gmbus_ddc;
+> +	i2c_unlock_bus(ddc, I2C_LOCK_SEGMENT);
+> +
+> +	return gmbus;
+> +}
+
+[ ... ]
+
+> @@ -1395,6 +1497,10 @@ int intel_hdmi_hdcp_write_an_aksv(struct intel_dig=
+ital_port *dig_port,
+>  		return ret;
+>  	}
 > =20
-> -void xe_display_pm_resume(struct xe_device *xe)
-> +/*
-> + * FIXME: Disable display-only interrupts at the end of xe_display_pm_su=
-spend()
-> + * and reinitialize them here, including failed-suspend recovery. That w=
-ould
-> + * remove the need to distinguish recovery without an interrupt reset.
-> + */
-> +void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed)
->  {
->  	struct intel_display *display =3D xe->display;
+> +	ddc =3D hdmi_gmbus_ddc(hdmi->attached_connector->base.ddc);
+> +	if (!ddc)
+> +		return -ENXIO;
+> +
+>  	ret =3D intel_gmbus_output_aksv(ddc);
+>  	if (ret < 0) {
+>  		drm_dbg_kms(display->drm, "Failed to output aksv (%d)\n", ret);
 
 [Severity: Medium]
-As reported by Jani Nikula on v1 [1], display suspend/resume interrupt
-handling should stay uniform between i915 and xe rather than introducing
-an xe-specific suspend_failed flag.
+Can intel_hdmi_hdcp_write_an_aksv() race with intel_hdmi_set_ddc_pin() and
+write AKSV to a detached or reassigned GMBUS pin?
 
-Deferring display-only interrupt teardown forces commit
-"drm/i915/ddi_mgr: Handle DDI pool system suspend and resume" to carry
-the xe-only suspend_failed parameter into shared intel_ddi_mgr_resume(),
-where i915 always passes false.
+hdmi_gmbus_ddc() drops I2C_LOCK_SEGMENT before returning proxy->gmbus_ddc,
+so intel_gmbus_output_aksv() runs without holding the proxy lock that
+intel_hdmi_set_ddc_pin() relies on to quiesce in-flight transfers.
 
-Can xe_display_pm_suspend() disable display-only interrupts and
-xe_display_pm_resume() reinitialize them so both drivers share the same
-resume interface?
+In commit "drm/i915/ddi_mgr: Handle DDI pool system suspend and resume",
+intel_ddi_mgr_suspend() and intel_ddi_mgr_resume() update routes via
+intel_hdmi_set_ddc_pin().
 
-[1] https://lore.kernel.org/r/6c6693b410e6ea3ff65cc30fb4f373c9301bcc1e@inte=
-l.com
+If drm_atomic_helper_suspend() fails in __intel_display_driver_pm_suspend(),
+active CRTCs are not disabled and hdcp->check_work keeps running on the
+non-freezable display->wq.unordered workqueue while suspend proceeds:
+
+CPU0                                CPU1
+intel_hdcp_check_work()             intel_ddi_mgr_suspend()
+  ...
+  intel_hdmi_hdcp_write_an_aksv()
+    intel_hdmi_hdcp_write(...)
+    hdmi_gmbus_ddc()
+      i2c_lock_bus(...)
+      gmbus =3D proxy->gmbus_ddc
+      i2c_unlock_bus(...)
+                                      ...
+                                      intel_hdmi_set_ddc_pin(hdmi, 0)
+                                        i2c_lock_bus(...)
+                                        proxy->gmbus_ddc =3D NULL
+                                        i2c_unlock_bus(...)
+    intel_gmbus_output_aksv(gmbus)  <-- writes to detached GMBUS pin
+
+Across a route update during intel_ddi_mgr_resume(), An and AKSV can also
+target different PHYs or send AKSV to a pin reassigned to another connector.
+
+Holding I2C_LOCK_SEGMENT across reading proxy->gmbus_ddc and calling
+intel_gmbus_output_aksv() (or across both An and AKSV writes) follows the
+proxy lock -> display->gmbus.mutex ordering already used by hdmi_ddc_xfer().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
-765-1-imre.deak@intel.com?part=3D4
+765-1-imre.deak@intel.com?part=3D7
