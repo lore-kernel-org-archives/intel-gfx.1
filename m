@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C05606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 20:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761AF606A32D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gReiMBqo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxZld1x6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DE1DD10F68B;
-	Mon,  7 Dec 2026 20:55:17 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 343F410F62F;
- Mon,  7 Dec 2026 20:55:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED7ED10E4DB;
+	Mon,  7 Dec 2026 21:11:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E7BAE10E4DB;
+ Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A702361E61;
- Mon,  7 Dec 2026 20:55:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439D81F00936;
- Mon,  7 Dec 2026 20:55:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 90FDE44639;
+ Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FF21F00936;
+ Mon,  7 Dec 2026 21:10:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796676910;
- bh=CxbyKoAPOL0jOZfn9Orw7KmUHjo+xtHHXNjWNY1JLMM=;
+ s=k20260515; t=1796677856;
+ bh=ica0Jo/c3/qYzcVLUG/W1COSJWnmm25SwwHjpuTkG9M=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=gReiMBqoLWeYa9tHOM30/VmgSBkEvGq6A5K3EEd3VM5VDEuCiTrEjadpVjLrXf9de
- bXLvSDH0G3zEIhmKQbS+IErfqVZXDZyohq9HgERvhtf2VeVtSPizl5JMdMKxnTr68N
- kdPsYHkYrI75dn3OhcnQITtlBOhkrM5T4Yqzn59snsxwq0M34ylb/KgrE3bvVuK/pt
- LUWwejvX2bYakCFEZH8hMVDd0NcLPzWh8AiClq8p7CUmuG85fcGhnIIk0HUbXvYop/
- RpO6oad8m2tc0t+EwecUbfhHBCOKaYwHGmCQ6FVJDfG8hLpjYEospQLHxU1iHI28rN
- rT9B5a02ypKYQ==
-Message-ID: <sashiko-outbox-255079@kernel.org>
+ b=IxZld1x6u/u4UYYmSiEbRG0tMWvn5Mnmx1GiSQeXQOM8UwlohoJJEJ2Rf6Gl0lsdt
+ vgcYgaSPfOEmbazNGdRnpPCHS8knqjwr/kEqiZ3leO7TzoBaVkF4CUxXxmDaVR0MPI
+ AYwbYzheua4Xf/sN5fbf/QeGOzPCSsj+poBuofJC1mX6OgpRjI97IXOV4LOH4NtSMS
+ iBPGzScDgn+WGRWIBBYc7n4EsPo5rnFiah1e6/4slk4nhACWfj9Tx2Y1PeA8NVnRal
+ Y/y7y/ZBg0eXNRpc6b8+WoblTCGfbCc43xm2RPLtK5vCSfZU8PNp6IKMujx83UXED3
+ +xCHgtWAFjanQ==
+Message-ID: <sashiko-outbox-255119@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/13] drm/i915/nvl+: Add support for remapping
- logical HPD pins to HW pins
+Subject: Re: [PATCH v2 04/13] drm/xe/display: Distinguish failed system
+ suspend recovery
 To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207192418.1584765-4-imre.deak@intel.com>
+In-Reply-To: <20261207192418.1584765-5-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-4-imre.deak@intel.com>
+ <20261207192418.1584765-5-imre.deak@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:55:09 +0000
+Date: Mon, 07 Dec 2026 21:10:56 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,100 +61,57 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/i915/display: undocumented sync contract in
-  intel_hpd_set_pin_sources()
+- [Medium] drm/xe/display: unaddressed v1 maintainer request against
+  suspend_failed
 --
 
-commit ae9f27eab7700bfbe9d753ecbe340d91ef326210
+commit 65d0d89daf8cc429ecb2cc4199c8d59a1762ff91
 Author: Imre Deak <imre.deak@intel.com>
 
-drm/i915/nvl+: Add support for remapping logical HPD pins to HW pins
+drm/xe/display: Distinguish failed system suspend recovery
 
-This commit adds mutable north and PCH HPD pin mapping tables on NVL+ along
-with intel_hpd_set_pin_sources() to remap a logical TC HPD pin to different
-hardware HPD sources.
+This commit adds a suspend_failed parameter to xe_display_pm_resume() so
+the failed-suspend recovery path in xe_device_suspend() is distinguished
+from normal system resume.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_core.h b/drivers/=
-gpu/drm/i915/display/intel_display_core.h
-> index 99fda50b0d1f3..f654349b18c37 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_core.h
-> +++ b/drivers/gpu/drm/i915/display/intel_display_core.h
-> @@ -167,6 +167,11 @@ struct intel_hotplug {
->  	struct delayed_work hotplug_work;
-> =20
->  	const u32 *hpd, *pch_hpd;
-> +	/* Mutable hardware sources for stable logical pins on NVL+. */
-> +	u32 hpd_map[HPD_NUM_PINS];
-> +	u32 pch_hpd_map[HPD_NUM_PINS];
-> +	/* Logical to physical PCH pin; HPD_NONE means no south source. */
-> +	enum hpd_pin pch_pin_map[HPD_NUM_PINS];
-> =20
->  	struct {
->  		unsigned long last_jiffies;
-> diff --git a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c b/drivers/g=
-pu/drm/i915/display/intel_hotplug_irq.c
-> index 81aaf38f1b130..9f24d1cdb687b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
-> +++ b/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
-
-[ ... ]
-
-> @@ -181,6 +203,40 @@ static void intel_hpd_init_pins(struct intel_display=
- *display)
->  		MISSING_CASE(INTEL_PCH_TYPE(display));
+> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
+/display/xe_display.c
+> index 6a179d0683e50..0f35105b7d29c 100644
+> --- a/drivers/gpu/drm/xe/display/xe_display.c
+> +++ b/drivers/gpu/drm/xe/display/xe_display.c
+> @@ -283,7 +283,12 @@ void xe_display_pm_resume_early(struct xe_device *xe)
+>  	intel_display_driver_pm_resume_early(display);
 >  }
 > =20
-> +static bool is_xelpdp_pica_hpd_pin(enum hpd_pin hpd_pin);
-> +
+> -void xe_display_pm_resume(struct xe_device *xe)
 > +/*
-> + * Remap an encoder's logical TC HPD pin to separate north and PCH HW HPD
-> + * pins. The north mapping must be an identity mapping or disable the
-> + * source. The PCH mapping may select any TC HW pin or disable the sourc=
-e.
-> + * Either source is disabled by mapping it to HPD_NONE.
-> + *
-> + * TODO: Make the remapping generic and independent of the platform.
+> + * FIXME: Disable display-only interrupts at the end of xe_display_pm_su=
+spend()
+> + * and reinitialize them here, including failed-suspend recovery. That w=
+ould
+> + * remove the need to distinguish recovery without an interrupt reset.
 > + */
-> +void intel_hpd_set_pin_sources(struct intel_display *display, enum
-> +			       hpd_pin logical_pin, enum hpd_pin hw_pin,
-> +			       enum hpd_pin pch_hw_pin)
-> +{
-> +	struct intel_hotplug *hpd =3D &display->hotplug;
-> +
-> +	if (drm_WARN_ON(display->drm, DISPLAY_VER(display) < 35))
-> +		return;
-> +
-> +	if (drm_WARN_ON(display->drm, !is_xelpdp_pica_hpd_pin(logical_pin)))
-> +		return;
-> +
-> +	if (drm_WARN_ON(display->drm, hw_pin !=3D HPD_NONE && logical_pin !=3D =
-hw_pin))
-> +		return;
-> +
-> +	if (drm_WARN_ON(display->drm, pch_hw_pin !=3D HPD_NONE &&
-> +				      !is_xelpdp_pica_hpd_pin(pch_hw_pin)))
-> +		return;
-> +
-> +	hpd->hpd_map[logical_pin] =3D hpd_xelpdp[hw_pin];
-> +	hpd->pch_pin_map[logical_pin] =3D pch_hw_pin;
-> +	hpd->pch_hpd_map[logical_pin] =3D hpd_mtp[pch_hw_pin];
-> +}
+> +void xe_display_pm_resume(struct xe_device *xe, bool suspend_failed)
+>  {
+>  	struct intel_display *display =3D xe->display;
 
-[Severity: Low]
-Should intel_hpd_set_pin_sources() and the new mutable mapping arrays in
-struct intel_hotplug document their synchronization and lifecycle contract?
+[Severity: Medium]
+As reported by Jani Nikula on v1 [1], display suspend/resume interrupt
+handling should stay uniform between i915 and xe rather than introducing
+an xe-specific suspend_failed flag.
 
-hpd_map[], pch_hpd_map[], and pch_pin_map[] are updated without a lock, whi=
-le
-hardirq handlers such as xelpdp_pica_irq_handler() and xe3plpd_tc_hpd_pins()
-read them directly.  The function also only updates the software tables and
-does not reprogram interrupt mask or hotplug control registers.
+Deferring display-only interrupt teardown forces commit
+"drm/i915/ddi_mgr: Handle DDI pool system suspend and resume" to carry
+the xe-only suspend_failed parameter into shared intel_ddi_mgr_resume(),
+where i915 always passes false.
 
-Documenting that callers must invoke intel_hpd_set_pin_sources() only while
-HPD interrupts are masked and no HPD/TC readers are active, and follow up
-with intel_hpd_init() or intel_hpd_irq_setup(), would help avoid data races
-or stale interrupt masks when runtime remapping is added later.
+Can xe_display_pm_suspend() disable display-only interrupts and
+xe_display_pm_resume() reinitialize them so both drivers share the same
+resume interface?
+
+[1] https://lore.kernel.org/r/6c6693b410e6ea3ff65cc30fb4f373c9301bcc1e@inte=
+l.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
-765-1-imre.deak@intel.com?part=3D3
+765-1-imre.deak@intel.com?part=3D4
