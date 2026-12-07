@@ -2,158 +2,149 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33831606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144E9606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CXXAOwcR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F+OnP+Y0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 84C9110F624;
-	Mon,  7 Dec 2026 19:25:04 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5727C10F610;
- Mon,  7 Dec 2026 19:24:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C8BF10F626;
+	Mon,  7 Dec 2026 19:25:07 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A549B10F61C;
+ Mon,  7 Dec 2026 19:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796671496; x=1828207496;
+ t=1796671502; x=1828207502;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:content-transfer-encoding:mime-version;
- bh=wxvsi0cohF16FxU4FIhms+4ayMFzDOwDB/GdE4Lqi8M=;
- b=CXXAOwcR4Kwix1WaPnku4x9LBVp5v7x2OaZMUV+OO1sEXkxIOu1O8K4n
- fgDzSQMF31AMO+9T2som+YlaY/373QO757eOPdypfaFoJC8dops8NIGd1
- yHC0IA/exe/1JnS8h7mrti+xllu+rxyxpbzUalWUxqDKpGadpOUw8IXGM
- 5aHUgT80KMqBZN3REjjrnidWQJLlma2i+lN/tyRvXIjqhhZU+UJI4q5r/
- zeyWU8jiFLH0NRYuGiZ25X/LNMeMyuex7sSXekYYHlFi5QqTyNxA5motu
- b7M/18BG/wY3/FSDLfg5RuzlWxLRPZ6JiAMwxcj/jpoFNOb642nWDNZw1 w==;
-X-CSE-ConnectionGUID: aXdHYUTyQROZafaf115v/Q==
-X-CSE-MsgGUID: jmzal1ZaQnuWRhBgxOpt/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5482974"
+ bh=JL8XNBbNuGqcaTQQXyv27+aypx7Nk5uao9hNzuR0Ssg=;
+ b=F+OnP+Y0snFGZvvjjIRBpq/fq+PVCRAaJx57w5GXqoQgFTXRs5pwWjTW
+ VWRbYT5fQmnxSduaYy3doV2Ek/naMM0H4A5Io3WVWcCc4m1wiY01uV7Db
+ JU3mgLMgND4j5yb7pKscHghv6fThwzf7ag/2BCi7ot+eLCfXFHYgUdpOh
+ MBypwmDw0rGf7Zic8Gbd9umgaXNpzqG8IYSB9RkXSm+GSVBbVK8Xg8dHi
+ zhFVqZVLoD6TYJ0yFW8eDa/k56uPAK0nBI6YGTiZ/L0J1cTmuYvYqZgPC
+ ic5XGaRiBE2DhvgqUbqnFbxWPQo4pwx4SsogDOhXzcuoB2lrbnMgS16Cp w==;
+X-CSE-ConnectionGUID: OvcI8NpEQZ+lJmHjg6IDWw==
+X-CSE-MsgGUID: e1WFs86yRJ+s+v1u0OTBqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5514155"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5482974"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:52 -0800
-X-CSE-ConnectionGUID: Jar0ZUjnSCqsj/O8eDfNVQ==
-X-CSE-MsgGUID: ZJjYMxI4T2yF+7XYqAO7tQ==
+   d="scan'208";a="5514155"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:25:01 -0800
+X-CSE-ConnectionGUID: BVI1m9dnS2+pgvH2V1xS2w==
+X-CSE-MsgGUID: aIrfRqQORgaDfUtS0GnyOg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14898161"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
- by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:52 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+   d="scan'208";a="14571097"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:25:00 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:50 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:59 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:50 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.60)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:59 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.61) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:59 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o7kDvQ3wA3a8LtvERSHkZp7NYNe8udcYfkfaNv2vQlsb6R86iEpCiP/5oUAMpWxRt6f5E5XI/clAZpOBe/j3B/mjuCQqx3uSz/17j+jv/Sr/MCe3W7B8YnO2yKku+soPLITrNgaJ631qKxpEvIMtcAApYX6RXjoA0wthqHFdi2goGocB7T+0RVUi+k2GAbGtFyom7EaL+vuoTuMV1lihr+W5WbMb7pkFHeekI3zwK45/0LAQQKCA6Yhmi/SeGzPrfYx0WYen9ICrWsorwQmejEzmqXdNOW8NWZgwSqaisMz+hjESMzaK9USghtAmpHL7vX82Gt2JurqcxrLat4gZ3A==
+ b=b08Csb0GXl5Pif6T8orHb0PgXtTq8Ch20FISwu8B9vKyLcQuYLsvMNCkSenNqHuBiQnZj7wg4ykh8Xx4ImwJ0s8/2nQnx4gdD4xkCvvfYaQHDmpp7BxySf+AE6YHUVbUSCdmGSTf9dEeP6lkRIMlUJtpr1yuA0nrMfUBRMy9TcsBU0cli40WyxSibq72V8nvmwEsov47JR7PMC9tuXCjwni5Uat+Y5kxSEd9CIEUOWT0uLbc9XZyDgtqnQDeWYmfSKdxKc1fIgc97viMLT2SBdjOzrjdlbXM98MBnZHeBMYjEhI05KUUpjG/BbIN+VTwdHzaLnX6Vmx007+0GBc7dQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wxvsi0cohF16FxU4FIhms+4ayMFzDOwDB/GdE4Lqi8M=;
- b=Es6ZPuu3JX+BfPuiRQddggniKWsKcEOEL6F0oiRh5d8iRIMUBd+LYo7roWdIS9NqdtTjOSg0CWIekCFsPRfKkF9n9pEv/WQjglTcXG5Shk0JhWbMWMKDSdsHWFz/EpCBpaKwOnMtvl1barMCraOftTdJI78CoCDuUZNRcANIU8JRMjxoK/g5ZRt112Atz0PhVGCMLvEK3K2qt2joQdBA6a3ehZpMjWSLxHDlJhbKrNAqMoXPrK5O9A/41gqdLPkshFQGKF+Tg85MMlmAgbWD+JN05eQC+Oro+nG5g57l61j9rGmqutCsR3CVWnCOewyj48YxHcHCxO7QySLBhg7GJw==
+ bh=JL8XNBbNuGqcaTQQXyv27+aypx7Nk5uao9hNzuR0Ssg=;
+ b=yT+hGdskyVDQ+5p/4tvZtzRShjgq7ZTklGFNnz6Smqoe75GCv9i6fl25I0CFTmN9m7MUDcR0fQEyl53ujpSTVbGbxgq20gBb4JhEgv5y3eOahRRE3zFsCCkrcbQzbhViEuli06OLGSXWvUBN+LvXuPTX+MHXjTq2PSrMvt7fCMdqE0PYhoHIs4FprVabWVl+AaIYfBAxiHC9tkzOj+/fqptlodebWuSlEG8201+5LBUsY5wRuFNrKEvd6qmLeaz8+9aCriadBPPUQUYuK6pVXU1ZaM2WWuSrVepJAhIBL6yIVrH2ORWD7NcCwve9AqH31zOMbNrQSSVR97+OJapoqw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
- by PH7PR11MB6953.namprd11.prod.outlook.com (2603:10b6:510:204::6)
+ by SJ0PR11MB4912.namprd11.prod.outlook.com (2603:10b6:a03:2ae::10)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 19:24:44 +0000
+ 2026 19:24:51 +0000
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 19:24:44 +0000
+ 19:24:50 +0000
 From: Imre Deak <imre.deak@intel.com>
 To: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
 CC: Jani Nikula <jani.nikula@intel.com>
-Subject: [PATCH v2 06/13] drm/i915/ddi_mgr: Add support for dynamic DDI
- allocation
-Date: Mon,  7 Dec 2026 21:24:08 +0200
-Message-ID: <20261207192418.1584765-7-imre.deak@intel.com>
+Subject: [PATCH v2 11/13] drm/i915/ddi_mgr: Verify and restore DDI allocations
+ after runtime resume
+Date: Mon,  7 Dec 2026 21:24:13 +0200
+Message-ID: <20261207192418.1584765-12-imre.deak@intel.com>
 X-Mailer: git-send-email 2.49.1
 In-Reply-To: <20261207192418.1584765-1-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: GV3PEPF0001DBC7.SWEP280.PROD.OUTLOOK.COM
  (2603:10a6:158:401::6b3) To IA3PR11MB9273.namprd11.prod.outlook.com
  (2603:10b6:208:573::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|PH7PR11MB6953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8e212138-f1cb-44d2-c580-08df5497be5f
+X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|SJ0PR11MB4912:EE_
+X-MS-Office365-Filtering-Correlation-Id: 931225f8-e6e9-4837-8296-08df5497c37a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021130227099003|261021135927099003|261022115727099003|261021133027099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026130827099003|261026140227099003|261022075727099003|261026135527099003|261022113327099003|261021123027099003|261009221227099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: NFgTArVotVHuXVO2tfrv8vJ7o/rHq/viJNNqN1aDnONb5sUvhs9mFoCwK+Yc/oMKOJihofhkvz9NAuAPBMMJxS+cNrQD+VqRM7H3FrJgNm6veGr0ToYiidOLFIjFcumJ1G25S3CRbDJ8nlifRqnD/+UcnGgfQ0j4z1Ug9zk9pL3It+qIj1bgyjBn4DiAalnUGvXUAksYQYvCtLORnDkHe9VKJnui7OG4xkCwmF+dP0qTWqbMU9Hhc0zXAkp3RNq1I9nWdtrJKxZtBSBFFeAqir6o1PeOY8HH2JmGFGez7OkEf6c5Z3PtC90u/J5xuM3wV2l1tD1bicR8+SqNJUH5HYQk4dZYgUgJ1EPGwwgnbH7D+BqPieMYBlzp6EX6oWxj3PChoMUxkkgTgCTwdfYNuj8OFTva1OWRcUKtO77HZHZEVPMUyG76mm5TVEWQBG16nEQI7nXGQfOBhtnEIQLEjeplXb9b+qANgE+2rC20CFfEcm/VTlG3BvJBIOI7orK5N8gU1pHr4rCCw2FaXgmzIIhE4ZsNLe2V1DLQMx8BpYjt0VWGnr2xU+aIRz+nwLU0Nzrh97mNW1i4UbaK+dfFhRR10/5noW04kJULR105kCoVCsU0tZ63KfInmM93hih+WfGgMz3ScCw4mY41RcGrpAUvCvSoOcNicBV6+a9Y9xs=
+ ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|10067099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: hOZ/WBblIbn6rOAQRu1wwvLqHNu7CB1bMf3b4PDHG9/ap8A7ilmwA14jhK3ayL59BDfNVPk1Yco4yDD1HWBchhSE9wtwWhzSZCl+0HMqv/1QpzKayf9FtMc48vNLxHcWq7DyDvJ1RCqh0mFcoA6aXUApdCXXLfNFijMLlP8nwXw62ezj8CBRCukLusO6lCNGWMn4Ho8yqWsanPsQSHx4PuXzfJCoizTmmhsYbhakA5rCKg7z0LRCMFWf6EkMwwc4ZsftS/AzL0oUyqag+i5RvaHDS6nikG8bP773TavejNSBmKrX0+JCcc2ceKdLrTutlpLZciK302eImj/G8lR6WvmiQZN434gFxmjOVGcrRIHFtxfuAjqoKR0/2S5UdiV829S1fWe4Qw85E3QJ2zgHBoPrtWvVHwf4MDASF8CYBjlI72AIUHEY+HMgD66u87qnsl0xklotx+hOC7C7doF5HkRlR2HSrEM+M4bTR2fSQjB3p3aMC5hVfTQIfuJ6iTQeVn9Vap2pM5EL+VtqGgNKz6u/49cl+iaE43yilrcmcN0Kfd9MC43481SzKVtHaugpXvBOdvunbxih1gMJghJnCH9MNVjso8KzyCJjZpu8GWgU7UA6jVUku1sqQHt/SxqtecYqqwKSJiFmvpTvVdXTuH8eGXLIBgiNOkI0tXjcuHM=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021130227099003)(261021135927099003)(261022115727099003)(261021133027099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026130827099003)(261026140227099003)(261022075727099003)(261026135527099003)(261022113327099003)(261021123027099003)(261009221227099003)(261009223027099003)(11063799006)(6133799003)(3023799007);
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bStienM0U1liMXo2SmVWTDhLNnBpaG9HS3MzNE5Bek1MU0ptTWZVQ2dsZzdT?=
- =?utf-8?B?M3hkckRub0xoazZDNkUrVGtxRkJVak5DdFNQdGlQQWR6SWZuY3FreUh6T1hL?=
- =?utf-8?B?a1BuZXZFVloxdnBIZ3ZkNkNmZmEyeFhTVmtvYkZwWnhHWEgyTTNlWVpWUmsr?=
- =?utf-8?B?a2lDWUlkMnN0ZEk2a05qMVRYT3hxR3QyeHllcmtVdE5WaWUxM1NtWlkzZ2lm?=
- =?utf-8?B?MWg1OFE3aVRwUDhreWZ4cTVBeTN6em5zOGV0cy9jV04za2NmUjN2ZFJPclR5?=
- =?utf-8?B?bWpVOXdrZ2NCUFlJSVhEc0lVcGRDVm5pWFg4WUl0STZhS1dXU1QyNTZhODYx?=
- =?utf-8?B?Tk54STFqK3NIaDUyVVFETWpPeE5mQ1U1UkZka1UyQ0lkNnZnZlExYjNFSlgr?=
- =?utf-8?B?b2VYcTFXdjUxT0NoWWZMY3dlbytoWG1YbmtJMGpIUXdEVUdRVFFmWFpaMHU4?=
- =?utf-8?B?M2Y1dUlwa2dpZnRrLzZ1eUt4Rm81UDN4ZXh3MWhlOWtjM1Nhamdaa2w0cndQ?=
- =?utf-8?B?TnJLYy9pTmJRSEY3MUU3aTk3cTVHNEhyTlVUREtSSVUwV1JEZnJvbVEyTmcv?=
- =?utf-8?B?eXJnV1lrTmdyL0pFa3d4U2tJSFhPSUhZM3JnT1ZZZDQ4Qm8wQmZ1VFRkU3Bq?=
- =?utf-8?B?ZjlnWjhSbzJwUExhYTJFZVEzVXBxOHFzL1FHQUdDRmtTYU5ySC9OdkVOMW9s?=
- =?utf-8?B?QTBSZHFBSGcvMUdSaXpWbmd6UHZEalc4WUlpdEV4eVpwby8xTG80bFBJUVBu?=
- =?utf-8?B?cXRveld5Wm1SNHV2MnVGcTBYR3pHVklwV2MvdUMvODVpS3hGa3VIdkV6aWpQ?=
- =?utf-8?B?N2llM2tUZ2hUU2dOTGszUU9EZ0tQVlhuT2RVZDhadTc2RnBnNzk3STVTdjh3?=
- =?utf-8?B?dUdyd21WendZcEhmWkdOQ1V6OHRPM1NmaG9may9kNzhqaFFHMDNBQzJvSEtJ?=
- =?utf-8?B?T2VrY24wNTdSUDhjelNlME9FNE9GRGNyc0ExY2FSVjlwUWNSRzJzZW9MVXJX?=
- =?utf-8?B?a1hnUHZCN3ZUd3h3YkRGbkhRWjA0eDZXQlFUZldFMVVnejI0dmxTRG1vNEpq?=
- =?utf-8?B?aFhoM1B3aUdDMDAxZzZsY05sYTFZV09UL0pLcUlYamR0TzAyWDh0d01NRWpP?=
- =?utf-8?B?T0JGN1QrbWluR1VzNFRLQWFBOURGcTF1RytIYkR5T3Zic29WVVNnbktLSmZV?=
- =?utf-8?B?cWdtQXAwclFWTXdPMnpkRTlQNHI3VWUyT3pwdXExVDF3bUt0S0IvbS9zR2k4?=
- =?utf-8?B?M1c5SjFLbGJFRHlGZEhEQkIvR2s5Q2paVDVTOUtnckQ2ZnpsdWMrei8xMEk3?=
- =?utf-8?B?OG1YbTlCcThoRDdibEVaaTB6RVVmNzRRZGt3cHh0NmFZdVVCT3hnaU02Z1J3?=
- =?utf-8?B?cFFJcEpJQk52dk1INjRuSXJrU1EyMjV1dE5LTllnelFQTW8ybm9XdWlsQVBR?=
- =?utf-8?B?Z1pURlczRmptS2NiSlJtL25pelFXWGw0dW1EYmJ3ZmJqOWpkZVRkVm83RDFu?=
- =?utf-8?B?dUlzT0xVWFpvOUFYSXVYU3AvNE9kZEt1T0M2TUg1SHhsNWFYYlFNazB3TVZL?=
- =?utf-8?B?dWlnbWNlWDVRSDhrSDNncXpaOEpHNjdCREx6SWJuZDEzYWdrNU82d09pQ1E4?=
- =?utf-8?B?b1RVS1BmYVhNRFlOcUJmY1FIQVQ1RnZFUVdFT09FMzNaS0loSks2c2Qza2Rh?=
- =?utf-8?B?QnVqZ2pyMXd5WkZxVVVCUVJEQUtqNC81UHNlRExNTmFheXhlclpWdkZYYmNh?=
- =?utf-8?B?ajZaVmF3Uzd2TXJUWmlEb1BVOENGT3RPQjdQYmhUSEs0UnNlWXozK0o2T0Uy?=
- =?utf-8?B?RnFrWExxWUFRemlvYmJYZ0lDbmRIM0xzc0V0N2VUNWwwU3h6SzRWSjZ6OVZX?=
- =?utf-8?B?dmpjVnl6aFdVNGptM011SitVZE5zNllIT1FITjRTakhEZUExaWpLWWpQZUpM?=
- =?utf-8?B?NEl0eTNUbURXejBxSlgyTGZJOXI1ci9vMC8zcllUd3RzRWFvLzJ1LzdxWld2?=
- =?utf-8?B?ZkZLNlRqNVovV2VWUEh3OFI1ZjdkMWVndk1nKzV5LytHdnVDMHRYZTAxc1JC?=
- =?utf-8?B?K3FMbzNxRDJ3YVM1MXRRUndYV2FxVVZLK1VaOGVvQUJiRitUaW9ZSEJJRGZ6?=
- =?utf-8?B?MmFkUmlrVS9raFFKTlgvV3l0OWZXV2xON29vVzBqaXBpZmxxR2ZqanExL0NQ?=
- =?utf-8?B?bUw3R2N3RmhPdmdKcEIzT3pFbGhrWjA5SGRXR21Ed1dCMEd3QW1VM2lyUTJo?=
- =?utf-8?B?WmN4QzVEanVFZEVUMDF3V0hOK1hRYkZwY0tCeHRqZlpMR0JTbU4xRjNEQ2dw?=
- =?utf-8?B?RmUzaFNQQVBNT1VhYnNBWE5OWFZ2c2lLa0FSVUFLYzR3eEN0K2pndz09?=
-X-Exchange-RoutingPolicyChecked: Kgbv+Di/K+Qd7zE0cIsVK1gMK2k64FbYAJiCo9iinN4vVvHeclKFL0lWS6Vha3YVe1UeB3b2VU7Gvg+QZ8kqePiq4Y2RXfLz/Jx4jAjPIv8nGeHX6k53tTIJKDGseA/dbKRIPj15yDmlsRwtfzVOHRPtWCeIVg2O+0I2hyIIk1On/bcBAVM2RUYJJWT/fAXrwVV1DGazYW6VXkUcy8+8ydP5RrhDcVX2jh/rQuF2tfZWQqJmNVnktdyDfoyDTRa48aFV4VD6fs8XHFESMi+GTNwVyyWLd7uZRBhASqNmNtNW/CQsVR+ye0nLZDRaQwwmMe1bzgkxmGyc2KT4KoyeiA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8e212138-f1cb-44d2-c580-08df5497be5f
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3HWRKQ8Vx9YVmN0tHZcToikrBQd46KNmOlaIdhVF9sXuvttDa+tdrhPCbZV3?=
+ =?us-ascii?Q?H5gYx53Icv0JLE6/ltpcEQYu94Bd12yD7jvcXeMQwaAs+RJHSy00mD3LrgxN?=
+ =?us-ascii?Q?3FJujUU7zxD3C2sMu4NOOQm4A/0kgPiZ22o7kuXzGV4CZo0p6Cg3I38vCxJI?=
+ =?us-ascii?Q?hgMk2IdsmNbiuNM91A/sogs1QlWouuOwYwIRpDc00+Uz0KBQf7DuUTcHt/uT?=
+ =?us-ascii?Q?elxzpnJ1Jk/2RcM6t/GfIqqMqbpeFGWNNzxh6IFN1vXZoBrZrdq39Ubyhhb3?=
+ =?us-ascii?Q?bk5kXZDb3yQ4C4aAdNj7ynxhogdG82213kJMF3A1mpDTq3/rw+xduLgoSqIr?=
+ =?us-ascii?Q?Qmx5RQlI47TB9BEhk6u1Bd1ZE4emEAB1vdowVNxswCPxn4Yqlu4DzLvVXuHP?=
+ =?us-ascii?Q?2iZD/yWT8VOgEFxN2mMMtARajn1pOLkihR4qJToH4M6wiVE6lJkH10IfL+Xp?=
+ =?us-ascii?Q?elEt+K3WriVpYAYE3ZCzmvSZs96zXfTmjUUZsQZx2KfRDRPnyzaHFPqUh17s?=
+ =?us-ascii?Q?hoyb4MLFVAehjJlKwMHxdX16rjYJQUQfwlpJ6O+ukNq4kQLR9lzCUVA0m7mf?=
+ =?us-ascii?Q?p/Kidjk+Lff62Ghej2xxp5liyHoWP8YfkOO5rKFfblEhbvNSMD5/ROwZ8qRi?=
+ =?us-ascii?Q?hC8X7mx+r6QypfZM3jnFe1BFFkUaGr2BD907SQ5C/uMmXOQrHWax3euXzuVc?=
+ =?us-ascii?Q?xrhj8CkWDEs+hkvEDsWuqqmFgZKfrbAj35nLcym/NgJ36Os3/9TFy9en4xlX?=
+ =?us-ascii?Q?7CeOZZNeS8WnGsXW2O22MWrLXsddPkSjvTlKk00vy1z7uJ7NHJT2/VXxK7sa?=
+ =?us-ascii?Q?vUpF53Lw312YlKAfSzO9Bq+R1uSJ3YCm0aRyeXgq7kyzqaIUEHtl3DJNudMB?=
+ =?us-ascii?Q?Wy/N6PIAAQuGKYslgaFGn8cq7j2hgtNlXvxFcqLp+5zwhFLptM5qAiXWKrha?=
+ =?us-ascii?Q?UVUsC4Vr0yg/Oat6eFt0bAlnf4wSulSX4PjWCxkwAffY9lbvPDz1eFPdBIgU?=
+ =?us-ascii?Q?kbUhKdWXCwMTDSR+xLtMSz/4+2n7ftaQg5grK3JwaTSwqLAIFuxYqTqknM9h?=
+ =?us-ascii?Q?YL4PG3oWEYfiTrEylpHK41Pdy7zMnuIMXDsTM2MPusxmZUf/K/ezn2zIkfGX?=
+ =?us-ascii?Q?nez3tf8sEN9gS8UzNkEiI/KnilfQpLmHLzRrkAgD2v4tmSq66Vrv0CGk5h4C?=
+ =?us-ascii?Q?sgzkub3r9iy5ThmGlqLZAg4qVbBxnQ6libC8zTRZQjTqthPAcVXRilZgJNyQ?=
+ =?us-ascii?Q?kEfBSLyLt/WIab+d4iHFvFQnXTsKsR+FlJ+eqXF2PqPP0FkY0z0a6T6x6/f1?=
+ =?us-ascii?Q?nGFQdzM7dOeksag2vmGRDIJAiTREYB6sqJ1BnDXo64xLKum3W0IL9X500wT7?=
+ =?us-ascii?Q?WMjblxDjRsXPCW/V1A+3t1K44MsnWnQNbnukyPTuIQdRbf0Y6XA2wIO46c31?=
+ =?us-ascii?Q?GCjLU++dE2923hjPuGCywZ3BfYW+ERqE3yOMVHXHjdjWg9J4CrPMQLy8+mPC?=
+ =?us-ascii?Q?5JuO0MgEay4N6B1viInsigpKCSE0awadMkBHt/PvO3KIpeAue0V+ybr7AH3s?=
+ =?us-ascii?Q?FbBK1CTfDHLH7BNoALtuL3UE2eQoimpA8apC7h9AiraR5wsBXa0mu8H6grUB?=
+ =?us-ascii?Q?6yzpdusB/EvCckH9aWa8QaG3p7f78mRv+8WH+8qtQabaQJIeZqjI6hQiUk3z?=
+ =?us-ascii?Q?P5jvh79rsOpZEC/IrBvDy8DwHr7ALZSYHxauiXIDpsybbQFnpNpAG9NuUFXM?=
+ =?us-ascii?Q?9yrZATv/Nw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: bEfd8qV4dno+lGTw5iy+LjZ2rR12WshoOvQhWL+H0wrCA0JfUPzNtuEYcP1sruynXVH7JzzF8e9onSD4KKwEjJUPQex3f0kP/VJDsb5bfjK8bUIstIdrqFpsRB7+QSRcFIZ5UWvWOhiv19mZVHy8HSwwky9f3EAiTxce9WOczjhx15IohCiOg/IhjKPasUK7rMFDmcCkaJGeY/vG5FBDFaNVFUwornvIOZHKACGp4VwbfAbXJYZU69HvbuEbsctTXeLx6Ug9o02RliN2GE9OwYH1TFVco3TTemX/G44KMjA9axCMipIATs5DLM24AkbYiHN3hFbWJXiThIOk7N/BcA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 931225f8-e6e9-4837-8296-08df5497c37a
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:42.5272 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:50.8998 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: h/WCcl7Ee2R0M4zBcoH9KhutGcbCP4C0f74A4Nx2e5H+MkzGgi1d8NiT+WEV2Ivdb2K0apDwLgMFavzi6dgxSw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6953
+X-MS-Exchange-CrossTenant-UserPrincipalName: RJ/rO5LgpA7bhmwduK/+zAF5Y+mAf4uYEKEvPu1XU5Bd1ArRLFStCG+Faq3zzGyKC3813psQGLbtX+yHj/tXyw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB4912
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -173,1092 +164,386 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Type-C ports described in VBT need a DDI assignment to drive a legacy or
-DP-alt PHY, or a TBT DP-in adapter. eDP panels on Type-C PHYs and
-dedicated external ports have preallocated, fixed DDIs; the latter are
-not controlled by the Type-C subsystem.
+Check that the IOM resource pool and recorded legacy PHY assignments are
+preserved across runtime suspend. Restore missing legacy assignments to
+their original DDIs when those DDIs are free and the PHYs have no other
+assignment.
 
-The driver allocates DDIs for dynamic legacy ports; IOM and TBT firmware
-handle DP-alt and TBT-alt allocations, respectively. IOM_DP_RESOURCE_MNG
-exposes the shared pool for VBT ports with dynamic-DDI support and
-eligible alt-mode ports. A free DDI can be assigned to a PHY or DP-in
-adapter on demand.
+Firmware may reuse a legacy DDI while the device is suspended. Track
+allocations that could not be restored separately from the saved routes,
+and report their connectors as disconnected until the allocations can
+be restored.
 
-Firmware allocates and releases DDIs as alt-mode sinks connect and
-disconnect, regardless of whether userspace enables them. Connected but
-unused alt-mode sinks can therefore occupy DDIs needed by a legacy sink
-the user wants to enable. Driver control over all allocations would let
-assignments follow the requested display configuration. Alas, the
-hardware design on current generations does not allow this and instead
-imposes a complex allocation scheme involving both the OS and firmware.
-
-Add a manager to read VBT and IOM state before GMBUS and output setup,
-inherit existing legacy DDI assignments from BIOS and allocate free
-supported DDIs, preferring DDI-to-PHY identity mappings. Each DRM
-encoder keeps a fixed DDI in encoder->port. The DDI assigned to a legacy
-PHY determines which encoder handles it, whether inherited from BIOS/GOP
-for an active or inactive port or newly allocated by the driver.
-
-For now, this enables only static legacy DDI allocation. Legacy DDIs are
-inherited from BIOS or allocated only during driver loading and system
-resume, and these assignments remain unchanged during runtime. Runtime
-reallocation support will be added in a follow-up series.
-
-AUX and DDI/PHY/PLL register accesses use the allocated DDI instance.
-Legacy HPD and GMBUS DDC pins identify the PHY, while DP-alt/TBT-alt HPD
-sources identify the DDI. An encoder selected for a legacy PHY must use
-that PHY's HPD source, DDC pin and VBT capabilities, including link
-limits, and switch to legacy Type-C mode. Its logical HPD pin stays
-fixed; the HPD mapping selects the HW source. Other pool encoders remain
-non-legacy, including those whose DDI is unallocated. PHY-specific VBT
-data follows the selected PHY through encoder->devdata; AUX channel
-selection stays tied to the fixed DDI.
-
-DDC adapters for pool encoders must be separate from the ordinary
-per-pin adapters:
-a pool encoder's original VBT entry may specify no DDC pin, and its
-default pin may already be used by a non-pool port. Each pool encoder
-keeps the same DDC adapter while only the physical pin driven by that
-adapter changes, so its HDMI connector's userspace DDC symlink remains
-unchanged. Ordinary adapters retain their fixed physical pins.
-
-If allocation fails after successfully reading and verifying the pool,
-keep its encoders available for alt-mode sinks and disable legacy
-operation. Earlier initialization failures retain the original port
-configuration.
-
-Follow-up patches will add the connector and DDC adapter support,
-suspend/resume handling and activation of the pool.
+During atomic check, reject a connector state that assigns or keeps a
+CRTC on a connector whose DDI is unavailable. Recheck DDI availability
+in the atomic commit's prepare phase because taking the commit's runtime
+PM reference can reveal that an allocation was lost after atomic check.
+Skip this check when the new connector state has no CRTC, so userspace
+can still disable the output.
 
 v2:
-- Add a DOC: overview of DDI allocation to the Intel display
-  documentation (Jani).
-- Use a common helper to check whether a DDI belongs to the pool.
+- Document why xe must verify DDI assignments before
+  drm_mode_config_reset() on D3cold resume (Jani).
+- Clarify in the commit message why atomic prepare rechecks DDI
+  availability after taking the runtime PM reference.
+- Reuse the DDI mask helper to check whether a DDI is disabled.
 
 Cc: Jani Nikula <jani.nikula@intel.com>
 Signed-off-by: Imre Deak <imre.deak@intel.com>
 ---
- .../gpu/intel-display/dynamic-ddi.rst         |   8 +
- Documentation/gpu/intel-display/index.rst     |   1 +
- drivers/gpu/drm/i915/Makefile                 |   1 +
- drivers/gpu/drm/i915/display/intel_ddi_mgr.c  | 860 ++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_ddi_mgr.h  |  18 +
- .../gpu/drm/i915/display/intel_ddi_mgr_regs.h |  40 +
- .../gpu/drm/i915/display/intel_display_core.h |   3 +
- drivers/gpu/drm/xe/Makefile                   |   1 +
- 8 files changed, 932 insertions(+)
- create mode 100644 Documentation/gpu/intel-display/dynamic-ddi.rst
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr.c
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr.h
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr_regs.h
+ drivers/gpu/drm/i915/display/intel_ddi_mgr.c  | 122 ++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_ddi_mgr.h  |   2 +
+ drivers/gpu/drm/i915/display/intel_display.c  |  12 +-
+ .../drm/i915/display/intel_display_driver.c   |   3 +
+ drivers/gpu/drm/i915/display/intel_tc.c       |  33 ++++-
+ drivers/gpu/drm/xe/display/xe_display.c       |   7 +
+ 6 files changed, 177 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/gpu/intel-display/dynamic-ddi.rst b/Documentation/gpu/intel-display/dynamic-ddi.rst
-new file mode 100644
-index 0000000000000..ac7d5e4d5c18b
---- /dev/null
-+++ b/Documentation/gpu/intel-display/dynamic-ddi.rst
-@@ -0,0 +1,8 @@
-+.. SPDX-License-Identifier: MIT
-+.. Copyright © 2026 Intel Corporation
-+
-+Dynamic DDI Allocation
-+======================
-+
-+.. kernel-doc:: drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-+   :doc: Dynamic DDI allocation
-diff --git a/Documentation/gpu/intel-display/index.rst b/Documentation/gpu/intel-display/index.rst
-index e81f49bf20df6..bfbb7845cd266 100644
---- a/Documentation/gpu/intel-display/index.rst
-+++ b/Documentation/gpu/intel-display/index.rst
-@@ -40,6 +40,7 @@ driver. The display driver isn't an independent driver in that sense.
-    hotplug
-    dp-link-training
-    dp-link-capabilities
-+   dynamic-ddi
-    plane
-    psr
-    snps-phy
-diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
-index ba7eecfffdca1..3357d84ca56aa 100644
---- a/drivers/gpu/drm/i915/Makefile
-+++ b/drivers/gpu/drm/i915/Makefile
-@@ -349,6 +349,7 @@ i915-y += \
- 	display/intel_cx0_phy.o \
- 	display/intel_ddi.o \
- 	display/intel_ddi_buf_trans.o \
-+	display/intel_ddi_mgr.o \
- 	display/intel_dip.o \
- 	display/intel_display_device.o \
- 	display/intel_display_trace.o \
 diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-new file mode 100644
-index 0000000000000..ed9d27fbadb4d
---- /dev/null
+index 3792ca9394f2e..5c8f985ff3a60 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
 +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
-@@ -0,0 +1,860 @@
-+// SPDX-License-Identifier: MIT
-+/* Copyright © 2026 Intel Corporation */
-+
-+/**
-+ * DOC: Dynamic DDI allocation
-+ *
-+ * Hardware and firmware
-+ * ---------------------
-+ *
-+ * Type-C ports can share a pool of DDIs. For legacy DP, HDMI, or DP Alt
-+ * Mode, assigning a DDI routes its output to the PHY that drives the
-+ * physical connector. For Thunderbolt, the DDI feeds a DP IN adapter
-+ * that tunnels the DP stream to the sink.
-+ *
-+ * The OS display driver can assign a DDI to a legacy DP or HDMI PHY.
-+ * Firmware assigns and releases DDIs for DP Alt Mode and Thunderbolt as
-+ * sinks connect and disconnect. Ports with a dedicated DDI, including
-+ * eDP panels on Type-C PHYs, keep their fixed assignments.
-+ *
-+ * Connected DP Alt Mode and Thunderbolt sinks can occupy every
-+ * DDI in the pool even if userspace has enabled none of their displays.
-+ * A newly connected monitor then has no DDI to drive it. What the driver
-+ * can detect depends on the connection type:
-+ *
-+ * - DP Alt Mode and Thunderbolt need a DDI for HPD and AUX. The driver
-+ *   receives no hotplug indication and cannot discover the monitor.
-+ * - Legacy DP has PHY-based HPD, so the driver can receive a hotplug
-+ *   indication, but it needs a DDI for AUX transactions such as reading
-+ *   EDID.
-+ * - Legacy HDMI has PHY-based HPD and can use the PHY's DDC pin to read
-+ *   EDID without a DDI, so the monitor can still be discovered.
-+ *
-+ * In all three cases the driver needs an assigned DDI to enable the
-+ * output.
-+ *
-+ * Driver allocation
-+ * -----------------
-+ *
-+ * The manager uses VBT and IOM state to discover the pool, inherits legacy
-+ * assignments from the BIOS, and allocates available DDIs to the remaining
-+ * legacy PHYs. The driver currently assigns legacy DDIs at load and
-+ * restores or re-establishes those assignments on system resume. The
-+ * assignments stay fixed during runtime.
-+ *
-+ * Each encoder keeps a fixed DDI and AUX channel. When a DDI is assigned
-+ * to a legacy PHY, the encoder uses that PHY's HPD source, DDC pin, and
-+ * VBT capabilities. For alt-mode connections the HPD source follows the
-+ * DDI.
-+ *
-+ * Planned runtime allocation will let the driver assign and release legacy
-+ * DDIs while the system is running. Firmware will still control DP Alt
-+ * Mode and Thunderbolt assignments, so connected sinks can still exhaust
-+ * the pool.
-+ */
-+
-+#include <linux/iopoll.h>
-+#include <linux/minmax.h>
-+#include <linux/seq_buf.h>
-+#include <linux/string.h>
-+#include <drm/drm_managed.h>
-+#include <drm/drm_print.h>
-+
-+#include "intel_bios.h"
-+#include "intel_ddi_mgr.h"
-+#include "intel_ddi_mgr_regs.h"
-+#include "intel_de.h"
-+#include "intel_display.h"
-+#include "intel_display_core.h"
-+#include "intel_display_regs.h"
-+#include "intel_display_rpm.h"
-+#include "intel_display_types.h"
-+#include "intel_display_utils.h"
-+#include "intel_dp.h"
-+#include "intel_gmbus.h"
-+#include "intel_hotplug_irq.h"
-+#include "intel_tc.h"
-+
-+#define INTEL_DDI_MGR_NUM_PORTS 4
-+
-+enum intel_ddi_route_mode {
-+	/* DP-alt/TBT-alt, with allocations managed by firmware. */
-+	INTEL_DDI_ROUTE_ALT,
-+	/* Legacy DP/HDMI, with allocations managed by the driver. */
-+	INTEL_DDI_ROUTE_LEGACY,
-+};
-+
-+struct intel_ddi_route {
-+	/*
-+	 * Physical legacy PHY, or TC_PORT_NONE in ALT mode.
-+	 * TODO: Use a PHY enum instead of enum tc_port.
-+	 */
-+	enum tc_port phy;
-+	enum intel_ddi_route_mode mode;
-+};
-+
-+struct intel_ddi_mgr {
-+	/* Only route entries with a bit set in pool_ddi_mask are used. */
-+	struct intel_ddi_route route[INTEL_DDI_MGR_NUM_PORTS];
-+	u8 ddc_pin[INTEL_DDI_MGR_NUM_PORTS];
-+	u8 pool_ddi_mask;
-+	u8 legacy_phy_mask;
-+	u16 ddc_pins;
-+	bool has_hdmi;
-+	bool enabled;
-+};
-+
-+struct intel_ddi_hw_state {
-+	struct intel_ddi_route route[INTEL_DDI_MGR_NUM_PORTS];
-+	u32 inherited_resources;
-+	u32 current_resources;
-+	u8 pool_ddi_mask;
-+	u8 busy_ddi_mask;
-+	u8 assigned_phy_mask;
-+	u8 allocated_ddi_mask;
-+};
-+
-+static enum port ddi_to_port(int ddi)
-+{
-+	return PORT_TC1 + ddi;
-+}
-+
-+static enum tc_port ddi_to_tc(int ddi)
-+{
-+	return TC_PORT_1 + ddi;
-+}
-+
-+static enum hpd_pin tc_to_hpd_pin(enum tc_port tc_port)
-+{
-+	return HPD_PORT_TC1 + tc_port - TC_PORT_1;
-+}
-+
-+static bool ddi_mask_has_port(u8 mask, enum port port)
-+{
-+	return in_range(port, PORT_TC1, INTEL_DDI_MGR_NUM_PORTS) &&
-+		(mask & BIT(port - PORT_TC1));
-+}
-+
-+static bool intel_ddi_mgr_is_enabled(const struct intel_ddi_mgr *mgr)
-+{
-+	return mgr && mgr->enabled;
-+}
-+
-+bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi)
+@@ -56,6 +56,7 @@
+  * the pool.
+  */
+ 
++#include <linux/compiler.h>
+ #include <linux/iopoll.h>
+ #include <linux/minmax.h>
+ #include <linux/seq_buf.h>
+@@ -103,6 +104,7 @@ struct intel_ddi_mgr {
+ 	const struct intel_bios_encoder_data *alt_devdata;
+ 	u8 ddc_pin[INTEL_DDI_MGR_NUM_PORTS];
+ 	u8 pool_ddi_mask;
++	u8 disabled_ddi_mask;
+ 	u8 legacy_phy_mask;
+ 	u16 ddc_pins;
+ 	bool has_hdmi;
+@@ -157,6 +159,13 @@ bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi)
+ 	return mgr && ddi_mask_has_port(mgr->pool_ddi_mask, ddi);
+ }
+ 
++bool intel_ddi_mgr_is_ddi_disabled(struct intel_display *display, enum port ddi)
 +{
 +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
 +
-+	return mgr && ddi_mask_has_port(mgr->pool_ddi_mask, ddi);
++	return mgr && ddi_mask_has_port(READ_ONCE(mgr->disabled_ddi_mask), ddi);
 +}
 +
-+bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display)
+ bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display)
+ {
+ 	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+@@ -225,6 +234,11 @@ intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum port ddi)
+ 
+ bool intel_ddi_mgr_aux_available(struct intel_encoder *encoder)
+ {
++	struct intel_display *display = to_intel_display(encoder);
++
++	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
++		return false;
++
+ 	return !intel_ddi_mgr_is_legacy_pool_encoder(encoder) ||
+ 		intel_bios_encoder_supports_dp(encoder->devdata);
+ }
+@@ -250,6 +264,9 @@ bool intel_ddi_mgr_connector_available(struct intel_connector *connector)
+ 		return true;
+ 
+ 	encoder = &dig_port->base;
++	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
++		return false;
++
+ 	if (connector->base.connector_type == DRM_MODE_CONNECTOR_HDMIA)
+ 		return intel_ddi_mgr_is_legacy_pool_encoder(encoder) &&
+ 			(intel_bios_encoder_supports_hdmi(encoder->devdata) ||
+@@ -966,6 +983,111 @@ static void update_hpd_sources(struct intel_display *display)
+ 	}
+ }
+ 
++static u8 legacy_ddi_mismatch_mask(const struct intel_ddi_mgr *mgr, u32 resources)
 +{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+
-+	return mgr && mgr->pool_ddi_mask && mgr->has_hdmi;
-+}
-+
-+static const char *iom_lock_owner(u32 semaphore)
-+{
-+	switch (semaphore & IOM_REQUESTOR_ID_MASK) {
-+	case IOM_REQUESTOR_ID_IOM:
-+		return "IOM";
-+	case IOM_REQUESTOR_ID_TBT0:
-+		return "TBT0";
-+	case IOM_REQUESTOR_ID_TBT1:
-+		return "TBT1";
-+	case IOM_REQUESTOR_ID_DISPLAY_ENGINE:
-+		return "Display Engine";
-+	default:
-+		return "unknown";
-+	}
-+}
-+
-+static bool iom_trylock(struct intel_display *display, u32 *semaphore)
-+{
-+	u32 request = IOM_DP_HW_SEMLOCK | IOM_REQUESTOR_ID_DISPLAY_ENGINE;
-+	u32 mask = IOM_DP_HW_SEMLOCK | IOM_REQUESTOR_ID_MASK;
-+
-+	intel_de_rmw(display, IOM_DP_HW_RESOURCE_SEMAPHORE, mask, request);
-+	*semaphore = intel_de_read(display, IOM_DP_HW_RESOURCE_SEMAPHORE);
-+
-+	return (*semaphore & mask) == request;
-+}
-+
-+static int iom_lock(struct intel_display *display)
-+{
-+	u32 semaphore;
-+	bool acquired;
-+	int err;
-+
-+	assert_display_rpm_held(display);
-+
-+	intel_de_rmw(display, IOM_HIP_INDEX, IOM_HIP_INDEX_MASK,
-+		     IOM_HIP_INDEX_RESOURCE_MGMT);
-+
-+	err = poll_timeout_us(acquired = iom_trylock(display, &semaphore),
-+			      acquired, 10, 100000, false);
-+	if (!err)
-+		return 0;
-+
-+	drm_warn(display->drm,
-+		 "DDIMGR: IOM DDI lock timeout: owner %s, register %#x\n",
-+		 iom_lock_owner(semaphore), semaphore);
-+
-+	return err;
-+}
-+
-+static void iom_unlock(struct intel_display *display)
-+{
-+	intel_de_rmw(display, IOM_DP_HW_RESOURCE_SEMAPHORE,
-+		     IOM_DP_HW_SEMLOCK | IOM_REQUESTOR_ID_MASK, IOM_REQUESTOR_ID_DISPLAY_ENGINE);
-+	intel_de_posting_read(display, IOM_DP_HW_RESOURCE_SEMAPHORE);
-+}
-+
-+static int resource_to_available_ddi_count(struct intel_display *display, u32 semaphore)
-+{
-+	u32 gray = REG_FIELD_GET(IOM_DDI_AVAILABLE_MASK, semaphore);
-+
-+	switch (gray) {
-+	case 0x0:
-+		return 0;
-+	case 0x1:
-+		return 1;
-+	case 0x2:
-+		return 3;
-+	case 0x3:
-+		return 2;
-+	case 0x6:
-+		return IOM_DDI_REPORTED_MAX_FREE; /* At least four resources are available. */
-+	default:
-+		drm_WARN(display->drm, 1, "DDIMGR: Invalid DDI availability %#x (semaphore %#x)\n",
-+			 gray, semaphore);
-+
-+		return -EINVAL;
-+	}
-+}
-+
-+static u8 resource_to_pool_ddi_mask(u32 resources)
-+{
-+	u8 pool_ddi_mask = 0;
-+	int ddi;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++)
-+		if (IOM_DDI_CONSUMER_GET(resources, ddi) != IOM_DDI_CONSUMER_RESERVED)
-+			pool_ddi_mask |= BIT(ddi);
-+
-+	return pool_ddi_mask;
-+}
-+
-+static void verify_ddi_counts(struct intel_display *display, u32 resources)
-+{
-+	u32 semaphore;
-+	int available_ddis, free_ddis = 0;
-+	int ddi;
-+
-+	semaphore = intel_de_read(display, IOM_DP_HW_RESOURCE_SEMAPHORE);
-+	available_ddis = resource_to_available_ddi_count(display, semaphore);
-+
-+	/* The hardware count covers all eight slots, not just our four TC DDIs. */
-+	for (ddi = 0; ddi < IOM_DDI_NUM_SLOTS; ddi++)
-+		if (IOM_DDI_CONSUMER_GET(resources, ddi) == IOM_DDI_CONSUMER_FREE)
-+			free_ddis++;
-+
-+	drm_WARN(display->drm, free_ddis > INTEL_DDI_MGR_NUM_PORTS,
-+		 "DDIMGR: Free DDI count %d exceeds supported count %d\n",
-+		 free_ddis, INTEL_DDI_MGR_NUM_PORTS);
-+
-+	if (available_ddis < 0 || available_ddis == min(free_ddis, IOM_DDI_REPORTED_MAX_FREE))
-+		return;
-+
-+	drm_dbg_kms(display->drm,
-+		    "DDIMGR: DDI count mismatch: available %d%s, free %d (semaphore %#x, table 0x%08x)\n",
-+		    available_ddis, available_ddis == IOM_DDI_REPORTED_MAX_FREE ? "+" : "",
-+		    free_ddis, semaphore, resources);
-+}
-+
-+/* TC PHY consumer (legacy or DP-alt), rather than a TBT DP adapter. */
-+static bool consumer_is_dpalt_legacy(u32 consumer)
-+{
-+	return consumer & IOM_DDI_CONSUMER_DPALT_LEGACY &&
-+		REG_FIELD_GET(IOM_DDI_CONSUMER_PHY_MASK, consumer) < INTEL_DDI_MGR_NUM_PORTS;
-+}
-+
-+/* Caller must first check consumer_is_dpalt_legacy(). */
-+static enum tc_port consumer_to_phy(u32 consumer)
-+{
-+	return TC_PORT_1 + REG_FIELD_GET(IOM_DDI_CONSUMER_PHY_MASK, consumer);
-+}
-+
-+static void format_ddi_consumer(struct seq_buf *s, const struct intel_ddi_mgr *mgr,
-+				u32 consumer, const char *origin)
-+{
-+	if (consumer == IOM_DDI_CONSUMER_FREE) {
-+		seq_buf_puts(s, "free");
-+
-+		return;
-+	}
-+
-+	if (consumer == IOM_DDI_CONSUMER_RESERVED) {
-+		seq_buf_puts(s, "reserved");
-+
-+		return;
-+	}
-+
-+	if (consumer_is_dpalt_legacy(consumer)) {
-+		enum tc_port phy = consumer_to_phy(consumer);
-+		bool legacy = mgr->legacy_phy_mask & BIT(phy);
-+
-+		if (!legacy)
-+			origin = NULL;
-+
-+		seq_buf_printf(s, "PHY TC#%d (%s%s%s)", phy - TC_PORT_1 + 1,
-+			       legacy ? "legacy" : "dp-alt", origin ? ", " : "", origin ?: "");
-+
-+		return;
-+	}
-+
-+	if (!(consumer & IOM_DDI_CONSUMER_DPALT_LEGACY) &&
-+	    REG_FIELD_GET(IOM_DDI_CONSUMER_TBT_DPIN_MASK, consumer)) {
-+		seq_buf_printf(s, "TBT%u DPIN%u",
-+			       REG_FIELD_GET(IOM_DDI_CONSUMER_TBT_DOMAIN_MASK, consumer),
-+			       REG_FIELD_GET(IOM_DDI_CONSUMER_TBT_DPIN_MASK, consumer) - 1);
-+
-+		return;
-+	}
-+
-+	seq_buf_printf(s, "unknown(0x%x)", consumer);
-+}
-+
-+static void print_ddi_allocations(struct drm_printer *p, const struct intel_ddi_mgr *mgr,
-+				  const struct intel_ddi_hw_state *hw_state, int err)
-+{
-+	bool printed = false;
++	u8 ddi_mask = 0;
 +	int ddi;
 +
 +	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		u32 consumer = IOM_DDI_CONSUMER_GET(hw_state->current_resources, ddi);
-+		DECLARE_SEQ_BUF(name, 64);
-+		const char *origin = NULL;
++		const struct intel_ddi_route *route = &mgr->route[ddi];
 +
-+		if (consumer == IOM_DDI_CONSUMER_FREE || consumer == IOM_DDI_CONSUMER_RESERVED)
++		if (!(mgr->pool_ddi_mask & BIT(ddi)) ||
++		    route->mode != INTEL_DDI_ROUTE_LEGACY)
 +			continue;
 +
-+		if (consumer == IOM_DDI_CONSUMER_GET(hw_state->inherited_resources, ddi))
-+			origin = "inherited";
-+		else if (!err && hw_state->allocated_ddi_mask & BIT(ddi))
-+			origin = "allocated";
-+
-+		format_ddi_consumer(&name, mgr, consumer, origin);
-+		drm_printf_indent(p, 1, "DDI TC#%d: %s\n", ddi + 1, seq_buf_str(&name));
-+		printed = true;
-+	}
-+
-+	if (!printed)
-+		drm_printf_indent(p, 1, "none\n");
-+}
-+
-+static void print_ddi_resources(struct intel_display *display,
-+				const struct intel_ddi_hw_state *hw_state, int err)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	struct drm_printer p = drm_dbg_printer(display->drm, DRM_UT_KMS, "DDIMGR:");
-+	unsigned long pool_ddi_mask = resource_to_pool_ddi_mask(hw_state->current_resources) << 1;
-+	unsigned long unassigned_phy_mask =
-+		(mgr->legacy_phy_mask & ~hw_state->assigned_phy_mask) << 1;
-+
-+	drm_printf(&p, "Resources=0x%08x, Pool DDIs=DDI TC#{%*pbl}\n",
-+		   hw_state->current_resources, INTEL_DDI_MGR_NUM_PORTS + 1, &pool_ddi_mask);
-+	if (err)
-+		drm_printf(&p, "Configuration failed: %d\n", err);
-+
-+	/* ALT allocations are only a snapshot of firmware assignments. */
-+	drm_printf(&p, "Assigned DDIs:\n");
-+	print_ddi_allocations(&p, mgr, hw_state, err);
-+
-+	if (!err && unassigned_phy_mask)
-+		drm_printf(&p, "Unassigned legacy PHYs=PHY TC#{%*pbl}\n",
-+			   INTEL_DDI_MGR_NUM_PORTS + 1, &unassigned_phy_mask);
-+}
-+
-+static int verify_ddi_pool(struct intel_display *display, u8 pool_ddi_mask)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	int ddi;
-+
-+	if (mgr->pool_ddi_mask && pool_ddi_mask != mgr->pool_ddi_mask) {
-+		drm_dbg_kms(display->drm, "DDIMGR: DDI pool changed: expected %#x, read %#x\n",
-+			    mgr->pool_ddi_mask, pool_ddi_mask);
-+
-+		return -EINVAL;
-+	}
-+
-+	if (mgr->legacy_phy_mask & ~pool_ddi_mask) {
-+		drm_err(display->drm,
-+			"DDIMGR: Legacy PHYs missing from DDI pool: legacy=0x%02x pool=0x%02x\n",
-+			mgr->legacy_phy_mask, pool_ddi_mask);
-+
-+		return -EINVAL;
-+	}
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		const struct intel_bios_encoder_data *vbt;
-+		bool alt_mode;
-+
-+		if (!(pool_ddi_mask & BIT(ddi)))
-+			continue;
-+
-+		vbt = intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
-+		if (!vbt) {
-+			drm_err(display->drm, "DDIMGR: Missing VBT data for pool DDI%d\n", ddi);
-+
-+			return -EINVAL;
-+		}
-+
-+		if (intel_bios_encoder_is_dedicated_external(vbt) ||
-+		    intel_bios_encoder_supports_edp(vbt) ||
-+		    intel_bios_encoder_supports_dsi(vbt) || intel_bios_encoder_is_lspcon(vbt)) {
-+			drm_err(display->drm,
-+				"DDIMGR: Unsupported pool DDI%d: dedicated=%d eDP=%d DSI=%d LSPCON=%d\n",
-+				ddi, intel_bios_encoder_is_dedicated_external(vbt),
-+				intel_bios_encoder_supports_edp(vbt),
-+				intel_bios_encoder_supports_dsi(vbt),
-+				intel_bios_encoder_is_lspcon(vbt));
-+
-+			return -EINVAL;
-+		}
-+
-+		alt_mode = intel_bios_encoder_supports_typec_usb(vbt) ||
-+			intel_bios_encoder_supports_tbt(vbt);
-+		if (alt_mode == !!(mgr->legacy_phy_mask & BIT(ddi))) {
-+			drm_err(display->drm,
-+				"DDIMGR: Invalid VBT modes for pool DDI%d: alt=%d dyn-legacy=%d\n",
-+				ddi, alt_mode, !!(mgr->legacy_phy_mask & BIT(ddi)));
-+
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int verify_ddc_pins(struct intel_display *display, u8 pool_ddi_mask)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	enum port port;
-+	int err = 0;
-+
-+	for (port = PORT_A; port < I915_MAX_PORTS; port++) {
-+		const struct intel_bios_encoder_data *vbt;
-+		int pin;
-+
-+		if (ddi_mask_has_port(pool_ddi_mask, port))
-+			continue;
-+
-+		vbt = intel_bios_encoder_data_lookup(display, port);
-+		if (!vbt || (!intel_bios_encoder_supports_hdmi(vbt) &&
-+			     !intel_bios_encoder_supports_dvi(vbt)))
-+			continue;
-+
-+		pin = intel_bios_hdmi_ddc_pin(vbt);
-+		/* Match intel_hdmi_default_ddc_pin() for non-pool encoders. */
-+		if (!pin)
-+			pin = intel_port_to_phy(display, port) + 1;
-+
-+		if (pin >= GMBUS_NUM_PINS)
-+			continue;
-+
-+		if (!(mgr->ddc_pins & BIT(pin)))
-+			continue;
-+
-+		drm_err(display->drm, "DDIMGR: DDI pool DDC pin %d also used by port %c\n",
-+			pin, port_name(port));
-+
-+		err = -EINVAL;
-+	}
-+
-+	return err;
-+}
-+
-+/* Record the DDI's mode and legacy PHY in software. */
-+static void record_ddi_route(struct intel_ddi_route *route, enum tc_port legacy_phy)
-+{
-+	route->phy = legacy_phy;
-+	route->mode = legacy_phy == TC_PORT_NONE ?
-+		INTEL_DDI_ROUTE_ALT : INTEL_DDI_ROUTE_LEGACY;
-+}
-+
-+static void fallback_to_alt(struct intel_ddi_mgr *mgr)
-+{
-+	int ddi;
-+
-+	mgr->enabled = false;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		if (!(mgr->pool_ddi_mask & BIT(ddi)))
-+			continue;
-+
-+		record_ddi_route(&mgr->route[ddi], TC_PORT_NONE);
-+	}
-+}
-+
-+static int readout_ddi_resource(struct intel_display *display, int ddi,
-+				struct intel_ddi_hw_state *hw_state)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	u32 consumer = IOM_DDI_CONSUMER_GET(hw_state->current_resources, ddi);
-+	enum tc_port phy;
-+
-+	if (ddi < INTEL_DDI_MGR_NUM_PORTS)
-+		record_ddi_route(&hw_state->route[ddi], TC_PORT_NONE);
-+
-+	if (hw_state->pool_ddi_mask & BIT(ddi) &&
-+	    intel_de_read(display, DDI_BUF_CTL(ddi_to_port(ddi))) & DDI_BUF_CTL_ENABLE)
-+		hw_state->busy_ddi_mask |= BIT(ddi);
-+
-+	if (!consumer_is_dpalt_legacy(consumer))
-+		return 0;
-+
-+	phy = consumer_to_phy(consumer);
-+
-+	/* The IOM also assigns PHY consumers for DP-alt ports. */
-+	if (!(mgr->legacy_phy_mask & BIT(phy)))
-+		return 0;
-+
-+	/* Reject legacy PHY assignments outside the supported DDI range. */
-+	if (ddi >= INTEL_DDI_MGR_NUM_PORTS) {
-+		drm_err(display->drm,
-+			"DDIMGR: Legacy PHY%d assigned to unsupported DDI%d (resources 0x%08x)\n",
-+			phy, ddi, hw_state->current_resources);
-+
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* Reject duplicate legacy PHY assignments. */
-+	if (hw_state->assigned_phy_mask & BIT(phy)) {
-+		drm_err(display->drm,
-+			"DDIMGR: Duplicate legacy PHY%d assignment at DDI%d (resources 0x%08x)\n",
-+			phy, ddi, hw_state->current_resources);
-+
-+		return -EINVAL;
-+	}
-+
-+	record_ddi_route(&hw_state->route[ddi], phy);
-+	hw_state->assigned_phy_mask |= BIT(phy);
-+
-+	return 0;
-+}
-+
-+static int ddi_mgr_readout_hw_state(struct intel_display *display,
-+				    struct intel_ddi_hw_state *hw_state)
-+{
-+	int ddi, err;
-+
-+	hw_state->current_resources = intel_de_read(display, IOM_DP_RESOURCE_MNG);
-+	hw_state->inherited_resources = hw_state->current_resources;
-+	hw_state->pool_ddi_mask = resource_to_pool_ddi_mask(hw_state->current_resources);
-+	hw_state->busy_ddi_mask = 0;
-+	hw_state->assigned_phy_mask = 0;
-+	hw_state->allocated_ddi_mask = 0;
-+
-+	for (ddi = 0; ddi < IOM_DDI_NUM_SLOTS; ddi++) {
-+		err = readout_ddi_resource(display, ddi, hw_state);
-+		if (err)
-+			return err;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ddi_mgr_verify_hw_state(struct intel_display *display,
-+				   const struct intel_ddi_hw_state *hw_state)
-+{
-+	int err;
-+
-+	verify_ddi_counts(display, hw_state->current_resources);
-+
-+	err = verify_ddi_pool(display, hw_state->pool_ddi_mask);
-+	if (err)
-+		return err;
-+
-+	return verify_ddc_pins(display, hw_state->pool_ddi_mask);
-+}
-+
-+static void ddi_mgr_store_hw_state(struct intel_ddi_mgr *mgr,
-+				   const struct intel_ddi_hw_state *hw_state)
-+{
-+	memcpy(mgr->route, hw_state->route, sizeof(mgr->route));
-+	mgr->pool_ddi_mask = hw_state->pool_ddi_mask;
-+}
-+
-+static int find_free_ddi(u8 ddi_mask, u32 resources)
-+{
-+	int ddi;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		if (!(ddi_mask & BIT(ddi)))
-+			continue;
-+
-+		if (IOM_DDI_CONSUMER_GET(resources, ddi) != IOM_DDI_CONSUMER_FREE)
-+			continue;
-+
-+		return ddi;
-+	}
-+
-+	return -ENOSPC;
-+}
-+
-+static int legacy_phy_to_ddi(const struct intel_ddi_route *routes, enum tc_port phy)
-+{
-+	int ddi;
-+
-+	if (!routes)
-+		return -ENOENT;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		if (routes[ddi].mode != INTEL_DDI_ROUTE_LEGACY)
-+			continue;
-+
-+		if (routes[ddi].phy == phy)
-+			return ddi;
-+	}
-+
-+	return -ENOENT;
-+}
-+
-+static void allocate_ddi_for_phy(struct intel_ddi_hw_state *hw_state,
-+				 u8 ddi_mask, enum tc_port phy)
-+{
-+	int ddi;
-+
-+	ddi = find_free_ddi(ddi_mask, hw_state->current_resources);
-+	if (ddi < 0)
-+		return;
-+
-+	hw_state->current_resources |= IOM_DDI_CONSUMER(ddi, IOM_DDI_CONSUMER_PHY(phy));
-+	hw_state->allocated_ddi_mask |= BIT(ddi);
-+	hw_state->assigned_phy_mask |= BIT(phy);
-+	record_ddi_route(&hw_state->route[ddi], phy);
-+}
-+
-+enum ddi_alloc_policy {
-+	ALLOC_PREVIOUS_DDI,
-+	ALLOC_IDENTITY_DDI,
-+	ALLOC_ANY_FREE_DDI,
-+
-+	ALLOC_POLICY_NUM,
-+};
-+
-+static u8 ddi_mask_for_policy(const struct intel_ddi_hw_state *hw_state,
-+			      enum ddi_alloc_policy policy,
-+			      const struct intel_ddi_route *old_routes, enum tc_port phy)
-+{
-+	u8 ddi_mask = hw_state->pool_ddi_mask & ~hw_state->busy_ddi_mask;
-+	int old_ddi;
-+
-+	switch (policy) {
-+	case ALLOC_PREVIOUS_DDI:
-+		old_ddi = legacy_phy_to_ddi(old_routes, phy);
-+		if (old_ddi < 0)
-+			return 0;
-+
-+		ddi_mask &= BIT(old_ddi);
-+
-+		break;
-+	case ALLOC_IDENTITY_DDI:
-+		ddi_mask &= BIT(phy);
-+
-+		break;
-+	case ALLOC_ANY_FREE_DDI:
-+		break;
-+	default:
-+		MISSING_CASE(policy);
-+
-+		return 0;
++		if (IOM_DDI_CONSUMER_GET(resources, ddi) !=
++		    IOM_DDI_CONSUMER_PHY(route->phy))
++			ddi_mask |= BIT(ddi);
 +	}
 +
 +	return ddi_mask;
 +}
 +
-+static int allocate_legacy_ddis(struct intel_display *display,
-+				struct intel_ddi_hw_state *hw_state,
-+				const struct intel_ddi_route *old_routes)
++static u32 restore_legacy_allocations(struct intel_display *display, u32 old_resources)
 +{
 +	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	u32 old_resources = hw_state->current_resources;
-+	u32 new_resources;
-+	enum ddi_alloc_policy policy;
-+	enum tc_port phy;
++	u32 new_resources = old_resources;
 +	u32 readback;
++	int ddi, slot;
 +
-+	/* Prefer previous DDIs, then identity mappings, then any remaining DDI. */
-+	for (policy = ALLOC_PREVIOUS_DDI; policy < ALLOC_POLICY_NUM; policy++) {
-+		for (phy = TC_PORT_1; phy < INTEL_DDI_MGR_NUM_PORTS; phy++) {
-+			u8 ddi_mask;
++	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
++		const struct intel_ddi_route *route = &mgr->route[ddi];
++		u32 consumer = IOM_DDI_CONSUMER_GET(old_resources, ddi);
 +
-+			if (!(mgr->legacy_phy_mask & BIT(phy)))
-+				continue;
++		if (!(mgr->pool_ddi_mask & BIT(ddi)) || route->mode != INTEL_DDI_ROUTE_LEGACY)
++			continue;
 +
-+			if (hw_state->assigned_phy_mask & BIT(phy))
-+				continue;
++		if (consumer != IOM_DDI_CONSUMER_FREE)
++			continue;
 +
-+			ddi_mask = ddi_mask_for_policy(hw_state, policy, old_routes, phy);
-+			allocate_ddi_for_phy(hw_state, ddi_mask, phy);
-+		}
++		for (slot = 0; slot < IOM_DDI_NUM_SLOTS; slot++)
++			if (IOM_DDI_CONSUMER_GET(old_resources, slot) ==
++			    IOM_DDI_CONSUMER_PHY(route->phy))
++				break;
++
++		if (slot < IOM_DDI_NUM_SLOTS)
++			continue;
++
++		new_resources |= IOM_DDI_CONSUMER(ddi, IOM_DDI_CONSUMER_PHY(route->phy));
 +	}
 +
-+	new_resources = hw_state->current_resources;
 +	if (new_resources == old_resources)
-+		return 0;
++		return old_resources;
 +
 +	intel_de_write(display, IOM_DP_RESOURCE_MNG, new_resources);
 +	readback = intel_de_read(display, IOM_DP_RESOURCE_MNG);
-+	hw_state->current_resources = readback;
-+	if (readback != new_resources) {
-+		drm_err(display->drm, "DDIMGR: DDI write mismatch: requested 0x%08x, read 0x%08x\n",
++	if (readback != new_resources)
++		drm_err(display->drm,
++			"DDIMGR: DDI restore mismatch: requested 0x%08x, read 0x%08x\n",
 +			new_resources, readback);
 +
-+		return -EIO;
-+	}
-+
-+	return 0;
++	return readback;
 +}
 +
-+static int configure_ddi_resources(struct intel_display *display,
-+				   const struct intel_ddi_route *old_routes)
++void intel_ddi_mgr_verify_state(struct intel_display *display)
 +{
-+	struct intel_ddi_hw_state hw_state;
++	struct intel_ddi_mgr *mgr = display->ddi_mgr;
++	u8 old_disabled_ddi_mask, disabled_ddi_mask;
++	u32 resources;
 +	int err;
++
++	if (!intel_ddi_mgr_is_enabled(mgr))
++		return;
++
++	old_disabled_ddi_mask = READ_ONCE(mgr->disabled_ddi_mask);
 +
 +	err = iom_lock(display);
 +	if (err)
-+		return err;
++		return;
 +
-+	err = ddi_mgr_readout_hw_state(display, &hw_state);
++	resources = intel_de_read(display, IOM_DP_RESOURCE_MNG);
++	verify_ddi_counts(display, resources);
++
++	err = verify_ddi_pool(display, resource_to_pool_ddi_mask(resources));
 +	if (err)
 +		goto out;
 +
-+	err = ddi_mgr_verify_hw_state(display, &hw_state);
-+	if (err)
++	if (!legacy_ddi_mismatch_mask(mgr, resources))
 +		goto out;
 +
-+	err = allocate_legacy_ddis(display, &hw_state, old_routes);
++	drm_dbg_kms(display->drm,
++		    "DDIMGR: Legacy DDI allocations changed during runtime suspend: 0x%08x\n",
++		    resources);
 +
-+	ddi_mgr_store_hw_state(display->ddi_mgr, &hw_state);
++	resources = restore_legacy_allocations(display, resources);
 +
 +out:
 +	iom_unlock(display);
 +
-+	print_ddi_resources(display, &hw_state, err);
-+
-+	return err;
-+}
-+
-+/* Update HPD sources before TC initialization or HPD IRQ enable. */
-+static void update_hpd_sources(struct intel_display *display)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	int ddi;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		const struct intel_ddi_route *route = &mgr->route[ddi];
-+		enum hpd_pin logical_pin = tc_to_hpd_pin(ddi_to_tc(ddi));
-+		enum hpd_pin pch_hw_pin = HPD_NONE;
-+		enum hpd_pin hw_pin = HPD_NONE;
-+
-+		if (!(mgr->pool_ddi_mask & BIT(ddi)))
-+			continue;
-+
-+		if (intel_ddi_mgr_is_enabled(mgr) && route->mode == INTEL_DDI_ROUTE_LEGACY)
-+			pch_hw_pin = tc_to_hpd_pin(route->phy);
-+		else
-+			hw_pin = logical_pin;
-+
-+		intel_hpd_set_pin_sources(display, logical_pin, hw_pin, pch_hw_pin);
-+	}
-+}
-+
-+static int init_ddi_resource(struct intel_display *display, int ddi)
-+{
-+	struct intel_ddi_mgr *mgr = display->ddi_mgr;
-+	const struct intel_bios_encoder_data *vbt;
-+	int pin;
-+
-+	record_ddi_route(&mgr->route[ddi], TC_PORT_NONE);
-+
-+	vbt = intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
-+	if (!vbt || !intel_bios_encoder_supports_dyn_port_over_tc(vbt))
-+		return 0;
-+
-+	mgr->legacy_phy_mask |= BIT(ddi);
-+
-+	if (!intel_bios_encoder_supports_hdmi(vbt) &&
-+	    !intel_bios_encoder_supports_dvi(vbt))
-+		return 0;
-+
-+	mgr->has_hdmi = true;
-+	pin = intel_bios_hdmi_ddc_pin(vbt);
-+	/* TODO: Fix the regular HDMI default selection on NVL+ and reuse it here. */
-+	if (!pin)
-+		pin = intel_gmbus_tc_port_to_pin(ddi_to_tc(ddi));
-+
-+	if (!intel_gmbus_is_valid_pin(display, pin) || mgr->ddc_pins & BIT(pin)) {
-+		drm_err(display->drm, "DDIMGR: Invalid/duplicate legacy DDC pin %d\n", pin);
-+
-+		return -EINVAL;
-+	}
-+
-+	mgr->ddc_pin[ddi] = pin;
-+	mgr->ddc_pins |= BIT(pin);
-+
-+	return 0;
-+}
-+
-+void intel_ddi_mgr_init(struct intel_display *display)
-+{
-+	struct intel_ddi_mgr *mgr;
-+	int ddi, err;
-+
-+	if (DISPLAY_VER(display) < 35)
++	disabled_ddi_mask = legacy_ddi_mismatch_mask(mgr, resources);
++	if (disabled_ddi_mask == old_disabled_ddi_mask)
 +		return;
 +
-+	mgr = drmm_kzalloc(display->drm, sizeof(*mgr), GFP_KERNEL);
-+	if (!mgr)
-+		return;
-+
-+	display->ddi_mgr = mgr;
-+
-+	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-+		err = init_ddi_resource(display, ddi);
-+		if (err)
-+			goto err;
-+	}
-+
-+	if (!mgr->legacy_phy_mask)
-+		goto out_free;
-+
-+	err = configure_ddi_resources(display, NULL);
-+	if (err)
-+		goto err;
-+
-+	mgr->enabled = true;
-+	update_hpd_sources(display);
-+
-+	return;
-+
-+err:
-+	if (mgr->pool_ddi_mask) {
-+		fallback_to_alt(mgr);
-+		drm_err(display->drm,
-+			"DDIMGR: Cannot initialize DDI pool: %d; using ALT mode\n", err);
-+		update_hpd_sources(display);
-+
-+		return;
-+	}
-+
-+	drm_err(display->drm,
-+		"DDIMGR: Cannot initialize DDI pool: %d; using default port configuration\n", err);
-+out_free:
-+	drmm_kfree(display->drm, mgr);
-+	display->ddi_mgr = NULL;
++	WRITE_ONCE(mgr->disabled_ddi_mask, disabled_ddi_mask);
++	drm_dbg_kms(display->drm, "DDIMGR: Disabled DDIs: 0x%02x -> 0x%02x\n",
++		    old_disabled_ddi_mask, disabled_ddi_mask);
 +}
++
+ static int init_ddi_resource(struct intel_display *display, int ddi)
+ {
+ 	struct intel_ddi_mgr *mgr = display->ddi_mgr;
 diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
-new file mode 100644
-index 0000000000000..b1793b848c238
---- /dev/null
+index db10d0e8b3a97..fddd69564b84d 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
 +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
-@@ -0,0 +1,18 @@
-+/* SPDX-License-Identifier: MIT */
-+/* Copyright © 2026 Intel Corporation */
-+
-+#ifndef __INTEL_DDI_MGR_H__
-+#define __INTEL_DDI_MGR_H__
-+
-+#include <linux/types.h>
-+
-+enum port;
-+
-+struct intel_display;
-+
-+void intel_ddi_mgr_init(struct intel_display *display);
-+
-+bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi);
-+bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display);
-+
-+#endif
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr_regs.h b/drivers/gpu/drm/i915/display/intel_ddi_mgr_regs.h
-new file mode 100644
-index 0000000000000..2a65c27a1f099
---- /dev/null
-+++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr_regs.h
-@@ -0,0 +1,40 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright © 2026 Intel Corporation
-+ */
-+
-+#ifndef __INTEL_DDI_MGR_REGS_H__
-+#define __INTEL_DDI_MGR_REGS_H__
-+
-+#include "intel_display_reg_defs.h"
-+
-+#define IOM_HIP_INDEX				_MMIO(0x1010a0)
-+#define  IOM_HIP_INDEX_MASK			REG_GENMASK(3, 0)
-+#define  IOM_HIP_INDEX_RESOURCE_MGMT		REG_FIELD_PREP(IOM_HIP_INDEX_MASK, 1)
-+
-+#define IOM_DP_HW_RESOURCE_SEMAPHORE		_MMIO(0x168038)
-+#define  IOM_DDI_AVAILABLE_MASK			REG_GENMASK(30, 28)
-+#define  IOM_DP_HW_SEMLOCK			REG_BIT(31)
-+#define  IOM_REQUESTOR_ID_MASK			REG_GENMASK(3, 0)
-+#define  IOM_REQUESTOR_ID_IOM			REG_FIELD_PREP(IOM_REQUESTOR_ID_MASK, 0)
-+#define  IOM_REQUESTOR_ID_TBT0			REG_FIELD_PREP(IOM_REQUESTOR_ID_MASK, 1)
-+#define  IOM_REQUESTOR_ID_TBT1			REG_FIELD_PREP(IOM_REQUESTOR_ID_MASK, 2)
-+#define  IOM_REQUESTOR_ID_DISPLAY_ENGINE		REG_FIELD_PREP(IOM_REQUESTOR_ID_MASK, 4)
-+
-+#define IOM_DDI_REPORTED_MAX_FREE		4
-+
-+#define IOM_DDI_NUM_SLOTS			8
-+
-+#define IOM_DP_RESOURCE_MNG			_MMIO(0x16802c)
-+#define  IOM_DDI_CONSUMER_MASK(ddi)		(0xfu << ((ddi) * 4))
-+#define  IOM_DDI_CONSUMER(ddi, consumer)		((u32)(consumer) << ((ddi) * 4))
-+#define  IOM_DDI_CONSUMER_GET(val, ddi)		(((val) >> ((ddi) * 4)) & 0xf)
-+#define  IOM_DDI_CONSUMER_FREE			0x0
-+#define  IOM_DDI_CONSUMER_TBT_DOMAIN_MASK	REG_BIT(2)
-+#define  IOM_DDI_CONSUMER_TBT_DPIN_MASK	REG_GENMASK(1, 0)
-+#define  IOM_DDI_CONSUMER_DPALT_LEGACY	REG_BIT(3)
-+#define  IOM_DDI_CONSUMER_PHY_MASK		REG_GENMASK(2, 0)
-+#define  IOM_DDI_CONSUMER_PHY(phy)		(IOM_DDI_CONSUMER_DPALT_LEGACY | (phy))
-+#define  IOM_DDI_CONSUMER_RESERVED		0xf
-+
-+#endif /* __INTEL_DDI_MGR_REGS_H__ */
-diff --git a/drivers/gpu/drm/i915/display/intel_display_core.h b/drivers/gpu/drm/i915/display/intel_display_core.h
-index f654349b18c37..fe7e8baa3c0fb 100644
---- a/drivers/gpu/drm/i915/display/intel_display_core.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_core.h
-@@ -41,6 +41,7 @@ struct intel_cdclk_vals;
- struct intel_color_funcs;
- struct intel_crtc;
- struct intel_crtc_state;
-+struct intel_ddi_mgr;
- struct intel_display_parent_interface;
- struct intel_dmc;
- struct intel_dpll_global_funcs;
-@@ -312,6 +313,8 @@ struct intel_display {
- 	/* drm device backpointer */
- 	struct drm_device *drm;
+@@ -14,8 +14,10 @@ struct intel_display;
+ struct intel_encoder;
  
-+	struct intel_ddi_mgr *ddi_mgr;
-+
- 	/* Platform (and subplatform, if any) identification */
- 	struct intel_display_platforms platform;
+ void intel_ddi_mgr_init(struct intel_display *display);
++void intel_ddi_mgr_verify_state(struct intel_display *display);
  
-diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-index acd32476356cc..e3dfb17da8eed 100644
---- a/drivers/gpu/drm/xe/Makefile
-+++ b/drivers/gpu/drm/xe/Makefile
-@@ -264,6 +264,7 @@ xe-$(CONFIG_DRM_XE_DISPLAY) += \
- 	i915-display/intel_dbuf_bw.o \
- 	i915-display/intel_ddi.o \
- 	i915-display/intel_ddi_buf_trans.o \
-+	i915-display/intel_ddi_mgr.o \
- 	i915-display/intel_de.o \
- 	i915-display/intel_dip.o \
- 	i915-display/intel_display.o \
+ bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi);
++bool intel_ddi_mgr_is_ddi_disabled(struct intel_display *display, enum port ddi);
+ bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display);
+ bool intel_ddi_mgr_is_legacy_pool_encoder(struct intel_encoder *encoder);
+ bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encoder);
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 19caae633d29f..1c03e801e21cd 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -68,6 +68,7 @@
+ #include "intel_cursor_regs.h"
+ #include "intel_cx0_phy.h"
+ #include "intel_ddi.h"
++#include "intel_ddi_mgr.h"
+ #include "intel_de.h"
+ #include "intel_dip.h"
+ #include "intel_display_driver.h"
+@@ -6812,7 +6813,16 @@ int intel_atomic_check(struct drm_device *dev,
+ 
+ static int intel_atomic_prepare_commit(struct intel_atomic_state *state)
+ {
+-	int ret;
++	struct drm_connector *connector;
++	struct drm_connector_state *conn_state;
++	int i, ret;
++
++	/* Runtime resume may have invalidated a DDI after atomic check. */
++	for_each_new_connector_in_state(&state->base, connector, conn_state, i) {
++		if (conn_state->crtc &&
++		    !intel_ddi_mgr_connector_available(to_intel_connector(connector)))
++			return -ENODEV;
++	}
+ 
+ 	ret = drm_atomic_helper_prepare_planes(state->base.dev, &state->base);
+ 	if (ret < 0)
+diff --git a/drivers/gpu/drm/i915/display/intel_display_driver.c b/drivers/gpu/drm/i915/display/intel_display_driver.c
+index c13471a5a10e7..b018608eae032 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_driver.c
++++ b/drivers/gpu/drm/i915/display/intel_display_driver.c
+@@ -30,6 +30,7 @@
+ #include "intel_crtc.h"
+ #include "intel_cursor.h"
+ #include "intel_dbuf_bw.h"
++#include "intel_ddi_mgr.h"
+ #include "intel_de.h"
+ #include "intel_display_clock_gating.h"
+ #include "intel_display_core.h"
+@@ -962,6 +963,8 @@ void intel_display_driver_pm_runtime_resume_early(struct intel_display *display)
+ /* after irq resume */
+ void intel_display_driver_pm_runtime_resume(struct intel_display *display)
+ {
++	intel_ddi_mgr_verify_state(display);
++
+ 	/*
+ 	 * On VLV/CHV display interrupts are part of the display
+ 	 * power well, so hpd is reinitialized from there. For
+diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
+index f878494bcb388..e01f367007424 100644
+--- a/drivers/gpu/drm/i915/display/intel_tc.c
++++ b/drivers/gpu/drm/i915/display/intel_tc.c
+@@ -10,6 +10,7 @@
+ #include "intel_atomic.h"
+ #include "intel_cx0_phy_regs.h"
+ #include "intel_ddi.h"
++#include "intel_ddi_mgr.h"
+ #include "intel_de.h"
+ #include "intel_display.h"
+ #include "intel_display_driver.h"
+@@ -1173,6 +1174,17 @@ static void xelpdp_tc_phy_get_hw_state(struct intel_tc_port *tc)
+ 
+ 	tc_cold_wref = __tc_cold_block(tc, &domain);
+ 
++	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port)) {
++		tc->mode = TC_PORT_DISCONNECTED;
++		drm_dbg_kms(display->drm,
++			    "Port %s: skipping PHY readout, legacy DDI allocation unavailable\n",
++			    tc->port_name);
++
++		__tc_cold_unblock(tc, domain, tc_cold_wref);
++
++		return;
++	}
++
+ 	tc->mode = tc_phy_get_current_mode(tc);
+ 	if (tc->mode != TC_PORT_DISCONNECTED) {
+ 		tc->lock_wakeref = tc_cold_block(tc);
+@@ -1195,6 +1207,8 @@ static void xelpdp_tc_phy_get_hw_state(struct intel_tc_port *tc)
+ 
+ static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+ {
++	struct intel_display *display = to_intel_display(tc->dig_port);
++
+ 	tc->lock_wakeref = tc_cold_block(tc);
+ 
+ 	if (tc->mode == TC_PORT_TBT_ALT) {
+@@ -1203,6 +1217,10 @@ static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+ 		return true;
+ 	}
+ 
++	/* AUX transfers and modesets reject DDIs without their legacy allocation. */
++	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port))
++		return true;
++
+ 	if (!xelpdp_tc_phy_enable_tcss_power(tc, true))
+ 		goto out_unblock_tccold;
+ 
+@@ -1227,6 +1245,14 @@ static bool xelpdp_tc_phy_connect(struct intel_tc_port *tc, int required_lanes)
+ 
+ static void xelpdp_tc_phy_disconnect(struct intel_tc_port *tc)
+ {
++	struct intel_display *display = to_intel_display(tc->dig_port);
++
++	if (intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port)) {
++		tc_cold_unblock(tc, fetch_and_zero(&tc->lock_wakeref));
++
++		return;
++	}
++
+ 	switch (tc->mode) {
+ 	case TC_PORT_LEGACY:
+ 	case TC_PORT_DP_ALT:
+@@ -1733,6 +1759,9 @@ bool intel_tc_port_connected(struct intel_encoder *encoder)
+ 
+ 	drm_WARN_ON(display->drm, !intel_tc_port_ref_held(dig_port));
+ 
++	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
++		return false;
++
+ 	if (tc->mode != TC_PORT_DISCONNECTED)
+ 		mask = BIT(tc->mode);
+ 
+@@ -1880,7 +1909,9 @@ static void __intel_tc_port_lock(struct intel_tc_port *tc,
+ 					  false);
+ 
+ 	drm_WARN_ON(display->drm, tc->mode == TC_PORT_DISCONNECTED);
+-	drm_WARN_ON(display->drm, tc->mode != TC_PORT_TBT_ALT && !tc_phy_is_owned(tc));
++	drm_WARN_ON(display->drm,
++		    !intel_ddi_mgr_is_ddi_disabled(display, tc->dig_port->base.port) &&
++		    tc->mode != TC_PORT_TBT_ALT && !tc_phy_is_owned(tc));
+ }
+ 
+ void intel_tc_port_lock(struct intel_digital_port *dig_port)
+diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe/display/xe_display.c
+index 0f35105b7d29c..795eee2537b9d 100644
+--- a/drivers/gpu/drm/xe/display/xe_display.c
++++ b/drivers/gpu/drm/xe/display/xe_display.c
+@@ -13,6 +13,7 @@
+ #include <drm/intel/display_member.h>
+ #include <drm/intel/display_parent_interface.h>
+ 
++#include "intel_ddi_mgr.h"
+ #include "intel_display.h"
+ #include "intel_display_core.h"
+ #include "intel_display_device.h"
+@@ -337,6 +338,12 @@ static void xe_display_disable_d3cold(struct xe_device *xe)
+ 
+ 	intel_dmc_resume(display);
+ 
++	/*
++	 * TODO: Move this to display code, keeping it before
++	 * drm_mode_config_reset().
++	 */
++	intel_ddi_mgr_verify_state(display);
++
+ 	if (intel_display_device_present(display))
+ 		drm_mode_config_reset(&xe->drm);
+ 
 -- 
 2.49.1
 
