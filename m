@@ -2,28 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76A2606A31C
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999F1606A31C
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 20:16:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAxcm2cH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78A6910E72D;
-	Mon,  7 Dec 2026 19:43:35 +0000 (UTC)
-Received: from 04efc21d0ff1 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D6E0710E0E5;
- Mon,  7 Dec 2026 19:43:33 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============5518497053907161809=="
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_drm/i915/backlight=3A_Con?=
- =?utf-8?q?vert_GOP_PWM_level_to_nits_for_VESA_luminance_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Kandpal, Suraj" <suraj.kandpal@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 07 Dec 2026 19:43:33 -0000
-Message-ID: <179667261386.6479.17137469941877947359@04efc21d0ff1>
-X-Patchwork-Hint: ignore
-References: <20261207064102.1508207-1-suraj.kandpal@intel.com>
-In-Reply-To: <20261207064102.1508207-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 396B410E08D;
+	Mon,  7 Dec 2026 20:16:23 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB83510F64A;
+ Mon,  7 Dec 2026 20:16:17 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9581962467;
+ Mon,  7 Dec 2026 20:16:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304E71F00A04;
+ Mon,  7 Dec 2026 20:16:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796674576;
+ bh=dJs5WdmxwL2NW1J46NyFdTKpV4NUyppiM75jVS4TD9M=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=cAxcm2cHZQ8yQPUAX1FlbKFJIf+rGDjt/AvtvULQ7a2QtFRXbqe21x/hkUTwTiWzD
+ iH4RHe4tIMUaBockP53u8F9ZAISe5tDIBc+YHHpcL0RnYA9/rA/jVcwdXbdsVKvDXF
+ 28nBUls5X67T7fcWN2h1kxqcjyt9Ey9lWOUV3BWihqQ/Vb29LBDp7/5JIkD3yovC6H
+ 1awNnK9v6tYvxrmjKOcD7PJYSMgXyVBoeSNIarstpRG+UHPSr5sk5D/nkTRH2wxwky
+ fXRQ69wxOGYjE/Z77KezMKegPp1XiNNMXZeWiNnOWyG+2/7o6j5XtlJ/W7ghn3/uC7
+ aQ0UThumWAtzg==
+Message-ID: <sashiko-outbox-254989@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 01/13] drm/i915/dp: Allow rebuilding the source rate
+ list
+To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207192418.1584765-2-imre.deak@intel.com>
+References: <20261207192418.1584765-1-imre.deak@intel.com>
+ <20261207192418.1584765-2-imre.deak@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 20:16:15 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,166 +49,42 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
---===============5518497053907161809==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915/dp: commit message omits v2 resume clarification
+--
 
-== Series Details ==
+commit 8521879c9a6050ae5b5e1ef0149ece135fce626e
+Author: Imre Deak <imre.deak@intel.com>
 
-Series: drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance (rev2)
-URL   : https://patchwork.freedesktop.org/series/180671/
-State : failure
+> drm/i915/dp: Allow rebuilding the source rate list
+>
+> Follow-up changes will move the handling of a legacy PHY to a different
+> encoder, requiring the source rates to be rebuilt, allow for this.
+>
+> v2:
+> - Clarify in the commit message that only the source rates need to be
+>   rebuilt on resume.
+>
+> Signed-off-by: Imre Deak <imre.deak@intel.com>
 
-== Summary ==
+[Severity: Low]
+Did the v2 clarification get dropped from the commit message body?
 
-CI Bug Log - changes from CI_DRM_19680 -> Patchwork_180671v2
-====================================================
+The v2 note says the message clarifies that only the source rates need to
+be rebuilt on resume, but the body mentions neither resume nor why only
+the source rates (and not intel_dp->link.caps) need rebuilding.
 
-Summary
--------
-
-  **FAILURE**
-
-  Serious unknown changes coming with Patchwork_180671v2 absolutely need to be
-  verified manually.
-  
-  If you think the reported changes have nothing to do with the changes
-  introduced in Patchwork_180671v2, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
-  to document this new failure mode, which will reduce false positives in CI.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Possible new issues
--------------------
-
-  Here are the unknown changes that may have been introduced in Patchwork_180671v2:
-
-### IGT changes ###
-
-#### Possible regressions ####
-
-  * igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size:
-    - fi-bsw-n3050:       [PASS][1] -> [FAIL][2]
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html
-
-  
-Known issues
-------------
-
-  Here are the changes found in Patchwork_180671v2 that come from known issues:
-
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][3] ([i915#13400]) -> [PASS][4]
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/bat-rpls-4/igt@vgem_basic@unload.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19680 -> Patchwork_180671v2
-
-  CI-20190529: 20190529
-  CI_DRM_19680: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9228: 9228
-  Patchwork_180671v2: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html
-
---===============5518497053907161809==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180671/">https://patchwork.freedesktop.org/series/180671/</a></td></tr>
-<tr><td><b>State:</b></td><td>failure</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19680 -&gt; Patchwork_180671v2</h1>
-<h2>Summary</h2>
-<p><strong>FAILURE</strong></p>
-<p>Serious unknown changes coming with Patchwork_180671v2 absolutely need to be<br />
-  verified manually.</p>
-<p>If you think the reported changes have nothing to do with the changes<br />
-  introduced in Patchwork_180671v2, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
-  to document this new failure mode, which will reduce false positives in CI.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Possible new issues</h2>
-<p>Here are the unknown changes that may have been introduced in Patchwork_180671v2:</p>
-<h3>IGT changes</h3>
-<h4>Possible regressions</h4>
-<ul>
-<li>igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size:<ul>
-<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html">FAIL</a></li>
-</ul>
-</li>
-</ul>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_180671v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19680 -&gt; Patchwork_180671v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19680: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9228: 9228<br />
-  Patchwork_180671v2: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============5518497053907161809==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
+765-1-imre.deak@intel.com?part=3D1
