@@ -2,28 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5624D606A334
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 23:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD8E606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 23:48:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuAUKDFn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EBBBC10EA9E;
-	Mon,  7 Dec 2026 23:45:22 +0000 (UTC)
-Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3310F10E4AF;
- Mon,  7 Dec 2026 23:45:22 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_Fi=2ECI=2EBUILD=3A_failure_for_drm/i915=3A_Replace_wait?=
- =?utf-8?q?=5Ffor=28=29_helpers_with_poll=5Ftimeout=5Fus=28=29_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Sebastian Brzezinka" <sebastian.brzezinka@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 07 Dec 2026 23:45:22 -0000
-Message-ID: <179668712219.416.4794723864134856862@cb49ba711c45>
-X-Patchwork-Hint: ignore
-References: <cover.1796632862.git.sebastian.brzezinka@intel.com>
-In-Reply-To: <cover.1796632862.git.sebastian.brzezinka@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 01D6F10E8AF;
+	Mon,  7 Dec 2026 23:48:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 545A610E4AF;
+ Mon,  7 Dec 2026 23:48:47 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6C8B861247;
+ Mon,  7 Dec 2026 23:48:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08FA01F00936;
+ Mon,  7 Dec 2026 23:48:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796687326;
+ bh=xqosPJ3JJBRRWCZDNGZQ5Hx7/+tdSgWPJI8McAsG2/U=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=LuAUKDFncgHTai8twgiZxTb7UxHHmWRv3OesV9Q81CJ5t9+I2JL/OLrxny6pT0u7z
+ g251EAOZg9+NIarnM0t5WZbX1ZU9NRi1NZAOP2L2wJpDxgwp145sLvfkLtQRKMv8ii
+ Rx3/l2JTG1UUl6fqhXzWL8OlWcipQDsCguky0/MBKQ7p7w6NQccbihqGxCLt5q1Arl
+ lUyR8+4vz46N5WJL8pIJ3pBVngsIewK0nOKrpV+5IN0WEnk2duVP/YASyWYCNu1aFp
+ 2oUa9nlQfL4CbiWOD4mSLwAhLX1q8joWCzucbyNh2Kofy7jzgwZHFDC6bALXzRlkOn
+ ZbwaYgFY3UzbQ==
+Message-ID: <sashiko-outbox-255414@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 13/13] drm/i915/ddi_mgr: Enable dynamic DDI
+ allocation at load
+To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261207192418.1584765-14-imre.deak@intel.com>
+References: <20261207192418.1584765-1-imre.deak@intel.com>
+ <20261207192418.1584765-14-imre.deak@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:48:45 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,34 +49,46 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-== Series Details ==
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915/ddi_mgr: commit message misstates resume and GMBUS
+  changes
+--
 
-Series: drm/i915: Replace wait_for() helpers with poll_timeout_us() (rev2)
-URL   : https://patchwork.freedesktop.org/series/180313/
-State : failure
+commit 7cebc27e43bd0d9bed8e51312d1d78d3d3c80b43
+Author: Imre Deak <imre.deak@intel.com>
 
-== Summary ==
+drm/i915/ddi_mgr: Enable dynamic DDI allocation at load
 
-Error: patch https://patchwork.freedesktop.org/api/1.0/series/180313/revisions/2/mbox/ not applied
-Applying: drm/i915: Convert wait_for() wrappers to poll_timeout_us()
-Using index info to reconstruct a base tree...
-M	drivers/gpu/drm/i915/intel_uncore.c
-Falling back to patching base and 3-way merge...
-Auto-merging drivers/gpu/drm/i915/intel_uncore.c
-CONFLICT (content): Merge conflict in drivers/gpu/drm/i915/intel_uncore.c
-error: Failed to merge in the changes.
-hint: Use 'git am --show-current-patch=diff' to see the failed patch
-Patch failed at 0001 drm/i915: Convert wait_for() wrappers to poll_timeout_us()
-When you have resolved this problem, run "git am --continue".
-If you prefer to skip this patch, run "git am --skip" instead.
-To restore the original branch and stop patching, run "git am --abort".
-Build failed, no error log produced
+This commit calls intel_ddi_mgr_init() during display driver probe in
+intel_display_driver_probe_nogem().
 
+> Initialize and enable the DDI manager before GMBUS and output setup so
+> legacy DDI allocations and HPD source mappings are ready when adapters
+> and encoders are created. Reconfigure the DDI assignments and encoder
+> mappings during system resume.
 
+[Severity: Low]
+Does this paragraph accurately describe what the patch changes?
+
+This patch only adds the intel_ddi_mgr_init() call in
+intel_display_driver_probe_nogem().  The system resume reconfiguration
+via intel_ddi_mgr_resume() was already added in commit
+"drm/i915/ddi_mgr: Handle DDI pool system suspend and resume".
+
+Also, intel_gmbus_setup() does not consult display->ddi_mgr; DDI pool DDC
+proxy adapters are created later during intel_setup_outputs().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
+765-1-imre.deak@intel.com?part=3D13
