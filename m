@@ -2,58 +2,59 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA903606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 09:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925A1606A31F
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 09:58:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CCi909vU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EljqYCog
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1898410F12C;
-	Mon,  7 Dec 2026 09:49:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52FCB10E4F3;
- Mon,  7 Dec 2026 09:49:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C60610E1DE;
+	Mon,  7 Dec 2026 09:58:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D84F610E1DE;
+ Mon,  7 Dec 2026 09:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796636991; x=1828172991;
+ t=1796637524; x=1828173524;
  h=from:to:cc:subject:in-reply-to:references:date:
  message-id:mime-version;
- bh=IZOpT721d4AWr+noycot5TuJ9lJH7JOWCnbZpRTrFqU=;
- b=CCi909vUp/w4wdCERgoY6nVWloSU8CFS0BdyR0baO7QMUfa5A3AHoRUw
- eg1f+c+fbIb+GI9/AWksAvGFBefBXJwRhN/5a2idqUWldc0J3fFTpgXI+
- fjTuoJBvFTtnk5WwrWb50zUrE0Co1K0PX2dI1qiJmcD8trmtCOxXf1I31
- /uf71MAHMR90x/BkmHRI/2qoJcAVpWbYiC1jFtZq3PiPUJvlQ66gqKpGO
- W0JtqWPZSHVCWtampvJ+AxIIX65IK23KxeO7dezkr49+iD6UPZ8KLurXj
- GuZdYpzdIk6GOgyHs5LxTimX4BwXamrut5OV/lKVnlzzIJTORjBCVmXmV A==;
-X-CSE-ConnectionGUID: StzZLAu8QFijDjnT3RUQ+w==
-X-CSE-MsgGUID: WIx62T+QT1SHU3hvrMyLwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5560937"
+ bh=2mJSAchwhUMU44jeFYXahalG+KjR3kxPD/GOiPxOk6o=;
+ b=EljqYCogQLzU/AiyF0MlPBndaaITqOEdWxABeEn8BG3y/xaJIxvPy1XI
+ iPDZUjB4ph130kCUxc83XIBybmD6SYWKWiqYu3fIE1civ37zgBjU1Yyq4
+ Nke8ghRgSLlT8nqa9/enaMb6/uDpa/Qu+kTpFGJmalKtvQu26XYd+e26S
+ 0nLJ7WN0pcTvnvassfeJE4Pkm538os91y6NsioEVcoqwCSCHyeju0uTdc
+ gWmpZ1riNBGxlKV0FT9LRXR9Icnw1fmEMtwkt90foYVoFZwywK9JZ3brM
+ qhaNDGa1bEHSzuO4cbczTe8luBMzPFF+Mw1EqVz2BJtcpdUuWFrp4BrGV g==;
+X-CSE-ConnectionGUID: yIO4ipdXSnGjeF7bJTmrXw==
+X-CSE-MsgGUID: c/iovBvVTy2fK31Nx40z8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5398717"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5560937"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 01:49:51 -0800
-X-CSE-ConnectionGUID: mPBuKDxcR4+SUp55av00ng==
-X-CSE-MsgGUID: YNviqfbxQw6kWNojPEO7MA==
+   d="scan'208";a="5398717"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 01:58:43 -0800
+X-CSE-ConnectionGUID: ICLEFqbMR9OSwKQQzc3Q1w==
+X-CSE-MsgGUID: achPVQoqSu+kjfW+xU4WsQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14577775"
+   d="scan'208";a="15136351"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost)
  ([10.245.245.253])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 01:49:49 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
- intel-gfx@lists.freedesktop.org, igt-dev@lists.freedesktop.org
-Cc: Vinay Belgaumkar <vinay.belgaumkar@intel.com>, Sk Anirban
- <sk.anirban@intel.com>
-Subject: Re: [PATCH v4 i-g-t 1/2] lib/xe_gt: Add function to toggle
- efficient freq
-In-Reply-To: <20261204204924.2529951-3-vinay.belgaumkar@intel.com>
+ 07 Dec 2026 01:58:41 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+Cc: Matthew Schwartz <matthew.schwartz@linux.dev>, Chaitanya Kumar Borah
+ <chaitanya.kumar.borah@intel.com>
+Subject: Re: [PATCH 2/5] drm/i915/color: load the 3D LUT in the order the
+ hardware indexes it
+In-Reply-To: <20261202143225.3049308-3-chaitanya.kumar.borah@intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261204204924.2529951-3-vinay.belgaumkar@intel.com>
-Date: Mon, 07 Dec 2026 11:49:46 +0200
-Message-ID: <e5dc2575d839de62edf3f987423deae96fb135f3@intel.com>
+References: <20261202143225.3049308-1-chaitanya.kumar.borah@intel.com>
+ <20261202143225.3049308-3-chaitanya.kumar.borah@intel.com>
+Date: Mon, 07 Dec 2026 11:58:38 +0200
+Message-ID: <43e532b1f53ef3bdfca5b7a2438cd877c023cbf3@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -68,113 +69,111 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 04 Dec 2026, Vinay Belgaumkar <vinay.belgaumkar@intel.com> wrote:
-> This writes to the ignore_eff_freq sysfs interface to toggle the use
-> of GT efficient frequency. The KMD patch that introduces this
-> sysfs is at: https://patchwork.freedesktop.org/series/178352/
+On Wed, 02 Dec 2026, Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com> wrote:
+> From: Matthew Schwartz <matthew.schwartz@linux.dev>
+>
+> The 3D LUT colorop blob is laid out with red as the fastest axis,
+> index = R + n * (G + n * B). glk_load_lut_3d() writes the blob to
+> LUT_3D_DATA front to back, but the hardware walks its table with blue as
+> the fastest axis and red as the slowest. Every entry whose red and blue
+> coordinates differ lands at the node with the two exchanged.
+>
+> Measured on Lunar Lake by programming the pipe-bound LUT through
+> LUT_3D_INDEX and LUT_3D_DATA directly and decoding the pipe CRC of solid
+> color frames. A table holding each node's own stream position reads back
+> position B + 17 * G + 289 * R, and an identity table written in that
+> order reproduces all of 70 sampled colors exactly.
+>
+> Write the table in hardware order.
+>
+> Bspec: 68894
+> Fixes: 65db7a1f9cf7 ("drm/i915/color: Add 3D LUT to color pipeline")
+> Signed-off-by: Matthew Schwartz <matthew.schwartz@linux.dev>
+> Reviewed-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+> Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+> ---
+>  drivers/gpu/drm/i915/display/intel_color.c     | 18 +++++++++++++++---
+>  drivers/gpu/drm/i915/display/intel_color.h     |  2 ++
+>  .../drm/i915/display/intel_color_pipeline.c    |  2 +-
+>  3 files changed, 18 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
+> index 742ae471540d..ea4e6c9f0309 100644
+> --- a/drivers/gpu/drm/i915/display/intel_color.c
+> +++ b/drivers/gpu/drm/i915/display/intel_color.c
+> @@ -4112,8 +4112,8 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
+>  {
+>  	struct intel_display *display = to_intel_display(crtc->base.dev);
+>  	const struct drm_color_lut32 *lut = blob->data;
+> -	int i, lut_size = drm_color_lut32_size(blob);
+>  	enum pipe pipe = crtc->pipe;
+> +	int r, g, b;
+>  
+>  	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
+>  		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not loading LUTs\n",
+> @@ -4121,9 +4121,21 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
+>  		return;
+>  	}
+>  
+> +	/*
+> +	 * The hardware walks the table with blue as the fastest axis, the
+> +	 * colorop blob with red.
+> +	 */
+>  	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), LUT_3D_AUTO_INCREMENT);
+> -	for (i = 0; i < lut_size; i++)
+> -		intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe), glk_3dlut_10(&lut[i]));
+> +	for (r = 0; r < LUT_3D_SIZE; r++) {
+> +		for (g = 0; g < LUT_3D_SIZE; g++) {
+> +			for (b = 0; b < LUT_3D_SIZE; b++) {
+> +				int i = r + LUT_3D_SIZE * (g + LUT_3D_SIZE * b);
+> +
+> +				intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe),
+> +						   glk_3dlut_10(&lut[i]));
 
-There's no need to send IGT patches to the kernel lists.
+The bounds checks on the property blob are lost.
 
 BR,
 Jani.
 
->
-> v2: Address review comments (Anirban)
-> v3: Doc fixes and skip retries (Anirban), rename from
-> use_rpe to ignore_eff_freq.
-> v4: Minor comments (Anirban)
->
-> Cc: Sk Anirban <sk.anirban@intel.com>
-> Reviewed-by: Sk Anirban <sk.anirban@intel.com>
-> Signed-off-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
-> ---
->  lib/xe/xe_gt.c | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  lib/xe/xe_gt.h |  2 ++
->  2 files changed, 56 insertions(+)
->
-> diff --git a/lib/xe/xe_gt.c b/lib/xe/xe_gt.c
-> index 1f0b77986..74ca28510 100644
-> --- a/lib/xe/xe_gt.c
-> +++ b/lib/xe/xe_gt.c
-> @@ -345,6 +345,60 @@ int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq)
->  	return ret;
+> +			}
+> +		}
+> +	}
+>  	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), 0);
 >  }
 >  
-> +/**
-> + * xe_gt_set_ignore_eff_freq:
-> + * @fd: Xe drm fd
-> + * @gt_id: GT id
-> + * @val: Value to set ignore_eff_freq
-> + *
-> + * Set ignore_eff_freq sysfs node.
-> + *
-> + * Return: success or failure
-> + */
-> +int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val)
-> +{
-> +	int ret;
-> +	int gt_fd;
-> +
-> +	gt_fd = xe_sysfs_gt_open(fd, gt_id);
-> +	igt_assert_lte(0, gt_fd);
-> +
-> +	ret = igt_sysfs_printf(gt_fd, "freq0/ignore_eff_freq", "%u", val);
-> +	close(gt_fd);
-> +
-> +	return ret;
-> +}
-> +
-> +/**
-> + * xe_gt_get_ignore_eff_freq:
-> + * @fd: Xe drm fd
-> + * @gt_id: GT id
-> + *
-> + * Get ignore_eff_freq. Function will assert if the sysfs node is
-> + * not found.
-> + *
-> + * Return: ignore_eff_freq value
-> + */
-> +uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id)
-> +{
-> +	int ret;
-> +	int gt_fd;
-> +	uint32_t ignore_eff_freq;
-> +
-> +	igt_debug("Opening attr: freq0/ignore_eff_freq\n");
-> +	gt_fd = xe_sysfs_gt_open(fd, gt_id);
-> +	igt_assert_lte(0, gt_fd);
-> +
-> +	ret = igt_sysfs_scanf(gt_fd, "freq0/ignore_eff_freq", "%u", &ignore_eff_freq);
-> +	igt_assert_eq(ret, 1);
-> +
-> +	igt_debug("gt%d: ignore_eff_freq %u\n", gt_id, ignore_eff_freq);
-> +
-> +	close(gt_fd);
-> +
-> +	return ignore_eff_freq;
-> +}
-> +
->  /**
->   * xe_gt_get_freq:
->   * @fd: pointer to xe drm fd
-> diff --git a/lib/xe/xe_gt.h b/lib/xe/xe_gt.h
-> index 9ef15d7dd..4b7109e48 100644
-> --- a/lib/xe/xe_gt.h
-> +++ b/lib/xe/xe_gt.h
-> @@ -29,4 +29,6 @@ int xe_gt_count_engines_by_class(int fd, int gt, int class);
+> diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
+> index 9d11741423ef..02ef30390558 100644
+> --- a/drivers/gpu/drm/i915/display/intel_color.h
+> +++ b/drivers/gpu/drm/i915/display/intel_color.h
+> @@ -18,6 +18,8 @@ struct drm_property_blob;
+>  enum pipe;
+>  enum plane_id;
 >  
->  int xe_gt_set_freq(int fd, int gt_id, const char *freq_name, uint32_t freq);
->  uint32_t xe_gt_get_freq(int fd, int gt_id, const char *freq_name);
-> +uint32_t xe_gt_get_ignore_eff_freq(int fd, int gt_id);
-> +int xe_gt_set_ignore_eff_freq(int fd, int gt_id, uint32_t val);
->  #endif
+> +#define LUT_3D_SIZE 17
+> +
+>  void intel_color_init_hooks(struct intel_display *display);
+>  int intel_color_init(struct intel_display *display);
+>  void intel_color_crtc_init(struct intel_crtc *crtc);
+> diff --git a/drivers/gpu/drm/i915/display/intel_color_pipeline.c b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
+> index 77f65182e3e3..0c73072819fb 100644
+> --- a/drivers/gpu/drm/i915/display/intel_color_pipeline.c
+> +++ b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
+> @@ -88,7 +88,7 @@ struct intel_colorop *intel_color_pipeline_plane_add_colorop(struct drm_plane *p
+>  		break;
+>  	case INTEL_PLANE_CB_3DLUT:
+>  		ret = drm_plane_colorop_3dlut_init(dev, &colorop->base, plane,
+> -						   &intel_colorop_funcs, 17,
+> +						   &intel_colorop_funcs, LUT_3D_SIZE,
+>  						   DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL,
+>  						   true);
+>  		break;
 
 -- 
 Jani Nikula, Intel
