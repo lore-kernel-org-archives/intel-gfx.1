@@ -2,63 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC231606A32D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:29:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVAXLKeH
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76A2606A31C
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:43:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E0C010F64B;
-	Mon,  7 Dec 2026 19:29:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 79D0010F646
- for <intel-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 19:29:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796671784; x=1828207784;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=UaHbBjWZlbOuTraiuI171WhDb+/F/w1k4pEpX+kV73w=;
- b=kVAXLKeH1rKdPigaV8WlpO0fmHtbW4HGxTguXRK7BNI0Bau8q1v+8Qp4
- UJgt1/Pxjnbzdz+5S/ytONb0WYlLKqNfpjPYEhO7dSe4s1EBE2SldYqrA
- QwsPA6TBfduIHPah3Xiv2s+7CUK8DDgmzM5Nk6OXRK8TP49Px4lX1+ZaR
- 3iNmy+7p3fA4f2NulZ2RNalG68bL2Ew9fBicFQTW1xy0kfE5wJ/KVHpHo
- uk4LQ+bfRy5s1L2LWKQKlHERux+hKXqrJMc3QbFTzBpdGzdEa2nw7BG03
- eoacUjKCfwD4NH6LCuvt0x1KhTqO0XrIDMTqjlKTQ4ixqgCxP+JgjjjlF g==;
-X-CSE-ConnectionGUID: 30P/q6K+RTmOR/3a1R+5cw==
-X-CSE-MsgGUID: Jjq+ICt2QyWRxGIrvt+OBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5707969"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5707969"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:29:44 -0800
-X-CSE-ConnectionGUID: B1xScme1Sau13djAnfEnXg==
-X-CSE-MsgGUID: PEImmjqWSjuHIo4haYS0PQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14707028"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.90])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:29:41 -0800
-From: Ville Syrjala <ville.syrjala@linux.intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org,
- =?UTF-8?q?Mateusz=20Jo=C5=84czyk?= <mat.jonczyk@o2.pl>,
- "Barry K. Nathan" <barryn@pobox.com>, Holger Raschke <hraschke@freenet.de>
-Subject: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0 override
- bit on SKL/derivatives
-Date: Mon,  7 Dec 2026 21:29:37 +0200
-Message-ID: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204231720.922-1-ville.syrjala@linux.intel.com>
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 78A6910E72D;
+	Mon,  7 Dec 2026 19:43:35 +0000 (UTC)
+Received: from 04efc21d0ff1 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D6E0710E0E5;
+ Mon,  7 Dec 2026 19:43:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5518497053907161809=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_drm/i915/backlight=3A_Con?=
+ =?utf-8?q?vert_GOP_PWM_level_to_nits_for_VESA_luminance_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Kandpal, Suraj" <suraj.kandpal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Mon, 07 Dec 2026 19:43:33 -0000
+Message-ID: <179667261386.6479.17137469941877947359@04efc21d0ff1>
+X-Patchwork-Hint: ignore
+References: <20261207064102.1508207-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261207064102.1508207-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,81 +34,166 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+--===============5518497053907161809==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Apparently most (all?) SKL/derivative systems come back from
-S3 with DPLL0 enabled and locked but without the override bit
-being set.
+== Series Details ==
 
-Suppress the WARN for the missing override bit but proceed to
-sanitize DPLL0 to make sure it's in a state we want. During
-boot the GOP does set the override bit correctly, so the
-sanitization doesn't kick in there.
+Series: drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance (rev2)
+URL   : https://patchwork.freedesktop.org/series/180671/
+State : failure
 
-So far this behavior has been observed on HP 17-by0001nw,
-Dell Latitude 7480/7490, Lenovo ThinkPad T14 Gen 1, and
-NUC7i5BNH.
+== Summary ==
 
-v2: Only suppress the WARN, not the sanitization
+CI Bug Log - changes from CI_DRM_19680 -> Patchwork_180671v2
+====================================================
 
-Cc: stable@vger.kernel.org
-Reported-by: Mateusz Jończyk <mat.jonczyk@o2.pl>
-Reported-by: Barry K. Nathan <barryn@pobox.com>
-Reported-by: Holger Raschke <hraschke@freenet.de>
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
-Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
----
-I decided that since this only happens during S3 resume that it's
-probably better to keep the sanitization and just skip the WARN.
+Summary
+-------
 
-It also looks like this might be how it works on all SKL/derivative
-systems. In addition to the already reported machines I dug up a
-few KBLs locally and also saw the problem there. Sadly someone has
-removed all suspend tests from the CI BAT runs so we're not
-catching any of this in CI :(
+  **FAILURE**
 
- drivers/gpu/drm/i915/display/intel_cdclk.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+  Serious unknown changes coming with Patchwork_180671v2 absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in Patchwork_180671v2, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm/i915/display/intel_cdclk.c
-index 5d50f0e3b0df..9e969ac9c7fc 100644
---- a/drivers/gpu/drm/i915/display/intel_cdclk.c
-+++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
-@@ -1020,12 +1020,20 @@ static void skl_dpll0_update(struct intel_display *display,
- 	val = intel_de_read(display, DPLL_CTRL1);
- 
- 	if (drm_WARN_ON(display->drm,
--			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
--				DPLL_CTRL1_SSC(SKL_DPLL0) |
--				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=
--			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
-+			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
-+			       DPLL_CTRL1_SSC(SKL_DPLL0))))
- 		return;
- 
-+	/*
-+	 * On most (all?) systems DPLL0 gets enabled without
-+	 * DPLL_CTRL1_OVERRIDE being set during S3 resume.
-+	 * Don't WARN about a DPLL_CTRL1_OVERRIDE mismatch.
-+	 */
-+	if ((val & DPLL_CTRL1_OVERRIDE(SKL_DPLL0)) == 0) {
-+		drm_dbg_kms(display->drm, "DPLL0 override bit not set\n");
-+		return;
-+	}
-+
- 	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
- 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_810, SKL_DPLL0):
- 	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_1350, SKL_DPLL0):
--- 
-2.56.1
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html
 
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Possible new issues
+-------------------
+
+  Here are the unknown changes that may have been introduced in Patchwork_180671v2:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size:
+    - fi-bsw-n3050:       [PASS][1] -> [FAIL][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180671v2 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][3] ([i915#13400]) -> [PASS][4]
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/bat-rpls-4/igt@vgem_basic@unload.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19680 -> Patchwork_180671v2
+
+  CI-20190529: 20190529
+  CI_DRM_19680: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9228: 9228
+  Patchwork_180671v2: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html
+
+--===============5518497053907161809==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180671/">https://patchwork.freedesktop.org/series/180671/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19680 -&gt; Patchwork_180671v2</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with Patchwork_180671v2 absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in Patchwork_180671v2, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in Patchwork_180671v2:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size:<ul>
+<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/fi-bsw-n3050/igt@kms_cursor_legacy@basic-flip-after-cursor-varying-size.html">FAIL</a></li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180671v2 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19680/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180671v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19680 -&gt; Patchwork_180671v2</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19680: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9228: 9228<br />
+  Patchwork_180671v2: dd2cfcc353048721e0151cb3ed0165d2256761af @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============5518497053907161809==--
