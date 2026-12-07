@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7982A606A330
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA977606A32D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ath0soMv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aR1HgFC3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 12EDC10E9E3;
-	Mon,  7 Dec 2026 19:24:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A25D510F5D8;
- Mon,  7 Dec 2026 19:24:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3018D10F607;
+	Mon,  7 Dec 2026 19:24:56 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 381CA10F607;
+ Mon,  7 Dec 2026 19:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796671478; x=1828207478;
- h=from:to:cc:subject:date:message-id:
+ t=1796671491; x=1828207491;
+ h=from:to:subject:date:message-id:in-reply-to:references:
  content-transfer-encoding:mime-version;
- bh=E5R4wd46BIjhkFvt6LvJI16gMSnDBgi9JiKPdbffbEM=;
- b=Ath0soMv6CA1czkA78W6spFkIZtJzDnwCdt2gg/zalByT75tFm3PUCys
- kQ+up4PXT9Dn+h+yzTkPc/iuEW5EPKEZ9nqkAIOR73fzIhU3IwPm5+5kj
- b06CHrlTjxnei/wdkRcrtm9LTyb19aXfEFusoFzyo4M5rYVI5jRfUE56K
- QtJ5+y6QmT2EW0bHamjwUr4Gs8EPrDyvkJbuYZFiXIVdoi++yKdjzUqVS
- SIl205T4S9pgqsPTDnTqxtJBy80ucWtNbStnvpWdxwTokkvxHU1XrLcG+
- h16pTumg4Dcft6Kitje5nCI1XDdW+FF5MjgvGb3bGn7tghR+wBHoJxcLN A==;
-X-CSE-ConnectionGUID: PFE+H3QNS7qiq1mUuSIYWg==
-X-CSE-MsgGUID: V0RrKpb6Qr63Ti6nfdkBbw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5512612"
+ bh=uj1U975tMU4bG5m7Qr3OdkBIxE9Jf43AC26Sa8dLybM=;
+ b=aR1HgFC3zw+i8hZtxx9srzYCmTkFaNXM1mtuSh7GISLS5VjTrkOg9BYL
+ C6pqr1qOpzyQF3qBdkv2tOI6c142dyb3MTTwFEr8PNUmkxFIH7VubLYBU
+ FTcLQMluTXHvw1+J6+fviVwRrdFEu79snUYknY5ixZJgbtv7745lGi4eo
+ L27S1qDaACSW0PwwYIbcD5ALBfDqBdXUzLIxYVhWRvFQvzfsyFFFmGdjH
+ spCZxA6WV7tiiaNxoQC1jR0bVVOSvi0p0zIVOTUDvhg7299w9hIiN2tIR
+ pyTeVEZssJ9H5+cUcwcPemalQhlTUj70kuw+P3vD1ZYjXvO43SZs+4kX2 Q==;
+X-CSE-ConnectionGUID: KazZYgVlT/WPaN5pTBzMSA==
+X-CSE-MsgGUID: GevdyRppQQi/a0oD5/ch3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5482971"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5512612"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:37 -0800
-X-CSE-ConnectionGUID: rp1EdlcCSoaqmudiY0QwFw==
-X-CSE-MsgGUID: YLEgYNPrTg+xym+aUIdZJg==
+   d="scan'208";a="5482971"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:50 -0800
+X-CSE-ConnectionGUID: zJVICb8WRbiAIKXXb21uKQ==
+X-CSE-MsgGUID: A22juEeFT4qOo6t1AqpJcA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="16425612"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:37 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+   d="scan'208";a="14898158"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+ by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:50 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:36 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:36 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.24) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:49 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.35) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:35 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ulVx52H8t/xqj7I5ToaRVn1lDGCOe/NUZYVSeK27U40FXmL0R1M5DrNVJjVvFpw1t0ZGF7vdJWoKEH5TkHy+KEO4mZRiJ0NTLsjmGFI1vwgtDlNy7lJea3RrV3Yt+wmopNj4MYulI75qeSHiapV0I4FIYDX3XduNKxa74yLYiFHhbi2rX2cbw5MxVVptfs5AtbqXcFiRU6Wee+ryVGYhykhW16zkiBSZ3jjf+jGALtQtClF5AA5P9wgV1XcZno2B5NC3l2/CLpYCE8KppUH3p0LcdQ6wDXrVuQAHvGtNsRH6q7alqELWqBYbU7Nws0aAY7uUAh/rMX0MLLR8tfmPPQ==
+ b=hNe5Ii5rI0CwvrxB4auN7k8HZ0dX8Cx/3y4P9d1aNKxxorv3PYI4syLWGeykssjlD7w1ur9R3hAwQtX8iJSDQmX3UKFYjIpz+/yrZ3o/VKww03TRrnXWcK4rf1DXRKqP7Km3mI72a7dvKCBevzP0tyoRsWs8EprT3yUNdoF3J2/V7Vz49OTWNoqHAlX8iKx/XmzB+3wjqa3etk9WcuVRmBP23CeAIa0V/puXppPzGi7nStiO4Me9c/tNWplG5uANIatTMqxU2qqAlykL3W/IoyYwBhWLsmzmBc9wpwULI9Kq7f73GjwfRCnDfLInnhBt/n4ZPr8upr9oZHsSLJxjyg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E5R4wd46BIjhkFvt6LvJI16gMSnDBgi9JiKPdbffbEM=;
- b=HKWaP9aqjqOC4xhm2arz3Q5KYGz2c/+qW6pVUk5wIYFS2zzv7CcW976LX/2DLQIm9i1WWNU29P8tHk9H/qUPJ0D7927LIJBW6GOcvZ5By0MWy5wj6+osO3ILmV9h0Fnjp/Bvc9/yeBVbMoIrmCr4p7KOYjvDsvFUNegfYZYrdgz6MIsfsn3iVmnZflb2S/zD99quRF4prf3nO2sZyvoujgfPN4Ex6T5OHbI9sTu+4bKPN5nkCqQCZwnzc8HYd8+IjB/z0gvenjVEjzXqD2CbcBEfkeZeV72x/72xaDM+U2FJu3kU0KiEqIokQ2dy+UKRTOd/Bk+zd9WzWyIDpcrf3A==
+ bh=uj1U975tMU4bG5m7Qr3OdkBIxE9Jf43AC26Sa8dLybM=;
+ b=uYc0wII2r7oaw3+m7Cb1Q472P+LNCytV4q0cnW4MNBv6fesV7965DEMyIFZc4d/OMsrKM12DsE2WOE+hABk6e6x1mrpjLoGsBfIfd+93+Vqf94WMWtV5pSDZeCCTCCdJVV7fziJDWOwHmK31myzJtsc4q/FYMQeYBJrAvuuvcSayUgMvdj+NTL0fnP7GYOJIprFS3T+BSY5PN6zF1+aIUmpqRw7CmBRd5LkMFHmBIxGHN8ipf7HJNW8C47LXDHKIGnvG/a8kH1wVIAnWKc4w5uLPP9jKt4JJ54fD1oKA1dkIu2djEx22BrNJKR2b3KiIA7Bw7waRKpI35x0myDrJWg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,25 +68,24 @@ Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
  by PH7PR11MB6953.namprd11.prod.outlook.com (2603:10b6:510:204::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 19:24:32 +0000
+ 2026 19:24:40 +0000
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 19:24:31 +0000
+ 19:24:40 +0000
 From: Imre Deak <imre.deak@intel.com>
 To: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-CC: Jani Nikula <jani.nikula@linux.intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- <sashiko-reviews@lists.linux.dev>
-Subject: [PATCH v2 00/13] drm/i915/ddi_mgr: Add support for dynamic DDI
- allocation
-Date: Mon,  7 Dec 2026 21:24:02 +0200
-Message-ID: <20261207192418.1584765-1-imre.deak@intel.com>
+Subject: [PATCH v2 05/13] drm/i915/gmbus: Extract a helper for Type-C DDC pin
+ mapping
+Date: Mon,  7 Dec 2026 21:24:07 +0200
+Message-ID: <20261207192418.1584765-6-imre.deak@intel.com>
 X-Mailer: git-send-email 2.49.1
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261207192418.1584765-1-imre.deak@intel.com>
+References: <20261207192418.1584765-1-imre.deak@intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: GV3PEPF0001DBC7.SWEP280.PROD.OUTLOOK.COM
  (2603:10a6:158:401::6b3) To IA3PR11MB9273.namprd11.prod.outlook.com
  (2603:10b6:208:573::17)
@@ -94,65 +93,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|PH7PR11MB6953:EE_
-X-MS-Office365-Filtering-Correlation-Id: 099d8952-f9b9-4df1-fad9-08df5497b802
+X-MS-Office365-Filtering-Correlation-Id: afcab443-b08d-4394-8545-08df5497bd41
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|18002099003|10067099003|56012099006|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021123027099003|261009221227099003|261009223027099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: iN65sXynXjDlB4ZLvb83LLKhvYAfZgqC9KgCZSvb71qcCzSk5rl3Qix9ajqfhoEfZsdMNo8aY3d7JRo02JNzocr2MA+DCokxpVYtROq23JRyMM5twyJtGYsoj2VFiiMYuk985Zn8J1aP/PgqiDKmzaPhpOX7hSHP77qf/NOEOg8fsGdye4OzPsulmgtADf3Iqi2RBgRfffd/NbwGUEIL5O3K/fvzXLJNIv/EEanPiwkQPsA93V4aN8imZTY8zGk8XZrOMQ4TP5PVxzOmhFShY3kVIp5LE4ZBrShAxAErXrlP4QxsN6RSJPWPWQQV2p4Xu3WitEfK1ACiSdJwR9Js1MVR6CfLVZF/eUg6JrfstfxigqpyZ1PTtQOkdtUU+xRHNXAAzDSiy2Rn3VWEdQfzCLcoSa9CvQGJ6L1qmSp8yAZ+SKv45dy1gACjkscSOpu0it2pb1pO8NZY+b8CgPDobOT0fvrpLI+LYBSKFZ5M74XKFgvy4JRks/AyUIYEkxwuqB8lBg3zRzq5RTARNZIzuAmUBIq29qz9FZQ8jiHlED5dN27qHQRdHuC2Nk7Fevm7hdJ3r8bT8pxTmUErE5encfT8y1uPR7hRemgOt0AJ/hd3eXprg/shobhvL1heitrx
+ ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261026121527099003|261022075727099003|261021123027099003|261009223027099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: RoGzX5f8rKrt1Jr8eBy/ArFEBbsqcUyFWO+kB5+rPGhAt2tWszamMm8+T4ryarAUu4HTuKGFw2g61INRVJKDJDaoZbP1ieSihcsc6iOnuX7pvkK+CxHbvHXpVrLqKOS7Y1ZAyfsIbCTlwaLAbX0X7dbMOdrSl/+2Idlw7900jG9fnO0C4QxKCX0+dloHtAI7DH0mHuTswE0FLZ304IzsOAmYRxhcfdEap2qFaAismWVFcaVsQgEIXI+Bw5/6qqxp91ySzaSn9MKs1h7411MvFdT8tOoALqBiwXSW3vvSUF6suO2v/W7CyV3rYnZ73LrAGEgb/FhlhGUjAdkIh4KjiuO7iHsmftGWe0JgbuCmD4FV87xQpj4ClsEPY1Pcvrm3wpszTc2Ivmo8vq/hxdbz6KfpWIL/rHGEu36SKXDqi9F8ISWtpEm8gAwm+axKk3NzhEaJ/tRwugLXEoOZjAz5t1w8eXENsw6XpJl2C7kanGWjth4SiodXdFuaNixnKUQ3FopIPvXD8Ew75IpsmlI734p5OUwR7GAQ9NfZICkTLqwL9nuLnjHn7zTjqcjhQ87lYOfj6iIsuNNickA0QrgH6y+XNhsLRDsRrfADmU+XMdsAcXdCx5mJglHd1okW7tM/Yfh+EpPHjKSsXWB9zQflZZCSstyipIrCptuR59DFRLo=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021123027099003)(261009221227099003)(261009223027099003)(11063799006)(3023799007);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021123027099003)(261009223027099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?NzBINzhja0Y3VndIRDBPNVovUlBnNm5lQnQ1Z3BZU24yTzBoNGtnNlJEbk1R?=
- =?utf-8?B?Y2FHOEIxQmlVcXVNd0N4V3A0REZ4N2pEZ08wQXlEamJNRTB1Um8vd0JLYzVm?=
- =?utf-8?B?TlNvS2N6UFEzckJja1pMcHhTZGJ4bzBBbXFVb3ZtRmtSaTQ5WEUwWHVlVGQ2?=
- =?utf-8?B?YlRaN3Y1U0MvZ2VQRVk5TkRVTTNJbkNobjZrRWZkMHlZanpzY2JXd1cwRDQ5?=
- =?utf-8?B?UzBxZmgvYnByWmZGRVZGb0NOKzdpeVlzNGtMckxhV3gzWll0VU1VdURQUDRV?=
- =?utf-8?B?eGFjVnprazIrTHFjZFpsTHRhRWhXNHFXb2t3VENSZjZQNHR5Y3AzYnZoMTZN?=
- =?utf-8?B?NVdBRlVCTWcrazRvcG1iSTZMS2lwc3hZWG03TGd1TXYrUTFzYkJUK2NRT3BT?=
- =?utf-8?B?NVMxTE90NVZ0bk55NUlrb3o0bm5BRjhtQVRicmxMQi82QTVBd3d6K2NKUGRz?=
- =?utf-8?B?YWZWRlEvUlIzS2JxZG8rT0EraGhOUHhzUkN5QkowTkZuamZrTUJESGYvMDNk?=
- =?utf-8?B?blo3R0xuQzNoWXk3eExBSGtnbGxaY0lNQi9IeDN4V3BHT29rY3RhMW5LTUdU?=
- =?utf-8?B?UlU3MDFMOUJMVUpSczd3QnVXOFdhMDkvbExEWW5MazBQWDhjRnY5aWFnZkx3?=
- =?utf-8?B?dVdWcElGM2lLUndsTXpkcFlMVnB3ZFRrTFIwTldmalVQVldRY1hhS3I3T21p?=
- =?utf-8?B?aUNtTmVDM3dhK05zRmZwRFhiLzA5bzhEQnBSSW5UTDBmWG15em1lVzRTaGdK?=
- =?utf-8?B?ajZ2VkJBQ1pQUXlvSFF4aVhsT2J3a0R5Z0NFaURpbk4xTWtHSmZHMHFFc0Ro?=
- =?utf-8?B?UHhRVGhWNWU1YWl2a3drMzNSSVR4OTlNZFUybG5ZNGlkdXBBSlRLMDd3Njdx?=
- =?utf-8?B?WW5peWdhWk12QU5KTE5Pd1kycXRqOGFneStnTWpUVGYrMytxYVZRb3VQZjhn?=
- =?utf-8?B?TlJsR3dMUHdiNC9qV2pVRUZjbjkrYTU3YVNqQjVkU3J3djFuWXBmdWU5OTBt?=
- =?utf-8?B?T3ZSbzN3SmRtbjlGVjF2MXhXeklxeUhXNEs2TzdiUDNoMzl1ZzNrRWJyb1FK?=
- =?utf-8?B?VC81YmduUGwyZTNvTEx0cG9YMWd5TTJ4dEtKQmlYZUY0ZmNuaTBmMEUrdXJS?=
- =?utf-8?B?L2tsdWdGVG1aR0ExM0lPS3BmQVFadUhOL0dWMisxSlkrYjB3dXZCQllzcUc5?=
- =?utf-8?B?SjBoMk5FZG9INnhpRnNBRklOYXNUQ2YyS2lOVUQwa3N2WlpqRmVTeUVmSWhD?=
- =?utf-8?B?SlFJUUdnNzlrM3JCSWRYcE5SMXBMSVZKdHU2TENYZk0zdnM2b1M3U2U0RXhv?=
- =?utf-8?B?WHc5ZE9XVkYyL1o5THlxazVvekNzUitTSEZYM0k5cnhwS0hGNWsrNDNjN2R3?=
- =?utf-8?B?bmRWV0dTZGlYQjFFQU13SC8vTzRxUUE0a1FlTXVuS254U2MyWmo4Y2orV2Y4?=
- =?utf-8?B?YmFKZGNDeEFEZ2FpNTQrTGx1SmlGQnRtcTVDSWZGQytETTRFOHk2dEdDVS9n?=
- =?utf-8?B?dUZkVnBsYzVud2RCRTRlK3dSd2VQV3lvY2ordEY5NkVWTFMzaXNLQnEyeDJB?=
- =?utf-8?B?NEtmK3FjZDVza1FJa21lUXVXdlJDSnk2bksxN2hWdElsMEtTTVNTRWlOWUEz?=
- =?utf-8?B?SGd4QlhQWml6TGVjaHhpSE9jbUx4MTZOWU9seXJLVFcvaGpNOGp3VjA1bmtU?=
- =?utf-8?B?UkxnaWRWNW5xNWFiMmJpK0IyTDJtQ2orWkZBWUlyRG0vaWVNcmZuU005Q213?=
- =?utf-8?B?Q1lHS0s4UDJnS0t2cXB0eGtVczIzUFZtZGx5aExlM3FSYkprSFN4ZTB2UE52?=
- =?utf-8?B?VU02UlBCNkUvSzVpa3ZnK1hpdW83Q053eHJoKzB6UmFYd3pRS3ZMcms1UkFF?=
- =?utf-8?B?SEtBeHF2aXJJSlpSVWk0SmZxNjJnVTRVeDRpL1JDcG9rS0d6aE1KWThPc1I5?=
- =?utf-8?B?MlNHTEJsN3loSzliUXQ1MW9OQmoxTTc4VkJWaUVpZDd6TFhFdXRiR0hVTUJk?=
- =?utf-8?B?YUVLWnczUDcxNDlCR0UwWk9rSk5EdnozcEp0U1c3U1N3OW5LSmU2MDJvRTVT?=
- =?utf-8?B?cFNiZFhTUFVvVUN3bHFrdWdKbHliM3dvSGlxdHJoNVFjVE9jaEVzcCtaWTZN?=
- =?utf-8?B?eTlzdmJkVisyU2xqcEZrUXNnenUxdkJLNE4zM3lIYmtHbVp1citGVCt4QlVj?=
- =?utf-8?B?cU1UWFJQR2lTWkRseTU2ZnF5SmdYdWp5aGY0OVg0c3JFWmpvQVhNTExLempH?=
- =?utf-8?B?ZlYzRHorcXdqUlJ0ZGlrSDNHTVFERWJkTmRNQUFGb1NDQ3VQK2F3d1dEaVVr?=
- =?utf-8?B?YWRQa2VGUVJja0c2Qk1zUXBHQXIzOElIa3F3aGQwS2ptYzV6WEdsUT09?=
-X-Exchange-RoutingPolicyChecked: LoE85nRf12aXdb69RlwSHPin+mLNdSEPntXTwUakeZwKG7GSuLelvvvEqiHgR/XSPTXkfkw8hjPAAUDIzlSUEXoQRupp444/6ahXT3X8+v3pgHAZP6ldNxl9AO9xxc7CHFr2gvIzmXIbi1kzqHWG7BS4mU6I/ZWpJSPiYl9n8Pnau5dUs9sOwlAoMTsGaT504hSXlOwXqp/DBBlc/NA6CiDZNtyE52+05wvImRp9ABd/WHJypJZfviuuPZ6ntstokzINCuzLuFzfVCn6hAtDxf/THnmjMAGCf36vQ1rKZuHtHOZdz8v3TKLWTTvWacdcjAgzdgdhhf1TWALUpS6Dsg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 099d8952-f9b9-4df1-fad9-08df5497b802
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pshfUMyCoVclKoO7ugG7l3Xw8G3+C1K7hGfc1Dd9F85snWZ3rt57aZnTEOhJ?=
+ =?us-ascii?Q?E11ixjPWn48ufWo08/qpUcfptmexwCoznWE+MIXzTOqusreOTbMWRxa0fA88?=
+ =?us-ascii?Q?cd5baD4HIJqaOISTqLi0tF4EUp8ugA53Pxn3mGAiacvypbAS2XKUDTsprsYY?=
+ =?us-ascii?Q?JwSKp7EkBXmmGnItGk614jk2/Uush3VjyWtrP2mPbsnRiPEkZNZ8xMo6Eb7O?=
+ =?us-ascii?Q?UtJjQt2lpcmlmNIryaer+6rOppL0zuqrk+licFOp1onDfhUaLCwvaPiyCe/G?=
+ =?us-ascii?Q?Y+k6aU/35Ww6tF1jM/gQMI9ueqntteoztDnVc+VXeUDKG0Kjp1aPAJcMGCt9?=
+ =?us-ascii?Q?aCK96tu+s8FFH89b3ink81Tx5jhnsrsukN7CVr0GdGeniRjCwAP+J7TqrBWC?=
+ =?us-ascii?Q?BEDg5mpBDdoLP3h5F5ejdte5CfXy/OkAZRRBqCk7p2yFfs1qT4kVUbsNFRSN?=
+ =?us-ascii?Q?8do6WV0gmGxtMucsqLI8Br2/TjSrRXzyGtm0CvalMjKSB6b1hxUCkEaZnEiU?=
+ =?us-ascii?Q?7pbCihuN2YxV85ufPEfwNXU4LcVuvP5KoSzdAl4HKXnmqW2grzwUfeArEPar?=
+ =?us-ascii?Q?WERpHdy9hQeVNLoNbe4P2KxwUAgSAh9DWt/rzAeiRf98w/vH0yQ+ldQIgbtl?=
+ =?us-ascii?Q?muSC+1GB5zHg6OQlT+YfRhnkIXlCYwPNS4P9SsjuzT1Z6CT1u1/gMXuOVLbW?=
+ =?us-ascii?Q?h1uzUGV8bv1HFOgfuPuf+xLZU8I1v1qB3c8X6Gr/wq5CQC0tGhTRIzzWcCtz?=
+ =?us-ascii?Q?PaBqdocGnywJ3RwgXXwRWw+r9cGpQPkY6ad/vTlR6egqoXrhb7Ntf8MCpVhm?=
+ =?us-ascii?Q?eFCYBagaYGhD+hwiPfAbnYCG4h9X2V5k8vdKMghFCJ3OVhWqm/J1LqcNIKYt?=
+ =?us-ascii?Q?g4HPK4UOvh4SpxOKnkGjY+kEpSoEVw/orPPHfECZWqqxCYVjy57teYR/E1d5?=
+ =?us-ascii?Q?oPa8p54JlztvzJWeIXBYvbL8LgqlxIglJG0LTxOLWH/+rAA2cmnyimVpH/rc?=
+ =?us-ascii?Q?6kBv7AdLHHbdI/R6VvobfHfTjEYgKaVsOOuHGa2VU8Lpp0Iae9VoZHj3eHEU?=
+ =?us-ascii?Q?771NEvTqhNXkhQwHFkDEIHu0jPIDNubGzcWiFeNiULbQD2AwFd+3+bgCH+L3?=
+ =?us-ascii?Q?O2QaLTkYZ5loKHnVCFjPKfKDjh6+W2CTNkMri8Qk2hqGmdg+PDadTmUKEWgF?=
+ =?us-ascii?Q?LcugKzVdTUp5nqOL925pfTOku+Fn8FKVRgSCdxugyhrAqzqnjCKN6vpL84vg?=
+ =?us-ascii?Q?OOp+HSKJ3lZPcgnV7PDIt8ZStSloU2CBoB+E0UGgWYSzxigOukNSQcq2Lkqv?=
+ =?us-ascii?Q?z75VTIujWxRtTZB++d/6W0VU4RcgY/55ZKz95g1QjKKcFMJj/HECpZmy+jQx?=
+ =?us-ascii?Q?LBeJ01qrrwiG/8upFfpaJV1qX3MaMSu2qi858/nOXUOJg3A1cxL9vRx7NntU?=
+ =?us-ascii?Q?VJzhlKrw9/JWucGgR/Zm1JJUwmnQw75kSrM+l1fVCoYc6WcPkA+wIU9gA647?=
+ =?us-ascii?Q?VV+Q3/zkS14NBV5LQiIddEKGLaLfgR6YvqcimHTb2JvB56CG948LlPvWL59e?=
+ =?us-ascii?Q?ENky0oxXCWLFVoNgCKamiGEU4Ln2rV8O+glR0OD8/gu3e6NmtkrZF+pe9E3j?=
+ =?us-ascii?Q?x44eJ2J4RL7X6S13O9oGkLS97Frt84DYw7NPP/7VqdMeDbiP4dQyzWe52/4o?=
+ =?us-ascii?Q?2y9tHS1WtRfxYis9r3T5sXWqLDRHowIh/elMZfj2i7JrSp/E/s5cs+w4W++8?=
+ =?us-ascii?Q?uzBFIAa/CQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: PfMU8PdeuFToKwp3UkXXHk7ffLXhwrWhaCqbM93R12AgT79ZNLeJ+Zk+9QwDvxO4d7gfz9lIWae74fpyluBy8y/8MzObjiIhasXGzDAQecg1sGzyDMlpU6ZtKSWkNjmdlth4HXBMtMGtkXAp3egZvbnl/T1Z4BQAA/q4evdL2R0+33DvEQg48/0YtISD0VQZl0jNbVIfNMeG/TJhSduMDlpSZr05khKfAgNqekrQuUBzi346QXJpHWf/ffHoHLoRsNkVDvP8gPfItD0ql3goQXz0z3gHXBEF6ggXWaejyOiO01uHT5eQtMv+guiS589ak+DUsxQya3nmro3/sWmcGQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: afcab443-b08d-4394-8545-08df5497bd41
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:31.6928 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:40.5361 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JjhrWkfa07445aos8j6nHEQAcWkBIUHLNv6qLaj39Gmba+eRXMLVBAqLw2qRhrRQqsASZrhRDJ0+gXlwHmH9FA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: C/hO9d5FU/ymem5ZULcfVACj29DXZh4/WaOFYVoveQkFebP1wHQdmWt8embwndjK8D+VgMPXXQmqGkb4XctrPA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6953
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-gfx@lists.freedesktop.org
@@ -166,85 +156,77 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is v2 of [1], with the following changes:
+Expose the Type-C port to GMBUS pin conversion and use it for the ICL+
+HDMI default. The DDI manager will also need this mapping before output
+setup, when the encoders do not exist yet.
 
-- Replace the per-encoder GMBUS adapters with a DDC proxy for each pool
-  HDMI connector. The proxy selects the existing GMBUS adapter for the
-  assigned PHY's DDC pin. (Ville, patches 7, 8, 12).
-- Add a DOC: overview of DDI allocation (Jani, patch 6).
-- Document why the DDI resume code needs to be kept in non-display code
-  for now. (Jani, patches 11, 12).
-- Use a shared alt-mode VBT entry, when available, for pool DDIs serving
-  DP Alt Mode or Thunderbolt sinks (Sashiko, patch 9).
-- Refresh only DP source rates on resume. Keep the cached common link
-  caps for modeset restore and rebuild them at detect, once the Type-C
-  lane count is current (Sashiko, patch 12).
-- Keep DDC available through shutdown so the driver can re-enable the
-  TMDS output on Type 2 DP++ adapters for reboot (Sashiko, patch 12).
+The regular NVL+ HDMI default mapping does not use this helper yet;
+that will be fixed in a follow-up series. This is unlikely to cause
+problems in practice, as VBTs tend to specify the DDC pins explicitly.
 
-[1] https://lore.kernel.org/intel-gfx/20261126100755.1252635-1-imre.deak@intel.com
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_gmbus.c | 5 +++++
+ drivers/gpu/drm/i915/display/intel_gmbus.h | 2 ++
+ drivers/gpu/drm/i915/display/intel_hdmi.c  | 2 +-
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Cc: sashiko-reviews@lists.linux.dev
-
-Imre Deak (13):
-  drm/i915/dp: Allow rebuilding the source rate list
-  drm/i915/hotplug: Set detector enable bits without a clear mask
-  drm/i915/nvl+: Add support for remapping logical HPD pins to HW pins
-  drm/xe/display: Distinguish failed system suspend recovery
-  drm/i915/gmbus: Extract a helper for Type-C DDC pin mapping
-  drm/i915/ddi_mgr: Add support for dynamic DDI allocation
-  drm/i915/hdmi: Add a proxy DDC/I2C adapter for DDI pool connectors
-  drm/i915/hdmi: Handle DDI mgr pool DDC proxies in GMBUS force-bit
-    debugfs entry
-  drm/i915/ddi_mgr: Register encoders with dynamic DDI support
-  drm/i915/ddi_mgr: Keep AUX access consistent with DDI pool routes
-  drm/i915/ddi_mgr: Verify and restore DDI allocations after runtime
-    resume
-  drm/i915/ddi_mgr: Handle DDI pool system suspend and resume
-  drm/i915/ddi_mgr: Enable dynamic DDI allocation at load
-
- .../gpu/intel-display/dynamic-ddi.rst         |    8 +
- Documentation/gpu/intel-display/index.rst     |    1 +
- drivers/gpu/drm/i915/Makefile                 |    1 +
- drivers/gpu/drm/i915/display/intel_atomic.c   |    4 +
- drivers/gpu/drm/i915/display/intel_ddi.c      |   18 +-
- drivers/gpu/drm/i915/display/intel_ddi_mgr.c  | 1266 +++++++++++++++++
- drivers/gpu/drm/i915/display/intel_ddi_mgr.h  |   32 +
- .../gpu/drm/i915/display/intel_ddi_mgr_regs.h |   40 +
- drivers/gpu/drm/i915/display/intel_display.c  |   12 +-
- .../gpu/drm/i915/display/intel_display_core.h |    8 +
- .../drm/i915/display/intel_display_driver.c   |    7 +
- drivers/gpu/drm/i915/display/intel_dp.c       |    7 +-
- drivers/gpu/drm/i915/display/intel_dp.h       |    1 +
- drivers/gpu/drm/i915/display/intel_dp_aux.c   |   15 +-
- drivers/gpu/drm/i915/display/intel_gmbus.c    |   47 +-
- drivers/gpu/drm/i915/display/intel_gmbus.h    |    3 +
- drivers/gpu/drm/i915/display/intel_hdmi.c     |  202 ++-
- drivers/gpu/drm/i915/display/intel_hdmi.h     |    6 +
- .../gpu/drm/i915/display/intel_hotplug_irq.c  |  129 +-
- .../gpu/drm/i915/display/intel_hotplug_irq.h  |    4 +
- drivers/gpu/drm/i915/display/intel_tc.c       |   46 +-
- drivers/gpu/drm/i915/display/intel_tc.h       |    1 +
- drivers/gpu/drm/i915/i915_driver.c            |    7 +
- drivers/gpu/drm/xe/Makefile                   |    1 +
- drivers/gpu/drm/xe/display/xe_display.c       |   20 +-
- drivers/gpu/drm/xe/display/xe_display.h       |    4 +-
- drivers/gpu/drm/xe/xe_device.c                |    4 +-
- 27 files changed, 1828 insertions(+), 66 deletions(-)
- create mode 100644 Documentation/gpu/intel-display/dynamic-ddi.rst
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr.c
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr.h
- create mode 100644 drivers/gpu/drm/i915/display/intel_ddi_mgr_regs.h
-
+diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.c b/drivers/gpu/drm/i915/display/intel_gmbus.c
+index 990e5cd14863f..4df518884f0e5 100644
+--- a/drivers/gpu/drm/i915/display/intel_gmbus.c
++++ b/drivers/gpu/drm/i915/display/intel_gmbus.c
+@@ -202,6 +202,11 @@ static const struct gmbus_pin *get_gmbus_pin(struct intel_display *display,
+ 	return &pins[pin];
+ }
+ 
++u8 intel_gmbus_tc_port_to_pin(enum tc_port tc_port)
++{
++	return GMBUS_PIN_9_TC1 + tc_port - TC_PORT_1;
++}
++
+ bool intel_gmbus_is_valid_pin(struct intel_display *display, unsigned int pin)
+ {
+ 	return get_gmbus_pin(display, pin);
+diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.h b/drivers/gpu/drm/i915/display/intel_gmbus.h
+index 5c03100ce46b0..6f05456388329 100644
+--- a/drivers/gpu/drm/i915/display/intel_gmbus.h
++++ b/drivers/gpu/drm/i915/display/intel_gmbus.h
+@@ -9,6 +9,7 @@
+ #include <linux/types.h>
+ 
+ struct i2c_adapter;
++enum tc_port;
+ struct intel_connector;
+ struct intel_display;
+ 
+@@ -37,6 +38,7 @@ struct intel_display;
+ 
+ int intel_gmbus_setup(struct intel_display *display);
+ void intel_gmbus_teardown(struct intel_display *display);
++u8 intel_gmbus_tc_port_to_pin(enum tc_port tc_port);
+ bool intel_gmbus_is_valid_pin(struct intel_display *display, unsigned int pin);
+ int intel_gmbus_output_aksv(struct i2c_adapter *adapter);
+ 
+diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
+index 26aafaaa0e51a..977dba7073adf 100644
+--- a/drivers/gpu/drm/i915/display/intel_hdmi.c
++++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
+@@ -2890,7 +2890,7 @@ static u8 icl_encoder_to_ddc_pin(struct intel_encoder *encoder)
+ 	if (intel_encoder_is_combo(encoder))
+ 		return GMBUS_PIN_1 + port;
+ 	else if (intel_encoder_is_tc(encoder))
+-		return GMBUS_PIN_9_TC1 + intel_encoder_to_tc(encoder);
++		return intel_gmbus_tc_port_to_pin(intel_encoder_to_tc(encoder));
+ 
+ 	drm_WARN(display->drm, 1, "Unknown port:%c\n", port_name(port));
+ 	return GMBUS_PIN_2;
 -- 
 2.49.1
 
