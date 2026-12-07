@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE554606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 22:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC7A606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 23:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuiAl8VW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbJWI1od
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A6BA10E62F;
-	Mon,  7 Dec 2026 22:38:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9471F10E2BE;
- Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6679710EA36;
+	Mon,  7 Dec 2026 23:11:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6AB810E6B8;
+ Mon,  7 Dec 2026 23:11:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4C52F40664;
- Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13F841F00936;
- Mon,  7 Dec 2026 22:38:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ECCB5624A3;
+ Mon,  7 Dec 2026 23:11:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887BC1F00A04;
+ Mon,  7 Dec 2026 23:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796683099;
- bh=+C1is3aXuNhz8EYTkGkznbcb0xxa1rDTbylUUbbI67w=;
+ s=k20260515; t=1796685069;
+ bh=sn2YlztVk2XsGEMIXFDfsajbEmRURyUsBpO3p9U1pbc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=BuiAl8VW2RdoVardezyNmFH4FPFPfcQMv/7B5vcz8QAaECJ8AvijeJii8E/tAqYct
- vr3zkBmLfNgXrB0f1TtZdtD2CT/mFid23HZBVi/i8yoWNQx3J/j9B/I4qnVXLxNEjO
- YXqSB/Qi1GILh04l73Jl8jjnr9lymsH0AdJFYQkxoiZA54nYldk/KZofM4aYUdRG3Y
- hQiJVRgca0+PG2ViQI+LJwVfc7svg3wmo6S/fEVfGslwnBJPcXwySOf/xupupIxX+g
- TqHL37gjXEi/6ZYOPrRhZco4F1EK/5z/sDXXXqBENrOCWe2Ij69YgFh0PAJAAzD7lw
- D4FRj+s6ArfGA==
-Message-ID: <sashiko-outbox-255313@kernel.org>
+ b=BbJWI1odrdD+x+/c1InTY4ZOTDm+HRfV8ui1reRDj4tS5Fd/boVb4JT00zFi/4Sub
+ naBpPZUzOsOnKRKwaIJsQVjkbL3sTjZP++mvG9QXYNoX9ir5V0bb98a1XqnHxwV1Zt
+ 5feEoi+YPjenq3tJmdKpAla2RyR3IlhoV583aBdKME14l7i6IQSmdgbIeWCfF7mEsJ
+ wxdRVCtGRHmHhTeCUrprZ+Ykx50srXqJkq2MGzc87Nvrkj7PWVd7dCFdQcBNZ0t0qc
+ vS56QAUvd/0HY/B7o5Hbx5SdywtwDn/4FkfB8420STcgLQwUXbVhXNquY39wFBQUUe
+ 1EM+BXxVju4MA==
+Message-ID: <sashiko-outbox-255361@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 09/13] drm/i915/ddi_mgr: Register encoders with
- dynamic DDI support
+Subject: Re: [PATCH v2 11/13] drm/i915/ddi_mgr: Verify and restore DDI
+ allocations after runtime resume
 To: "Imre Deak" <imre.deak@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261207192418.1584765-10-imre.deak@intel.com>
+In-Reply-To: <20261207192418.1584765-12-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
- <20261207192418.1584765-10-imre.deak@intel.com>
+ <20261207192418.1584765-12-imre.deak@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:38:18 +0000
+Date: Mon, 07 Dec 2026 23:11:09 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,279 +59,172 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/i915/ddi_mgr: HDMI init overwrites shared HDCP protocol on
-  pool DDIs
-- [Medium] drm/i915/ddi_mgr: data race on connector->encoder in
-  connector_dig_port()
-- [Medium] drm/i915/ddi_mgr: -ENODEV in connector atomic check aborts
-  init/resume commits
-- [Medium] drm/i915/ddi_mgr: ALT fallback uses non-DP VBT entry, capping
-  DP to 1 lane
-- [Medium] drm/i915/ddi_mgr: stale DDI_BUF_PORT_REVERSAL inherited on
-  reallocated DDI
-- [Medium] drm/i915/ddi_mgr: find_alt_devdata() may pick eDP VBT entry
-  outside pool
-- [Low] drm/i915/ddi_mgr: unavailable DP connectors run 32-retry DPCD
-  probes
+- [Medium] drm/i915/ddi_mgr: intel_ddi_mgr_verify_state() fails open on
+  iom_lock() error
+- [Low] drm/i915/ddi_mgr: intel_dp_aux_transfer() skips resume on stale
+  disabled DDI
+- [Low] drm/xe/display: direct intel_ddi_mgr_verify_state() call in
+  xe_display.c
 --
 
-commit 443f0c8f3c1f58de4ef8511480002c872b0d7cb7
+commit f1c4333cfe1a6e411a432e03b580ce80db9c8da7
 Author: Imre Deak <imre.deak@intel.com>
 
-drm/i915/ddi_mgr: Register encoders with dynamic DDI support
+drm/i915/ddi_mgr: Verify and restore DDI allocations after runtime resume
 
-This commit registers DP and, when needed, HDMI connectors for encoders in
-the dynamic DDI pool, selects their VBT devdata, lane reversal, and legacy
-Type-C mode from the active allocation, and rejects modesets on unavailable
-pool connectors.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/dr=
-m/i915/display/intel_atomic.c
-> index 8badcd4c04aea..874df5e60cedc 100644
-> --- a/drivers/gpu/drm/i915/display/intel_atomic.c
-> +++ b/drivers/gpu/drm/i915/display/intel_atomic.c
-
-[ ... ]
-
-> @@ -129,6 +130,9 @@ int intel_digital_connector_atomic_check(struct drm_c=
-onnector *conn,
->  	if (!new_state->crtc)
->  		return 0;
-> =20
-> +	if (!intel_ddi_mgr_connector_available(to_intel_connector(conn)))
-> +		return -ENODEV;
-> +
->  	crtc_state =3D drm_atomic_get_new_crtc_state(state, new_state->crtc);
-
-[Severity: Medium]
-Can returning -ENODEV here abort the entire restore commit on system resume
-and leave unaffected displays like eDP blank?
-
-If a system suspends with an active legacy HDMI output on a pool DDI and
-firmware reallocates that DDI to a DP-alt sink during suspend,
-intel_ddi_mgr_resume() updates the route before
-__intel_display_driver_resume() commits the saved state in one
-drm_atomic_helper_commit_duplicated_state() call.  Because the unavailable
-connector is still attached to its CRTC, this check fails the whole commit
-instead of letting unaffected CRTCs restore.
-
-The same failure can hit intel_initial_commit() at boot if
-intel_ddi_mgr_init() falls back to ALT mode while BIOS left a legacy HDMI
-output active without PHY ownership set.  Detaching or disabling unavailable
-pool connectors before committing during resume and initial sanitization
-would avoid aborting the other CRTCs.
-
-> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
-915/display/intel_ddi.c
-> index 25e8dedd17093..c8af8417a45b6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-
-[ ... ]
-
-> @@ -5297,6 +5298,12 @@ void intel_ddi_init(struct intel_display *display,
->  		intel_bios_encoder_supports_hdmi(devdata);
->  	init_dp =3D intel_bios_encoder_supports_dp(devdata);
-> =20
-> +	if (intel_ddi_mgr_is_pool_ddi(display, port)) {
-> +		init_dp =3D true;
-> +		init_hdmi =3D intel_ddi_mgr_pool_supports_hdmi(display);
-> +		devdata =3D intel_ddi_mgr_get_devdata_for_ddi(display, port);
-> +	}
-> +
->  	if (intel_bios_encoder_is_lspcon(devdata)) {
-
-[Severity: High]
-Does initializing both DP and HDMI connectors on every pool DDI clobber the
-shared HDCP protocol on dig_port and break HDCP 2.2 on DP links?
-
-When any dynamic legacy port in the pool supports HDMI, intel_ddi_init()
-registers the DP connector first and the HDMI connector second.  In
-intel_hdmi_init_connector() -> intel_hdcp_init() ->
-initialize_hdcp_port_data(), the shared dig_port->hdcp.port_data.protocol is
-overwritten with HDCP_PROTOCOL_HDMI.  _intel_hdcp_enable() never refreshes
-data->protocol from hdcp->shim->protocol before
-intel_hdcp_gsc_initiate_session(), so GSC firmware receives
-HDCP_PROTOCOL_HDMI for DP-alt, TBT-alt, and legacy DP SST sessions.
-
-Updating dig_port->hdcp.port_data.protocol from hdcp->shim->protocol in
-_intel_hdcp_enable() under dig_port->hdcp.mutex would prevent the clobber.
-
-[Severity: Low]
-Will registering a DP connector on an HDMI-only legacy pool DDI cause
-32-retry DPCD probe sleeps whenever an HDMI monitor is connected?
-
-Because the legacy TC PHY asserts live HPD for the HDMI sink,
-intel_digital_port_connected() returns true.  Even with AUX access gated to
-return -ENXIO in commit "drm/i915/ddi_mgr: Keep AUX access consistent with
-DDI pool routes", drm_dp_dpcd_access() does not stop on -ENXIO and sleeps
-500-600 us across 31 retries (~15.5-18.6 ms) on every long HPD in
-intel_dp_hpd_pulse() and on every intel_dp_detect() probe while holding
-mode_config.mutex and connection_mutex.
-
-Bailing out early in intel_dp_detect() and intel_dp_hpd_pulse() when the DP
-connector or its AUX channel is unavailable would avoid these stalls.
+This commit verifies and restores legacy DDI allocations in
+IOM_DP_RESOURCE_MNG after runtime resume and Xe D3cold resume, tracking
+unrestorable DDIs in disabled_ddi_mask and rejecting AUX transfers, TC
+operations, and active atomic commits on them.
 
 > diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/d=
 rm/i915/display/intel_ddi_mgr.c
-> index dab802536935d..9c9e3ad6d0027 100644
+> index 3792ca9394f2e..5c8f985ff3a60 100644
 > --- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
 > +++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
 
 [ ... ]
 
-> +bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encod=
-er)
-> +{
+> @@ -225,6 +234,11 @@ intel_ddi_mgr_get_devdata_for_ddi(struct intel_displ=
+ay *display, enum port ddi)
+> =20
+>  bool intel_ddi_mgr_aux_available(struct intel_encoder *encoder)
+>  {
 > +	struct intel_display *display =3D to_intel_display(encoder);
 > +
-> +	if (!intel_ddi_mgr_is_legacy_pool_encoder(encoder))
+> +	if (intel_ddi_mgr_is_ddi_disabled(display, encoder->port))
 > +		return false;
 > +
-> +	return intel_bios_encoder_lane_reversal(encoder->devdata) ||
-> +		intel_de_read(display, DDI_BUF_CTL(encoder->port)) & DDI_BUF_PORT_REVE=
-RSAL;
-> +}
+>  	return !intel_ddi_mgr_is_legacy_pool_encoder(encoder) ||
+>  		intel_bios_encoder_supports_dp(encoder->devdata);
+>  }
 
-[Severity: Medium]
-Can reading DDI_BUF_PORT_REVERSAL here without checking DDI_BUF_CTL_ENABLE
-inherit stale lane reversal from a different legacy PHY?
+[Severity: Low]
+Can this check prevent direct DP AUX transfers from waking the device to
+restore a freed legacy DDI?
 
-intel_ddi_buf_disable() clears only DDI_BUF_CTL_ENABLE and leaves
-DDI_BUF_PORT_REVERSAL latched in DDI_BUF_CTL(port).  Across driver reload,
-kexec, or BIOS handoff while PW_2 stays powered, a disabled DDI is not in
-busy_ddi_mask and can be reallocated to a non-reversed legacy PHY.
-ORing in the stale DDI_BUF_PORT_REVERSAL bit then sets
-dig_port->lane_reversal on the new PHY and programs reversed lanes,
-breaking output on that port.
+intel_dp_aux_transfer() calls intel_ddi_mgr_aux_available() and returns
+-ENXIO before intel_dp_aux_xfer() acquires runtime PM.  If firmware freed a
+previously disabled legacy DDI while the device was runtime suspended, a
+direct AUX access such as /dev/drm_dp_aux* sees the stale disabled_ddi_mask
+and fails without resuming to run intel_ddi_mgr_verify_state().
 
-Only consulting DDI_BUF_PORT_REVERSAL when DDI_BUF_CTL_ENABLE is set would
-limit hardware readout to active inherited routes.
-
-> +const struct intel_bios_encoder_data *
-> +intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum po=
-rt ddi)
-> +{
-> +	struct intel_ddi_mgr *mgr =3D display->ddi_mgr;
-> +	enum tc_port phy =3D legacy_phy_for_ddi(display, ddi);
-> +
-> +	if (phy !=3D TC_PORT_NONE)
-> +		return intel_bios_encoder_data_lookup(display, tc_to_port(phy));
-> +
-> +	/*
-> +	 * Routes are all ALT if the manager fell back to ALT mode, in which
-> +	 * case DDIs with a legacy VBT entry can also serve alt-mode sinks.
-> +	 */
-> +	if (intel_ddi_mgr_is_pool_ddi(display, ddi) && mgr->alt_devdata)
-> +		return mgr->alt_devdata;
-> +
-> +	return intel_bios_encoder_data_lookup(display, ddi);
-> +}
-
-[Severity: Medium]
-If mgr->alt_devdata is NULL and a pool DDI whose own VBT entry is HDMI-only
-operates in ALT mode, does falling back to intel_bios_encoder_data_lookup()
-clamp its DP link to 1 lane?
-
-intel_ddi_mgr only activates on VBT version >=3D 264, so
-intel_bios_dp_max_lane_count() unconditionally returns
-devdata->child.dp_max_lane_count + 1 without checking
-intel_bios_encoder_supports_dp().  On an HDMI-only entry where
-dp_max_lane_count is zero, that returns 1, and
-intel_dp_max_source_lane_count() caps the alt-mode DP link to a single lane.
-
-Checking intel_bios_encoder_supports_dp() in intel_bios_dp_max_lane_count()
-(or not applying non-DP VBT entries to DP link limits) would avoid this cap.
-
-> +static struct intel_digital_port *connector_dig_port(struct intel_connec=
-tor *connector)
-> +{
-> +	if (intel_attached_encoder(connector))
-> +		return intel_attached_dig_port(connector);
-> +
-> +	if (connector->mst.dp)
-> +		return dp_to_dig_port(connector->mst.dp);
-> +
-> +	return NULL;
-> +}
-
-[Severity: Medium]
-Is there a data race on connector->encoder for DP MST connectors here?
-
-For MST connectors, connector->encoder is initialized to NULL and written
-without modeset locks in mst_stream_pre_enable() during an asynchronous
-non-blocking commit.  A concurrent atomic check (such as
-DRM_MODE_ATOMIC_TEST_ONLY) reaches connector_dig_port() under
-connection_mutex and performs two plain reads of connector->encoder before
-checking the immutable connector->mst.dp:
-
-CPU0 (atomic_check)              CPU1 (commit_work)
-mst_connector_atomic_check()
-  ...
-    connector_dig_port()
-      intel_attached_encoder()   mst_stream_pre_enable()
-        read conn->encoder         conn->encoder =3D encoder  <-- data race
-
-Checking connector->mst.dp before intel_attached_encoder(connector), as
-intel_attached_dp() does, avoids reading the mutable connector->encoder
-field on MST connectors altogether.
+Once intel_dp_aux_xfer() wakes and locks the port,
+intel_digital_port_connected_locked() -> intel_tc_port_connected() already
+checks intel_ddi_mgr_is_ddi_disabled() and aborts if the DDI is still
+unavailable.
 
 [ ... ]
 
-> +static bool is_alt_devdata(const struct intel_bios_encoder_data *vbt)
+> +void intel_ddi_mgr_verify_state(struct intel_display *display)
 > +{
-> +	return vbt && (intel_bios_encoder_supports_typec_usb(vbt) ||
-> +		       intel_bios_encoder_supports_tbt(vbt));
+> +	struct intel_ddi_mgr *mgr =3D display->ddi_mgr;
+> +	u8 old_disabled_ddi_mask, disabled_ddi_mask;
+> +	u32 resources;
+> +	int err;
+> +
+> +	if (!intel_ddi_mgr_is_enabled(mgr))
+> +		return;
+> +
+> +	old_disabled_ddi_mask =3D READ_ONCE(mgr->disabled_ddi_mask);
+> +
+> +	err =3D iom_lock(display);
+> +	if (err)
+> +		return;
+> +
+> +	resources =3D intel_de_read(display, IOM_DP_RESOURCE_MNG);
+> +	verify_ddi_counts(display, resources);
+> +
+> +	err =3D verify_ddi_pool(display, resource_to_pool_ddi_mask(resources));
+> +	if (err)
+> +		goto out;
+> +
+> +	if (!legacy_ddi_mismatch_mask(mgr, resources))
+> +		goto out;
+> +
+> +	drm_dbg_kms(display->drm,
+> +		    "DDIMGR: Legacy DDI allocations changed during runtime suspend: 0x=
+%08x\n",
+> +		    resources);
+> +
+> +	resources =3D restore_legacy_allocations(display, resources);
+> +
+> +out:
+> +	iom_unlock(display);
+> +
+> +	disabled_ddi_mask =3D legacy_ddi_mismatch_mask(mgr, resources);
+> +	if (disabled_ddi_mask =3D=3D old_disabled_ddi_mask)
+> +		return;
+> +
+> +	WRITE_ONCE(mgr->disabled_ddi_mask, disabled_ddi_mask);
+> +	drm_dbg_kms(display->drm, "DDIMGR: Disabled DDIs: 0x%02x -> 0x%02x\n",
+> +		    old_disabled_ddi_mask, disabled_ddi_mask);
 > +}
-> +
-> +/*
-> + * Prefer an alt-mode VBT entry for a DDI in the pool. Firmware can
-> + * assign a pool DDI to an alt-mode sink even when all in-pool VBT
-> + * entries describe legacy ports. In that case, use the link limits
-> + * from an alt-mode VBT entry for a DDI outside the pool, if available.
-> + */
-> +static const struct intel_bios_encoder_data *
-> +find_alt_devdata(struct intel_display *display, u8 pool_ddi_mask)
-> +{
-> +	const struct intel_bios_encoder_data *in_pool_vbt =3D NULL;
-> +	const struct intel_bios_encoder_data *out_of_pool_vbt =3D NULL;
-> +	int ddi;
-> +
-> +	for (ddi =3D 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
-> +		const struct intel_bios_encoder_data *vbt;
-> +
-> +		vbt =3D intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
-> +		if (!is_alt_devdata(vbt))
-> +			continue;
-> +
-> +		if (pool_ddi_mask & BIT(ddi)) {
-> +			if (!in_pool_vbt)
-> +				in_pool_vbt =3D vbt;
-> +		} else if (!out_of_pool_vbt) {
-> +			out_of_pool_vbt =3D vbt;
-> +		}
-> +	}
 
 [Severity: Medium]
-Can find_alt_devdata() pick an out-of-pool eDP VBT entry when no in-pool
-alt-mode entry exists, causing alt-mode pool encoders to be misclassified as
-eDP?
+Does returning early on iom_lock() failure fail open and leave
+mgr->disabled_ddi_mask stale?
 
-verify_ddi_pool() rejects eDP entries only for in-pool DDIs, and
-is_alt_devdata() does not exclude eDP or require DP support.  On
-DISPLAY_VER >=3D 30, eDP-on-TC is supported outside the pool and intel_bios=
-.c
-does not clear stray dp_usb_type_c or tbt bits on eDP entries.  If such an
-entry is selected as mgr->alt_devdata, _intel_dp_is_port_edp() matches it in
-intel_dp_init_connector(), turning the alt-mode pool encoder into
-INTEL_OUTPUT_EDP and tearing it down when eDP PPS/DPCD initialization fails.
+If iom_lock() times out during runtime or Xe D3cold resume while
+disabled_ddi_mask was 0, the driver continues treating unverified legacy
+DDIs as owned by display.  Paths such as xe_display_disable_d3cold() ->
+drm_mode_config_reset() -> xelpdp_tc_phy_get_hw_state() or later
+xelpdp_tc_phy_connect() can then operate on DDIs that firmware cleared or
+reassigned while suspended.
 
-Rejecting eDP entries and requiring intel_bios_encoder_supports_dp() in
-is_alt_devdata() would keep out-of-pool candidates consistent with
-verify_ddi_pool().
+Unlike verify_ddi_pool() failure, which still updates disabled_ddi_mask,
+iom_lock() failure bypasses it.  Failing closed by marking all recorded
+legacy DDIs disabled (for example with legacy_ddi_mismatch_mask(mgr, 0))
+until a later resume verifies them would keep those DDIs guarded.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe=
+/display/xe_display.c
+> index 0f35105b7d29c..795eee2537b9d 100644
+> --- a/drivers/gpu/drm/xe/display/xe_display.c
+> +++ b/drivers/gpu/drm/xe/display/xe_display.c
+> @@ -13,6 +13,7 @@
+>  #include <drm/intel/display_member.h>
+>  #include <drm/intel/display_parent_interface.h>
+> =20
+> +#include "intel_ddi_mgr.h"
+>  #include "intel_display.h"
+>  #include "intel_display_core.h"
+>  #include "intel_display_device.h"
+> @@ -337,6 +338,12 @@ static void xe_display_disable_d3cold(struct xe_devi=
+ce *xe)
+> =20
+>  	intel_dmc_resume(display);
+> =20
+> +	/*
+> +	 * TODO: Move this to display code, keeping it before
+> +	 * drm_mode_config_reset().
+> +	 */
+> +	intel_ddi_mgr_verify_state(display);
+> +
+>  	if (intel_display_device_present(display))
+>  		drm_mode_config_reset(&xe->drm);
+
+[Severity: Low]
+As reported by Jani Nikula on v1 [1], should intel_ddi_mgr_verify_state()
+be kept inside shared display code instead of adding an intel_ddi_mgr.h
+dependency to xe_display.c?
+
+Unlike i915_drm_resume(), which interleaves i915_gem_resume() between
+drm_mode_config_reset() and intel_display_driver_init_hw(),
+xe_display_disable_d3cold() runs as a single display block in
+xe_pm_runtime_resume() with no interleaved GEM or GT calls, and i915 has no
+D3cold runtime resume path.  Moving this sequence (or a D3cold runtime
+resume helper alongside intel_display_driver_pm_runtime_resume()) into
+intel_display_driver.c avoids exposing intel_ddi_mgr.h to xe without
+changing GEM call ordering.
+
+[1] https://lore.kernel.org/r/ba22619bb6a72f0148c62f1ce123fc5c67c37f53@inte=
+l.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207192418.1584=
-765-1-imre.deak@intel.com?part=3D9
+765-1-imre.deak@intel.com?part=3D11
