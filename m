@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA977606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D296E606A330
 	for <intel-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 19:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aR1HgFC3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F/zs89Og
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3018D10F607;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 39D7610F612;
 	Mon,  7 Dec 2026 19:24:56 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 381CA10F607;
- Mon,  7 Dec 2026 19:24:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D402610F605;
+ Mon,  7 Dec 2026 19:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796671491; x=1828207491;
+ t=1796671490; x=1828207490;
  h=from:to:subject:date:message-id:in-reply-to:references:
  content-transfer-encoding:mime-version;
- bh=uj1U975tMU4bG5m7Qr3OdkBIxE9Jf43AC26Sa8dLybM=;
- b=aR1HgFC3zw+i8hZtxx9srzYCmTkFaNXM1mtuSh7GISLS5VjTrkOg9BYL
- C6pqr1qOpzyQF3qBdkv2tOI6c142dyb3MTTwFEr8PNUmkxFIH7VubLYBU
- FTcLQMluTXHvw1+J6+fviVwRrdFEu79snUYknY5ixZJgbtv7745lGi4eo
- L27S1qDaACSW0PwwYIbcD5ALBfDqBdXUzLIxYVhWRvFQvzfsyFFFmGdjH
- spCZxA6WV7tiiaNxoQC1jR0bVVOSvi0p0zIVOTUDvhg7299w9hIiN2tIR
- pyTeVEZssJ9H5+cUcwcPemalQhlTUj70kuw+P3vD1ZYjXvO43SZs+4kX2 Q==;
-X-CSE-ConnectionGUID: KazZYgVlT/WPaN5pTBzMSA==
-X-CSE-MsgGUID: GevdyRppQQi/a0oD5/ch3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5482971"
+ bh=0KaKZpFoK4PD7bWbOYWKQUr1PFOIbtDH34bBQaaQS0Q=;
+ b=F/zs89OgjhQFhkqkb1YYljtPyP/5VT8xNgh9PQ65xNujgOWjdWtUISgx
+ tzI3vg8kwNbFUo5W1TUTItEh1R9WcWCL3TPzBmJyhZdiKVkqSWJDl+/VD
+ 7+Np1UpE+CRA9x8M4ZZvQWHpryWSsasLb02jVT/pVtGq+ZygEluJDwD6I
+ psQha0iZKMMMFqg87VXT8yucj8Z8S5NJ5zuI0/w/WkdFC92yHBRq8tEgZ
+ w1EyUQwCJV/gGz+BzODHvWLnLk2+qRwqGGUXrG8SVUdxC0q0GzjObxjSu
+ o4bxBZj59GrCgWLPqEL8009BjO6GzRgSyCI3K3UCcYUEA69yvS+ClYyUw Q==;
+X-CSE-ConnectionGUID: nz1Exm2GRni52iAqfOpYkA==
+X-CSE-MsgGUID: L9eE+20HRES5Nx00+M+zGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5514130"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5482971"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:50 -0800
-X-CSE-ConnectionGUID: zJVICb8WRbiAIKXXb21uKQ==
-X-CSE-MsgGUID: A22juEeFT4qOo6t1AqpJcA==
+   d="scan'208";a="5514130"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:49 -0800
+X-CSE-ConnectionGUID: UIyHdnbmQ1KzwxxlxS3PgQ==
+X-CSE-MsgGUID: zhac3C0+TvePkwLydq5ETg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14898158"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 11:24:50 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+   d="scan'208";a="14571060"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+ by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 11:24:48 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
  ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:49 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:48 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 11:24:48 -0800
 Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.35) by
  edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 11:24:49 -0800
+ 15.2.2562.57; Mon, 7 Dec 2026 11:24:47 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hNe5Ii5rI0CwvrxB4auN7k8HZ0dX8Cx/3y4P9d1aNKxxorv3PYI4syLWGeykssjlD7w1ur9R3hAwQtX8iJSDQmX3UKFYjIpz+/yrZ3o/VKww03TRrnXWcK4rf1DXRKqP7Km3mI72a7dvKCBevzP0tyoRsWs8EprT3yUNdoF3J2/V7Vz49OTWNoqHAlX8iKx/XmzB+3wjqa3etk9WcuVRmBP23CeAIa0V/puXppPzGi7nStiO4Me9c/tNWplG5uANIatTMqxU2qqAlykL3W/IoyYwBhWLsmzmBc9wpwULI9Kq7f73GjwfRCnDfLInnhBt/n4ZPr8upr9oZHsSLJxjyg==
+ b=LPZUxMs1GJb0wMhnR08SLEstInxppDr2dFnpQysCF9ZS/EBorODTArug12A7mKpSG1sjsKQ78Nl8nc4HgokQQIv6vHzUvmjCS0aBOb0AZ9k/QO/SVS5sGPf/vmM1VyJObRgOPIVn6t75eXT+8zGW63cT1WVbWEk7aQ1nbCFvWH19OldskbJWtkqyxVIZ0Bus4jEcwfHAA3WUqCfmWS53W6DFaYADzuHSZHL6PIf5X7NYsZGxrKZII4cYR3ugadcHMQ3yJyo2ZAhH9MHXUmLLyPeE8IQLxaimCVeuuEo/m3wqvvBjDeEZwjPj/0Ivt331MkZbLVwFgUxGF0xAgKy8Jg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uj1U975tMU4bG5m7Qr3OdkBIxE9Jf43AC26Sa8dLybM=;
- b=uYc0wII2r7oaw3+m7Cb1Q472P+LNCytV4q0cnW4MNBv6fesV7965DEMyIFZc4d/OMsrKM12DsE2WOE+hABk6e6x1mrpjLoGsBfIfd+93+Vqf94WMWtV5pSDZeCCTCCdJVV7fziJDWOwHmK31myzJtsc4q/FYMQeYBJrAvuuvcSayUgMvdj+NTL0fnP7GYOJIprFS3T+BSY5PN6zF1+aIUmpqRw7CmBRd5LkMFHmBIxGHN8ipf7HJNW8C47LXDHKIGnvG/a8kH1wVIAnWKc4w5uLPP9jKt4JJ54fD1oKA1dkIu2djEx22BrNJKR2b3KiIA7Bw7waRKpI35x0myDrJWg==
+ bh=0KaKZpFoK4PD7bWbOYWKQUr1PFOIbtDH34bBQaaQS0Q=;
+ b=pP12QFx4bea10bJ9FDvTUegggRzUP0aOg7303nQ+7Hlp7Ya0Wx69E1ue26fE+vcuwi0NFo7j7Skgo0RcNMRG0ctMPGWA+GOnd3MzsrWgitIjN5lyhYXuTvwmiy+D+ZZaUUn+BjCxt0CGMQF2mfAI1bjhOUXMBxPNr3O6hMJfEp6U71CN3Uff7Tw1KFaSIdLPgqRdZP/ktoMlxA6lWgFLmvC0jkeh8gHdTK+rdLosPPRkmy6+jOnO0c1WsaBLiOR/jCoJtC9pvLMPlYbrGy6zUzntEEzrAaBDyJ7p/Xiyeb/Z8ZIDur8mZRiuM8aqqtivr2ocpSF1VV8Xj7wdWaJSJw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
@@ -68,17 +68,17 @@ Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
  by PH7PR11MB6953.namprd11.prod.outlook.com (2603:10b6:510:204::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 19:24:40 +0000
+ 2026 19:24:35 +0000
 Received: from IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
  ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 19:24:40 +0000
+ 19:24:35 +0000
 From: Imre Deak <imre.deak@intel.com>
 To: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-Subject: [PATCH v2 05/13] drm/i915/gmbus: Extract a helper for Type-C DDC pin
- mapping
-Date: Mon,  7 Dec 2026 21:24:07 +0200
-Message-ID: <20261207192418.1584765-6-imre.deak@intel.com>
+Subject: [PATCH v2 02/13] drm/i915/hotplug: Set detector enable bits without a
+ clear mask
+Date: Mon,  7 Dec 2026 21:24:04 +0200
+Message-ID: <20261207192418.1584765-3-imre.deak@intel.com>
 X-Mailer: git-send-email 2.49.1
 In-Reply-To: <20261207192418.1584765-1-imre.deak@intel.com>
 References: <20261207192418.1584765-1-imre.deak@intel.com>
@@ -93,56 +93,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|PH7PR11MB6953:EE_
-X-MS-Office365-Filtering-Correlation-Id: afcab443-b08d-4394-8545-08df5497bd41
+X-MS-Office365-Filtering-Correlation-Id: 0b3e312f-7b78-4135-6033-08df5497ba02
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261026121527099003|261022075727099003|261021123027099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: RoGzX5f8rKrt1Jr8eBy/ArFEBbsqcUyFWO+kB5+rPGhAt2tWszamMm8+T4ryarAUu4HTuKGFw2g61INRVJKDJDaoZbP1ieSihcsc6iOnuX7pvkK+CxHbvHXpVrLqKOS7Y1ZAyfsIbCTlwaLAbX0X7dbMOdrSl/+2Idlw7900jG9fnO0C4QxKCX0+dloHtAI7DH0mHuTswE0FLZ304IzsOAmYRxhcfdEap2qFaAismWVFcaVsQgEIXI+Bw5/6qqxp91ySzaSn9MKs1h7411MvFdT8tOoALqBiwXSW3vvSUF6suO2v/W7CyV3rYnZ73LrAGEgb/FhlhGUjAdkIh4KjiuO7iHsmftGWe0JgbuCmD4FV87xQpj4ClsEPY1Pcvrm3wpszTc2Ivmo8vq/hxdbz6KfpWIL/rHGEu36SKXDqi9F8ISWtpEm8gAwm+axKk3NzhEaJ/tRwugLXEoOZjAz5t1w8eXENsw6XpJl2C7kanGWjth4SiodXdFuaNixnKUQ3FopIPvXD8Ew75IpsmlI734p5OUwR7GAQ9NfZICkTLqwL9nuLnjHn7zTjqcjhQ87lYOfj6iIsuNNickA0QrgH6y+XNhsLRDsRrfADmU+XMdsAcXdCx5mJglHd1okW7tM/Yfh+EpPHjKSsXWB9zQflZZCSstyipIrCptuR59DFRLo=
+ ARA:13230040|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: VRaknFPJh9DlJf625Z+8p8mMf6wXUKf6Rk97coweOZnRrmg6X1GY5tSAMXwaq3Z0vo5DJ97BamDfar5yPjed6XpjHU0UMIyWQ6p8ApQZGhOJtqzqdY05p2ZHR8gqWD8wKbPcvHHleIut+RPAq6xvOnBPI/PfpXfslwqZKqkhu6LW/Aonq1lekUSYB9zxYLrg5hJVbMn3GC8j+9KFcBGnpKoyNox3WUuPfPTf4baLDlWAkw3RnePAIIQCXuGDNcCEM2Wyvn+ZUFJQipfsy22MUKqZkU08LkU8XuR4aVAREhC90z5Qq06QuM9PdgyznUx+Mca9t4BFIrN81dmRrcg8xVGTlka+I9MxloZIeNDdso6VH5nM00QyPvTekimXtTrmCtGip8N1umCxg67ACyF34A5OqMCNJygyqnD0oTSVlnQBedZ+qa8He09ZagGa1gPft8OyytY1ud+0VOHMa/coZQfAW3p5BSrPYbYecdqIyJZJROpiiZmtjimrZjrcju3YIKsQUZLtXDtqnK2y3dl1rhA+6l07DSxRei1nBtuGOuntjrPjI3f1nGN1kfWc82v/1wLeGz3ZSEvk4poSMP0+DikkWWbvdnjXZXXC2OVOAN5Z8EaYl1o2IpjyEDtUvfOW+oi0Kcq+rUrP9pSR5yA5L4uxO8+CHPi7gGGtqUb+gLU=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:IA3PR11MB9273.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(261022075727099003)(261021123027099003)(261009223027099003)(11063799006)(6133799003)(3023799007);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pshfUMyCoVclKoO7ugG7l3Xw8G3+C1K7hGfc1Dd9F85snWZ3rt57aZnTEOhJ?=
- =?us-ascii?Q?E11ixjPWn48ufWo08/qpUcfptmexwCoznWE+MIXzTOqusreOTbMWRxa0fA88?=
- =?us-ascii?Q?cd5baD4HIJqaOISTqLi0tF4EUp8ugA53Pxn3mGAiacvypbAS2XKUDTsprsYY?=
- =?us-ascii?Q?JwSKp7EkBXmmGnItGk614jk2/Uush3VjyWtrP2mPbsnRiPEkZNZ8xMo6Eb7O?=
- =?us-ascii?Q?UtJjQt2lpcmlmNIryaer+6rOppL0zuqrk+licFOp1onDfhUaLCwvaPiyCe/G?=
- =?us-ascii?Q?Y+k6aU/35Ww6tF1jM/gQMI9ueqntteoztDnVc+VXeUDKG0Kjp1aPAJcMGCt9?=
- =?us-ascii?Q?aCK96tu+s8FFH89b3ink81Tx5jhnsrsukN7CVr0GdGeniRjCwAP+J7TqrBWC?=
- =?us-ascii?Q?BEDg5mpBDdoLP3h5F5ejdte5CfXy/OkAZRRBqCk7p2yFfs1qT4kVUbsNFRSN?=
- =?us-ascii?Q?8do6WV0gmGxtMucsqLI8Br2/TjSrRXzyGtm0CvalMjKSB6b1hxUCkEaZnEiU?=
- =?us-ascii?Q?7pbCihuN2YxV85ufPEfwNXU4LcVuvP5KoSzdAl4HKXnmqW2grzwUfeArEPar?=
- =?us-ascii?Q?WERpHdy9hQeVNLoNbe4P2KxwUAgSAh9DWt/rzAeiRf98w/vH0yQ+ldQIgbtl?=
- =?us-ascii?Q?muSC+1GB5zHg6OQlT+YfRhnkIXlCYwPNS4P9SsjuzT1Z6CT1u1/gMXuOVLbW?=
- =?us-ascii?Q?h1uzUGV8bv1HFOgfuPuf+xLZU8I1v1qB3c8X6Gr/wq5CQC0tGhTRIzzWcCtz?=
- =?us-ascii?Q?PaBqdocGnywJ3RwgXXwRWw+r9cGpQPkY6ad/vTlR6egqoXrhb7Ntf8MCpVhm?=
- =?us-ascii?Q?eFCYBagaYGhD+hwiPfAbnYCG4h9X2V5k8vdKMghFCJ3OVhWqm/J1LqcNIKYt?=
- =?us-ascii?Q?g4HPK4UOvh4SpxOKnkGjY+kEpSoEVw/orPPHfECZWqqxCYVjy57teYR/E1d5?=
- =?us-ascii?Q?oPa8p54JlztvzJWeIXBYvbL8LgqlxIglJG0LTxOLWH/+rAA2cmnyimVpH/rc?=
- =?us-ascii?Q?6kBv7AdLHHbdI/R6VvobfHfTjEYgKaVsOOuHGa2VU8Lpp0Iae9VoZHj3eHEU?=
- =?us-ascii?Q?771NEvTqhNXkhQwHFkDEIHu0jPIDNubGzcWiFeNiULbQD2AwFd+3+bgCH+L3?=
- =?us-ascii?Q?O2QaLTkYZ5loKHnVCFjPKfKDjh6+W2CTNkMri8Qk2hqGmdg+PDadTmUKEWgF?=
- =?us-ascii?Q?LcugKzVdTUp5nqOL925pfTOku+Fn8FKVRgSCdxugyhrAqzqnjCKN6vpL84vg?=
- =?us-ascii?Q?OOp+HSKJ3lZPcgnV7PDIt8ZStSloU2CBoB+E0UGgWYSzxigOukNSQcq2Lkqv?=
- =?us-ascii?Q?z75VTIujWxRtTZB++d/6W0VU4RcgY/55ZKz95g1QjKKcFMJj/HECpZmy+jQx?=
- =?us-ascii?Q?LBeJ01qrrwiG/8upFfpaJV1qX3MaMSu2qi858/nOXUOJg3A1cxL9vRx7NntU?=
- =?us-ascii?Q?VJzhlKrw9/JWucGgR/Zm1JJUwmnQw75kSrM+l1fVCoYc6WcPkA+wIU9gA647?=
- =?us-ascii?Q?VV+Q3/zkS14NBV5LQiIddEKGLaLfgR6YvqcimHTb2JvB56CG948LlPvWL59e?=
- =?us-ascii?Q?ENky0oxXCWLFVoNgCKamiGEU4Ln2rV8O+glR0OD8/gu3e6NmtkrZF+pe9E3j?=
- =?us-ascii?Q?x44eJ2J4RL7X6S13O9oGkLS97Frt84DYw7NPP/7VqdMeDbiP4dQyzWe52/4o?=
- =?us-ascii?Q?2y9tHS1WtRfxYis9r3T5sXWqLDRHowIh/elMZfj2i7JrSp/E/s5cs+w4W++8?=
- =?us-ascii?Q?uzBFIAa/CQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: PfMU8PdeuFToKwp3UkXXHk7ffLXhwrWhaCqbM93R12AgT79ZNLeJ+Zk+9QwDvxO4d7gfz9lIWae74fpyluBy8y/8MzObjiIhasXGzDAQecg1sGzyDMlpU6ZtKSWkNjmdlth4HXBMtMGtkXAp3egZvbnl/T1Z4BQAA/q4evdL2R0+33DvEQg48/0YtISD0VQZl0jNbVIfNMeG/TJhSduMDlpSZr05khKfAgNqekrQuUBzi346QXJpHWf/ffHoHLoRsNkVDvP8gPfItD0ql3goQXz0z3gHXBEF6ggXWaejyOiO01uHT5eQtMv+guiS589ak+DUsxQya3nmro3/sWmcGQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: afcab443-b08d-4394-8545-08df5497bd41
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?kCdsGVssXe9Tr1fySMGusGSNj9tGeev9dEbRsaO05gxbYvQ78rlxT5VfvbDd?=
+ =?us-ascii?Q?GG3Kxui4f6WnLHNSTXjfXleHsg9QeskyV95wHCg3bySUYexNSlAmnd8PqIFu?=
+ =?us-ascii?Q?0SfT6oBzore6ewcyUpTFd8pybyh6pZ6h6AU9cIJiSSijGWFhrgl5MJ/LnuOl?=
+ =?us-ascii?Q?82u9+ShaiqQBQlkb33Wk5IgZ47wAiuvZnTuJGpb8mI8q1rbpw17r/CZlQLQA?=
+ =?us-ascii?Q?Ts/94Sqg9v3mSc7FaJ5OFyvBPrgmndFjYy1KSipdMKEgzsC/nIJim6RFucav?=
+ =?us-ascii?Q?D3Pt3xCKIVQLQ9Ei8uHwfDKOgfpBYBIq2wGgAqYN2Cl5jw/dKsb34+PQ8XiJ?=
+ =?us-ascii?Q?LKwCfZMUf2PhawkOuQ0mDWsn/1LI9IAp9YJlEvhvNNt5QyR6Nn47LUlsIpdo?=
+ =?us-ascii?Q?19Hn2eNm7tFT5JiY2hg29KDRRETunT1JdZUUdfn4YwAGzR8TdcZog0bgGcNS?=
+ =?us-ascii?Q?2wzMY3BfJqhmXnAD5kpB0ZXU/tyXy20Zlw6m8IXmHWMndXZwU6v8PLrh0oy1?=
+ =?us-ascii?Q?iMkgv0mRyZny/0uIltxkBIJWMbmINnVrKmyDWbq+OsPrziIBJU2Z1u73WI/n?=
+ =?us-ascii?Q?nAttg1yljkRptkD7HvdleWLPytgoqDcud+wACK2yPSMW79GxNmOKB0i6fO1o?=
+ =?us-ascii?Q?77fdOtLsMy0lF5eqF4V3x5C3+akl7Gf0fjJrW1j3tfwghRVzagSgx0seOoRn?=
+ =?us-ascii?Q?zWsUF7YDrKNw1zIddbkIRZ2GUOOHjp94clB1R2IOGnJnQlFvGQqz+U8LxNJs?=
+ =?us-ascii?Q?kr1VfzocHORHDXEEvMYz/4MnR2znIl+bj3hEQWsSoAadeUW1onPybSYGafkE?=
+ =?us-ascii?Q?9ZdroTvl2kjJWxGO8wNGj80toopo9dB018t++smX4RY0PMQRxua1RW8xegK1?=
+ =?us-ascii?Q?fVGydsUSKF04webgE5Js129YOHkHTtEk2brap1jE/jVruXZe14pLMgGYJWWY?=
+ =?us-ascii?Q?7y2H0URHAsm1nstIESWRjTzxy+u/C+ZmllkbYGUu/VRszAH1aGfGU1JLC0Yu?=
+ =?us-ascii?Q?ODXEsydaYm9NqPfTWHXFSx0cluuJla9ZsmY1+VnVCXAjP8m3ALAnsYj0Tr49?=
+ =?us-ascii?Q?jks5mTzdiHwA4VyEyNp1LUapzLSe7ZG+bgL1zicJOp5dbHnvCLQAy1vB9fYF?=
+ =?us-ascii?Q?UegZJe4kyiD+z5caMDPOaaJNU8X4xRl/WkGWtxaYl3qiuthBNGb1AqYzbaDj?=
+ =?us-ascii?Q?6lweK+E0hmcNa/KcYehkTnywnCY1MbbFb/MA5uQwOMO9hYKiV03kd8De8CNA?=
+ =?us-ascii?Q?Q5HywO/OjzFch/zgnQkKFORL/dDRq/Qqhni+NjIkagoBFn22uOTYx7dE036F?=
+ =?us-ascii?Q?wqvk4J+GGbXWihxitBiaLvnod4M+GUe0RqvgYDgrSc++pfd5Hj4VNangBvNw?=
+ =?us-ascii?Q?l5SSLxRxZO2Pf7jnNt3PL5nk4cpDAbThjP8if95YJt0tjh/Tbgy39VE9pfRF?=
+ =?us-ascii?Q?7VQu2l4DHVfadqQLbdlJ425OPm1v8Ki8KucD2S0xvfcDs9Q9QNSgoFLrp7Uy?=
+ =?us-ascii?Q?Bq5Bg66k7s+CkgR98iTtPJA9FtoHCClo9psAtKE27nAw0YZ4WlWLVg2/23yz?=
+ =?us-ascii?Q?oCeWB4pg9nrlzdxw0TP6oJHUEIBHZAmSYtsST08KEzlghWrs90fgvY055jSc?=
+ =?us-ascii?Q?b63ckAKXr7sWSDGsFufYGy/b0nJ+KpGPMMYnKL4nDa3PlYwCnxocw/APlKDK?=
+ =?us-ascii?Q?T9b0t4ewNBTbcnmVEoMSGdZ3L8LyBVJssJpGd8fmjIRrtxHLsM+/OXUwsEfS?=
+ =?us-ascii?Q?lmDVykiVcg=3D=3D?=
+X-Exchange-RoutingPolicyChecked: kq9vAFJr4dp4AILkMp0k/otwUJx0L3hJFs/veSxrelO25WndKMdRklhVMDWAlxGF3iQzMU6Ru8Sh3v2Wia4XD2W2c2G4lZ47rUudSadKrPR3Dis3S3Y2ILg7rFPJzfw/HG5ZRKhWfudgMTxi++96pf9p7Ekkpu4iqLTOCVK+ZlwZr9cEqyx4eqmgneFpTlJ6yI2jDXULRpdzZyX3YepuTPlneGjN+SYmZFlqHWd4OAolgrVhp/3gGCJ+RC7xaCB1oGFwRHdZgzAEomZG63wIRSIeP3HYknyfq1olzkpF9t/oYhNQhJ2aL8vxgsfvq1BSmOESv4PbSQWA+207YpsXRQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0b3e312f-7b78-4135-6033-08df5497ba02
 X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:40.5361 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:24:35.0770 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: C/hO9d5FU/ymem5ZULcfVACj29DXZh4/WaOFYVoveQkFebP1wHQdmWt8embwndjK8D+VgMPXXQmqGkb4XctrPA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: w41bM4y0FhI6Qxkdclku5NUiAVOFrLztAVE0j5SOVcdAXK/57wa3Bz8WyHZ7e+cDIkn4o1RTMvN9IlMyeTKilA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6953
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-gfx@lists.freedesktop.org
@@ -159,74 +159,52 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose the Type-C port to GMBUS pin conversion and use it for the ICL+
-HDMI default. The DDI manager will also need this mapping before output
-setup, when the encoders do not exist yet.
-
-The regular NVL+ HDMI default mapping does not use this helper yet;
-that will be fixed in a follow-up series. This is unlikely to cause
-problems in practice, as VBTs tend to specify the DDC pins explicitly.
+The MTP DDI and TC HPD detection enable fields are single bits, so set
+them without clearing them first. This simplifies a follow-up change
+that remaps an encoder's logical HPD pin to a hardware pin.
 
 Signed-off-by: Imre Deak <imre.deak@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_gmbus.c | 5 +++++
- drivers/gpu/drm/i915/display/intel_gmbus.h | 2 ++
- drivers/gpu/drm/i915/display/intel_hdmi.c  | 2 +-
- 3 files changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_hotplug_irq.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.c b/drivers/gpu/drm/i915/display/intel_gmbus.c
-index 990e5cd14863f..4df518884f0e5 100644
---- a/drivers/gpu/drm/i915/display/intel_gmbus.c
-+++ b/drivers/gpu/drm/i915/display/intel_gmbus.c
-@@ -202,6 +202,11 @@ static const struct gmbus_pin *get_gmbus_pin(struct intel_display *display,
- 	return &pins[pin];
+diff --git a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c b/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
+index ce0c8f56106a9..81aaf38f1b130 100644
+--- a/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
++++ b/drivers/gpu/drm/i915/display/intel_hotplug_irq.c
+@@ -1007,10 +1007,10 @@ static void mtp_ddi_hpd_detection_setup(struct intel_display *display)
+ static void mtp_ddi_hpd_enable_detection(struct intel_encoder *encoder)
+ {
+ 	struct intel_display *display = to_intel_display(encoder);
++	u32 enables = mtp_ddi_hotplug_enables(encoder);
+ 
+-	intel_de_rmw(display, SHOTPLUG_CTL_DDI,
+-		     mtp_ddi_hotplug_mask(encoder->hpd_pin),
+-		     mtp_ddi_hotplug_enables(encoder));
++	/* Only set the enable bit; no clear mask is needed. */
++	intel_de_rmw(display, SHOTPLUG_CTL_DDI, 0, enables);
  }
  
-+u8 intel_gmbus_tc_port_to_pin(enum tc_port tc_port)
-+{
-+	return GMBUS_PIN_9_TC1 + tc_port - TC_PORT_1;
-+}
-+
- bool intel_gmbus_is_valid_pin(struct intel_display *display, unsigned int pin)
+ static void mtp_tc_hpd_detection_setup(struct intel_display *display)
+@@ -1023,10 +1023,10 @@ static void mtp_tc_hpd_detection_setup(struct intel_display *display)
+ static void mtp_tc_hpd_enable_detection(struct intel_encoder *encoder)
  {
- 	return get_gmbus_pin(display, pin);
-diff --git a/drivers/gpu/drm/i915/display/intel_gmbus.h b/drivers/gpu/drm/i915/display/intel_gmbus.h
-index 5c03100ce46b0..6f05456388329 100644
---- a/drivers/gpu/drm/i915/display/intel_gmbus.h
-+++ b/drivers/gpu/drm/i915/display/intel_gmbus.h
-@@ -9,6 +9,7 @@
- #include <linux/types.h>
+ 	struct intel_display *display = to_intel_display(encoder);
++	u32 enables = mtp_tc_hotplug_enables(encoder);
  
- struct i2c_adapter;
-+enum tc_port;
- struct intel_connector;
- struct intel_display;
+-	intel_de_rmw(display, SHOTPLUG_CTL_TC,
+-		     mtp_tc_hotplug_mask(encoder->hpd_pin),
+-		     mtp_tc_hotplug_enables(encoder));
++	/* Only set the enable bit; no clear mask is needed. */
++	intel_de_rmw(display, SHOTPLUG_CTL_TC, 0, enables);
+ }
  
-@@ -37,6 +38,7 @@ struct intel_display;
- 
- int intel_gmbus_setup(struct intel_display *display);
- void intel_gmbus_teardown(struct intel_display *display);
-+u8 intel_gmbus_tc_port_to_pin(enum tc_port tc_port);
- bool intel_gmbus_is_valid_pin(struct intel_display *display, unsigned int pin);
- int intel_gmbus_output_aksv(struct i2c_adapter *adapter);
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-index 26aafaaa0e51a..977dba7073adf 100644
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -2890,7 +2890,7 @@ static u8 icl_encoder_to_ddc_pin(struct intel_encoder *encoder)
- 	if (intel_encoder_is_combo(encoder))
- 		return GMBUS_PIN_1 + port;
- 	else if (intel_encoder_is_tc(encoder))
--		return GMBUS_PIN_9_TC1 + intel_encoder_to_tc(encoder);
-+		return intel_gmbus_tc_port_to_pin(intel_encoder_to_tc(encoder));
- 
- 	drm_WARN(display->drm, 1, "Unknown port:%c\n", port_name(port));
- 	return GMBUS_PIN_2;
+ static void mtp_hpd_invert(struct intel_display *display)
 -- 
 2.49.1
 
