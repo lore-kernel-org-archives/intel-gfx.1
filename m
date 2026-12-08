@@ -2,28 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7C9606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 16:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDB7606A33B
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 17:30:44 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4858910FCBB;
-	Tue,  8 Dec 2026 16:21:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E5F0910E7E2;
+	Tue,  8 Dec 2026 17:30:43 +0000 (UTC)
 Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 504BE10FCC0;
- Tue,  8 Dec 2026 16:21:58 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EAE1810E0FD;
+ Tue,  8 Dec 2026 17:30:42 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915=3A_fix?=
- =?utf-8?q?_slab_UAF_when_unloading_the_module?=
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/backli?=
+ =?utf-8?q?ght=3A_Keep_ACPI_backlight_requests_while_the_panel_is_off_=28rev?=
+ =?utf-8?q?2=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "GuangFei Luo" <luogf2025@163.com>
+To: "Zak Brighton Knight" <zakbrightonknight@gmail.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 08 Dec 2026 16:21:58 -0000
-Message-ID: <179674691832.6119.10873965133104272790@cb49ba711c45>
+Date: Tue, 08 Dec 2026 17:30:42 -0000
+Message-ID: <179675104295.6412.14080026123856236885@cb49ba711c45>
 X-Patchwork-Hint: ignore
-References: <20261208095737.1872-1-luogf2025@163.com>
-In-Reply-To: <20261208095737.1872-1-luogf2025@163.com>
+References: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
+In-Reply-To: <20261103140235.1032320-1-zakbrightonknight@gmail.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -43,15 +44,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 == Series Details ==
 
-Series: drm/i915: fix slab UAF when unloading the module
-URL   : https://patchwork.freedesktop.org/series/180794/
+Series: drm/i915/backlight: Keep ACPI backlight requests while the panel is off (rev2)
+URL   : https://patchwork.freedesktop.org/series/177750/
 State : failure
 
 == Summary ==
 
-Series author address 'luogf2025@163.com' is not on the allowlist, which prevents CI from being automatically triggered.
+Series author address 'zakbrightonknight@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
 If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
 Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195215/ (on built-in)
+Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195219/ (on built-in)
 
 
