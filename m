@@ -2,28 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C363606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 06:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5497606A32D
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 06:20:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xqt0dlpx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3190010E426;
-	Tue,  8 Dec 2026 06:18:11 +0000 (UTC)
-Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EED9C10EAB1;
- Tue,  8 Dec 2026 06:18:09 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8499153143276332605=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 69CF710EAEE;
+	Tue,  8 Dec 2026 06:20:16 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7003010E1ED;
+ Tue,  8 Dec 2026 06:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796710810; x=1828246810;
+ h=from:subject:date:message-id:mime-version:
+ content-transfer-encoding:to:cc;
+ bh=TBEcobA2cFyoNcDccntK+HkO+xjg5F4sc2G3pYUKyvY=;
+ b=Xqt0dlpxsprtY9C3eBU85HXz9OPMd5tGl72cATFK+etD1z785jcyiGg/
+ K5zgNK+aF6DQ7rdBgYJLrtd2FvwrYJFAqDKX7Ogm6FrS3j85owvSSzHO3
+ GpE/OdKdha5LfetnW+OxQLTcj8ZD66lzo7gRbyngYsaAbjMc+V8jOorER
+ LMpBWBi46eRpxFIrs3vqHtUWpDA7B+vO4HohsDhjm7h/l3HlDr+ahEYHr
+ wPjL5y51my2xw9ZHun76dV7Nf4gX3MZyhawy3Cv/6MEIFbMXMFB3gQ6LI
+ TLLXwLF8oOsLSu0qLTJiBtgfc5jcI54GS8PeKRpCtQfgljhQmNsgBRRbu Q==;
+X-CSE-ConnectionGUID: 561KNH7mTA+ur/Im8wMNvA==
+X-CSE-MsgGUID: Z/Inrj/9SEmXxiwGCuVIeQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532063"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5532063"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 22:20:09 -0800
+X-CSE-ConnectionGUID: TYNH9Lp+RG2Apq+RND1akw==
+X-CSE-MsgGUID: SFitjdxZR0yqmdtQVVwY5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="16518912"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 22:20:07 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Subject: [PATCH 0/3] drm/i915/tc: Ignore a legacy TC port whose PHY never
+ becomes ready
+Date: Tue, 08 Dec 2026 11:44:49 +0530
+Message-Id: <20261208-b4-tc_legacy_phy-v1-0-fc9c413a28ed@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/hdcp=3A_Reject_u?=
- =?utf-8?q?nachievable_Type_1_at_atomic_check?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 08 Dec 2026 06:18:09 -0000
-Message-ID: <179671068996.1570.14831641186464828344@cb49ba711c45>
-X-Patchwork-Hint: ignore
-References: <20261208053714.2232045-1-suraj.kandpal@intel.com>
-In-Reply-To: <20261208053714.2232045-1-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFmgF2sC/x3M0QpAMBSA4VfRubY6Dmm8iiSbY04JbRIt7265/
+ C7+P0JgLxygzSJ4viTIviUUeQZ2GTfHSqZkIKS6INTKVOq0w8putM9wLI8ijbo0ptGECCk7PM9
+ y/8uuf98PLHCopmIAAAA=
+X-Change-ID: 20261208-b4-tc_legacy_phy-28083bb98200
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: Uma Shankar <uma.shankar@intel.com>, imre.deak@intel.com, 
+ Arun R Murthy <arun.r.murthy@intel.com>, 
+ Victor Carreras <vicajilau@gmail.com>
+X-Mailer: b4 0.15-dev
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,132 +67,58 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8499153143276332605==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On some platforms the VBT declares a legacy TC port (e.g. Port G/TC#4)
+that is not wired on the board. For a legacy port the IOM is expected to
+bring up the PHY during boot and resume, whether or not a sink is
+connected, so the driver waits for it and assumes it is ready when
+connecting. If the IOM never does, every connect attempt enables the AUX
+power well, which times out after 500 ms and hits
+drm_WARN_ON(tc->mode == TC_PORT_LEGACY), on every connector probe, boot
+and resume.
 
-== Series Details ==
+This series marks such a port as having an unavailable PHY, so it is
+reported as disconnected and no further connect attempts are made:
 
-Series: drm/i915/hdcp: Reject unachievable Type 1 at atomic check
-URL   : https://patchwork.freedesktop.org/series/180762/
-State : success
+ - Patch 1 detects a legacy port whose PHY never becomes ready and
+   ignores it. The state is cleared in intel_tc_port_init_mode(), so the
+   port is retried after resume in case the IOM was merely slow.
+ - Patch 2 skips the mode sanity checks when locking such a port and
+   reports a max lane count of 4, so the connector init does not see a
+   zero lane count.
+ - Patch 3 follows up on user testing, where the remaining
+   "timeout waiting for PHY ready" drm_err() still showed up on the
+   console on every resume. The cause is the VBT, which the user cannot
+   act on, so for a legacy port the timeout is now reported once per boot
+   with drm_info() and a message pointing at the VBT. Later timeouts, from
+   the retry after resume, are logged at debug level only. Non-legacy
+   ports keep the drm_err().
 
-== Summary ==
+The retry after resume is kept on purpose, so a slow PHY is still picked
+up. For a PHY that is really absent it still costs the 500 ms wait on each
+resume.
 
-CI Bug Log - changes from CI_DRM_19687 -> Patchwork_180762v1
-====================================================
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+---
+Arun R Murthy (3):
+      drm/i915/tc: Ignore a legacy port whose PHY never becomes ready
+      drm/i915/tc: Handle a TC port with unavailable PHY when locking
+      drm/i915/tc: Report an unready legacy PHY once and at a lower level
 
-Summary
--------
+ drivers/gpu/drm/i915/display/intel_tc.c | 72 ++++++++++++++++++++++++++++++---
+ 1 file changed, 67 insertions(+), 5 deletions(-)
+---
+base-commit: 7564712b474768644ae158b3379cfab6ab376e0e
+change-id: 20261208-b4-tc_legacy_phy-28083bb98200
 
-  **SUCCESS**
+Best regards,
+-- 
+Arun R Murthy <arun.r.murthy@intel.com>
 
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/index.html
-
-Participating hosts (40 -> 38)
-------------------------------
-
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_180762v1 that come from known issues:
-
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19687/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19687 -> Patchwork_180762v1
-
-  CI-20190529: 20190529
-  CI_DRM_19687: 7564712b474768644ae158b3379cfab6ab376e0e @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9229: 9229
-  Patchwork_180762v1: 7564712b474768644ae158b3379cfab6ab376e0e @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/index.html
-
---===============8499153143276332605==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/hdcp: Reject unachievable Type 1 at atomic check</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180762/">https://patchwork.freedesktop.org/series/180762/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19687 -&gt; Patchwork_180762v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/index.html</p>
-<h2>Participating hosts (40 -&gt; 38)</h2>
-<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_180762v1 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19687/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180762v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19687 -&gt; Patchwork_180762v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19687: 7564712b474768644ae158b3379cfab6ab376e0e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9229: 9229<br />
-  Patchwork_180762v1: 7564712b474768644ae158b3379cfab6ab376e0e @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============8499153143276332605==--
