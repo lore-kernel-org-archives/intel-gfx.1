@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33396606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A92606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:26:58 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF29D10FB5B;
-	Tue,  8 Dec 2026 15:19:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C34310E741;
+	Tue,  8 Dec 2026 15:26:58 +0000 (UTC)
 Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FF4D10E750;
- Tue,  8 Dec 2026 15:19:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34B4910FB62;
+ Tue,  8 Dec 2026 15:26:57 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4858479058513915863=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/displa?=
- =?utf-8?q?y=3A_Allow_per-connector_HDMI_SPD_source_identification?=
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915=3A_Replace_wait?=
+ =?utf-8?q?=5Ffor=28=29_helpers_with_poll=5Ftimeout=5Fus=28=29_=28rev3=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jef ibens" <jef.ibens@telenet.be>
+To: "Sebastian Brzezinka" <sebastian.brzezinka@intel.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 08 Dec 2026 15:19:14 -0000
-Message-ID: <179674315464.4694.6667955172349226929@cb49ba711c45>
+Date: Tue, 08 Dec 2026 15:26:57 -0000
+Message-ID: <179674361720.4819.5655895099697893693@cb49ba711c45>
 X-Patchwork-Hint: ignore
-References: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
-In-Reply-To: <2A9BF0F2-7CC5-4BA1-98FD-646FABB9F814@telenet.be>
+References: <cover.1796722009.git.sebastian.brzezinka@intel.com>
+In-Reply-To: <cover.1796722009.git.sebastian.brzezinka@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -36,22 +36,129 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--===============4858479058513915863==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
 == Series Details ==
 
-Series: drm/i915/display: Allow per-connector HDMI SPD source identification
-URL   : https://patchwork.freedesktop.org/series/180793/
-State : failure
+Series: drm/i915: Replace wait_for() helpers with poll_timeout_us() (rev3)
+URL   : https://patchwork.freedesktop.org/series/180313/
+State : success
 
 == Summary ==
 
-Series author address 'jef.ibens@telenet.be' is not on the allowlist, which prevents CI from being automatically triggered.
-If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
-Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195214/ (on built-in)
+CI Bug Log - changes from CI_DRM_19692 -> Patchwork_180313v3
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180313v3 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@gem_exec_parallel@engines:
+    - bat-jsl-5:          [FAIL][1] -> [PASS][2] +1 other test pass
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19692/bat-jsl-5/igt@gem_exec_parallel@engines.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/bat-jsl-5/igt@gem_exec_parallel@engines.html
+
+  
 
 
+Build changes
+-------------
+
+  * Linux: CI_DRM_19692 -> Patchwork_180313v3
+
+  CI-20190529: 20190529
+  CI_DRM_19692: 853e498018f910196bdd557bb9712bf0043a0508 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9230: 9230
+  Patchwork_180313v3: 853e498018f910196bdd557bb9712bf0043a0508 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/index.html
+
+--===============4858479058513915863==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915: Replace wait_for() helpers with poll_timeout_us() (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180313/">https://patchwork.freedesktop.org/series/180313/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19692 -&gt; Patchwork_180313v3</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180313v3 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@gem_exec_parallel@engines:<ul>
+<li>bat-jsl-5:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19692/bat-jsl-5/igt@gem_exec_parallel@engines.html">FAIL</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180313v3/bat-jsl-5/igt@gem_exec_parallel@engines.html">PASS</a> +1 other test pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19692 -&gt; Patchwork_180313v3</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19692: 853e498018f910196bdd557bb9712bf0043a0508 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9230: 9230<br />
+  Patchwork_180313v3: 853e498018f910196bdd557bb9712bf0043a0508 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============4858479058513915863==--
