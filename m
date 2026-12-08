@@ -2,162 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067B1606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 09:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF870606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 09:22:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uviq229H
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XpBT5syg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FD9C10E1A1;
-	Tue,  8 Dec 2026 09:12:49 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B3D4010E1A1;
- Tue,  8 Dec 2026 09:12:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6203E10E540;
+	Tue,  8 Dec 2026 09:22:27 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 84E4810E12C;
+ Tue,  8 Dec 2026 09:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796721163; x=1828257163;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=Zo6rruuoI+t4IUuQpet/LOjt3Ma7PfvoqSCZ/Uwifis=;
- b=Uviq229HCbEiq/7jjiDZBn+57/JoFpHF10ZBhP6U4tcs5umPEIvCM1JH
- ktAEr51BSm43WDUmqojtP6n/dLC0mLorW41wA3fpVYapGp4l7uignVB9r
- q1hyxC0pl1jnwbnfuzTYshmpRE57pxbrkzl6e3FGLxO7w1m93ysYxaAZj
- JqJYDR45Nk6e//jJHTvdgfvij4oHzfHmABJsbwIdJVJlURxUUL8Ye96LG
- 1sZk7+ajHBcBgzRxN3mQttimh0Aw9BD46v5+0HgN86B5sT/dChqPMnGKt
- 2YvxzaLDjA6MO1Zu4lJKsTnMtrk9A7ixZOYckiXZ2FQibfaYiXh60sqsG w==;
-X-CSE-ConnectionGUID: O7to3JzyRP6oI4LYEVo8Gg==
-X-CSE-MsgGUID: C4xSx+c/R/uqYVI4prJSRw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5581807"
+ t=1796721741; x=1828257741;
+ h=from:date:subject:mime-version:content-transfer-encoding:
+ message-id:to:cc;
+ bh=jkY8eAWJ8ub85PHlqNrcB92X9DhQG2T36oAxkNqb/yg=;
+ b=XpBT5sygWha4BrC7iJT0g0TLpsFaffTP1ZDnP319jQFKZwUKgD3QxcBy
+ DJo5/oqXf0qlGN2A8+eW5mye6r9Bel/AiJdEdPyPxwwHkfWTuHA1A8DCX
+ Pz0YEQ037XzeBR1NAIIODw/ptoN30mcHt3XG5SRtWCx1QB3UHYRqBKOYT
+ 31HQe68R9DXkr49VV9ZAGl+ezE8Yq4iwnSko+0E9hcG/aXmt+HTEUGf3P
+ TbHzsx4lefTXu6vTyjz/ee6US4Ys3bGBz9jOohj2k3g7YPfNiqehS2JVT
+ 2PuZbfXBxn8tvNs5L2S3JLPgBs4hqzOkvDzDa3XeDvzr+2gfI1G4xg0wR w==;
+X-CSE-ConnectionGUID: yS6d8WduSd+qHY1qGTsCsw==
+X-CSE-MsgGUID: IS+fdHK7QSuviPCUXyuyMQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5517634"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5581807"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 01:12:43 -0800
-X-CSE-ConnectionGUID: G5U9UyH7ToyBeT+kWSsojg==
-X-CSE-MsgGUID: /tG5X9JsTFqSJu+tJAQCag==
+   d="scan'208";a="5517634"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 01:22:20 -0800
+X-CSE-ConnectionGUID: 7+0cBMQbQfqgaxI8U2PlxQ==
+X-CSE-MsgGUID: G75dkkQJSbqSiUtcrv5aqA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14731292"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 01:12:43 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 01:12:42 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 01:12:42 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.61) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 01:12:42 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sw7m+0U24qoyrij1RctWW8XcHFgcCYrSQ4bs/lzrL+PuV4JNVe2/JBW0LRUUpqq/5cNNERSl0xrDYU3vEHEMmJzjD4UtleUgYt7zQmvP4W2myR9wXIV1jAQoTSWkXwVGrirlxDH50vEqbaMz80TW01ZoQswxThycxI442cBp2BjNrGDdc8z3hIlN3prgH3+jPykZAC2x2PtO1nIO+qcNsHusZHtlpMAQ1QHAjFTNarDkim7pPXllKxVU8ILEK/YFp9WqU5P9qsA7/2PUcQmnmFtZ6dL89zLO1gtEqwDOBpP6wV+aULkhWIMr9qdLZograaYuINsEAKDul7ksijknhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Zo6rruuoI+t4IUuQpet/LOjt3Ma7PfvoqSCZ/Uwifis=;
- b=WpyPzPVlNb69AlZq52UmZV4W60K7+gVxJMUo/sT6gscY944WjdOhUkaUPHTuWITBYfYuaWrJhLa59pmv7gEAgB5m2UDhsXXoncMV3SQyKNW0F/qh9PKpOvktDjid3zt2xEgXLdzI4TUvLDzJG7h+KSNjDguIKlKad5tKdfS0Tptj6Lk+xPQ3Jou+Ro4y8wYi2dZVsgUBwo8i32aMwdDXMHr8vx+c4ssRhFWGRjhg4iBg2RnrYVvK+4pDjN5jSj2/bpnxYlfNLDAwD1MO4Tw51KIxdn7syxwXkRjG5yeMODEkkCsk4LHua0lv6Zw+xLe+WVePKzY9TznIoAFpBBAYSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21) by IA1PR11MB7943.namprd11.prod.outlook.com
- (2603:10b6:208:3fc::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 09:12:38 +0000
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 09:12:38 +0000
-Message-ID: <c6fdf2ca-ef6a-471f-a39b-db108847b2ed@intel.com>
-Date: Tue, 8 Dec 2026 14:42:30 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 06/18] drm/i915/display: Enable the pipelock primary
- before its secondaries
-To: Suraj Kandpal <suraj.kandpal@intel.com>,
- <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-CC: <uma.shankar@intel.com>, <chaitanya.kumar.borah@intel.com>,
- <jani.nikula@intel.com>
-References: <20261127060924.1648295-1-suraj.kandpal@intel.com>
- <20261127060924.1648295-7-suraj.kandpal@intel.com>
-Content-Language: en-US
-From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <20261127060924.1648295-7-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0007.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:176::17) To LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21)
+   d="scan'208";a="15321642"
+Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
+ by fmviesa006.fm.intel.com with ESMTP; 08 Dec 2026 01:22:18 -0800
+From: Arun R Murthy <arun.r.murthy@intel.com>
+Date: Tue, 08 Dec 2026 14:47:09 +0530
+Subject: [PATCH] drm/atomic: Drop unchanged planes from an async flip
+ commit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|IA1PR11MB7943:EE_
-X-MS-Office365-Filtering-Correlation-Id: 119f5724-2660-450c-cbbd-08df550b678a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|366016|1800799024|4143699003|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: wCjcbt7qYzu3IeJiKD/TpZ2blIgjbH4Zm88Fa5L5zhnZMr0o8mtW3JYmlp+UdpjcucssAEKVOSRd4rJktKF+bLODZTXS3100I+PoTr2HMGb5DKpcupspS8llX8fl+q/SVOSpMzWCe549S6UqIK7De4LJsCQAwr72F68j8zKXXW1YZ+ieSJil6qV21B05Ho7ynvdxj/ilnKf6tliBT8XRH4iNEVlaH1RlsAGdldADe3pOKSd2soTIVUUk3Cy0aQt7rn1mOWy3/ca93VJxbyqnTuHqCMXjELRpeuiesre73VoJ4g4XZB03tARwKaC/o/28kkqXDGpsR9j5CdNojop1l2k9SfU4B8j5brKsb4+Zotk+seVDJhPFnZwr1fAJFpEyqAJhP0bY5qp3YhH6hLrc5g+ELlttl0FkbmRyyNoRjaBCjlLrJKq2czpB8kYgisGSx4fERil/m6BPd4XYv+zZ/JcIdlZbQFNDb5ZHLpFFu5nMK00/ozYCHaVJLTnPRtgR3cwAh0MK+Hk/iilefII7Bc+uAlM2vkvUjJe89Pq3/PWA6Ylf4b+GQKQCZj6DMLFBhWWxMVmBatiDGuKvpyvHlYFZh5SghmOTfXWc4BOqNJWK6Mtr6X0C8CeSr7iVr5P4kvSSz67l2sP+zWEeu0VQT0RzCsIuxTmKceWAysfLz/0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?enlxMFlaTUZSQXhuNkdHb3VGREkxVmRxbXMxcjlTWlZyeW5IUStDTk4ySlli?=
- =?utf-8?B?REtFd2gxemx4TXJ1TlYwd0pqSU9OSkFpb0lGWDVNMGMzZjZiOWdTMkhwSnlp?=
- =?utf-8?B?cmkzem5EV3RiSzRxeTB0VU5STE5KWFZCNjhmZ3FjOGkzN1c0SmxKSk5xUkdQ?=
- =?utf-8?B?NlNsYnpKbHZiZ0svei84V2hKemNUVTRNNzRhcW5zUjNrNUJpdi9ENy8yV0hI?=
- =?utf-8?B?a1ZmYThTRVVxMTlEVWNFNGJFNklUaVZTNWxBQkxWdFpQWFMzMDZzNmllNitV?=
- =?utf-8?B?endGWlRpYWVNenU5RklTa0ZjMk5aa2R3amd3QlRIYUlLOUYvTCtpRTcwVjc0?=
- =?utf-8?B?N3JtSGJGVitGM1BSemZKbE5oNnZsTFZIN3RrOU9jVTBSMXVkN3F0WjU5MWVN?=
- =?utf-8?B?ZGJaR0ZqbFlncXpXQkFiUndndWdBUkRqaGpya2h3Q3M3cENBcGhJRi9kWGs4?=
- =?utf-8?B?ZnFXWTdNUEI0L2FuVFNmQTNUMEFCeFl5STZmV3dadTkrMFJMSTNLUFVySzBX?=
- =?utf-8?B?QmUrRHN3VTcrUFQrTWhDeXJ1VGptbEMvanpScTdUUi9QUGI3Z0taeXRlbnhI?=
- =?utf-8?B?WVhZZUV0UnFLZFZHY0M0cDdLY0NUZzJSUE5CRDhtVVViOCtmWWorcjJFb0t3?=
- =?utf-8?B?dUcxR3dnVHFKYXNwMFhCbnR1cE5UbndyOHMyRWJwNkxJSjVrTzU5MUpLU21s?=
- =?utf-8?B?dk92WHV3bG4vSktaK2tFNk0vU1IxVEVmRDF2emF0Y1d2dENEZGRkamtwR3Vx?=
- =?utf-8?B?Z0RwY2t1SC9tUzhFVVNvaTc3ZXV3V0tjT0dtTy9reXZ6Ujd0M3h2L3I0dmJI?=
- =?utf-8?B?YTExcTYyWWIxZG1aWi9nUytlRG1UL3BUVzdyMHErbW44MlgyenNJWiszTHd4?=
- =?utf-8?B?eGlib1RCUzNNaDY1WGNBZmpaR0ZaOHZ0MndqdHNyRkswM05RRzhoeWFiZHM4?=
- =?utf-8?B?T29YUEFwOU5PL3NQa3g0SE1LYmgwM29NK1ZtUWdsUFB5ZDJiREY0KzBlMVJp?=
- =?utf-8?B?VGlnajA4RVJJRHBXc2pYRUI5TnpZR3lIeVJiejVESHVDbVJwYk56TTJvVE13?=
- =?utf-8?B?d3UzdHlpcFAvY3NwYjVZSTBLTTdKdzFmdmlWZlN2RXptUlM2SU5lVDNHNUxm?=
- =?utf-8?B?aDNkTFJFZU8wOW12ckNHRVNWRlkwTkZTOGRjbWpkVFJ3d24vK0c3bmJUbzNo?=
- =?utf-8?B?T2FSN1NDbGJQcG10NUdFTlVqZUxDQWs0czlKNWpscHVJMzBVeHpHOTFQQ2pP?=
- =?utf-8?B?UXl2Wnl5eXoyRG50bzRUU3plVDZhK0dlWFVsNldrTXVxWnljSG9Vc2hMSE1P?=
- =?utf-8?B?K09hTGhKR0lUbkR2dFk1cUplRk9rRCtIejlqcGwrNGpnd0tiMmNzdmFHbnVs?=
- =?utf-8?B?NEczdjJSc3AybVFJWUdlbGV4NHdXTHVoYmhkQXh1WFpLVnVOSGc2LzRlQWgz?=
- =?utf-8?B?T0o4cy9pcEtNTFNMbHBpbURhOGJ1K2lXQng1bC9hVms4SExsS2FZbm1lL2tK?=
- =?utf-8?B?S21YT3BRa0dwbjE3RjUvZGFmdkorUFFOS3dLMUJLMXNYdGpNSkwyMUZJdm9Q?=
- =?utf-8?B?T0VmakNDNVNYTTZGSHBSQkVmS1oxV3ArcVZ2Z1JiVFY5TFJCQ2loaHJjRi9J?=
- =?utf-8?B?TFZCMjZabVMwZWJCYTZDR3F6LzVwVGNBQ0NLRzJCLzdUekZ1M1MvV0o5UG9k?=
- =?utf-8?B?WHRsa0JnSS9zVXhJSmtqS0dwaXpRL2Zjd0VYQmxtbU1iR3luaUhmdmlPZHRh?=
- =?utf-8?B?c3pTdnYxQUkxQTE4SkpKVkNuOGZpWVJnVy9JR3hPdk9scFNIeGFWaHFTQnNr?=
- =?utf-8?B?aFllS0lQOWhycGhTN1pKS0taUkxjQ1dCV0FSWUZsVzdqaGRud2xOdjczNWdK?=
- =?utf-8?B?WDRTR2h5a1lYQ0FUS1JsWFdxYUlNWnowdTBMSDNkZWpVWStma09MZFF1MnJu?=
- =?utf-8?B?RkE4cXQzTFh1a0JHU0xIekFLbFR4dUMxNFZZK05kS0tnVmVqWGErYzI3NWc1?=
- =?utf-8?B?TGljdjJOTFhKbXZGeHI1eFZ6cGdYSDFGVnJKS3VMZEJXUitzd29uTXZraHhU?=
- =?utf-8?B?NnBOTXBpN1dDZTlldmpLbVNJZjZZZ01NcGc5N2ZvVzN0bHBRSUJoN0NtMVc1?=
- =?utf-8?B?MWVWeHVOOFB3M3BYZlJ3RVRFV1J5TzNyN2pyVjhkVzUwQmNkTTdML1VLdy9B?=
- =?utf-8?B?MU5jdDF5NjFkRExaOC82Z2FsZkx6S0YzVDZFUW1WMnNCdUZsN0hSekZMN1V3?=
- =?utf-8?B?Uy9JSmNOUjhtNkVOTHFINEc4NFRZU2dUTi90MmM0RVJ3UFNuNjVsYnRSK3hH?=
- =?utf-8?B?SlZ0cDVQdjdVWkQ1UlAvZk5zRTFCcjN0VDNDZlZ5cndIZGJEdFJjTFdVZDI2?=
- =?utf-8?Q?q+147v0z5HqsK6j8=3D?=
-X-Exchange-RoutingPolicyChecked: fBqC0avDb49xmdUw7vk/GluG/HpM7GR5qXJ9bDpd8o2P2+GKjwWeSqO+PbmIQ0KObijWthVVTjIixDMQBuU3PkAmw6OeVeldqmdiwSpWkHcS8P154pK6fI9s2D4GBIGvv+KGqii/kNctgOYmW9BRu2w0FTrcC8LCogxh5CkXQuYJN5Qax1tVmuZqxQrh6UQzc+dINnXaNdps82mjC+ZQ2LhZN1CIrEG42s8KpxP1p+6XwAH4J04PAhBJh60LUyuoNw3GjsWybmh6/1UErjZHLCD8FfFahFL+JwBpPUVWMtJBdd8Ov/lpTh0VGByItjsUv6kTLgSmRRD1Mpgp2veoPw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 119f5724-2660-450c-cbbd-08df550b678a
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 09:12:38.3182 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 926I4EKQn7i1ToPOin6ugEqCphTiGSFWz8jR/mLGMYmmum8UHmaevIsD04X98yLHfsMzrLzBaEQXaojBnjWhimdVfvAYAxpaANC6Q9O2zZg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7943
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-b4-async_noop_planes-v1-1-aac838656110@intel.com>
+X-B4-Tracking: v=1; b=H4sIABTLF2sC/x3MQQqEMAxA0atI1hZqFXG8ioikNTMGhrQ0IIr07
+ lNm+Rb/P6CUmRTm5oFMJytHqejaBsKB8iHDezU468bO2cn4waDeEjaJMW3pi0Jq/Ijo0fV9CC+
+ oacr05uu/XdZSfvyDUOpmAAAA
+X-Change-ID: 20261208-b4-async_noop_planes-b6aaba233cc9
+To: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
+Cc: ville.syrjala@intel.com, Arun R Murthy <arun.r.murthy@intel.com>, 
+ 20261208090216.2515934-1-arun.r.murthy@intel.com
+X-Mailer: b4 0.15-dev
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,70 +67,160 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+With DRM_MODE_PAGE_FLIP_ASYNC the core only lets the fb of the flipping
+plane change and rejects any other property change, but userspace may
+still list other planes with their current values. Those no-op planes
+still end up in the commit, so the driver sees planes that don't take
+part in the flip and has to reject or special case them.
 
-On 11/27/2026 11:39 AM, Suraj Kandpal wrote:
-> A pipelock secondary doesn't start its timing generator until it sees
-> a frame sync from the primary, and it raises no vblank interrupts
-> before that. With the port sync order the secondary is enabled first,
-> so the vblank wait in intel_enable_crtc() would time out.
-> Enable the primary first and the secondaries after it, so they lock
-> on the next frame sync and their vblank waits work as usual. The
-> disable order doesn't change, secondaries still go first.
->
-> Bspec: 73521
-> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Filter out the planes that have no change at all (no property value and
+no new in-fence) once the properties are parsed, so the driver only sees
+the planes that actually participate in the async flip. This is only done
+for async flips, and only when some plane has a new fb: if userspace flips
+to the current fb the commit is left alone so that the flip still happens.
 
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+---
+For DRM_MODE_PAGE_FLIP_ASYNC the drm core only lets the fb of the
+flipping plane change, and rejects any other property change. Compositor
+may still list the other planes in the atomic commit with the values they
+already have. Those are no-ops, but they still make the planes part of the
+commit, so the driver sees planes that don't take part in the flip and has
+to rejects them. 
 
+Filter these planes out in the drm core, only for async flips, so the
+driver only sees the planes that actually participate in the flip. A plane
+is dropped only if nothing changed on it: no property value and no new
+in-fence. Any plane that does change is kept, so the existing checks still
+reject it.
 
-> ---
->   drivers/gpu/drm/i915/display/intel_display.c | 14 ++++++++++++--
->   1 file changed, 12 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-> index 2839e2e7965c..c5d8d1178dd6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -189,6 +189,16 @@ bool intel_crtc_in_sync_group(const struct intel_crtc_state *crtc_state)
->   		intel_crtc_is_sync_secondary(crtc_state);
->   }
->   
-> +static bool intel_display_sync_enable_late(const struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(crtc_state);
-> +
-> +	if (HAS_PIPELOCK(display))
-> +		return intel_crtc_is_sync_secondary(crtc_state);
-> +
-> +	return intel_crtc_is_sync_primary(crtc_state);
-> +}
-> +
->   /*
->    * Return a bitmask of all the start indices of consecutive bitfields of size
->    * width in mask.
-> @@ -7328,7 +7338,7 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
->   			continue;
->   
->   		if (intel_dp_mst_is_slave_trans(new_crtc_state) ||
-> -		    intel_crtc_is_sync_primary(new_crtc_state))
-> +		    intel_display_sync_enable_late(new_crtc_state))
->   			continue;
->   
->   		modeset_pipes &= ~intel_crtc_joined_pipe_mask(new_crtc_state);
-> @@ -7338,7 +7348,7 @@ static void skl_commit_modeset_enables(struct intel_atomic_state *state)
->   
->   	/*
->   	 * Then we enable all remaining pipes that depend on other
-> -	 * pipes: MST slaves and port sync primaries
-> +	 * pipes: MST slaves, port sync primaries and pipelock secondaries
->   	 */
->   	for_each_new_intel_crtc_in_state(state, crtc, new_crtc_state) {
->   		enum pipe pipe = crtc->pipe;
+Tested on an Intel xe platform with a new IGT subtest,
+kms_async_flips@unchanged-planes-atomic, which async flips the primary
+plane while listing the overlay plane again with the same fb and
+properties:
+
+ - without the patch the flip fails with -EINVAL,
+ - with the patch it passes on all four pipes, a real property change
+   (alpha) on the overlay plane is still rejected with -EINVAL, and a sync
+   commit right after the async flip works.
+
+Test-with: 20261208090216.2515934-1-arun.r.murthy@intel.com
+---
+ drivers/gpu/drm/drm_atomic_uapi.c | 79 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 78 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
+index 139210b093e86219af5987b2b5bf5d88acd60bd3..18492e44743d119637ae5ea2fec9ceddde21e553 100644
+--- a/drivers/gpu/drm/drm_atomic_uapi.c
++++ b/drivers/gpu/drm/drm_atomic_uapi.c
+@@ -1601,6 +1601,81 @@ static void complete_signaling(struct drm_device *dev,
+ 	kfree(fence_state);
+ }
+ 
++/*
++ * Whether userspace asked for anything on @plane that differs from what is
++ * currently committed, i.e. any property value or a new in-fence.
++ */
++static bool plane_state_changed(struct drm_plane *plane,
++				const struct drm_plane_state *old_state,
++				const struct drm_plane_state *new_state)
++{
++	struct drm_mode_object *obj = &plane->base;
++	int i;
++
++	if (old_state->fence != new_state->fence)
++		return true;
++
++	for (i = 0; i < obj->properties->count; i++) {
++		struct drm_property *prop = obj->properties->properties[i];
++		u64 old_val, new_val;
++
++		/* Can't be changed, and has no state to compare (e.g. "type") */
++		if (prop->flags & DRM_MODE_PROP_IMMUTABLE)
++			continue;
++
++		if (drm_atomic_plane_get_property(plane, old_state, prop, &old_val) ||
++		    drm_atomic_plane_get_property(plane, new_state, prop, &new_val))
++			return true;
++
++		if (old_val != new_val)
++			return true;
++	}
++
++	return false;
++}
++
++/*
++ * An async flip commit can only change the fb of the plane(s) taking part in
++ * the flip. Userspace may still list the other planes with their current
++ * values, which are no-ops, so drop those states.
++ */
++static void drop_unchanged_planes_for_async_flip(struct drm_atomic_commit *state)
++{
++	struct drm_plane *plane;
++	struct drm_plane_state *old_plane_state, *new_plane_state;
++	bool fb_changed = false;
++	int i;
++
++	for_each_oldnew_plane_in_state(state, plane, old_plane_state,
++				       new_plane_state, i) {
++		if (old_plane_state->fb != new_plane_state->fb) {
++			fb_changed = true;
++			break;
++		}
++	}
++
++	if (!fb_changed)
++		return;
++
++	for_each_oldnew_plane_in_state(state, plane, old_plane_state,
++				       new_plane_state, i) {
++		int idx = drm_plane_index(plane);
++
++		if (plane_state_changed(plane, old_plane_state, new_plane_state))
++			continue;
++
++		drm_dbg_atomic(state->dev,
++			       "[PLANE:%d:%s] unchanged, dropped from async flip\n",
++			       plane->base.id, plane->name);
++
++		plane->funcs->atomic_destroy_state(plane, state->planes[idx].state_to_destroy);
++		state->planes[idx].ptr = NULL;
++		state->planes[idx].state_to_destroy = NULL;
++		state->planes[idx].old_state = NULL;
++		state->planes[idx].new_state = NULL;
++	}
++}
++
+ static void
+ set_async_flip(struct drm_atomic_commit *state)
+ {
+@@ -1764,8 +1839,10 @@ int drm_mode_atomic_ioctl(struct drm_device *dev,
+ 	if (ret)
+ 		goto out;
+ 
+-	if (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC)
++	if (arg->flags & DRM_MODE_PAGE_FLIP_ASYNC) {
++		drop_unchanged_planes_for_async_flip(state);
+ 		set_async_flip(state);
++	}
+ 
+ 	if (arg->flags & DRM_MODE_ATOMIC_TEST_ONLY) {
+ 		ret = drm_atomic_check_only(state);
+
+---
+base-commit: 7564712b474768644ae158b3379cfab6ab376e0e
+change-id: 20261208-b4-async_noop_planes-b6aaba233cc9
+
+Best regards,
+-- 
+Arun R Murthy <arun.r.murthy@intel.com>
+
