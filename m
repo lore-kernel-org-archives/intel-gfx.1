@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1E4606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 12:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B720606A338
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 12:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F4ZsC2Xm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN7afra4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF1F810E5F4;
-	Tue,  8 Dec 2026 12:20:00 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46B0010E5F4
- for <intel-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 12:19:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2FD6210E1C0;
+	Tue,  8 Dec 2026 12:22:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 261CF10E1C0
+ for <intel-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 12:22:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1875B40635;
- Tue,  8 Dec 2026 12:19:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0A31F0092B;
- Tue,  8 Dec 2026 12:19:54 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 454B461DEA;
+ Tue,  8 Dec 2026 12:22:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03481F00A1E;
+ Tue,  8 Dec 2026 12:22:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796732395;
- bh=sXs9i3tE0REMl9iqlg0hadiHwZCm+mz6nImSQzSh0YU=;
+ s=k20260515; t=1796732521;
+ bh=68mQqkx/FZOysgI/bNakXKea6h/ZSCGFAHFAg5H5odg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=F4ZsC2XmmnLQ5GUekLiEvraENrURmxUZ7vsTqySJDfzjJoQcYTgLNdzqogzl29U6B
- XRaiffjCTTJWerKH6LQJHlx1uaJcOJQ7T8hLH9hrGwgTRO6PKQhLLjdt1dv5eIPuRF
- BANQEOgErYEK11hFluUirnMC0k4AabjdmtDYZGKpNOSGl9SXstTzrxg68AaD8irPf5
- i/Aq6ANbRbXJ5bWFS8tfBkmT+KDtnNtVOtSRmPCy/Z3uiSUBKCO91l/MRFYI6A/Lqb
- WBIe+20H+tEKmpE6BZSW8HQBfmHc28klaZ9MdEu3GWJGjLmGKUog8ViPS97YdkI+8K
- fAxQeWoon+48g==
-Message-ID: <sashiko-outbox-256445@kernel.org>
+ b=PN7afra4YPtMw3n4h44dsYqG1xiwYpGhMgr0cV9GtD69Vwwk0J7jVNkqiptnhqxE4
+ w/NSYnsPNa302eHCZln1ScAZwD2/Jg0Igs7rrBR1YE5mrT1tF4Oj0EzS0hZtZhMJ9L
+ wRNBYQSyB+HgUEb/1iEFAA8Et/k5VczPbhi7GOtDcHhe0Gok5qCwKZLwe7czgTCbHT
+ 6TNYUCdjTx2UYjnvImuUi3VpjkhEsBbZeoeJN62FRbsxYVQci4qEQjuMiHDlkPETTu
+ uvNM0i06bX2d6pfg78n959GiIqOZP1cHyUqOi6siLwTA+Osh4u17QPO8s7C+zh1+sU
+ 7s97J8vef7QIw==
+Message-ID: <sashiko-outbox-256449@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v3 02/25] drm/i915: Convert remaining intel_uncore.c
- wait_for() users to poll_timeout_us()
+Subject: Re: [RFC PATCH v3 01/25] drm/i915: Convert wait_for() wrappers to
+ poll_timeout_us()
 To: "Sebastian Brzezinka" <sebastian.brzezinka@intel.com>,
  intel-gfx@lists.freedesktop.org
-In-Reply-To: <1e444279e8cbcc6637d81f58230aef83e497306c.1796722009.git.sebastian.brzezinka@intel.com>
+In-Reply-To: <16f250cefe45af311503104d80d7a17921359cf3.1796722009.git.sebastian.brzezinka@intel.com>
 References: <cover.1796722009.git.sebastian.brzezinka@intel.com>
- <1e444279e8cbcc6637d81f58230aef83e497306c.1796722009.git.sebastian.brzezinka@intel.com>
+ <16f250cefe45af311503104d80d7a17921359cf3.1796722009.git.sebastian.brzezinka@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:19:54 +0000
+Date: Tue, 08 Dec 2026 12:22:00 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,60 +60,80 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915: clockless poll_timeout_us_atomic() inflates
-  __wait_for_ack() stall
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915: 32-bit overflow in slow_timeout_ms passed to
+  poll_timeout_us()
+- [Medium] drm/i915: unclocked 1us atomic poll in
+  __intel_wait_for_register_fw()
 --
 
-commit c9e99ed19e7b20bc1f7b4015c1b4044e7dffc766
+commit c72f4c17577b3cfbf7c4039cd3a8579c952a2b3a
 Author: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
 
-drm/i915: Convert remaining intel_uncore.c wait_for() users to poll_timeout=
-_us()
+drm/i915: Convert wait_for() wrappers to poll_timeout_us()
 
-This commit converts the remaining wait_for() and wait_for_atomic*()
-calls in intel_uncore.c and its selftest to poll_timeout_us*().
+This commit converts __intel_wait_for_register_fw() and
+__intel_wait_for_register() from the i915 wait_for() helpers to
+poll_timeout_us_atomic() and poll_timeout_us().
 
 > diff --git a/drivers/gpu/drm/i915/intel_uncore.c b/drivers/gpu/drm/i915/i=
 ntel_uncore.c
-> index 29cde88973029..73d7307e3c9a2 100644
+> index cefcec468963a..29cde88973029 100644
 > --- a/drivers/gpu/drm/i915/intel_uncore.c
 > +++ b/drivers/gpu/drm/i915/intel_uncore.c
 
 [ ... ]
 
-> @@ -132,8 +131,11 @@ __wait_for_ack(const struct intel_uncore_forcewake_d=
-omain *d,
->  	       const u32 ack,
->  	       const u32 value)
->  {
-> -	return wait_for_atomic((fw_ack(d) & ack) =3D=3D value,
-> -			       FORCEWAKE_ACK_TIMEOUT_MS);
-> +	u32 reg_value;
-> +
-> +	return poll_timeout_us_atomic(reg_value =3D fw_ack(d),
-> +				      (reg_value & ack) =3D=3D value,
-> +				      1, FORCEWAKE_ACK_TIMEOUT_MS * 1000, false);
->  }
+> @@ -2593,15 +2595,18 @@ int __intel_wait_for_register_fw(struct intel_unc=
+ore *uncore,
+> =20
+>  	ret =3D -ETIMEDOUT;
+>  	if (fast_timeout_us && fast_timeout_us <=3D 20000)
+> -		ret =3D _wait_for_atomic(done, fast_timeout_us, 0);
+> +		ret =3D poll_timeout_us_atomic(read_reg, done, 1, fast_timeout_us, fal=
+se);
 
 [Severity: Medium]
-Can replacing wait_for_atomic() with poll_timeout_us_atomic() here stretch
-IRQ-disabled uncore->lock stalls past the hardlockup watchdog threshold?
+Can poll_timeout_us_atomic() with a 1 us delay cause an NMI watchdog hard
+lockup when MMIO reads stall during GPU reset?
 
-Because poll_timeout_us_atomic() reads no clock and only charges its 1 us
-delay per iteration, a 50 ms timeout executes roughly 50,000 readl() calls
-with MMIO read latency uncounted.  On discrete PCIe GPUs or stalled PCIe
-completions, each timeout can easily take multiples of 50 ms.
+poll_timeout_us_atomic() only decrements its budget by 1001 ns per
+iteration without reading a clock, so MMIO read time is uncounted.  On
+healthy discrete PCIe GPUs, 1-2 us reads stretch timed-out waits by 2x-3x.
 
-On Gen9+ platforms, fw_domains_get_with_fallback() chains up to 10 passes
-of wait_ack_clear() and wait_ack_set() per domain without bailing out on
-0xFFFFFFFF.  On a wedged or surprise-removed GPU across FORCEWAKE_ALL,
-those inflated waits under uncore->lock can trigger NMI hardlockups.
+In gen8_reset_engines(), spin_lock_irqsave(&gt->uncore->lock, flags) is
+held across 2000 us atomic waits in gen6_hw_domain_reset().  On a wedged
+PCIe GPU where reads hit PCIe Completion Timeout (10-50 ms each), this
+runs ~2000 stalled reads with IRQs disabled instead of exiting after two.
 
-The same unclocked 1 us polling under uncore->lock applies to
-__gen6_gt_wait_for_fifo() and __gen6_gt_wait_for_thread_c0().
+Using a clock-bounded atomic loop, as in intel_de_wait_for_register(),
+would bound wall-clock time under spin_lock_irqsave().
+
+>  	if (ret && slow_timeout_ms)
+> -		ret =3D wait_for(done, slow_timeout_ms);
+> +		ret =3D poll_timeout_us(read_reg, done,
+> +				      min_t(unsigned int, slow_timeout_ms * 10, 1000),
+> +				      slow_timeout_ms * 1000, false);
+
+[Severity: Medium]
+Can slow_timeout_ms * 1000 and slow_timeout_ms * 10 overflow 32-bit
+unsigned int here and in __intel_wait_for_register()?
+
+poll_timeout_us() treats timeout_us =3D=3D 0 as never timing out and
+sleep_us =3D=3D 0 as busy-looping without sleeping.  For a multiple of
+0x20000000 ms, slow_timeout_ms * 1000 wraps to 0 (infinite wait); for
+0x80000000 ms, slow_timeout_ms * 10 also wraps to 0 (infinite busy-loop).
+
+Root can set such values via engine stop_timeout_ms sysfs
+(intel_clamp_stop_timeout_ms() allows up to MAX_SCHEDULE_TIMEOUT), which
+reaches __intel_wait_for_register_fw() from intel_gt_reset() ->
+__intel_engine_stop_cs() with gt->reset.mutex held, wedging GPU reset.
+
+Using (u64)slow_timeout_ms * USEC_PER_MSEC for the timeout and
+min(slow_timeout_ms, 100U) * 10 for the sleep interval avoids both
+overflows.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796722009.gi=
-t.sebastian.brzezinka@intel.com?part=3D2
+t.sebastian.brzezinka@intel.com?part=3D1
