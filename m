@@ -2,58 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63D6606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 06:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB9606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 06:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AodwmjiW
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j4WDPBdC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70E8710EB47;
-	Tue,  8 Dec 2026 06:20:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4EF510F260;
+	Tue,  8 Dec 2026 06:20:24 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2DA210E1ED;
- Tue,  8 Dec 2026 06:20:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0112410EB47;
+ Tue,  8 Dec 2026 06:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796710815; x=1828246815;
+ t=1796710817; x=1828246817;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=uZBajiqbuIV0L9mQ4LFg0+LO59ql5ta/kbpbshiqeZo=;
- b=AodwmjiWeDbuOybeyNHaWzn1W7qbw15dKj9p6BidtStBsrXeXk3Uauig
- V+lBql7QhaLpvn5CnNLxC/ebP2OgXBdEOq3UYA0VPLcF6pkItji3aauZr
- XvnZAF6Jfz+ro30HX1/+Vj2VzVJjsGg04Ox97wQGIf0MIjNZmTPm6mjeA
- RqshOpnKN4Ebdp1nkM25GWEs7T9C017RtGdn6YBq6m//e6ELcskXCbBvB
- DI2P7MouyD1+nnOzTVC6FAtFPLoP+75EC559o3tKfb6UXoL+chtNKJ5VM
- otQ4zbrg2BRMJI4dnmPcId0iTxwhjR+43NOQhhSYxGqqf/OTOeWSYeAeD Q==;
-X-CSE-ConnectionGUID: sY8dFL2WQYySyYXklqRCdA==
-X-CSE-MsgGUID: RoknqB8GQY21NlhXHHflnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532074"
+ bh=EK7GpRyzNRQZ/rMahvyr7rbTqQE7O6Ot8HEFaL/87PY=;
+ b=j4WDPBdCgDPFXKxs71a5Bhd79Elsy3RGOfC34hmz0a4a5+Ahs8Clu831
+ 91QUh137VvQm/t885lWZLnqdjwGDfweWerb9Rs32KycS1C1r3QG0ILoWM
+ d02BbUC12Ojjz7tXVsSTOT3bicXhEyeGkTLMe0rqSruyfieA/k5lmAsve
+ XuUdW4O/cyiUBIcZe5AOEJUum2AeNaktKjOn/RKRqQnIF8/8bdY45ulBk
+ SXS78oSGc48KNjHmgItTJZSedJSzG1sMF27/BFYfvm6CBGTXYJqaxoRxB
+ bJgeo31Ld/7CLBVcBs2JVBOQysNyBRsDlQmanAtgZrTkbTmL5TpBmbjEX w==;
+X-CSE-ConnectionGUID: WkZ+oe5OSuip0YcE+UvWWA==
+X-CSE-MsgGUID: z+bBRFF7TiuJzAn0KBcrcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5532077"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5532074"
+   d="scan'208";a="5532077"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Dec 2026 22:20:15 -0800
-X-CSE-ConnectionGUID: UQNDUiKmSJ+vvLopure3tw==
-X-CSE-MsgGUID: xna9WfH8SqiULGn2VhxvoA==
+ 07 Dec 2026 22:20:17 -0800
+X-CSE-ConnectionGUID: EzfM/TY6RZ+ri3OJZlwtCw==
+X-CSE-MsgGUID: fXHyT2s8Rnyefx+WoIjliw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="16518953"
+   d="scan'208";a="16518959"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 22:20:12 -0800
+ by fmviesa012.fm.intel.com with ESMTP; 07 Dec 2026 22:20:15 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 08 Dec 2026 11:44:51 +0530
-Subject: [PATCH 2/3] drm/i915/tc: Handle a TC port with unavailable PHY
- when locking
+Date: Tue, 08 Dec 2026 11:44:52 +0530
+Subject: [PATCH 3/3] drm/i915/tc: Report an unready legacy PHY once and at
+ a lower level
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-b4-tc_legacy_phy-v1-2-fc9c413a28ed@intel.com>
+Message-Id: <20261208-b4-tc_legacy_phy-v1-3-fc9c413a28ed@intel.com>
 References: <20261208-b4-tc_legacy_phy-v1-0-fc9c413a28ed@intel.com>
 In-Reply-To: <20261208-b4-tc_legacy_phy-v1-0-fc9c413a28ed@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
 Cc: Uma Shankar <uma.shankar@intel.com>, imre.deak@intel.com, 
- Arun R Murthy <arun.r.murthy@intel.com>, 
- Victor Carreras <vicajilau@gmail.com>
+ Arun R Murthy <arun.r.murthy@intel.com>
 X-Mailer: b4 0.15-dev
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -74,43 +73,69 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Skip those checks for a port with an unavailable PHY, and report a max
-lane count of 4 for it, so that the connector init does not see a zero
-lane count.
+A legacy port whose PHY never becomes ready is most likely a VBT
+describing a port that isn't wired, which the user cannot act on. Still
+logging it with drm_err() on every boot and resume makes it look like a
+GPU fault.
 
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17441
+Keep retrying the port after resume, as the IOM may be slow to ready the
+PHY, but report the timeout only once per boot, with drm_info() and a
+message pointing at the VBT. Later timeouts are logged at debug level.
+Non-legacy ports keep the drm_err(), as there a timeout is a real fault.
+
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
-Tested-by: Victor Carreras <vicajilau@gmail.com>
 ---
- drivers/gpu/drm/i915/display/intel_tc.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/i915/display/intel_tc.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
-index 1c0695efa80dc9d6ad5cfbdd319dca7716793823..2a0a08ac31a65c44ae7bc5cd2722f85860d74b8e 100644
+index 2a0a08ac31a65c44ae7bc5cd2722f85860d74b8e..9437e6c8a9c5336e46d335df1971ab43c2599044 100644
 --- a/drivers/gpu/drm/i915/display/intel_tc.c
 +++ b/drivers/gpu/drm/i915/display/intel_tc.c
-@@ -406,6 +406,10 @@ int intel_tc_port_max_lane_count(struct intel_digital_port *dig_port)
- 	if (!intel_encoder_is_tc(&dig_port->base))
- 		return 4;
+@@ -60,6 +60,8 @@ struct intel_tc_port {
+ 	bool legacy_port:1;
+ 	/* A legacy port whose PHY the IOM never brought up, ignore the port */
+ 	bool phy_unavailable:1;
++	/* Never cleared, so a legacy PHY timeout is reported once per boot */
++	bool phy_unavailable_reported:1;
+ 	const char *port_name;
+ 	enum tc_port_mode mode;
+ 	enum tc_port_mode init_mode;
+@@ -1361,15 +1363,31 @@ static bool tc_phy_wait_for_ready(struct intel_tc_port *tc)
+ 			      is_ready,
+ 			      1000, 500 * 1000, false);
+ 	if (ret) {
+-		drm_err(display->drm, "Port %s: timeout waiting for PHY ready\n",
+-			tc->port_name);
++		if (!tc->legacy_port) {
++			drm_err(display->drm, "Port %s: timeout waiting for PHY ready\n",
++				tc->port_name);
++			return false;
++		}
  
-+	/* No lane limit is known, but the port is always reported disconnected */
-+	if (tc->phy_unavailable)
-+		return 4;
-+
- 	return tc->max_lane_count;
- }
+ 		/*
+ 		 * The IOM brings up the PHY of a legacy port during boot and
+ 		 * resume, whether or not a sink is connected. If that didn't
+ 		 * happen, the port isn't usable, so stop trying to connect it.
++		 * This is most likely a wrong VBT, nothing the user can act on,
++		 * so report it only once, at a low level. The PHY is retried
++		 * after resume, as the IOM may be slow, but silently.
+ 		 */
+-		tc->phy_unavailable = tc->legacy_port;
++		if (!tc->phy_unavailable_reported) {
++			drm_info(display->drm,
++				 "Port %s: legacy PHY never became ready, ignoring the port (wrong VBT?)\n",
++				 tc->port_name);
++			tc->phy_unavailable_reported = true;
++		} else {
++			drm_dbg_kms(display->drm,
++				    "Port %s: timeout waiting for legacy PHY ready\n",
++				    tc->port_name);
++		}
++		tc->phy_unavailable = true;
  
-@@ -1915,6 +1919,10 @@ static void __intel_tc_port_lock(struct intel_tc_port *tc,
- 		intel_tc_port_update_mode(tc, required_lanes,
- 					  false);
- 
-+	/* A port with an unavailable PHY is expected to stay disconnected */
-+	if (tc->phy_unavailable)
-+		return;
-+
- 	drm_WARN_ON(display->drm, tc->mode == TC_PORT_DISCONNECTED);
- 	drm_WARN_ON(display->drm, tc->mode != TC_PORT_TBT_ALT && !tc_phy_is_owned(tc));
- }
+ 		return false;
+ 	}
 
 -- 
 2.25.1
