@@ -2,28 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F36C606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 03:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEAE606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 05:37:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+7GdEsp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B5B3D10EB03;
-	Tue,  8 Dec 2026 03:19:53 +0000 (UTC)
-Received: from cb49ba711c45 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F08CE10E31A;
- Tue,  8 Dec 2026 03:19:52 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4526556563061871234=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id D886E10E3CD;
+	Tue,  8 Dec 2026 05:37:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B775710E3CD;
+ Tue,  8 Dec 2026 05:37:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796708243; x=1828244243;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=JuGuEVMlHj9zgcRCtoJxKcLqquLEzEho+uC3VNVqXr4=;
+ b=K+7GdEspkDmNhPnVShGRSE7FjXqZKB81zRq6lWwHdHOjjuMc6SzD5c2n
+ HY8Y6uVKife2kXGmg6wB2rYG+aLSMEy7nEy+EG8Z739hV9RExDR4n2jnD
+ Z3EqJLliVX0ccjHIc/jaykXMZDMuwtlkUwhoJ98QWfnhC9fmnKvIAnh2+
+ AaS/9YFd0t4l4zYcUyhOJlz/Z9yFOp56qPkq4zyjYNPlIVZ9WG3s3u3Ap
+ o2/pk39phn7M6jWpx+bTV4+LHNVN5WFyHE5h8i1LW+WZHpEmM4Gbyo78b
+ gZY/+JI6JVK9UPzHl0uyTgggxkK6hIT+HATG8PvR1qBPQ5TmQXkQV/1o2 g==;
+X-CSE-ConnectionGUID: 5Qhsh0++QoiHoVcERiS/Cg==
+X-CSE-MsgGUID: 6KP7qT5jQ5yAs3TNyXD2pA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="58994"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="58994"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Dec 2026 21:37:22 -0800
+X-CSE-ConnectionGUID: gFhqzdQKTgSJmoro6aVdGQ==
+X-CSE-MsgGUID: ci2c7L+lQea7IzTN2cfNhg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15101415"
+Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
+ by orviesa001.jf.intel.com with ESMTP; 07 Dec 2026 21:37:21 -0800
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: ankit.k.nautiyal@intel.com,
+	Suraj Kandpal <suraj.kandpal@intel.com>
+Subject: [PATCH 0/4] drm/i915/hdcp: Reject unachievable Type 1 at atomic check
+Date: Tue,  8 Dec 2026 11:07:11 +0530
+Message-Id: <20261208053714.2232045-1-suraj.kandpal@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/cdclk=3A_Ignore_?=
- =?utf-8?q?the_DPLL0_override_bit_on_SKL/derivatives_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Ville Syrjala" <ville.syrjala@linux.intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 08 Dec 2026 03:19:52 -0000
-Message-ID: <179669999297.967.17286941344894818386@cb49ba711c45>
-X-Patchwork-Hint: ignore
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
-In-Reply-To: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,185 +61,41 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4526556563061871234==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+When userspace asks for HDCP Type 1 on a setup that can't support it,
+the commit still succeeds and Content Protection just stays DESIRED
+with no uevent, so userspace has to time out before falling back to
+Type 0.
+Cache the sink HDCP capability at detect and use it to reject such
+requests at atomic check instead. On MST HDCP2.2 is authenticated once
+per port through the branch device, so the branch device and any
+HDCP1.x sink in the topology are taken into account as well.
 
-== Series Details ==
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 
-Series: drm/i915/cdclk: Ignore the DPLL0 override bit on SKL/derivatives (rev2)
-URL   : https://patchwork.freedesktop.org/series/180569/
-State : success
+Suraj Kandpal (4):
+  drm/i915/hdcp: Cache the sink HDCP capability at detect
+  drm/i915/hdcp: Reject unachievable HDCP Type 1 at atomic check
+  drm/i915/hdcp: Reject Type 1 on MST with an HDCP1.x sink in the
+    topology
+  drm/i915/hdcp: Re-check the sink HDCP capability after hotplug
 
-== Summary ==
+ drivers/gpu/drm/i915/display/intel_atomic.c   |   5 +-
+ .../drm/i915/display/intel_display_types.h    |   3 +
+ drivers/gpu/drm/i915/display/intel_dp.c       |   2 +
+ drivers/gpu/drm/i915/display/intel_dp_mst.c   |  11 +-
+ drivers/gpu/drm/i915/display/intel_hdcp.c     | 178 +++++++++++++++++-
+ drivers/gpu/drm/i915/display/intel_hdcp.h     |  16 +-
+ drivers/gpu/drm/i915/display/intel_hdmi.c     |   2 +
+ 7 files changed, 204 insertions(+), 13 deletions(-)
 
-CI Bug Log - changes from CI_DRM_19686 -> Patchwork_180569v2
-====================================================
+-- 
+2.34.1
 
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_180569v2 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live@sanitycheck:
-    - fi-kbl-7567u:       [PASS][1] -> [DMESG-WARN][2] ([i915#13735]) +79 other tests dmesg-warn
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
-
-  * igt@kms_busy@basic@flip:
-    - fi-kbl-7567u:       [PASS][3] -> [DMESG-WARN][4] ([i915#13735] / [i915#180])
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@kms_busy@basic@flip.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@kms_busy@basic@flip.html
-
-  * igt@kms_pm_rpm@basic-pci-d3-state:
-    - fi-kbl-7567u:       [PASS][5] -> [DMESG-WARN][6] ([i915#13735] / [i915#15673] / [i915#180]) +52 other tests dmesg-warn
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][7] -> [DMESG-WARN][8] ([i915#13400])
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/bat-rpls-4/igt@vgem_basic@unload.html
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-#### Possible fixes ####
-
-  * igt@i915_pm_rpm@module-reload:
-    - bat-rpls-4:         [DMESG-WARN][9] ([i915#13400]) -> [PASS][10]
-   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
-  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
-  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19686 -> Patchwork_180569v2
-
-  CI-20190529: 20190529
-  CI_DRM_19686: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9229: 9229
-  Patchwork_180569v2: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1 @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/index.html
-
---===============4526556563061871234==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/cdclk: Ignore the DPLL0 override bit on SKL/derivatives (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180569/">https://patchwork.freedesktop.org/series/180569/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19686 -&gt; Patchwork_180569v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_180569v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live@sanitycheck:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +79 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_busy@basic@flip:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>)</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
-<ul>
-<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +52 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@i915_pm_rpm@module-reload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19686/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180569v2/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19686 -&gt; Patchwork_180569v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19686: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9229: 9229<br />
-  Patchwork_180569v2: 6fc4cc63d488829613a93084ef5f4eb3c947d0e1 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============4526556563061871234==--
