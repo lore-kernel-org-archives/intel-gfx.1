@@ -2,55 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED30606A320
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 02:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B9F606A320
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 02:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ffm1BAJR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mCr/yts1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 260D810E557;
-	Wed,  9 Dec 2026 02:48:48 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B8AF10E165;
- Wed,  9 Dec 2026 02:48:41 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C4CA10E63A;
+	Wed,  9 Dec 2026 02:54:40 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4209210E59D;
+ Wed,  9 Dec 2026 02:54:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796784523; x=1828320523;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=F4BpQ3AOPGM8zFaDvzjVpSkd8Qz/X/VEtFznv0cmBM0=;
- b=ffm1BAJREMy08wkYwMOLUhqUDxPOfrpuWp9C8uBhRQNBTcf7+RTdyi2D
- Emdq7lTYMHE1Ez+96Dc0oFkyvIczeVhahylwQT2+fYnwwzjouDlxkuj6b
- i9HaitEpQF9VhxrcTf10VYglGu/fUv0W29eS0n4akM1baDrgChprQkd+S
- JxFqHe9o2yHfE2Fpw32LYSahJSfHRcqTiX1dkMxGLhk/ffQt0fJZJj5sU
- ckgBkFPuDS6PYtqUFsFdHafuYeWha50CmcxmjHU8QwoJ8F4BK2XPFum1X
- RATpchY8mFCLs3zD19U/ZavKD63YGZmBoDvYkj18/9H1qhtfa4NjsQsAh g==;
-X-CSE-ConnectionGUID: UAGipbGGST+Y8nLnnkn3tg==
-X-CSE-MsgGUID: Vw9OORWCRGemmZVHe+cauw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5753452"
+ t=1796784876; x=1828320876;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=+1o3a3JkJjXzqEsGPznvL5/T0cssPezPd9lcpetA1j8=;
+ b=mCr/yts1WXk5mBk9zmY/bu51KgN/NKrM8mUKb5A/invM8t/GkQ27kPzY
+ e7zcEfYkCZE7l6P/uOEyfn24iOR+obuYGta5NWeHJbkHO1Uzu51t0QaJF
+ 05+Bdvonq04QPR+2+xW7xpCG20lnv58JrauFU0hMaMM32GCP3TMNujIux
+ Z9g67ViFxHY2RtbM7c2avMiiBu7EiOLXdToRqr8tEaAgwGphjaWajE5wA
+ u8XtFj959CIrvGHBN9JNdn+LrZ/0AmYpA9rXhxyQGNaytOFeImlSamPfQ
+ bE5IooOhNn2QfQl9AZZGXbyjq55hkq5oNIf6/nsSgoPq67cd2k4I4Mw3Y w==;
+X-CSE-ConnectionGUID: l1RzZVLFRK2XLRZo7tWpdA==
+X-CSE-MsgGUID: AAc3xga7TGuUm/KyCVje1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5790847"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5753452"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:48:43 -0800
-X-CSE-ConnectionGUID: RAR6EgY+TuGePLHxg5+KgQ==
-X-CSE-MsgGUID: ncOtwKC8TmSVt8QAmPVqxA==
+   d="scan'208";a="5790847"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 08 Dec 2026 18:54:36 -0800
+X-CSE-ConnectionGUID: lvTFItABQEOtM8dApySiBA==
+X-CSE-MsgGUID: Uw2r/uQ5SWWGczWlIh0UhQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15649704"
+   d="scan'208";a="15753600"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by orviesa009.jf.intel.com with ESMTP; 08 Dec 2026 18:48:39 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 18:54:32 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com,
-	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH 2/2] drm/i915/hdcp: Clear hdcp_encrypted when disabling an MST
- stream
-Date: Wed,  9 Dec 2026 08:17:52 +0530
-Message-Id: <20261209024751.2995308-3-suraj.kandpal@intel.com>
+Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
+ Suraj Kandpal <suraj.kandpal@intel.com>
+Subject: [PATCH v3 00/17] drm/i915/display: Sync tiled displays with pipelock
+Date: Wed,  9 Dec 2026 08:24:12 +0530
+Message-Id: <20261209025429.2998691-1-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209024751.2995308-1-suraj.kandpal@intel.com>
-References: <20261209024751.2995308-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -73,54 +70,71 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When HDCP 1.4 is disabled on one MST stream while other streams on the
-same port are still encrypted, _intel_hdcp_disable() only turns off
-stream encryption and returns early, keeping the port encryption
-enabled for the other streams. That early return also skips clearing
-connector->hdcp.hdcp_encrypted, so the connector still looks HDCP 1.4
-encrypted after its stream encryption is gone. intel_hdcp_disable()
-can then run the HDCP 1.4 teardown again for a connector that is no
-longer encrypted.
-This is the HDCP 1.4 counterpart of the same issue in the HDCP 2.2
-disable path.
-Clear hdcp_encrypted on the early-return path, but only when the
-connector is no longer counted in num_streams, i.e. when it is not
-ENABLED. During link recovery, intel_hdcp_check_link() calls
-_intel_hdcp_disable() while the connector is still ENABLED and counted
-in num_streams, so the early return can be taken even when it is the
-only stream. Keep the flag in that case so the port is still torn down
-later if re-authentication fails.
+Port sync is deprecated from Xe3p onwards and replaced by pipelock, so
+the tiles of a DP tiled display currently run unsynchronized on NVL.
+This series syncs them with pipelock instead.
 
-Fixes: 36e5e7042b20 ("drm/i915: Don't fully disable HDCP on a port if multiple pipes are using it")
+The port sync topology is reused, renamed to primary/secondary. With
+pipelock the secondary is set up as a local genlock secondary of the
+primary in TRANS_DDI_FUNC_CTL2, the primary is enabled before its
+secondaries, and the DP link is no longer held in idle. The tiles need
+the same PLL, timings and SDPs, SSC, PSR and CMRR are kept off on them,
+and the guardband is raised to the largest one in the group. A link
+training fallback on one tile is applied to all of them, so they stay
+in sync.
+
+The last commit move PTL from port sync to pipelock as well.
+
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
- drivers/gpu/drm/i915/display/intel_hdcp.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_hdcp.c b/drivers/gpu/drm/i915/display/intel_hdcp.c
-index 7aa4f424d542..ac8321995f7b 100644
---- a/drivers/gpu/drm/i915/display/intel_hdcp.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdcp.c
-@@ -1014,8 +1014,18 @@ static int _intel_hdcp_disable(struct intel_connector *connector)
- 		 * don't disable it until it disabled HDCP encryption for
- 		 * all connectors in MST topology.
- 		 */
--		if (dig_port->hdcp.num_streams > 0)
-+		if (dig_port->hdcp.num_streams > 0) {
-+			/*
-+			 * If this connector is no longer counted in num_streams,
-+			 * the remaining streams belong to other connectors and
-+			 * this connector's stream is no longer encrypted. During
-+			 * link recovery the connector is still ENABLED and keeps
-+			 * the flag so the port is torn down later if needed.
-+			 */
-+			if (hdcp->value != DRM_MODE_CONTENT_PROTECTION_ENABLED)
-+				hdcp->hdcp_encrypted = false;
- 			return 0;
-+		}
- 	}
- 
- 	hdcp->hdcp_encrypted = false;
+Suraj Kandpal (17):
+  drm/i915/display: Rename port sync master/slave to primary/secondary
+  drm/i915/display: Add HAS_PIPELOCK()
+  drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+  drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+  drm/i915/ddi: Don't hold the DP link in idle with pipelock
+  drm/i915/display: Enable the pipelock primary before its secondaries
+  drm/i915/display: Read out and verify pipelock state
+  drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+  drm/i915/pipelock: Document pipelock
+  drm/i915/display: Add HAS_PORT_SYNC()
+  drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+  drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+  drm/i915/vrr: Split out setting the guardband
+  drm/i915/pipelock: Equalize the guardband across a pipelock group
+  drm/i915/dp: Apply link training fallback to the whole tile group
+  drm/i915/display: Show transcoder sync state in i915_display_info
+  drm/i915/display: Use pipelock & disable Port Sync PTL
+
+ Documentation/gpu/intel-display/index.rst     |   1 +
+ Documentation/gpu/intel-display/pipelock.rst  |   8 +
+ drivers/gpu/drm/i915/Makefile                 |   1 +
+ drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
+ drivers/gpu/drm/i915/display/intel_crtc.c     |   2 +-
+ .../drm/i915/display/intel_crtc_state_dump.c  |  12 +-
+ drivers/gpu/drm/i915/display/intel_cx0_phy.c  |   6 +
+ drivers/gpu/drm/i915/display/intel_ddi.c      | 159 ++++++++++-----
+ drivers/gpu/drm/i915/display/intel_display.c  |  58 +++---
+ drivers/gpu/drm/i915/display/intel_display.h  |   5 +-
+ .../drm/i915/display/intel_display_debugfs.c  |  22 ++
+ .../drm/i915/display/intel_display_device.h   |   2 +
+ .../gpu/drm/i915/display/intel_display_regs.h |   6 +
+ .../drm/i915/display/intel_display_types.h    |  15 +-
+ drivers/gpu/drm/i915/display/intel_dp.c       |   6 +-
+ .../drm/i915/display/intel_dp_link_training.c |  40 ++++
+ drivers/gpu/drm/i915/display/intel_lt_phy.c   |   4 +
+ .../drm/i915/display/intel_modeset_setup.c    |  57 +++---
+ drivers/gpu/drm/i915/display/intel_pipelock.c | 189 ++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_pipelock.h |  25 +++
+ drivers/gpu/drm/i915/display/intel_psr.c      |  11 +
+ drivers/gpu/drm/i915/display/intel_vrr.c      |  42 ++--
+ drivers/gpu/drm/i915/display/intel_vrr.h      |   1 +
+ drivers/gpu/drm/xe/Makefile                   |   1 +
+ 24 files changed, 547 insertions(+), 128 deletions(-)
+ create mode 100644 Documentation/gpu/intel-display/pipelock.rst
+ create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
+ create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
+
 -- 
 2.34.1
 
