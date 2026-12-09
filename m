@@ -2,81 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE6C606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD16606A689
 	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TWDKL/KS
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqEJ1nLJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 120C410FC65;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 181E7112060;
 	Wed,  9 Dec 2026 12:51:53 +0000 (UTC)
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com
- [209.85.210.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 93DC011205F
- for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 09:36:28 +0000 (UTC)
-Received: by mail-pf1-f169.google.com with SMTP id
- d2e1a72fcca58-8e0aee413c2so412438b3a.2
- for <intel-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 01:36:28 -0800 (PST)
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com
+ [209.85.221.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 472C111229D
+ for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 12:45:17 +0000 (UTC)
+Received: by mail-wr1-f52.google.com with SMTP id
+ ffacd0b85a97d-492f0a1b685so801222f8f.0
+ for <intel-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 04:45:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1796808988; x=1797413788; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=U4/ZghlXJ6hF5rI9HwpTY6KS+hFHQPTZYLLpEzZxv1Y=;
- b=TWDKL/KSfg5Ip2elkjP44DmDTmU/DpLRJqYzAXr5dFvDnwpbjE6SIiVjj2lKAr1fTb
- GTPAZtk+2ROFYjlwukiJt0RnHri1PDITd6DQrV53DjL33rxqz0LwokzOaMchrABFGEIt
- //jKwSFXk2Vf5oEGwbpqisEeKvrfb3OlU1V5ZCdlRa4qXuQ5oqcaa4M4u6E2dCplzO4u
- zyMjSslYAWub4ZZaoe7/iNdJ/lwkOGPJVMn+2s7BT+N9E3S7Plh7X8DdvAuAKUSwzNWT
- nAQ7JsH/fAVGZdMrVDpuq10oYaOwdqh/egZtvqsBzMHw4OKPWNVfVxlYXqo8YneD4GfS
- UGNg==
+ d=gmail.com; s=20260707; t=1796820315; x=1797425115; darn=lists.freedesktop.org;
+ h=content-type:in-reply-to:content-language:references:cc:to:subject
+ :from:user-agent:mime-version:date:message-id:sender:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=go90XyMqfB5pWbzbOJWEP0yqkU3uPBvP1XY0HaIB+ts=;
+ b=nqEJ1nLJFBX/hk0zxsZ1G6GkjU8AfWxUgm4Q68GfJEL+sCm4BChAjyGEiyeU8Xuj4h
+ kuh3Qp3vO+6SBXiCQvwrkjzIsBkNJmtQmFZB06YAlk4kn4y3V98gMYjV77iG19+Y3n8a
+ 8OK0Eq1nZDgNVKrsmvbdOublm7unbTGrIT8UtpOVz6DEUu6AUSeo6dO47ItKvV6FDQML
+ kvN0doJvC9IR3i0vBQLnFwWuzujIYYYTptBBsvVRMV6PlM1tXE0zvf3hvC4gnUGoaZpm
+ Eku7LaSqm1qz7B+XyoN/dUZ+IKVkFuXCWkktIwHf6PJsSHiLf+Z49C3XGw14UOnp9+5y
+ 4zBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796808988; x=1797413788;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=U4/ZghlXJ6hF5rI9HwpTY6KS+hFHQPTZYLLpEzZxv1Y=;
- b=JUoXKZ3G0862dmYuUCqQRIbPs3FuxvSOOFfYqyyrZVDwxbN+DWbM2bq1Ebgp7xuDAJ
- s0V8BOc9e4vgEfFiFuJ/BDcRL17xAKtba8XrvvNxG4zil5Qb+XIQGjMbyiLozQTtzYLm
- UP2e0F51ze3oi1kgd5cuYjf5VcZj4T3WgICod7cTeEjIPM3bNWvmhihZmjE2pxzlNV32
- dguK9o9WmDc69/svhuxOmjc5T+hyGK8vZ9kCxHctd60sXAoOQgQ4Ww6f7mNOKT6DLOg3
- 5yF/FIO7Fe7DpDl8Hx6fGj+V8/JuSApIpnJJUNnepbCuGQfhpmBAsXgygrF1yoCYe9wg
- IWAw==
+ d=1e100.net; s=20260707; t=1796820315; x=1797425115;
+ h=content-type:in-reply-to:content-language:references:cc:to:subject
+ :from:user-agent:mime-version:date:message-id:sender:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=go90XyMqfB5pWbzbOJWEP0yqkU3uPBvP1XY0HaIB+ts=;
+ b=b46oeVR8cNVZRMnAhhhtFQww+9o9OwuzNOlJyEzS6NqPOxSBWpsJbvEiN48Vjq7uYL
+ ydGy8cRB3IryOnnOIHHvqf6A0f7u9hlHCTBYv4ISkUF/cdr/THdwhGadaNTp780idhBi
+ t3nzKN+vy3FmSh6Os+7bN87C5yyPk+U/t4+DpksqTXy2wQYIarhOSGu/aQpKyclzuhGq
+ 4m+x3A6Bh9d5o0V/dcehie/c8ytm6qANmUX7YGOxh1866YxmJ+/eeKAZY7Xf6OgcZYX6
+ Up/l6HJ0quia9yVUWd6rbGiOVpg88KpQAK5svP3qRWO/ezOcnyBaOrTEiW63jIm9eFBV
+ sZtA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGr1GO7oKEYQNleAwTz0EAME5piqfRbObXm+6Repvuy7DYe1g0vg2lDtFocYjeKv7ntgt8jDnz/C6k=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHX++SLwZE0I1JznP9NmfwTfJ5UiQz+8854ORliQPDwRpYRpmLa
- kig3eiMWN45z2WjnEr0ba6Fv57SPt2c2ZOaPtQeZgWnhKxB83/qSadGy7c/DkZCucvY=
-X-Gm-Gg: AZFdTZfrDkcz2yWZqs7R7+z57PMr/tX6W3lwa7axq8M7QPXaGXKPTIZWEuhmKB6Rd26
- ziulS1ZqJ1CzrO0EqEGyU9yP4tUYUGbbwOL1lEbVlQfC+M887Tbsant7iiVmoJyfyvQNPNi7qqo
- 49K//lDH+Bco5xwyNdmXr8TQgqVdDXLOcGFw0xeqErv9U2Cekpi9MDbdGkYtFG6rumkVW96UMze
- 9UKSImhULCLRGhMMy39vcr20t1wRewPo1GHKwGf87xh3X+AeqIopwxg7QwxSI0PDk0SaBLzP7oa
- 2FmJQruxAhK2fGK6f/84WopcjJqIWwvHeo77fcq1mk+ER4UFjwEUL8w5ZDZY1bZhc00b5Nq13MR
- CI2lsw9mWGC3IS3YrxPI/btsd8CYuASHt8B8bmdKG/x1H120UlKbFZjfzPVtWVl1aXEGkxO79HB
- JZByJOuWWgjS7U0RkhIapxJi05naN+qsVQRsqmnmWNb6y1yhtn2r9wGsCAlPHhnEat3+jdJrpxd
- Q6tEGpBBQ8SrDZViC7cc11WfTGqioLcpbQ6/sz6eR718nVPby32EV9CMkFjGWMZQDpNFau9Wm6b
- cn1X58jiDSr+w4p1BTf2w+/pKcos9JM3XEyjuOuz6F8uAJ+3TtLx91LPtzZ9RVM=
-X-Received: by 2002:a17:90b:4b8b:b0:3b5:29e:11b4 with SMTP id
- 98e67ed59e1d1-3b86f33b648mr2598569a91.44.1796808987859; 
- Wed, 09 Dec 2026 01:36:27 -0800 (PST)
-Received: from zjn.huaqin.com ([103.117.77.128])
+ AL+hErFrp+og2Ee+ov2BmCMM2oRK8ykIxNGX8OWzMhrYeScrD4qn35ZeqvSGNbV0vjgNcJx+nnOAelXjCbs=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFH3l82aTwNsjliIvRSWe1tF5QDHfgmeKQ9z4DLnssgxBi431Vz
+ GubaONrAcs6tAMiT4zLx8xk8XyWUi9vbPCMeNKmtB6k9cnaF15qtHkJc
+X-Gm-Gg: AZFdTZfQzBJN1TyhHS2e0+tN3SMp35pELnsqr72yVHwZijIPTvqXvMpOztqmBVe+e2J
+ ea1O8mYeHvoOEU5PJ/iiu19b2M/IOcupx0PNKBjzla7+Z3NUAB/Yp557adOOBFYfgb6SKoXqjpl
+ dkHHL0yiAeaL6CMNnPNK0GnTvKjMCjdwcqnAKOidbRmwmIffBt5bwigSRo+egCcT1s0ONQl8Jes
+ 8ma/3MiUBKJdzi+sZQ2+cGJggdnXpOLWmd8B/BfzpdxgKJq3xye0ubKNLvCIVrIvYbqWtWaRCtZ
+ jYOkFxs0O5C7Lsx/Z6wO3kUp70KJGCYav23hlii1frM93tzbR8X60SvzeYB4GVHs1P3wy+rFZFA
+ Dyt3re17ijbp2WQ4YWDsk3jj9IPHwuy99/KHEeoI5nWTspQFrk6fso5LkcEnSfcIm2O9gsElhPC
+ sadZ3NYnp/7hGZyVJaCkf+Vdd1ni7SoKNMpt/vIdsx5xvfRJiRBuyBncIlGq03FjnC/VU1vP0BQ
+ 0LG0Mszdj8KtMhDc5Z8wbJXZQmkYntnOPzTCQw+A1/4xTwaF3mzfr+1yGpUfvca8jLb6UwklOyj
+ in+57/smCegbEGBalL5ltlPWGa2fBHfOswljdOr1V00YEZ9KcIe+NDn4wf3lYvGjGkHiPPGXYeC
+ fiRh+Uf+SfOYeBBSk
+X-Received: by 2002:a05:6000:1aca:b0:48f:d7cd:a5af with SMTP id
+ ffacd0b85a97d-4e03cb9e859mr5469333f8f.0.1796820315267; 
+ Wed, 09 Dec 2026 04:45:15 -0800 (PST)
+Received: from [192.168.0.41] (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b881ff9fc8sm1593003a91.0.2026.12.09.01.36.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 01:36:27 -0800 (PST)
-From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-To: ville.syrjala@linux.intel.com
-Cc: dri-devel@lists.freedesktop.org, dri-misc@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, cengjianeng@huaqin.corp-partner.google.com
-Subject: [PATCH v3 0/2] drm/edid,
- drm/i915: anchor VRR on the highest vrefresh mode of an adaptive sync
- panel
-Date: Wed,  9 Dec 2026 17:36:09 +0800
-Message-Id: <20261209093611.1839943-1-cengjianeng@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
-References: <20261202120153.1051508-1-cengjianeng@huaqin.corp-partner.google.com>
+ ffacd0b85a97d-4e023ca6c20sm6688709f8f.6.2026.12.09.04.45.13
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 09 Dec 2026 04:45:14 -0800 (PST)
+Message-ID: <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
+Date: Wed, 9 Dec 2026 12:45:12 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Julian Braha <julianbraha@gmail.com>
+Subject: Re: kconfig transitional symbol woes
+To: Nathan Chancellor <nathan@kernel.org>, Jani Nikula <jani.nikula@intel.com>
+Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
+ linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org
+References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+ <20261208215920.GA858219@ax162>
+Content-Language: en-US
+In-Reply-To: <20261208215920.GA858219@ax162>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------VzdfgdyrvrcVoJm0wARDB4fc"
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:51:46 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,74 +94,132 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------VzdfgdyrvrcVoJm0wARDB4fc
+Content-Type: multipart/mixed; boundary="------------pktOFxhE50Udl4fV048yBPZ0";
+ protected-headers="v1"; hp="clear"
+Message-ID: <b5b55c7c-198c-4e8d-a3d7-c8c0151d26e7@gmail.com>
+Date: Wed, 9 Dec 2026 12:45:12 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Julian Braha <julianbraha@gmail.com>
+Subject: Re: kconfig transitional symbol woes
+To: Nathan Chancellor <nathan@kernel.org>, Jani Nikula <jani.nikula@intel.com>
+Cc: Kees Cook <kees@kernel.org>, Vegard Nossum <vegard.nossum@oracle.com>,
+ linux-kbuild@vger.kernel.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org
+References: <782a2b14339bf1c3406375d8750d27af38175f5d@intel.com>
+ <20261208215920.GA858219@ax162>
+Content-Language: en-US
+In-Reply-To: <20261208215920.GA858219@ax162>
 
-Some eDP panels advertise the same native resolution at several refresh
-rates and mark the lowest one as the preferred timing. The pipe then has
-to be anchored on the low refresh rate clock family, and because VRR can
-only stretch the vblank down, every seamless switch to the high refresh
-rate becomes a full modeset with a link retrain, visible as a blink.
+--------------pktOFxhE50Udl4fV048yBPZ0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-v3 splits the fix in two patches:
+On 12/8/26 21:59, Nathan Chancellor wrote:
+> Hi Jani,
+>=20
+> + Julian, in case he has some thoughts
 
-- drm/edid adds a quirk that promotes the highest refresh rate mode of
-  the preferred mode's resolution to be the preferred mode, so the
-  driver already gets a usable anchor from mode probing.
+Thanks for the CC -- I have many thoughts, as usual:
 
-- drm/i915 anchors the pipe on the highest refresh rate fixed mode when
-  the pipe is enabled, gated on the same quirk.
+>=20
+> On Mon, Dec 07, 2026 at 04:48:12PM +0200, Jani Nikula wrote:
+>> I'm trying to use the "transitional" kconfig symbols, seems like a
+>> useful feature. However, my symbols are in drivers/gpu/drm/i915/Kconfi=
+g
+>> and drivers/gpu/drm/xe/Kconfig.
+>>
+>> Those are included from drivers/gpu/drm/Kconfig inside an "if DRM"
+>> block, and that is in turn included from drivers/video/Kconfig inside =
+an
+>> "if HAS_IOMEM" block.
+>>
+>> It took me a while to realize those if clauses were the cause for the
+>> "error: transitional symbols can only have help sections"
+>> messages. Apparently they effectively turn into dependencies for the
+>> transitional symbols which you can't have. The error messages weren't
+>> really helpful at all, but I figured it out.
+> Thanks for trying to use this and reporting the poor experience. It
+> definitely seems like we should do better here. I am not sure how
+> quickly I will be able to look into this though.
 
-This replaces the single i915-only patch sent earlier. Compared to it:
+I've got this one, will send something soon
 
-- The anchor no longer changes intel_panel_fixed_mode_vrr() selection
-  unconditionally when vrr_ref_mode is NULL. Closest-vrefresh selection,
-  and with it the lower clock fixed modes for power saving, is kept on
-  every other path. The anchor is applied at a single point, only when
-  crtc_state->hw.enable is set, and only for quirked connectors that
-  report at least two fixed modes of the same resolution inside the VRR
-  range.
+>=20
+>> The bigger problem is that I'd have to move the relevant kconfig symbo=
+ls
+>> somewhere pretty detached from the driver Kconfig files to not have th=
+e
+>> dependency. It's ugly, and I fear they'll also be forgotten there.
 
-- The resolution comparison that made every panel fitter scaled mode
-  fall through is gone. The anchor candidate is validated with
-  intel_panel_mode_valid() and must still map to itself.
+Yeah... it doesn't make sense that 'transitional' simply can't be used
+in drm
 
-- DisplayID handling is added, since DisplayID can provide the preferred
-  mode both before and after the base EDID block.
+>>
+>> Is there a way to ignore the dependencies for transitional symbols tha=
+t
+>> are not immediately in the kconfig description itself? I think we'd wa=
+nt
 
-On the preferred mode being "removed": the fixup is scoped to the quirk
-and only moves DRM_MODE_TYPE_PREFERRED between modes of the same
-resolution, so the preferred mode concept is unchanged for every other
-panel.
+Kconfig is already full of hidden complications so I'd be afraid to add
+a caveat to 'if..endif' being syntactic sugar for repeated 'depends on'.
 
-Fastboot: the refresh rate programmed by firmware could not be read back
-on these panels. Entering from fastboot to the desktop does not produce a
-blink, which is what the mismatched case looks like on these panels,
-since every switch to the high refresh rate clock family becomes a full
-modeset with a link retrain.
+But, I think we could effectively reach the same UX result by making
+'transitional' simply *ignore dependencies*.
 
-Tested on BOE NE140QD0-ML1, BOE NS140WU1-M62, CSOT MNE007DX1-1,
-CSOT MNE007QB5-1 and TMA TM140ADXY02: the 60Hz <-> 120Hz switch stays
-seamless in both directions, including after resume.
+And then add a (more helpful) warning message if the user adds an
+explicit 'depends on' to a 'transitional' option.
 
-Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+>> to use the feature all over the place in the drm subsystem, but as it
+>> is, this requires a separate "Kconfig.transitional" dumping ground
+>> Kconfig files included somewhere high up or similar.
+> It is possible that we may want a Kconfig.transitional file anyways if
+> we want to clean these symbols up periodically. We had briefly talked
+> about  letting them proliferate to a certain number of LTS releases so
+> that configs could get updated then removing them at some point upstrea=
+m
+> but it has not been long enough to actually consider doing that yet.
 
-cengjianeng (2):
-  drm/edid: prefer the highest vrefresh native mode for adaptive sync
-    panels
-  drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
+Another workaround: the drm subsystem currently has 100+ duplicate
+dependencies on DRM. I sent a cleanup patch earlier this year, but the
+maintainer would prefer to get rid of the 'if..endif' rather than the
+explicit 'depends on' lines. [1]
 
- drivers/gpu/drm/drm_edid.c                 | 166 +++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_panel.c | 152 ++++++++++++++++++-
- include/drm/drm_edid.h                     |   8 +
- 3 files changed, 323 insertions(+), 3 deletions(-)
+The maintainer's approach would also resolve Jani's issue.
 
--- 
-2.34.1
+[1]
+https://lore.kernel.org/all/9937cd6d-7724-47bf-8bf6-a5d0580bdd60@suse.de/=
 
+
+- Julian Braha
+
+
+
+
+--------------pktOFxhE50Udl4fV048yBPZ0--
+
+--------------VzdfgdyrvrcVoJm0wARDB4fc
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaxlNWAUDAAAAAAAKCRDElYPCBXNxIDdw
+AP4+pL6CqgJEwaHiauSKUC5leEnnEq/BcqZl/VydwwqdTQD+NmMUMXY7HTio3W4K3Xka8GY0taAT
+nM9HwsPTPf3cEwA=
+=Qswa
+-----END PGP SIGNATURE-----
+
+--------------VzdfgdyrvrcVoJm0wARDB4fc--
