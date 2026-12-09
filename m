@@ -2,28 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496BD606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB21A606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:26:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rf7u9F7T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CCACE10E27E;
-	Wed,  9 Dec 2026 22:23:52 +0000 (UTC)
-Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D507810E231;
- Wed,  9 Dec 2026 22:23:51 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4936521553722370214=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 789BB10ECBD;
+	Wed,  9 Dec 2026 22:26:31 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 007B710E231
+ for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:26:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796855186; x=1828391186;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=HohPfSRg0A/DbXv6eTC8WDSIrgGnfyMwBWHrrE6na7M=;
+ b=Rf7u9F7Tp1X4OuF+MLDjVGD4zwhpYgOZ9JYTMx66TT39W7Xe0yrjMCEe
+ 3/hYd9pK4GVnRHy9STPloH5Q+nNcFrjHqzWDQXAw+ILbqHFWbhI+AQ7wf
+ lrUkqT+zpJn/nEO+u9uMqBrb7+ug3uE9/hSXl81pK6O3guyPEMxX0S4ad
+ 2Tdoq9W2cSj0CgUwQBTKFdoqJNi04rMx1KTjA82SgOM1qVjUmvHdGIRqX
+ LkZq6GeaFdmc8oAURG7LSb0SF//g/GT+vJa7oBkVztao1q/ZArc8rSTj4
+ H9jHSJ/DoKXf9KOeCralD+D1j+KC99GGvmXmAsAB+K+ASMKmu390QFJq1 w==;
+X-CSE-ConnectionGUID: 9XosXkOfR+ODqOE1RskLsQ==
+X-CSE-MsgGUID: JK6IBqWqR1mjr0JggL8New==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5751582"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5751582"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 14:26:25 -0800
+X-CSE-ConnectionGUID: 5rb79tjrSpKfJw6XAWUnLw==
+X-CSE-MsgGUID: gYV5rK6KSIuE0IxjP/szsw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17151917"
+Received: from orsosgc001.jf.intel.com ([10.54.56.63])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 14:26:25 -0800
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: shekhar.chauhan@intel.com
+Subject: [PATCH 0/2] Minor fixes to OA in i915
+Date: Wed,  9 Dec 2026 14:26:24 -0800
+Message-ID: <20261209222623.4080906-4-umesh.nerlige.ramappa@intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm=3A_add_a_generic_gpu?=
- =?utf-8?q?=5Ftype_sysfs_attribute?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 09 Dec 2026 22:23:51 -0000
-Message-ID: <179685503186.3861.1856906532416875772@a7b790ad6564>
-X-Patchwork-Hint: ignore
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
-In-Reply-To: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,132 +60,25 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4936521553722370214==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Fix 2 issues captured by static analysis to make the OA code more robust.
 
-== Series Details ==
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-Series: drm: add a generic gpu_type sysfs attribute
-URL   : https://patchwork.freedesktop.org/series/181044/
-State : success
+Umesh Nerlige Ramappa (2):
+  drm/i915/perf: Enable the stream before installing its fd
+  drm/i915/perf: Remove sysfs group on OA config idr_alloc() failure
 
-== Summary ==
+ drivers/gpu/drm/i915/i915_perf.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-CI Bug Log - changes from CI_DRM_19705 -> Patchwork_181044v1
-====================================================
+-- 
+2.55.0
 
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/index.html
-
-Participating hosts (39 -> 38)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_181044v1 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400]) +1 other test dmesg-warn
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19705/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19705 -> Patchwork_181044v1
-
-  CI-20190529: 20190529
-  CI_DRM_19705: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9232: 9232
-  Patchwork_181044v1: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0 @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/index.html
-
---===============4936521553722370214==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm: add a generic gpu_type sysfs attribute</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181044/">https://patchwork.freedesktop.org/series/181044/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19705 -&gt; Patchwork_181044v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/index.html</p>
-<h2>Participating hosts (39 -&gt; 38)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_181044v1 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19705/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181044v1/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) +1 other test dmesg-warn</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19705 -&gt; Patchwork_181044v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19705: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9232: 9232<br />
-  Patchwork_181044v1: 04d06b37890b6a0d5bd6f77c84c9d6b30c1c99d0 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============4936521553722370214==--
