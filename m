@@ -2,165 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28897606A69F
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 11:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2CA606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 11:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CIZjNBy2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SQUZTuZK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B70B911221D;
-	Wed,  9 Dec 2026 11:45:10 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2EF12112212;
- Wed,  9 Dec 2026 11:45:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7ED3C112232;
+	Wed,  9 Dec 2026 11:48:32 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34C7110E4BF
+ for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 11:48:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796816704; x=1828352704;
- h=from:to:subject:date:message-id:references:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=p0NiYzmSrCdFg/EjKnkEshtDxKOnTD55zrRnNrsl4nM=;
- b=CIZjNBy2+X9EieG4VFm8Y4j1Xayrx6H786imZ80sNJFdvk+GqGs95NpL
- oRhxfzwHRMVXUUhlsXz+M59QezNJz6Ucv/xQHbaqBWQLZAAkYG7gl/4OH
- wQK+BzF1rFjAollt/wb22fCR2HgIP8MAuWoFn4KkqeWBXxL85g3apWtok
- CbAUg9naSAO72DkFnakvveleKg8k0M9jD/asJvc7t0o3ABCpf1+SC+KPV
- p9bk2z2UY1hHhDdJw4p5ejTpH8vf5SIN8gQIfbVh4poVJLBZWP23U0wV3
- APsjgeMgrzypxo5Ps6ar6IU4iCTpp42yVqiY4Ro33o2r9iS1M/hQAUY72 Q==;
-X-CSE-ConnectionGUID: brNlI+lITEKkWTyuokmsHw==
-X-CSE-MsgGUID: V4vX822TRFaI7x+rFhHREQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5688736"
+ t=1796816906; x=1828352906;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=YfsUdQ6xIp76cZneRUXnsF/ApZEH1FvDEkmm0itES2A=;
+ b=SQUZTuZKYskoOTn6SunBQ8SHmGCLR3ZqAGda404auGWgQErYDiQ29X8f
+ siWJbsVH8gqsZoVtttBqV5upqas/hjlwUrlurJPHVTMhkyU3Z7j8cgvqc
+ tCiXgiUofkN++4r8zsfMOcwpzR6aCOz5pvLF9xoN8uftr6d4NYZXk/D8y
+ klNeROx/oTMOE2+dbkAFC/tMm3n8EMGzjfFrhoRmtCTp/umYkTuU3nt7V
+ 500D2BXIDoS09Tat6O/hS7bFSf4w6rFK3uAtfrK6oXNtvBSSGUn7FGTUC
+ FAa0LY+MLBEkuRQ/7LhT2cGRf5mkvXDH/tOFbd/+PHuYhZkaNHiscYULH Q==;
+X-CSE-ConnectionGUID: 0rZwjujZSaaXF7b4VLOfjA==
+X-CSE-MsgGUID: IXlECx3ASZ24uyXdxgBTTA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="540243"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5688736"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:43:59 -0800
-X-CSE-ConnectionGUID: DMnVu/dgROGIIMkRYwFEGA==
-X-CSE-MsgGUID: UWukMX+0SbOR41x1kQXLdg==
+   d="scan'208";a="540243"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 03:48:26 -0800
+X-CSE-ConnectionGUID: Gu6HOBnxRUuUn/Y9Ka712A==
+X-CSE-MsgGUID: HybmbY2QQFGi/H0F7wstDw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15271089"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 03:43:59 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 03:43:58 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 03:43:58 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.57) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 03:43:58 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Pi7Q/DiegLmrP5z3vc3Nz/94o4kozIT2eh2fnFu95v5Hybqo3XZq0eKvx6XtIzYA681+maLgnFeC3DF3h3GNjwPL2NWHni1My/4mfb7ri6dw9zEbXzC/wMplts3erjHPu46Raicv9x41sz/k7WjANi+By2yk/RTwGh1UX5kE5K66aeDLVaqNPIeRG3BTRJ4DluGdtBLsLRFyuINxLO8BC1lxIN9+kjaNnZrSNzbsMzrsAynboFWY+yg2qwbvhNZKRzwC8fH061MjWFGqeMdA+S9Mlns9eKkF+ItE70Iuh504usQckl4fDwCkP3spbvgrIhqBYkFQTAUSXAmaRI/m8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p0NiYzmSrCdFg/EjKnkEshtDxKOnTD55zrRnNrsl4nM=;
- b=Og3TEBC55s/2xScn+PnxoJo0NRcavuU+lHh+Wuc5z7gydi5oAd1Fn+ZiGHd22RWgd253q0l04hPiq41KoOIAyvspX2CspItTOyB5+AF9qpJLxSAIr6Yhkw9IpgYcXKX9VnEsCYEfAGpTQ02AELr5NJfqcQdnPN1j4RLyMNP9A8FjRAsRs2eRVdzEwpsNxgd2llW1ifLllbfUyXLOmTNF9oI+2YKVSju/bSFBjsZ4aDEmuf54sjUuC41nyDolUCFztU29gCWEJoBzhB3CNVxm0+ROnDwV1ze0+9dAnT66b9LbJejRKeKzzyqkan+86LZlx4uB7bNowFsoUzudnmbUOQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::5b) by IA3PR11MB9110.namprd11.prod.outlook.com
- (2603:10b6:208:576::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
- 2026 11:43:50 +0000
-Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::5359:a576:4e49:cef4]) by DS4PPFE901A304F.namprd11.prod.outlook.com
- ([fe80::5359:a576:4e49:cef4%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
- 11:43:50 +0000
-From: "Kandpal, Suraj" <suraj.kandpal@intel.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
- "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
- "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
-Subject: RE: [PATCH v5 15/17] drm/i915/dp: Apply link training fallback to the
- whole tile group
-Thread-Topic: [PATCH v5 15/17] drm/i915/dp: Apply link training fallback to
- the whole tile group
-Thread-Index: AQHdh7y4+b8KSH8IOUKNNHqDkD2fBLdUkUeAgAAEO/A=
-Date: Wed, 9 Dec 2026 11:43:50 +0000
-Message-ID: <DS4PPFE901A304FD56AC96674C56FD6ABBFE3552@DS4PPFE901A304F.namprd11.prod.outlook.com>
-References: <20261209090645.3316236-1-suraj.kandpal@intel.com>
- <20261209090645.3316236-16-suraj.kandpal@intel.com>
- <sashiko-outbox-258584@kernel.org>
-In-Reply-To: <sashiko-outbox-258584@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PPFE901A304F:EE_|IA3PR11MB9110:EE_
-x-ms-office365-filtering-correlation-id: 5e80e3b1-f269-4c8c-c98e-08df55e9b175
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|10070799003|23010399003|1800799024|376014|261022105027099003|38070700021|261102123227099003|261022075727099003|261021121427099003|261026140227099003|56012099006|10067099003|261028144727099003|261026121527099003|261021123027099003|22082099003|18002099003|5023799004|4143699003|11063799006|6133799003|261009223027099003;
-x-microsoft-antispam-message-info: 00nGO4Gu/nkfXj5/1A7eva9n5vEr5HNO3066VPF0gxBiFO0ojCdE1s59gt3FEJfXZgpyQzaNkwBeX16SdZg5egVVxVBMenVNMWEzOwdgGtGhutVpwAqdXiDQ1spyTlhWDh9m5coFRg+HtQwGKX5bhpNYz2wjneRFBghdI0BScXf4XJy7vrjhvRl6VEOXSa8Fo9meOXyjK1TOs1m1f5uPM+pH6vnHyjyTY4kqEl7Cwrfuo/Bp6F8KQCHdvt6L67/9IfUHAuV3kAPNVS0/mfkNSClv5DXobrRkamwgpqzdjuko4pefmIaQ8Kzo+XVE61XmydHw23CXs2U3mQU+VNgoS+fny6Z5HTyIo30PWhjAjmpjTVzqhimLutoL4MM1RI2OZtUDWl4wwjgMImwGu9O3TBsJxx4vl6pMhgOyxpk/tNcP2QQE0aGj/0T54G/9ArZajQ5IeeURATBxoAVCfXErpzt7Y7gXZK4VN19Kf3iPE3xstgfwqfu2701Yd4vt6QfGCDnd5jrC1RxKGQlXxXqODsnwmuQmPWNZps2ioNA/Zzeq1eM5qRrk3D20riBOUuqfCQzxSTSeMmeM0hEGc4j9cpMTf4YJ7hW0/KaeDqTocNx13VKb2i4nXochmwLofly95Fi52OhaxYMMSQyOL3pHa46y8jQyfq0iDyT4leTfJsk=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS4PPFE901A304F.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(10070799003)(23010399003)(1800799024)(376014)(261022105027099003)(38070700021)(261102123227099003)(261022075727099003)(261021121427099003)(261026140227099003)(56012099006)(10067099003)(261028144727099003)(261026121527099003)(261021123027099003)(22082099003)(18002099003)(5023799004)(4143699003)(11063799006)(6133799003)(261009223027099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?enVHTHlGMWhKaEVXNHZVRmIrTzUvckVlc3ZaNjJFTVZwMUNsNmFCekx0WTI0?=
- =?utf-8?B?NFBVVGVteWcvYXAxVkY2OVNHeEd2bGREK3piTnl2V1FyR25jYm9TNnM0bzJM?=
- =?utf-8?B?TUU2M2d0aVYraW00UjhNeU5ERmNDR0ExNkwrOCtlcHJsc0lwNExQbEZEeDhS?=
- =?utf-8?B?Q29lS0twN1AwbzFqVVpTMDN0UUNtRFQzNmRIOHlLL3dRQlFmNFhMekZNSTFB?=
- =?utf-8?B?clZ6RjNZZWQ4aG9qQ1lwclcyYUJhVURzakhqd3d2OVRPUGZ0UmFYRkJocmhJ?=
- =?utf-8?B?RHN5SzBGSjZqRTcraFczSnpIZXgvTEoxQVRLNFRTdFQxTHBwRFpONTB5WjYz?=
- =?utf-8?B?Q0d6dnczRmd3V05Sb1dyZ0VPQWpmdjJGWkxuM1JSd0gySmNqcDJKZ1NKTmpB?=
- =?utf-8?B?eGxBZk56WXZuVEtockd2RyszdFJUMWdpbThGengvVjJQeWtWbHYza1F2Qi9L?=
- =?utf-8?B?Rk5zZ1ZiRWRlQWF3bWV6Uk9raXBjZnBFa3NpcDVObDhEaDBZcVg2YXI1VXRJ?=
- =?utf-8?B?WnQ3aTJVaUZSRHNvSkxrNFF1dURyd3EzZnZnYXZUREEyckdSTTNpb3dpbnRH?=
- =?utf-8?B?VGw3QTNSemk2dVZFNDdheC9yeFJ2RmdZSVBiZk1QeVBYellmdGFkQ0lrT3ps?=
- =?utf-8?B?N2ZxS1J3WWU4Zi9HQ3RvNEhTN2FZY3REcjBpUkhGa1ZLc0tpM3VmaXBXeHRw?=
- =?utf-8?B?RCs3UnhTbGZjWUNBTXB0NTUvTm9TU2gxemVBV1oxL3BHeXJIRHdsYXZDUndN?=
- =?utf-8?B?NGRIdHA2NW9VUUhkRTBCRHJsVHZMNU5qck0yWXlXcERCNGdqRmdmSnI4QUxw?=
- =?utf-8?B?engwTlMzaGpQd1U4ellXRzVBYm1IcUg3MlY3MXdsREF4eGxmQjJiNWdUVFZV?=
- =?utf-8?B?NFppS01nNkNsbHZFUkxnZFU2RnZaZHhKbzd6MUcyaEVuOWpsR1Q4TUlwU3Fz?=
- =?utf-8?B?b0VQZUpGek13NXlxaGtWYUFBVGpXT3hoNTcvUlVEOXYxZWx1cW90WDV1ZFpt?=
- =?utf-8?B?NG1WQjBJdWpWb2tRT29RQ1EwWjBtd0xUNFBBVjZCZC9yZW5yaHdIcjQvQUdu?=
- =?utf-8?B?WlA1SjNNNWZvYVkwcGoxMEdQU1RMZFY3RTRIelJzQjkxdkdzZzlseHptZjAw?=
- =?utf-8?B?YmEyVFNFNmNXMHdOWTMrR2liMWt6dDUzTFBEd0RVdnc1M1VUTEVsamc5VFRS?=
- =?utf-8?B?YmV2L2lrckxkUkk0MTRoS3dQcmM1aVEzMzdVOTVHUnczWHBPaStGT0k4UjQ5?=
- =?utf-8?B?ejE3aUYrRjB1UnQ3ZFN6T05EVzB5elhjdHBtOXJ5eXROTUwzSFlPQzIwcEl0?=
- =?utf-8?B?L3g4c2x1dngxNFF6UjhMYkFQWkdVckl4MWc2THlaMUxMZG5uVmowRmhpZE9S?=
- =?utf-8?B?Y1hZbk05ZytsYzMvcnFzeU4yZFNGTy9zWURHZ2dwTlV0V3BRaCttakJzaDR2?=
- =?utf-8?B?SnFUODNhQ09EcW9TUnZJd0VtSW5lOGRVSFh6N0Ztd1VtMEozRlhFbHVLV3FH?=
- =?utf-8?B?a3JQT3J6Mlllb2NPaDNwbTNiVjdNRnRtNjNBV3BwMWdDeUdqdFZ6aVV6MWpN?=
- =?utf-8?B?anExbjJZbUo1UzQvbXlxQ0pkTVRoMHI5KzAzcEJQSG5IUUN4MzFJMGphM29R?=
- =?utf-8?B?RHlnV3g3U3htWjNISCsvNEhibFplYWtGcmo3OGlhZE1DSlhEaERwN0d4Y2s5?=
- =?utf-8?B?NkNyMVM4d0JBWVdvMXhEeWFJNU1TMGVwMURaZmJjc0IwSEl1c045MHY5SXRn?=
- =?utf-8?B?TzA4MFJ6aGJuOUZoUXI1S0J5K0hPTk5kUWoyODQ2MkhLZDMvaXlXQXo3aEg5?=
- =?utf-8?B?TmNuRWE4T1B5Q20zZDcxTDAxOUFKTGpmcGlicUZyKzNBaXdRbjVQN2dXZWo5?=
- =?utf-8?B?Y3RXbCswbzE0RkgwMUdpbTZmaENSc1ZESUwyeis1MmZiOU5yMDdRL2xVTC9K?=
- =?utf-8?B?eGgyOTZBR21kcDN5eUIvUEpaenJNWjB3TVhvTmNkU2kwTmxVV0VMWmZpUzFw?=
- =?utf-8?B?dlBPMmtJdU1WZm1TcEpIRmRlazVnak0zRTJaZk9ORy9LQ09vMjY5UDdGTVp1?=
- =?utf-8?B?bkk2dXVra2NXZkFlb0JhVVdGckRaVEFIYm12Q2FIYXAwbzNVUkpzUzZUQmlm?=
- =?utf-8?B?bnNZQnJSbmJxakRnR1Q4bUFlSzFmS21DZXM3cFdUM3hYNjk2M3RwdXJ1d3Fj?=
- =?utf-8?B?Ym9VWG1qRzlTbTBvNWpxZ0E4TXl3Y0J4OVg2dUU3bzFEQ0NUMkdBUnVCcHBr?=
- =?utf-8?B?d21PeEZTaVBIaFBGRWliZW5oTVM3anJRV1ljWDF4aFZJTU5meXFoR0J2Mzk1?=
- =?utf-8?B?NFlEQ1FzYU10a1UxYTcvNERidjVKR25ObnVQMFg1QUR2REpyRXd2bzRnVzZM?=
- =?utf-8?Q?3VdgFF2gjwqoKbxP1QjGg8UtZJWk/QAvAj+O9sQYHbkqJ?=
-x-ms-exchange-antispam-messagedata-1: uvEHGGh/Kl2dUw==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+   d="scan'208";a="15389466"
+Received: from black.igk.intel.com ([10.91.253.5])
+ by fmviesa002.fm.intel.com with ESMTP; 09 Dec 2026 03:48:24 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+ id ABA0F99; Wed, 09 Dec 2026 12:48:22 +0100 (CET)
+Date: Wed, 9 Dec 2026 12:48:22 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: mark@marktrompell.de
+Cc: Mika Westerberg <westeri@kernel.org>,
+ Andreas Noever <andreas.noever@gmail.com>,
+ Yehezkel Bernat <YehezkelShB@gmail.com>, linux-usb@vger.kernel.org,
+ intel-gfx@lists.freedesktop.org, Imre Deak <imre.deak@intel.com>
+Subject: Re: thunderbolt/i915: daisy-chained display stuck with 0 modes after
+ failed DP tunnel BW allocation (Meteor Lake)
+Message-ID: <20261209114822.GK210128@black.igk.intel.com>
+References: <46fb2e243ee98b57ecac485ac7072788@marktrompell.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: BySsnopFJ2Z//1lfCElJWCroznFKTDfNH1oVEJnASWPwjyL92yZjoveTDR3rLLsMG+OQctmQJqxPD/sbmo/CN73EHdr4Yizr4FYv5Zd2V5wS40Mdi/vwywEWRwFDMznGaREuWMiVuoq1atNgjhnrWydKpbWKiyRJVe2/GzbQ5PeHrrOcpQTFvYAZ8eieGGX+hIkHlWgvGAYNApbwCTmDOWEhhlR92U1jZNI9HdViQtMdxpk636DvajJcbR79AuAhxYjPEPJDpUucMWQs9u3bzq+ab2UTACFjSxri7CXZK4+I2r8KwjNfgq9sHYmPgWm0mSmKzC/KDMG2SN4r8Yl9Xg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPFE901A304F.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5e80e3b1-f269-4c8c-c98e-08df55e9b175
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 11:43:50.2493 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Q3LgnbUnTJS22fdvikcVCrnngZljkKA+kSHIFcJoQL7QbYa+QzZZBJY9ZjY5wSsxrg/Zx313A/qTTcN28yXxpw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9110
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <46fb2e243ee98b57ecac485ac7072788@marktrompell.de>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -172,143 +68,633 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogc2FzaGlrby1ib3RAa2Vy
-bmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4NCj4gU2VudDogMDkgRGVjZW1iZXIgMjAy
-NiAxNjo1OA0KPiBUbzogS2FuZHBhbCwgU3VyYWogPHN1cmFqLmthbmRwYWxAaW50ZWwuY29tPjsg
-aW50ZWwtZ2Z4QGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsNCj4gaW50ZWwteGVAbGlzdHMuZnJlZWRl
-c2t0b3Aub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjUgMTUvMTddIGRybS9pOTE1L2RwOiBB
-cHBseSBsaW5rIHRyYWluaW5nIGZhbGxiYWNrIHRvIHRoZQ0KPiB3aG9sZSB0aWxlIGdyb3VwDQo+
-IA0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBm
-b3VuZCAyIHBvdGVudGlhbCBpc3N1ZXMgdG8NCj4gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gZHJt
-L2k5MTUvZHA6IGludGVsX2RwX3RpbGVfZ3JvdXBfZmFsbGJhY2soKSBjbG9iYmVycyByYXRlIG9u
-DQo+ICAgbGFuZSBmYWxsYmFjaw0KPiAtIFtNZWRpdW1dIGRybS9pOTE1L2RwOiBkdXBsaWNhdGUg
-bW9kZXNldF9yZXRyeV93b3JrIGluDQo+ICAgaW50ZWxfZHBfdGlsZV9ncm91cF9mYWxsYmFjaygp
-DQo+IC0tDQo+IA0KPiBjb21taXQgZWQ2M2ZlNjcxMWYzNmI1YTVjNTZlN2Q4MDEyM2IxZDVjOTdj
-ZDI1Mg0KPiBBdXRob3I6IFN1cmFqIEthbmRwYWwgPHN1cmFqLmthbmRwYWxAaW50ZWwuY29tPg0K
-PiANCj4gZHJtL2k5MTUvZHA6IEFwcGx5IGxpbmsgdHJhaW5pbmcgZmFsbGJhY2sgdG8gdGhlIHdo
-b2xlIHRpbGUgZ3JvdXANCj4gDQo+IFRoaXMgY29tbWl0IHByb3BhZ2F0ZXMgRFAgbGluayB0cmFp
-bmluZyBmYWxsYmFjayBsaW1pdHMgYWNyb3NzIGFsbCB0aWxlcyBpbiBhIHN5bmMNCj4gZ3JvdXAg
-KHBvcnQgc3luYyBvciBwaXBlbG9jaykgd2l0aGluIHRoZSBhdG9taWMgc3RhdGUgYW5kIHF1ZXVl
-cyBhIG1vZGVzZXQNCj4gcmV0cnkgZm9yIHRoZSBwZWVyIHRpbGVzLg0KPiANCj4gPiBkaWZmIC0t
-Z2l0IGEvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9kcF9saW5rX3RyYWluaW5n
-LmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHBfbGlua190cmFp
-bmluZy5jDQo+ID4gaW5kZXggMWVmYzc4YjMyOWE2OS4uNDJlNDYyMmQ0ZDk1MCAxMDA2NDQNCj4g
-PiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwX2xpbmtfdHJhaW5p
-bmcuYw0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHBfbGlu
-a190cmFpbmluZy5jDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+ICtzdGF0aWMgdm9pZCBpbnRlbF9k
-cF90aWxlX2dyb3VwX2ZhbGxiYWNrKHN0cnVjdCBpbnRlbF9hdG9taWNfc3RhdGUgKnN0YXRlLA0K
-PiA+ICsJCQkJCSBzdHJ1Y3QgaW50ZWxfZHAgKmludGVsX2RwLA0KPiA+ICsJCQkJCSBjb25zdCBz
-dHJ1Y3QgaW50ZWxfY3J0Y19zdGF0ZQ0KPiAqY3J0Y19zdGF0ZSkgew0KPiA+ICsJc3RydWN0IGlu
-dGVsX2Rpc3BsYXkgKmRpc3BsYXkgPSB0b19pbnRlbF9kaXNwbGF5KGludGVsX2RwKTsNCj4gPiAr
-CXN0cnVjdCBpbnRlbF9jb25uZWN0b3IgKmNvbm5lY3RvciA9IGludGVsX2RwLT5hdHRhY2hlZF9j
-b25uZWN0b3I7DQo+ID4gKwlzdHJ1Y3QgaW50ZWxfZGlnaXRhbF9jb25uZWN0b3Jfc3RhdGUgKmNv
-bm5fc3RhdGU7DQo+ID4gKwlzdHJ1Y3QgaW50ZWxfZHBfbGlua19jb25maWcgbWF4X2xpbmtfbGlt
-aXRzOw0KPiA+ICsJc3RydWN0IGludGVsX2Nvbm5lY3RvciAqaXRlcjsNCj4gPiArCWVudW0gdHJh
-bnNjb2RlciBwcmltYXJ5Ow0KPiA+ICsJaW50IGk7DQo+ID4gKw0KPiA+ICsJaWYgKCFpbnRlbF9j
-cnRjX2luX3N5bmNfZ3JvdXAoY3J0Y19zdGF0ZSkpDQo+ID4gKwkJcmV0dXJuOw0KPiA+ICsNCj4g
-PiArCXByaW1hcnkgPSBzeW5jX2dyb3VwX3ByaW1hcnkoY3J0Y19zdGF0ZSk7DQo+ID4gKw0KPiA+
-ICsJaW50ZWxfZHBfbGlua19jYXBzX2dldF9tYXhfbGltaXRzKGludGVsX2RwLT5saW5rLmNhcHMs
-DQo+ID4gKyZtYXhfbGlua19saW1pdHMpOw0KPiA+ICsNCj4gPiArCWZvcl9lYWNoX25ld19pbnRl
-bF9jb25uZWN0b3JfaW5fc3RhdGUoc3RhdGUsIGl0ZXIsIGNvbm5fc3RhdGUsIGkpIHsNCj4gPiAr
-CQlzdHJ1Y3QgaW50ZWxfZHBfbGlua19jb25maWcgaXRlcl9saW1pdHM7DQo+ID4gKw0KPiA+ICsJ
-CWlmICghaW5fc3luY19ncm91cChzdGF0ZSwgY29ubl9zdGF0ZSwgcHJpbWFyeSkpDQo+ID4gKwkJ
-CWNvbnRpbnVlOw0KPiA+ICsNCj4gPiArCQlpbnRlbF9kcF9saW5rX2NhcHNfZ2V0X21heF9saW1p
-dHMoaW50ZWxfYXR0YWNoZWRfZHAoaXRlciktDQo+ID5saW5rLmNhcHMsDQo+ID4gKwkJCQkJCSAg
-Jml0ZXJfbGltaXRzKTsNCj4gPiArCQltYXhfbGlua19saW1pdHMucmF0ZSA9IG1pbihtYXhfbGlu
-a19saW1pdHMucmF0ZSwNCj4gaXRlcl9saW1pdHMucmF0ZSk7DQo+ID4gKwkJbWF4X2xpbmtfbGlt
-aXRzLmxhbmVfY291bnQgPQ0KPiBtaW4obWF4X2xpbmtfbGltaXRzLmxhbmVfY291bnQsDQo+ID4g
-KwkJCQkJCSBpdGVyX2xpbWl0cy5sYW5lX2NvdW50KTsNCj4gPiArCX0NCj4gDQo+IFtTZXZlcml0
-eTogTWVkaXVtXQ0KPiBEb2VzIHRha2luZyB0aGUgY29tcG9uZW50LXdpc2UgbWluaW11bSBvZiBt
-YXhfbGlua19saW1pdHMucmF0ZSBhbmQNCj4gbWF4X2xpbmtfbGltaXRzLmxhbmVfY291bnQgY2xv
-YmJlciB0aGUgbGluayByYXRlIHdoZW4gZmFsbGJhY2sgc3RlcHMgZG93bg0KPiB0aGUgbGFuZSBj
-b3VudD8NCj4gDQo+IERQIFNTVCBmYWxsYmFjayBvcmRlcnMgbGluayBjb25maWdzIGxleGljb2dy
-YXBoaWNhbGx5IGJ5IChsYW5lX2NvdW50LCByYXRlKSB2aWENCj4gbGlua19jb25maWdfY21wX2J5
-X2xhbmVfcmF0ZSgpLiAgV2hlbiBhIGZhaWxpbmcgdGlsZSBleGhhdXN0cyBhbGwgNC1sYW5lIHJh
-dGVzDQo+IGRvd24gdG8gNHgxNjIwMDAgYW5kIHN0ZXBzIGRvd24gdG8gMiBsYW5lcywNCj4gaW50
-ZWxfZHBfZ2V0X2xpbmtfdHJhaW5fZmFsbGJhY2tfdmFsdWVzKCkgcmVzZXRzIG1heF9saW1pdHMg
-YW5kIHJhaXNlcw0KPiBtYXhfbGltaXRzLnJhdGUgYmFjayB0byB0aGUgaGlnaGVzdCBjb21tb24g
-cmF0ZSAoZm9yIGV4YW1wbGUgMng4MTAwMDApLg0KPiANCj4gUGVlciB0aWxlcyBpbiB0aGUgc3lu
-YyBncm91cCBzdGlsbCBob2xkIHRoZWlyIHByZXZpb3VzIDQtbGFuZSBtaW5pbXVtIHJhdGUNCj4g
-ezE2MjAwMCwgNH0sIHNvIHRoZSBtaW4oKSBsb29wIGNvbGxhcHNlcyBtYXhfbGlua19saW1pdHMg
-dG8gezE2MjAwMCwgMn0gYW5kIHRoZQ0KPiBuZXh0IGxvb3Agd3JpdGVzIGl0IHRvIGV2ZXJ5IHRp
-bGUsIGluY2x1ZGluZyB0aGUgZmFpbGluZyBjb25uZWN0b3IgaXRzZWxmLiAgVGhpcw0KPiBza2lw
-cyBhbGwgaW50ZXJtZWRpYXRlIDItbGFuZSByYXRlcyBzdHJhaWdodCB0byBSQlIgKGFuZCByZXBl
-YXRzIG9uIHRoZSAyLWxhbmUgdG8NCj4gMS1sYW5lIHN0ZXApLCBjYXVzaW5nIG1vZGVzIHRoYXQg
-d291bGQgaGF2ZSB0cmFpbmVkIGF0IGhpZ2hlciByYXRlcyB0byBiZQ0KPiByZWplY3RlZC4NCj4g
-DQo+IElmIGEgdGlsZSBhbHNvIGhhcyBhIGZvcmNlZCBsaW5rIHJhdGUgYWJvdmUgMTYyMDAwLA0K
-PiBpbnRlbF9kcF9saW5rX2NhcHNfc2V0X21heF9saW1pdHMoKSBmYWlscyBmb3IgdGhhdCB0aWxl
-IHdoaWxlIHN1Y2NlZWRpbmcgb24gaXRzDQo+IHBlZXJzLCBsZWF2aW5nIHRoZSBzeW5jIGdyb3Vw
-J3MgbGltaXRzIGRlc3luY2hyb25pemVkLiAgQ29tcGFyaW5nIGxpbWl0cyBpbg0KPiAobGFuZV9j
-b3VudCwgcmF0ZSkgb3JkZXIgd2hpbGUgY2FwcGluZyByYXRlIGFnYWluc3QgZWFjaCB0aWxlJ3Mg
-c3VwcG9ydGVkDQo+IGNvbW1vbiByYXRlcyB3b3VsZCBhdm9pZCBjbGFtcGluZyB0byBhIHBlZXIn
-cyBzdGFsZSByYXRlIGZyb20gYSB3aWRlciBsYW5lDQo+IGNvdW50Lg0KPiANCj4gPiArCWZvcl9l
-YWNoX25ld19pbnRlbF9jb25uZWN0b3JfaW5fc3RhdGUoc3RhdGUsIGl0ZXIsIGNvbm5fc3RhdGUs
-IGkpIHsNCj4gPiArCQlzdHJ1Y3QgaW50ZWxfZHAgKml0ZXJfZHA7DQo+ID4gKw0KPiA+ICsJCWlm
-ICghaW5fc3luY19ncm91cChzdGF0ZSwgY29ubl9zdGF0ZSwgcHJpbWFyeSkpDQo+ID4gKwkJCWNv
-bnRpbnVlOw0KPiA+ICsNCj4gPiArCQlpdGVyX2RwID0gaW50ZWxfYXR0YWNoZWRfZHAoaXRlcik7
-DQo+ID4gKw0KPiA+ICsJCWlmICghaW50ZWxfZHBfbGlua19jYXBzX3NldF9tYXhfbGltaXRzKGl0
-ZXJfZHAtPmxpbmsuY2FwcywNCj4gJm1heF9saW5rX2xpbWl0cykpIHsNCj4gPiArCQkJZHJtX2Ri
-Z19rbXMoZGlzcGxheS0+ZHJtLA0KPiA+ICsJCQkJICAgICJbQ09OTkVDVE9SOiVkOiVzXSBDYW4n
-dCBsaW1pdCBsaW5rIHRvDQo+IG1hdGNoIHN5bmMgZ3JvdXBcbiIsDQo+ID4gKwkJCQkgICAgaXRl
-ci0+YmFzZS5iYXNlLmlkLCBpdGVyLT5iYXNlLm5hbWUpOw0KPiA+ICsJCQljb250aW51ZTsNCj4g
-PiArCQl9DQo+ID4gKw0KPiA+ICsJCWlmIChpdGVyID09IGNvbm5lY3RvcikNCj4gPiArCQkJY29u
-dGludWU7DQo+ID4gKw0KPiA+ICsJCWl0ZXJfZHAtPm5lZWRzX21vZGVzZXRfcmV0cnkgPSB0cnVl
-Ow0KPiA+ICsJCWludGVsX2Nvbm5lY3Rvcl9xdWV1ZV9tb2Rlc2V0X3JldHJ5X3dvcmsoaXRlcik7
-DQo+ID4gKwl9DQo+ID4gK30NCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gdW5jb25k
-aXRpb25hbGx5IHF1ZXVlaW5nIG1vZGVzZXRfcmV0cnlfd29yayBoZXJlIHNjaGVkdWxlIGR1cGxp
-Y2F0ZQ0KPiB3b3JrIGl0ZW1zIGFuZCBvdmVyd3JpdGUgYSBsYXRlciBjb21taXQncyBEUk1fTU9E
-RV9MSU5LX1NUQVRVU19HT09EDQo+IGJhY2sgdG8gRFJNX01PREVfTElOS19TVEFUVVNfQkFEPw0K
-PiANCj4gc2tsX2NvbW1pdF9tb2Rlc2V0X2VuYWJsZXMoKSBlbmFibGVzIHN5bmMtZ3JvdXAgdGls
-ZXMgaW4gdHdvIHBhc3Nlcy4gIFdoZW4NCj4gYQ0KPiBwYXNzLTEgdGlsZSBmYWlscyBsaW5rIHRy
-YWluaW5nLCB0aGlzIGxvb3Agc2V0cyBuZWVkc19tb2Rlc2V0X3JldHJ5IGFuZCBxdWV1ZXMNCj4g
-bW9kZXNldF9yZXRyeV93b3JrIGZvciB0aGUgcGFzcy0yIHBlZXIsIGFuZA0KPiBpbnRlbF9kcF9x
-dWV1ZV9tb2Rlc2V0X3JldHJ5X2Zvcl9saW5rKCkgZG9lcyB0aGUgc2FtZSBmb3IgdGhlIHBhc3Mt
-MSB0aWxlLg0KPiANCj4gSW4gcGFzcyAyLCBpbnRlbF9kcF9zZXRfbGlua19wYXJhbXMoKSBjbGVh
-cnMgbmVlZHNfbW9kZXNldF9yZXRyeSBvbiB0aGUNCj4gcGFzcy0yIHRpbGUuICBJZiB0aGF0IHRp
-bGUgYWxzbyBmYWlscyBsaW5rIHRyYWluaW5nLCB0aGlzIGxvb3AgcmUtcXVldWVzDQo+IG1vZGVz
-ZXRfcmV0cnlfd29yayBmb3IgdGhlIHBhc3MtMSB0aWxlIHdpdGhvdXQgY2hlY2tpbmcNCj4gbmVl
-ZHNfbW9kZXNldF9yZXRyeSwgYW5kIGludGVsX2RwX3F1ZXVlX21vZGVzZXRfcmV0cnlfZm9yX2xp
-bmsoKSByZS0NCj4gcXVldWVzIHRoZSBwYXNzLTIgdGlsZS4NCj4gDQo+IEJlY2F1c2Ugbm90aGlu
-ZyBmbHVzaGVzIG1vZGVzZXRfcmV0cnlfd29yayBhY3Jvc3MgYXRvbWljIGNvbW1pdHMsDQo+IHVz
-ZXJzcGFjZSBjYW4gcmVwcm9iZSBvbiB0aGUgZmlyc3QgdWV2ZW50IChob2xkaW5nIG1vZGVfY29u
-ZmlnLm11dGV4IHdoaWxlDQo+IHdhaXRpbmcgZm9yIENvbW1pdCBOKSBhbmQgc3VibWl0IENvbW1p
-dCBOKzEgdmlhIGRybV9tb2RlX2F0b21pY19pb2N0bCgpLA0KPiB3aGljaCBkb2VzIG5vdCB0YWtl
-IG1vZGVfY29uZmlnLm11dGV4Og0KPiANCj4gQ29tbWl0IHRocmVhZCAgICAgICAgICAgICAgICAg
-ICAgIGt3b3JrZXIgKHVub3JkZXJlZCkNCj4gc2tsX2NvbW1pdF9tb2Rlc2V0X2VuYWJsZXMoKQ0K
-PiAgIHBhc3MgMTogVGlsZSAxIExUIGZhaWxzDQo+ICAgICB0aWxlX2dyb3VwX2ZhbGxiYWNrKCkN
-Cj4gICAgICAgZHAyLT5uZWVkc19tb2Rlc2V0X3JldHJ5PTENCj4gICAgICAgcXVldWUgcmV0cnlf
-d29yayhjb25uMikNCj4gICAgIHF1ZXVlX21vZGVzZXRfcmV0cnkoY29ubjEpDQo+ICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICBtb2Rlc2V0X3JldHJ5X3dvcmtfZm4oY29ubjEsIGNv
-bm4yKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzZXQgbGlua19zdGF0
-dXMgPSBiYWQsIHVldmVudA0KPiAgIHBhc3MgMjogVGlsZSAyIHByZV9lbmFibGUNCj4gICAgIGlu
-dGVsX2RwX3NldF9saW5rX3BhcmFtcyhkcDIpDQo+ICAgICAgIGRwMi0+bmVlZHNfbW9kZXNldF9y
-ZXRyeT0wDQo+ICAgcGFzcyAyOiBUaWxlIDIgTFQgZmFpbHMNCj4gICAgIHRpbGVfZ3JvdXBfZmFs
-bGJhY2soKQ0KPiAgICAgICBxdWV1ZSByZXRyeV93b3JrKGNvbm4xKQ0KPiAgICAgcXVldWVfbW9k
-ZXNldF9yZXRyeShjb25uMikNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1v
-ZGVzZXRfcmV0cnlfd29ya19mbigpICgybmQgcnVuKQ0KPiAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBibG9ja3Mgb24gbW9kZV9jb25maWcubXV0ZXgNCj4gICBDb21taXQgTiBm
-aW5pc2hlcw0KPiAgIENvbW1pdCBOKzEgc3dhcHMgc3RhdGUNCj4gICAgIGxpbmtfc3RhdHVzID0g
-Z29vZA0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBhY3F1aXJlcyBtb2Rl
-X2NvbmZpZy5tdXRleA0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkcm1f
-Y29ubmVjdG9yX3NldF9saW5rX3N0YXR1c19wcm9wZXJ0eSgpDQo+ICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgbGlua19zdGF0dXMgPSBiYWQgIDwtLSBjbG9iYmVycyBOKzEN
-Cj4gDQo+IFRoZSBkZWxheWVkIHNlY29uZCB3b3JrIGl0ZW0gdGhlbiBvdmVyd3JpdGVzIENvbW1p
-dCBOKzEncyBsaW5rX3N0YXR1cyBiYWNrDQo+IHRvIERSTV9NT0RFX0xJTktfU1RBVFVTX0JBRCBh
-bmQgZW1pdHMgYSBzcHVyaW91cyBob3RwbHVnIHVldmVudCwNCj4gZm9yY2luZyBhbiBleHRyYSBt
-b2Rlc2V0IGV2ZW4gdGhvdWdoIENvbW1pdCBOKzEgc3VjY2VlZGVkLg0KDQoNCkFncmVlZCB0aGF0
-IGl0IGNhbiBoYXBwZW4sIGJ1dCBvbmx5IHdoZW4gYm90aCB0aWxlcyBmYWlsIGxpbmsgdHJhaW5p
-bmcgaW4gdGhlIHNhbWUgY29tbWl0LCBhbmQgdGhlIGNvc3QgaXMgb25lIGV4dHJhIGxpbmstc3Rh
-dHVzIEJBRCBhbmQNCmEgbW9kZXNldCBhdCBsaW1pdHMgdGhhdCBhcmUgYWxyZWFkeSBsb3dlcmVk
-LiBSZXNwZWN0aW5nIHRoZSBmbGFnIGluc3RlYWQgZHJvcHMgdGhlIHBlZXIncyByZXRyeSB3aGVu
-IHRoZSBmbGFnIGlzIGxlZnQgb3ZlciBmcm9tIGFuIGVhcmxpZXIgY29tbWl0LCB3aGljaA0KIGlz
-IHdvcnNlLCBzbyBJJ3ZlIGtlcHQgdGhlIHVuY29uZGl0aW9uYWwgcXVldWUuDQoNClJlZ2FyZHMs
-DQpTdXJhaiBLYW5kcGFsDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczov
-L3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDkwOTA2NDUuMzMxNjIzNi0NCj4gMS1zdXJh
-ai5rYW5kcGFsQGludGVsLmNvbT9wYXJ0PTE1DQo=
+Hi,
+
+On Wed, Dec 09, 2026 at 11:10:06AM +0100, mark@marktrompell.de wrote:
+> Hi,
+> 
+> On a Meteor Lake laptop with two daisy-chained Thunderbolt 4 monitors,
+> the DP tunnel of one display regularly ends up without bandwidth. The
+> DRM connector stays "connected" but reports 0 modes (every mode, even
+> 640x480, is pruned with CLOCK_HIGH), so the compositor cannot light it
+> up. It does not recover on its own, even after the competing
+> bandwidth has been released.
+> 
+> It happens on hotplug and after the displays wake from DPMS off
+> (screen lock). Reproduced on a vanilla 7.3.7 kernel with
+> thunderbolt.dyndbg=+p drm.debug=0xe; analysis and log excerpt below.
+> 
+> Booting with thunderbolt.bw_alloc_mode=0 avoids the problem entirely,
+> but then the second display is limited to 3840x2160@60 instead of
+> @120.
+
+Yes these are in separate BW groups (1 and 2) so the current workaround is
+to enable the DP outputs one-by-one. I'm adding Imre to comment on but I
+think this is the known "issue".
+
+> Hardware
+> --------
+> - Host: Dell Precision 5490, BIOS 1.21.1 (04/23/2026)
+> - GPU: Meteor Lake-P, Intel Arc Graphics [8086:7d55], i915
+>   (display version 14.00, stepping C0)
+> - USB4 host: Intel Thunderbolt DMA0/DMA1 [8086:7ec2]/[8086:7ec3],
+>   router 8086:7eb2, retimer 8086:0d9c NVM 23.81
+> - dGPU: NVIDIA RTX 2000 Ada [10de:28b8], unused (nouveau blacklisted,
+>   no proprietary driver loaded); the TB ports are driven by the iGPU
+> - Monitors: 2x Lenovo ThinkVision P32UD-40 (3840x2160, 24-120 Hz,
+>   VRR), TB4 device vendor 0x108 device 0xa5d1 (Goshen Ridge),
+>   NVM 45.c3 on both.
+>   Topology: host -> 1-3 (monitor 1) -> 1-303 (monitor 2),
+>   USB4 2x 20 Gb/s on both hops.
+>   Each monitor also has a USB hub, an RTL8156 NIC and a camera;
+>   these keep working when the display fails.
+> 
+> Software
+> --------
+> - openSUSE Tumbleweed
+> - Reproduced on: 7.3.7-1-vanilla (openSUSE's unpatched kernel-vanilla
+>   package), Secure Boot disabled for that test. Tainted: E only
+>   (dmi_sysfs: "module verification failed", unrelated).
+> - Originally seen on: 7.3.7-1-default and 7.3.6-2-default (openSUSE
+>   kernels, not tainted)
+> - kernel-firmware-intel 20261120, mtl_dmc.bin v2.23, GuC 70.83.0
+> - GNOME 51 / mutter 51.2, Wayland
+> - thunderbolt defaults (bw_alloc_mode=Y, clx=Y)
+> 
+> Steps to reproduce
+> ------------------
+> 1. Both monitors daisy-chained to one TB4 port, both displays on.
+> 2. Either lock the screen and wait for DPMS off, then unlock, or
+>    (re)connect the cable between monitor 1 and monitor 2.
+> 3. One display stays dark; its connector is "connected" with 0
+>    modes; mutter: "Failed to create KMS output: No modes available".
+> 
+> Frequency: on the openSUSE kernel three times within ~35 minutes of
+> normal use, once already ~3 minutes after boot.
+> 
+> Analysis of the vanilla debug log
+> ---------------------------------
+> Group 1 = tunnel 0:5 <-> 3:13 (monitor 1, DP-3),
+> group 2 = tunnel 0:6 <-> 303:14 (monitor 2, DP-4).
+> Log prefixes shortened ("thunderbolt 0000:00:0d.3:" -> "thunderbolt:",
+> "i915 0000:00:02.0: [drm:...]" -> "i915:"); full lines are in the
+> attached excerpt.
+> 
+> 1. Monitor 2 is (re)attached. At the same time i915 raises the
+>    allocation of monitor 1's tunnel to 21500 Mb/s, although DP-3
+>    only needs ~16000 Mb/s (it is set back to 16000 0.4 s later):
+> 
+>   [797.557660] i915: [DPTUN 1:1:5] Allocating 21500/26000 Mb/s for tunnel: Group alloc:21500/34500 Mb/s (Ok)
+>   [797.559334] thunderbolt: 0:5 <-> 3:13 (DP): bandwidth allocation changed to 0/21500 Mb/s
+> 
+> 2. So monitor 2's request of 18000 Mb/s finds only 13150 Mb/s and
+>    is refused:
+> 
+>   [797.587719] thunderbolt: 0:6: requested bandwidth 18000 Mb/s
+>   [797.595662] thunderbolt: 0:6 <-> 303:14 (DP): bandwidth available for allocation 34650/13150 (+ 0 reserved) Mb/s
+>   [797.602836] thunderbolt: 0:6 <-> 303:14 (DP): failing the request by rewriting allocated 0/0 Mb/s
+>   [797.605016] thunderbolt: 0:6 <-> 303:14 (DP): not enough bandwidth available
+>   [797.612712] i915: [DPTUN 1:2:6] Allocating 18000/18500 Mb/s for tunnel: Group alloc:0/18500 Mb/s (Failed, err: -ENOSPC)
+>   [797.612801] i915: [DPTUN 1:2:6] BW allocation failed on a connected sink
+> 
+> 3. i915 then takes the group's available bandwidth as 0 and prunes
+>    every mode of DP-4:
+> 
+>   [797.869668] i915: [DPTUN 1:2:6] Updated group available BW: 18500->0
+>   [797.869682] i915: [DPTUN 1:2:6] State update: Changed:yes DPRX:8100x4 Tunnel alloc:0/0 Group alloc:0/0 Mb/s (Ok)
+>   [797.870418] i915: [DPTUN 1:2:6] Notify users about BW change: 18500 -> 0
+>   [797.896940] drm_mode_prune_invalid: Rejected mode: "640x480": 60 ... (CLOCK_HIGH)
+> 
+> 4. Monitor 1 goes back to 16000 Mb/s. The CM keeps 5500 Mb/s
+>    reserved for group 1 for 10 s, then releases it and raises the
+>    estimate for monitor 2's tunnel to 18650 Mb/s, enough for the
+>    18000 Mb/s it needs:
+> 
+>   [797.992094] thunderbolt: group 1 reserved 5500 total 5500 Mb/s
+>   [797.994325] thunderbolt: 0:5 <-> 3:13 (DP): bandwidth allocation changed to 0/16000 Mb/s
+>   [798.014957] thunderbolt: 0:6 <-> 303:14 (DP): re-calculated estimated bandwidth 13150 (+ 0 reserved) = 13150 Mb/s
+>   [808.112815] thunderbolt: group 1 released total 5500 Mb/s
+>   [808.133093] thunderbolt: 0:6 <-> 303:14 (DP): re-calculated estimated bandwidth 18650 (+ 0 reserved) = 18650 Mb/s
+> 
+> 5. But i915 still sees 0 available for group 2 and never retries;
+>    DP-4 stays at 0 modes until reboot or monitor power cycle:
+> 
+>   [808.160825] i915: [DPTUN 1:2:6] State update: Changed:no DPRX:8100x4 Tunnel alloc:0/0 Group alloc:0/0 Mb/s (Ok)
+> 
+> So there seem to be two problems:
+>  a) A transient over-allocation for one tunnel (21500 vs. 16000
+>     Mb/s) during a modeset makes a concurrent allocation for the
+>     other tunnel in the same USB4 link fail.
+>  b) After such a failure the tunnel/group is stuck at 0 available
+>     bandwidth on the i915 side, even though the CM later reports an
+>     estimate of 18650 Mb/s for it. Expected: i915 notices the new
+>     estimate (or the CM notifies it) and the connector's modes come
+>     back.
+> 
+> On the openSUSE kernel the same situation additionally showed the
+> DPTX request timing out, which I did not see in the vanilla run:
+> 
+>   thunderbolt 0000:00:0d.3: 0:6 <-> 303:14 (DP): not enough bandwidth available
+>   thunderbolt 0000:00:0d.3: 0:6: timeout waiting for DPTX request to clear
+>   thunderbolt 0000:00:0d.3: 0:6: timeout waiting for DPTX request to clear
+>   thunderbolt 0000:00:0d.3: 0:6 <-> 303:14 (DP): failed to change bandwidth allocation
+> 
+> The failure always hits the tunnel that is set up last, not a
+> particular monitor: after power-cycling monitor 2 on the openSUSE
+> kernel, the same failure moved to monitor 1's tunnel (0:5 <-> 3:13).
+> 
+> Further observations (possibly separate issues)
+> -----------------------------------------------
+> - On the vanilla kernel the link between monitor 1 and monitor 2
+>   (3:3) never came up at boot ("3:3: is unplugged (state: 7)"),
+>   even after power-cycling monitor 2. Only replugging the cable
+>   between the monitors helped. On the openSUSE kernel 1-303 was
+>   always found at boot.
+> - After replugging, the inter-monitor link dropped twice within
+>   ~1.5 s of enumeration before it stayed up, once with the USB3/PCIe
+>   tunnels failing to activate:
+> 
+>   [790.070360] thunderbolt 0000:00:0d.3: acking hot unplug event on 3:3
+>   [791.491848] thunderbolt 0000:00:0d.3: 3:17 <-> 303:16 (USB3): activation failed
+>   [791.498778] thunderbolt 0000:00:0d.3: 303:9: PCIe tunnel activation failed, aborting
+>   [791.498807] thunderbolt 0000:00:0d.3: 3:3: switch unplugged
+> 
+>   The same "failed to enable TMU" / "USB3 Down path activation
+>   failed: -107" sequence appears on the openSUSE kernel after
+>   power-cycling monitor 2.
+> - While unplugging the host cable on the openSUSE kernel there were
+>   two WARNINGs in typec/UCSI (typec_altmode_update_active:
+>   "!try_module_get(adev->dev.driver->owner)" at
+>   drivers/usb/typec/class.c:311, and module_put "ret < 0" via
+>   typec_remove <- ucsi_unregister_partner). Included in
+>   dmesg-voll.txt.xz; I can report them separately.
+> 
+> Attachments
+> -----------
+> - dmesg-vanilla-2.txt.xz           full dmesg, 7.3.7-1-vanilla,
+>                                    thunderbolt.dyndbg=+p
+>                                    drm.debug=0xe; failure at ~797 s
+> - dmesg-vanilla-2-excerpt.txt      relevant lines 796-808 s
+> - dmesg-voll.txt.xz                full dmesg, 7.3.7-1-default,
+>                                    failures with DPTX timeout,
+>                                    typec WARNs
+> - dmesg-volltb_tb_bw_disabled.txt.xz
+>                                    full dmesg, 7.3.7-1-default,
+>                                    thunderbolt.bw_alloc_mode=0
+> - lspci-vnn.txt
+> 
+> I don't know of a kernel version where this worked, so I cannot say
+> whether it is a regression. I'm happy to test patches or collect
+> more data.
+> 
+> Thanks,
+> Mark Trompell
+
+
+
+
+> 0000:00:00.0 Host bridge [0600]: Intel Corporation Meteor Lake-H 6p+8e cores Host Bridge/DRAM Controller [8086:7d01] (rev 04)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IOMMU group 1
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: igen6_edac
+> 	Kernel modules: igen6_edac
+> 
+> 0000:00:01.0 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors PCIe Root Port #12 [8086:7ecc] (rev 10) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 122, IOMMU group 2
+> 	Bus: primary=00, secondary=01, subordinate=01, sec-latency=0
+> 	I/O behind bridge: 3000-3fff [size=4K] [16-bit]
+> 	Memory behind bridge: 89000000-89ffffff [size=16M] [32-bit]
+> 	Prefetchable memory behind bridge: 4000000000-4201ffffff [size=8224M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:02.0 VGA compatible controller [0300]: Intel Corporation Meteor Lake-P [Intel Arc Graphics] [8086:7d55] (rev 08) (prog-if 00 [VGA controller])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 129, IOMMU group 0
+> 	Memory at 622a000000 (64-bit, prefetchable) [size=16M]
+> 	Memory at 4210000000 (64-bit, prefetchable) [size=256M]
+> 	Expansion ROM at 000c0000 [virtual] [disabled] [size=128K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: i915
+> 	Kernel modules: i915, xe
+> 
+> 0000:00:04.0 Signal processing controller [1180]: Intel Corporation Core Ultra 200H/200V Series Processors Dynamic Tuning Technology (DTT) [8086:7d03] (rev 04)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 3
+> 	Memory at 622d2c0000 (64-bit, non-prefetchable) [size=128K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: proc_thermal_pci
+> 	Kernel modules: processor_thermal_device_pci
+> 
+> 0000:00:05.0 Multimedia controller [0480]: Intel Corporation Core Ultra 200H/200V Series Processors IPU [8086:7d19] (rev 04)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 4
+> 	Memory at 622c000000 (64-bit, non-prefetchable) [size=16M]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel-ipu6
+> 	Kernel modules: intel_ipu6
+> 
+> 0000:00:06.0 PCI bridge [0604]: Intel Corporation Meteor Lake-H/U PCIe Root Port #9 [8086:7e4d] (rev 20) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 123, IOMMU group 5
+> 	Bus: primary=00, secondary=02, subordinate=02, sec-latency=0
+> 	I/O behind bridge: [disabled] [16-bit]
+> 	Memory behind bridge: 8a100000-8a1fffff [size=1M] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:07.0 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #16 [8086:7ec4] (rev 10) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 124, IOMMU group 6
+> 	Bus: primary=00, secondary=03, subordinate=2c, sec-latency=0
+> 	I/O behind bridge: f000-ffff [size=4K] [16-bit]
+> 	Memory behind bridge: 82000000-87ffffff [size=96M] [32-bit]
+> 	Prefetchable memory behind bridge: 4220000000-4a1fffffff [size=32G] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:07.1 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #17 [8086:7ec5] (rev 10) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 125, IOMMU group 7
+> 	Bus: primary=00, secondary=2d, subordinate=56, sec-latency=0
+> 	I/O behind bridge: d000-dfff [size=4K] [16-bit]
+> 	Memory behind bridge: 7c000000-81ffffff [size=96M] [32-bit]
+> 	Prefetchable memory behind bridge: 4a20000000-521fffffff [size=32G] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:07.2 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #18 [8086:7ec6] (rev 10) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 126, IOMMU group 8
+> 	Bus: primary=00, secondary=57, subordinate=80, sec-latency=0
+> 	I/O behind bridge: c000-cfff [size=4K] [16-bit]
+> 	Memory behind bridge: 76000000-7bffffff [size=96M] [32-bit]
+> 	Prefetchable memory behind bridge: 5220000000-5a1fffffff [size=32G] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:07.3 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors USB Type-C Subsystem PCIe Root Port #19 [8086:7ec7] (rev 10) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 127, IOMMU group 9
+> 	Bus: primary=00, secondary=81, subordinate=aa, sec-latency=0
+> 	I/O behind bridge: [disabled] [16-bit]
+> 	Memory behind bridge: 70000000-75ffffff [size=96M] [32-bit]
+> 	Prefetchable memory behind bridge: 5a20000000-621fffffff [size=32G] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:08.0 System peripheral [0880]: Intel Corporation Meteor Lake-P Gaussian & Neural-Network Accelerator [8086:7e4c] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: fast devsel, IRQ 255, IOMMU group 10
+> 	Memory at 622d320000 (64-bit, non-prefetchable) [disabled] [size=4K]
+> 	Capabilities: <access denied>
+> 
+> 0000:00:0a.0 Signal processing controller [1180]: Intel Corporation Core Ultra 200H/200V Series Processors Platform Monitoring Technology (PMT) [8086:7d0d] (rev 01)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: fast devsel, IOMMU group 11
+> 	Memory at 622d280000 (64-bit, non-prefetchable) [size=256K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel_vsec
+> 	Kernel modules: intel_vsec
+> 
+> 0000:00:0b.0 Processing accelerators [1200]: Intel Corporation Core Ultra 200H/200V Series Processors NPU [8086:7d1d] (rev 04)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 189, IOMMU group 12
+> 	Memory at 6220000000 (64-bit, non-prefetchable) [size=128M]
+> 	Memory at 622d31f000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel_vpu
+> 	Kernel modules: intel_vpu
+> 
+> 0000:00:0d.0 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors USB xHCI [8086:7ec0] (rev 10) (prog-if 30 [XHCI])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, medium devsel, latency 0, IRQ 191, IOMMU group 13
+> 	Memory at 622d300000 (64-bit, non-prefetchable) [size=64K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: xhci_hcd
+> 	Kernel modules: xhci_pci
+> 
+> 0000:00:0d.2 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors Thunderbolt DMA0 [8086:7ec2] (rev 10) (prog-if 40 [USB4 Host Interface])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 13
+> 	Memory at 622d240000 (64-bit, non-prefetchable) [size=256K]
+> 	Memory at 622d31e000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: thunderbolt
+> 	Kernel modules: thunderbolt
+> 
+> 0000:00:0d.3 USB controller [0c03]: Intel Corporation Core Ultra 200 Series Processors Thunderbolt DMA1 [8086:7ec3] (rev 10) (prog-if 40 [USB4 Host Interface])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 13
+> 	Memory at 622d200000 (64-bit, non-prefetchable) [size=256K]
+> 	Memory at 622d31d000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: thunderbolt
+> 	Kernel modules: thunderbolt
+> 
+> 0000:00:0e.0 RAID bus controller [0104]: Intel Corporation Core Ultra 200H/200V Series Processors VMD [8086:7d0b] (prog-if 00 [Vendor specific])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IOMMU group 14
+> 	Memory at 6228000000 (64-bit, non-prefetchable) [size=32M]
+> 	Memory at 88000000 (32-bit, non-prefetchable) [size=16M]
+> 	Memory at 622b000000 (64-bit, non-prefetchable) [size=16M]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: vmd
+> 	Kernel modules: vmd, ahci
+> 
+> 0000:00:12.0 Serial controller [0700]: Intel Corporation Meteor Lake-P Integrated Sensor Hub [8086:7e45] (rev 20) (prog-if 00 [8250])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 190, IOMMU group 15
+> 	Memory at 622d2f0000 (64-bit, non-prefetchable) [size=64K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel_ish_ipc
+> 	Kernel modules: intel_ish_ipc
+> 
+> 0000:00:14.0 USB controller [0c03]: Intel Corporation Meteor Lake-P USB 3.2 Gen 2x1 xHCI Host Controller [8086:7e7d] (rev 20) (prog-if 30 [XHCI])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, medium devsel, latency 0, IRQ 199, IOMMU group 16
+> 	Memory at 622d2e0000 (64-bit, non-prefetchable) [size=64K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: xhci_hcd
+> 	Kernel modules: xhci_pci
+> 
+> 0000:00:14.2 RAM memory [0500]: Intel Corporation Meteor Lake-H/U Shared SRAM [8086:7e7f] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: fast devsel, IOMMU group 16
+> 	Memory at 622d314000 (64-bit, non-prefetchable) [size=16K]
+> 	Memory at 622d31c000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel_pmc_ssram_telemetry
+> 	Kernel modules: intel_pmc_ssram_telemetry
+> 
+> 0000:00:15.0 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #0 [8086:7e78] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 32, IOMMU group 17
+> 	Memory at 4209000000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel-lpss
+> 	Kernel modules: intel_lpss_pci
+> 
+> 0000:00:15.3 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P Serial IO I2C Controller #3 [8086:7e7b] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 35, IOMMU group 17
+> 	Memory at 4209001000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: intel-lpss
+> 	Kernel modules: intel_lpss_pci
+> 
+> 0000:00:16.0 Communication controller [0780]: Intel Corporation Meteor Lake-P CSME HECI #1 [8086:7e70] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 226, IOMMU group 18
+> 	Memory at 622d319000 (64-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: mei_me
+> 	Kernel modules: mei_me
+> 
+> 0000:00:16.3 Serial controller [0700]: Intel Corporation Meteor Lake-P Keyboard and Text (KT) Redirection [8086:7e73] (rev 20) (prog-if 02 [16550])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: 66MHz, fast devsel, IRQ 19, IOMMU group 18
+> 	I/O ports at 4020 [size=8]
+> 	Memory at 8a281000 (32-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: serial
+> 	Kernel modules: 8250_pci
+> 
+> 0000:00:1c.0 PCI bridge [0604]: Intel Corporation Meteor Lake-H/U PCIe Root Port #8 [8086:7e3f] (rev 20) (prog-if 00 [Normal decode])
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 128, IOMMU group 19
+> 	Bus: primary=00, secondary=ab, subordinate=ab, sec-latency=0
+> 	I/O behind bridge: [disabled] [16-bit]
+> 	Memory behind bridge: 8a000000-8a0fffff [size=1M] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:00:1f.0 ISA bridge [0601]: Intel Corporation Meteor Lake-H eSPI Controller [8086:7e02] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IOMMU group 20
+> 
+> 0000:00:1f.3 Multimedia audio controller [0401]: Intel Corporation Meteor Lake-P HD Audio Controller [8086:7e28] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 64, IRQ 256, IOMMU group 20
+> 	Memory at 622d310000 (64-bit, non-prefetchable) [size=16K]
+> 	Memory at 622d000000 (64-bit, non-prefetchable) [size=2M]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: sof-audio-pci-intel-mtl
+> 	Kernel modules: snd_sof_pci_intel_mtl, snd_hda_intel
+> 
+> 0000:00:1f.4 SMBus [0c05]: Intel Corporation Meteor Lake-P SMBus Controller [8086:7e22] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: medium devsel, IRQ 18, IOMMU group 20
+> 	Memory at 622d318000 (64-bit, non-prefetchable) [size=256]
+> 	I/O ports at efa0 [size=32]
+> 	Kernel driver in use: i801_smbus
+> 	Kernel modules: i2c_i801
+> 
+> 0000:00:1f.5 Serial bus controller [0c80]: Intel Corporation Meteor Lake-P SPI Controller [8086:7e23] (rev 20)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: fast devsel, IOMMU group 20
+> 	Memory at 8a200000 (32-bit, non-prefetchable) [size=4K]
+> 	Kernel driver in use: intel-spi
+> 	Kernel modules: spi_intel_pci
+> 
+> 0000:01:00.0 3D controller [0302]: NVIDIA Corporation AD107GLM [RTX 2000 Ada Generation Laptop GPU] [10de:28b8] (rev a1)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 255, IOMMU group 21
+> 	Memory at 89000000 (32-bit, non-prefetchable) [size=16M]
+> 	Memory at 4000000000 (64-bit, prefetchable) [size=8G]
+> 	Memory at 4200000000 (64-bit, prefetchable) [size=32M]
+> 	I/O ports at 3000 [size=128]
+> 	Expansion ROM at <ignored> [disabled]
+> 	Capabilities: <access denied>
+> 	Kernel modules: nouveau, nvidia_drm, nvidia
+> 
+> 0000:02:00.0 Network controller [0280]: Intel Corporation Wi-Fi 7(802.11be) AX1775*/AX1790*/BE20*/BE401/BE1750* 2x2 [8086:272b] (rev 1a)
+> 	Subsystem: Intel Corporation BE200 320MHz [Gale Peak] [8086:40f0]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 22
+> 	Memory at 8a100000 (64-bit, non-prefetchable) [size=16K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: iwlwifi
+> 	Kernel modules: iwlwifi
+> 
+> 0000:81:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Physical Slot: 15
+> 	Flags: bus master, fast devsel, latency 0, IRQ 16, IOMMU group 23
+> 	Bus: primary=81, secondary=82, subordinate=aa, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 70000000-75ffffff [size=96M] [32-bit]
+> 	Prefetchable memory behind bridge: 5a20000000-621fffffff [size=32G] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:82:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: fast devsel, IRQ 16, IOMMU group 24
+> 	Bus: primary=82, secondary=83, subordinate=83, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: [disabled] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:82:01.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 248, IOMMU group 25
+> 	Bus: primary=82, secondary=84, subordinate=90, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 70000000-71efffff [size=31M] [32-bit]
+> 	Prefetchable memory behind bridge: 5a20000000-5cca9fffff [size=10922M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:82:02.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 249, IOMMU group 26
+> 	Bus: primary=82, secondary=91, subordinate=9d, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 71f00000-73dfffff [size=31M] [32-bit]
+> 	Prefetchable memory behind bridge: 5ccaa00000-5f753fffff [size=10922M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:82:03.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 250, IOMMU group 27
+> 	Bus: primary=82, secondary=9e, subordinate=a9, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 73e00000-75cfffff [size=31M] [32-bit]
+> 	Prefetchable memory behind bridge: 5f75400000-621fdfffff [size=10922M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:82:04.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 251, IOMMU group 28
+> 	Bus: primary=82, secondary=aa, subordinate=aa, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: [disabled] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:84:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Physical Slot: 1
+> 	Flags: bus master, fast devsel, latency 0, IRQ 17, IOMMU group 29
+> 	Bus: primary=84, secondary=85, subordinate=90, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 70000000-71efffff [size=31M] [32-bit]
+> 	Prefetchable memory behind bridge: 5a20000000-5cca9fffff [size=10922M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:85:00.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: fast devsel, IRQ 17, IOMMU group 30
+> 	Bus: primary=85, secondary=86, subordinate=86, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: [disabled] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:85:01.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 252, IOMMU group 31
+> 	Bus: primary=85, secondary=87, subordinate=89, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 70000000-708fffff [size=9M] [32-bit]
+> 	Prefetchable memory behind bridge: 5a20000000-5b037fffff [size=3640M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:85:02.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 253, IOMMU group 32
+> 	Bus: primary=85, secondary=8a, subordinate=8c, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 70900000-711fffff [size=9M] [32-bit]
+> 	Prefetchable memory behind bridge: 5b03800000-5be6ffffff [size=3640M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:85:03.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 254, IOMMU group 33
+> 	Bus: primary=85, secondary=8d, subordinate=8f, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: 71200000-71afffff [size=9M] [32-bit]
+> 	Prefetchable memory behind bridge: 5be7000000-5cca7fffff [size=3640M] [32-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:85:04.0 PCI bridge [0604]: Intel Corporation Thunderbolt 4 Bridge [Goshen Ridge 2020] [8086:0b26] (rev 03) (prog-if 00 [Normal decode])
+> 	Subsystem: Intel Corporation Device [8086:0000]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 255, IOMMU group 34
+> 	Bus: primary=85, secondary=90, subordinate=90, sec-latency=0
+> 	I/O behind bridge: [disabled] [32-bit]
+> 	Memory behind bridge: [disabled] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 0000:ab:00.0 Unassigned class [ff00]: Realtek Semiconductor Co., Ltd. RTS5260 PCI Express Card Reader [10ec:5260] (rev 01)
+> 	Subsystem: Dell Device [1028:0cc7]
+> 	Flags: bus master, fast devsel, latency 0, IRQ 188, IOMMU group 35
+> 	Memory at 8a000000 (32-bit, non-prefetchable) [size=4K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: rtsx_pci
+> 	Kernel modules: rtsx_pci
+> 
+> 10000:e0:06.0 System peripheral [0880]: Intel Corporation RST VMD Managed Controller [8086:09ab]
+> 	Flags: fast devsel, IOMMU group 14
+> 
+> 10000:e0:06.1 PCI bridge [0604]: Intel Corporation Core Ultra 200 Series Processors PCIe Root Port #10 [8086:7eca] (rev 10) (prog-if 00 [Normal decode])
+> 	Flags: bus master, fast devsel, latency 0, IRQ 132, IOMMU group 14
+> 	Bus: primary=00, secondary=e1, subordinate=e1, sec-latency=0
+> 	I/O behind bridge: [disabled] [16-bit]
+> 	Memory behind bridge: 88000000-880fffff [size=1M] [32-bit]
+> 	Prefetchable memory behind bridge: [disabled] [64-bit]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: pcieport
+> 	Kernel modules: shpchp
+> 
+> 10000:e1:00.0 Non-Volatile memory controller [0108]: Micron Technology Inc 3500 NVMe SSD [1344:5415] (rev 01) (prog-if 02 [NVM Express])
+> 	Subsystem: Micron Technology Inc Device [1344:2b00]
+> 	Flags: bus master, fast devsel, latency 0, IOMMU group 14
+> 	Memory at 88000000 (64-bit, non-prefetchable) [size=16K]
+> 	Capabilities: <access denied>
+> 	Kernel driver in use: nvme
+> 	Kernel modules: nvme
+> 
+
