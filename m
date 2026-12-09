@@ -2,60 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BBC606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 14:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B02F606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 14:46:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fBfKrPcf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nlo7GiNe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A86F2112309;
-	Wed,  9 Dec 2026 14:37:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F1C07112309;
- Wed,  9 Dec 2026 14:37:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796827035; x=1828363035;
- h=from:to:subject:in-reply-to:references:date:message-id:
- mime-version; bh=evgDlJ+BrBhAcfTYslO5tQFmYaifgW9fOoq3Zz8SlPY=;
- b=fBfKrPcfxpbVDZWxJ8VjKrz1mIALX6ASfXPpSC637QBN0UbDXZzAgSZd
- lizFpATdX3DJri3zdwXKv6pydhbijNx0bSY8IpZBnnexIIsojLcY6cOdG
- aKoYC3oacIsgiwyWNzTV9Ii569Bn5GYYhXVkEx73KUV7N0hcI2xFE55go
- 3Py+QDXzfjL6mnPntQlcNlvrZN6i9KJKdniceKB0l7DWUiu2NbNH0R8Vx
- Tc2lyK0Z2Yn7Cz6X7iRXb3UZy9mjDuGxg+hBC0+aIOaM70wiloikFpMlo
- mgE3DyZwrp0wXYOIXwN+ujdyAm6mAnwsn0S1Td7mHdYQ4+3fpgS8ISJ+T Q==;
-X-CSE-ConnectionGUID: IttTG28xQniMXQ2VqOddWg==
-X-CSE-MsgGUID: aGDpQDzsTGWJs18LKCefeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5737613"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5737613"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 06:37:14 -0800
-X-CSE-ConnectionGUID: UNRgn0hhR/2egqM8LjhSbA==
-X-CSE-MsgGUID: k7TesKI2QYOcpgBVOIveWQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15883501"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.42])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 06:37:12 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: "Kahola, Mika" <mika.kahola@intel.com>, "intel-xe@lists.freedesktop.org"
- <intel-xe@lists.freedesktop.org>, "intel-gfx@lists.freedesktop.org"
- <intel-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH] drm/i915/dsi: Allow 5 ms for link readiness
-In-Reply-To: <MW4PR11MB657011E2C5544DB294479D4CEF552@MW4PR11MB6570.namprd11.prod.outlook.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261209120341.2026634-1-mika.kahola@intel.com>
- <834013101d0439639457d14d23167da584bf4e2d@intel.com>
- <MW4PR11MB657011E2C5544DB294479D4CEF552@MW4PR11MB6570.namprd11.prod.outlook.com>
-Date: Wed, 09 Dec 2026 16:37:10 +0200
-Message-ID: <477d6612a6704bd351a102503218ebb408d1bc95@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D345810EBF2;
+	Wed,  9 Dec 2026 14:46:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CD3EE1122E8;
+ Wed,  9 Dec 2026 14:46:20 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 06B4E6248E;
+ Wed,  9 Dec 2026 14:46:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FDD1F0092B;
+ Wed,  9 Dec 2026 14:46:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796827579;
+ bh=COpPDQTw+kmkOhRPZ+G2by1U6Sa8nETl9MtAtoHav28=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=nlo7GiNeNMA9ZWbWwBvMa/1ctc4FMOVdxvXMe4X0RhNlaGIXW4mtXBDl3h6sHAK5N
+ ZIDYhUUAy1gDWYDCEmeoyvWVf15hrYikZJUujbOE/etubx4qXNXe+cx6r+rpe7AVMF
+ 3jx2kwIdQ5a770a5JCV9DM2VW2JiNJvFvlfGdFWkary/CDW4fCF7Hp1R9Kh87fkJS5
+ EJ4mCsWGzshD817rl7cgY/Llpwo8f6yzIT+Uqb9fsQSMYKg4f81rPm2RX8GXXlHy8T
+ VOGGIExlc18iTs7D33VL40VDXHoJ0V4r34QY9xc7V/YnjqFTl8rx7dc5R1soejxWBo
+ R0sN1FdpBbjtw==
+Message-ID: <sashiko-outbox-258961@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/i915: Apply upper limit to sg element size
+To: "Krzysztof Karas" <krzysztof.karas@intel.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261209142548.1703944-1-krzysztof.karas@intel.com>
+References: <20261209142548.1703944-1-krzysztof.karas@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Wed, 09 Dec 2026 14:46:19 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,62 +50,77 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026, "Kahola, Mika" <mika.kahola@intel.com> wrote:
->> -----Original Message-----
->> From: Jani Nikula <jani.nikula@linux.intel.com>
->> Sent: Wednesday, 9 December 2026 15.24
->> To: Kahola, Mika <mika.kahola@intel.com>; intel-xe@lists.freedesktop.org; intel-gfx@lists.freedesktop.org
->> Cc: Kahola, Mika <mika.kahola@intel.com>
->> Subject: Re: [PATCH] drm/i915/dsi: Allow 5 ms for link readiness
->> 
->> On Wed, 09 Dec 2026, Mika Kahola <mika.kahola@intel.com> wrote:
->> > Some DSI panels take longer than 2.5 ms to assert LINK_READY.
->> > Increase the wait timeout to 5 ms to accommodate them.
->> >
->> > Signed-off-by: Mika Kahola <mika.kahola@intel.com>
->> 
->> Should this have Fixes or Cc: stable?
->
-> Fixes maybe not as I haven't received a confirmation from the original bug reporter. Cc: stable we could use as 5ms is in use with other driver implementation. 
->
-> Thanks for the review!
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915: i915_sg_segment_size() unnecessarily halves SWIOTLB
+  DMA limits
+- [Medium] drm/i915: i915_set_dma_info() leaves max_seg_size at UINT_MAX
+--
 
-Oh, forgot,
+commit c3e7110ce92421569fddf6e4cb63c4d59575fa8c
+Author: Krzysztof Karas <krzysztof.karas@intel.com>
 
-Acked-by: Jani Nikula <jani.nikula@intel.com>
+drm/i915: Apply upper limit to sg element size
 
+This commit halves the maximum scatterlist segment size returned by
+i915_sg_segment_size() to prevent 32-bit sg->length overflows when
+iommu_dma_map_sg() pads segments across the 4 GiB PCI DMA boundary.
 
->
-> -Mika-
->> 
->> > ---
->> >  drivers/gpu/drm/i915/display/icl_dsi.c | 2 +-
->> >  1 file changed, 1 insertion(+), 1 deletion(-)
->> >
->> > diff --git a/drivers/gpu/drm/i915/display/icl_dsi.c b/drivers/gpu/drm/i915/display/icl_dsi.c
->> > index ea0cdb7822f39..921939ffa7ea8 100644
->> > --- a/drivers/gpu/drm/i915/display/icl_dsi.c
->> > +++ b/drivers/gpu/drm/i915/display/icl_dsi.c
->> > @@ -864,7 +864,7 @@ gen11_dsi_configure_transcoder(struct intel_encoder *encoder,
->> >
->> >  		ret = intel_de_wait_for_set_us(display,
->> >  					       DSI_TRANS_FUNC_CONF(dsi_trans),
->> > -					       LINK_READY, 2500);
->> > +					       LINK_READY, 5000);
->> >  		if (ret)
->> >  			drm_err(display->drm, "DSI link not ready\n");
->> >  	}
->> 
->> --
->> Jani Nikula, Intel
+> diff --git a/drivers/gpu/drm/i915/i915_scatterlist.h b/drivers/gpu/drm/i9=
+15/i915_scatterlist.h
+> index 6cf8a298849fd..ca5099586995f 100644
+> --- a/drivers/gpu/drm/i915/i915_scatterlist.h
+> +++ b/drivers/gpu/drm/i915/i915_scatterlist.h
+> @@ -142,6 +142,14 @@ static inline unsigned int i915_sg_segment_size(stru=
+ct device *dev)
+>  {
+>  	size_t max =3D min_t(size_t, UINT_MAX, dma_max_mapping_size(dev));
+> =20
+> +	/*
+> +	 * The iommu_dma_map_sg() function ensures iova allocation does not
+> +	 * cross DMA segment boundary by padding. This can cause overflow
+> +	 * detection to fire when checking for sg->length limits.
+> +	 * Halve the maximum segment size to avoid that.
+> +	 */
+> +	max /=3D 2;
 
--- 
-Jani Nikula, Intel
+[Severity: Medium]
+Does halving max after taking the minimum with dma_max_mapping_size(dev)
+unnecessarily cut SWIOTLB segment limits from 256 KiB to 128 KiB?
+
+On untrusted IOMMU devices such as Thunderbolt/USB4 eGPUs,
+iommu_dma_max_mapping_size() returns 256 KiB from
+swiotlb_max_mapping_size(dev), and iommu_dma_map_sg_swiotlb() maps each
+scatterlist entry individually without running the padding loop.
+
+Halving the limit to 128 KiB doubles scatterlist entries and per-entry
+IOMMU map/unmap calls for contiguous runs over 128 KiB, such as 2 MiB
+THP folios.  Using min_t(size_t, UINT_MAX / 2, dma_max_mapping_size(dev))
+prevents the sg->length overflow without shrinking smaller SWIOTLB limits.
+
+[Severity: Medium]
+Should i915_set_dma_info() also update dma_set_max_seg_size() instead of
+leaving it at UINT_MAX?
+
+External dma-buf exporters such as udmabuf size scatterlist segments from
+dma_get_max_seg_size() in get_sg_table().  Importing a > 4 GiB udmabuf
+behind an IOMMU still builds segments up to 4 GiB - 4 KiB, hitting the
+sg->length overflow in iommu_dma_map_sg() and failing with -EINVAL.
+
+Commit 1b1d3710380d ("drm/xe: Apply upper limit to sg element size") also
+updated xe_set_dma_info().  Setting dma_set_max_seg_size() from
+i915_sg_segment_size() after dma_set_mask() in i915_set_dma_info() keeps
+the advertised limit in sync without seeing the default 32-bit DMA mask.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209142548.1703=
+944-1-krzysztof.karas@intel.com?part=3D1
