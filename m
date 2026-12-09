@@ -2,45 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02828606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 06:44:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2987606A32D
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Clczkq7E
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nuEQtExI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A6F110FDDE;
-	Wed,  9 Dec 2026 06:43:56 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E607410FCA9;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B5AEF4163F;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B8861F0092B;
- Wed,  9 Dec 2026 06:43:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796798624;
- bh=S6atY5opiNvre37owm829Lm7rC7W2IFkYmG02yxn4Kw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Clczkq7EsTyJVR+9Yy532rg8C5+hVMovJTEQ52z02ap53zh/5xpkA6Ro+slGsGOHx
- cAh+XF4d3o/HA95WJoPMFqqZ64y2m3WT8xqQNRkMW+1NxjL1MUUdgoecE8u5LYBktQ
- qXrZthtLtcmZ/k7/t+7O2pEJ6ti3153/BsZT6EyOYPR45DUOa5A3ERepPgrcXaN5Li
- mn7Es5sSicFNSTZBu/sq2yV67NWZyob7aO3wtCI4GPBi1JXjXo5Omajg7EbIK21OhZ
- oe2NqiNbLFDHYLgpX+A4+CQsQJEb1RUPMYOLGpFLB6SRi16N0BFqQFbRx1lhBJcper
- etJA4PzQHY1fQ==
-Message-ID: <sashiko-outbox-258154@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/17] drm/i915/dp: Apply link training fallback to
- the whole tile group
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261209061353.3253273-16-suraj.kandpal@intel.com>
-References: <20261209061353.3253273-1-suraj.kandpal@intel.com>
- <20261209061353.3253273-16-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 82E20112038;
+	Wed,  9 Dec 2026 08:29:41 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7B79510FFF9;
+ Wed,  9 Dec 2026 08:29:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796804975; x=1828340975;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=5exY4/9eqPhT/9HWpy6VbcJYNhojSDegMIBgS2w0OAc=;
+ b=nuEQtExIIoi6VjMzGsc8XeWB3loa8SK1dkFXyvoiJaVJKDH6ekAfz8+0
+ IHMw5wUTh8tiPh0G3VemdOp9TIwM4zTM1reBcM7KaJU7UpEtPRy3VVZiC
+ IaHMDh11Z7WTwV9AQ481WymZ1C7Hs3x8+xLUqYCUkJkLUFArua1UgvbTs
+ MKGczpk9InBUglmmAJETnNQ9lK/kiAX8lT99gAHmCSwj+XAwOlTsGdoHh
+ S6RlcQ0cDDpuKPSOSJlSmHHdO+56I4Eb6l0zSFQVucYfGKHfgOx6NS18p
+ WKF5b1q32+CC42Wv5RbxOyZR87/2kBJXwvE5/U+5uy1KYoXBvG2ftZDLt g==;
+X-CSE-ConnectionGUID: B8UpUM2OQsernEUo9OtjVA==
+X-CSE-MsgGUID: mabBbDh/RcSj8Qs5XBQ5EA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687198"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5687198"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 00:29:34 -0800
+X-CSE-ConnectionGUID: MNZoUIo0SwC+re8+f3f53g==
+X-CSE-MsgGUID: HWPutbgoRXuXmB9bwEgGyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15230010"
+Received: from dut-2a59.iind.intel.com ([10.190.239.113])
+ by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:33 -0800
+From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Matthew Schwartz <matthew.schwartz@linux.dev>,
+ Uma Shankar <uma.shankar@intel.com>
+Subject: [PATCH v2 0/5] drm/i915/color: 3D LUT fixes
+Date: Wed,  9 Dec 2026 13:36:37 +0530
+Message-ID: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:43:44 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,116 +62,60 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/i915/dp: tile fallback hits stale or clobbered
-  needs_modeset_retry
-- [Medium] drm/i915/dp: intel_dp_tile_group_fallback() overwrites peer
-  max_limits
---
+This series collects the 3D LUT fixes for the plane color pipeline into
+one place. Patches 1 and 2 are Matthew Schwartz's RFC [1], which fixes
+two problems he found while bringing up the pipe-bound 3D LUT on
+Lunar Lake. Patch 3 is my joiner fix [2], reworked to sit on top of
+Matthew's ownership check. Patch 4 is a follow-up for a stale
+LUT_3D_READY bit, and patch 5 is Swati's patch to turn the LUT off when
+its plane is disabled.
 
-commit e2db0bd1baee7b6dc017884eea8b4088f79ed4e0
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+I added an IGT subtest to kms_color_pipeline that catches the red/blue
+swap, which the existing 3D LUT test cannot since its table has the
+same value in every entry [3].
 
-drm/i915/dp: Apply link training fallback to the whole tile group
+Matthew, thanks for the fixes.
 
-When a tile in a port-sync or pipelock group falls back during link
-training, this commit copies its new max link limits to the other tiles
-in the same sync group within the atomic state and queues a modeset
-retry for them.
+v2:
+- Check that the blob has LUT_3D_SIZE^3 entries in glk_load_lut_3d()
+  (Jani)
+- Drop intel_crtc_for_pipe() in the plane disable path (Jani)
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
-ers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b329a69..9e0519c0eda02 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -1984,6 +1984,60 @@ int intel_dp_get_link_train_fallback_values(struct=
- intel_dp *intel_dp,
+[1] https://lore.kernel.org/intel-gfx/20261118191514.2931270-1-matthew.schwartz@linux.dev/
+[2] https://lore.kernel.org/intel-gfx/20261119165925.683691-1-chaitanya.kumar.borah@intel.com/
+[3] https://github.com/ckborah/igt-sandbox/commit/04f17a3d3afbcb82967d7cc79405b187251254ae
 
-[ ... ]
+Cc: Matthew Schwartz <matthew.schwartz@linux.dev>
+Cc: Uma Shankar <uma.shankar@intel.com>
 
-> +static void intel_dp_tile_group_fallback(struct intel_atomic_state *stat=
-e,
-> +					 struct intel_dp *intel_dp,
-> +					 const struct intel_crtc_state *crtc_state)
-> +{
+Chaitanya Kumar Borah (2):
+  drm/i915/color: Program the 3D LUT on the plane's own pipe with joiner
+  drm/i915/color: Don't skip 3D LUT programming on a stale READY bit
 
-[ ... ]
+Matthew Schwartz (2):
+  drm/i915/color: only let the owning plane program the 3D LUT
+  drm/i915/color: load the 3D LUT in the order the hardware indexes it
 
-> +	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits=
-);
-> +
-> +	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
+Swati Sharma (1):
+  drm/i915/color: Disable 3D LUT when its plane is disabled
 
-[ ... ]
+ drivers/gpu/drm/i915/display/intel_color.c    | 62 ++++++++++++++-----
+ drivers/gpu/drm/i915/display/intel_color.h    |  9 +++
+ .../drm/i915/display/intel_color_pipeline.c   | 12 +---
+ .../drm/i915/display/skl_universal_plane.c    |  2 +
+ 4 files changed, 60 insertions(+), 25 deletions(-)
 
-> +		iter_dp =3D intel_attached_dp(iter);
-> +
-> +		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_l=
-imits)) {
-> +			drm_dbg_kms(display->drm,
-> +				    "[CONNECTOR:%d:%s] Can't limit link to match sync group\n",
-> +				    iter->base.base.id, iter->base.name);
-> +			continue;
-> +		}
 
-[Severity: Medium]
-Can this overwrite a peer tile's max_limits with a higher or unsupported
-configuration?
+base-commit: 96787a9011824c8cd7afa51c1a60b8507c5336d3
+-- 
+2.50.1
 
-Synced tiles can have asymmetric enabled_configs, such as when
-intel_dp_tunnel_uhbr_lanes_wa_setup() disables 1-lane and 2-lane UHBR on
-one port.  If both tiles fail link training in the same commit, the first
-tile lowers the peer's max_limits.
-
-When the second tile then runs intel_dp_get_link_train_fallback_values(),
-it calls intel_dp_link_caps_reset_max_limits(), picks a higher fallback
-tuple, and overwrites the first tile's max_limits back upwards.  The tiles
-can then pick mismatched link configs on the retry modeset and fail to sync.
-
-Also, on a lane-count step-down that raises the rate, copying max_link_limi=
-ts
-can set max_limits.rate above the peer's intel_dp_max_common_rate() because
-max_link_limits_valid() does not check supported rates.  That exposes an
-unsupported rate in debugfs and makes DP CTS autotest return DP_TEST_ACK.
-
-> +
-> +		intel_dp_queue_modeset_retry_for_link(state, &dp_to_dig_port(iter_dp)-=
->base,
-> +						      iter_crtc_state);
-
-[Severity: Medium]
-Can this hit a stale needs_modeset_retry flag on a peer tile, or have the
-freshly set flag cleared before the peer finishes enabling?
-
-skl_commit_modeset_enables() enables sync-group pipes in two passes,
-skipping intel_display_sync_enable_late() pipes in pass 1, and
-intel_dp->needs_modeset_retry is only cleared per-encoder in
-intel_dp_set_link_params() during pre_enable.
-
-On a multi-step fallback, if a pass-2 tile failed in commit 1 (leaving
-needs_modeset_retry true) and a pass-1 tile fails in commit 2,
-intel_dp_queue_modeset_retry_for_link() returns early on the stale flag
-and drops the peer's modeset_retry_work despite lowering its max_limits.
-
-Pass 2 then clears needs_modeset_retry in intel_dp_set_link_params().  If
-the peer trains at commit 2's rate, its link status stays
-DRM_MODE_LINK_STATUS_GOOD and userspace never revalidates its mode.
-
-Conversely, when needs_modeset_retry starts false and pass 1 sets it true
-for a pass-2 peer, pass 2's intel_dp_set_link_params() immediately clears
-it, so a pass-2 failure on that peer bypasses the deduplication check and
-queues a duplicate modeset_retry_work and hotplug uevent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209061353.3253=
-273-1-suraj.kandpal@intel.com?part=3D15
