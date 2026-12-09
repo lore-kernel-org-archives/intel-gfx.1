@@ -2,52 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FD5606A32F
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C755606A32F
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gE6RvrV4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SaN4opfi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92805112041;
-	Wed,  9 Dec 2026 08:29:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DE2F511203A;
+	Wed,  9 Dec 2026 08:29:48 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6A09111202F;
- Wed,  9 Dec 2026 08:29:38 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B00E611203A;
+ Wed,  9 Dec 2026 08:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796804978; x=1828340978;
+ t=1796804983; x=1828340983;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=t6iAlyhsgfCP5YagoAqTz3pkuIZkv9IEP6f7UKLuC0s=;
- b=gE6RvrV4yjITYMvD0A5Xy2tC4zDe/4qEGv1bZ/eFhDjTKN0sdRvbMAKM
- hxRWnKmv/DZaY7X44xVP5Jw48qWs/DRFM8I92kY/2pmCCbfaYjZt0veXv
- B1vTZUiF9ZC2waqhbSe92eMUDFf4nOYin4orOTUUHbh/LJgTSnKqpE/LH
- 40RzMEIT9g5sxTkjT0dK5K8Q8Fkw2c1Ke/fzMRAGapsDgAyBJAVKOJkKM
- E7M+C3lIb5x+N/lEKGbQNcfXOQ5jujdb0sk/61C2fIyp5Y+oM/1n7zNOI
- FXtsf9UrC2XsYuqj+r2P/5bfUQYwGCzkPLuV2d58STn1a/QtEd8ODJvCu g==;
-X-CSE-ConnectionGUID: /4BhLKdnRRiwdkpz6meL8g==
-X-CSE-MsgGUID: zJWA2mcATamUI1bxyrxBcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687213"
+ bh=mnstTpRjGxF/N6dy+7bcABHDlsWtivhydLPSgtAcYjU=;
+ b=SaN4opfiWVCZdGlCatMDTjOyvD/fQFJTL8Pu2cW7HoC1v/TPbQTB8I6E
+ gKU6YIRoSz7YN0+U3p548/f+Z76JX6/7W+x37HX+sFhlbB0X0SUv683QN
+ KBm/fpPkkmkgEpkn/w4DC7cR++oEkzOLR6lNDEg7C4PyQqPv1wniShPJN
+ pLEpW/YurQUE+G2vDyyorOWTFGt90j3sTy++3l3aTSaPuQSXa0sekTO87
+ yAqS8gN6GrqAy21q8Fjfd/QV3h206viuvMrFM6i7lvR4v7YfPemHzDR8d
+ wOePh0Q8P+bDTgT7dLdZH3SlRTsBOij4SyOd3dUumGwasf4sP2pBI7i0M Q==;
+X-CSE-ConnectionGUID: WeECgLgXSmWuGvfszPQong==
+X-CSE-MsgGUID: 7PpJQhIkQTCZVIDHm52qAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687227"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5687213"
+   d="scan'208";a="5687227"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:29:37 -0800
-X-CSE-ConnectionGUID: 4gIQ9yu4TeKoz+4vt4x9rA==
-X-CSE-MsgGUID: t6ybCrwXStaMM396anljsQ==
+ 09 Dec 2026 00:29:39 -0800
+X-CSE-ConnectionGUID: 9KrmosMOQpOHxsrWZtICmA==
+X-CSE-MsgGUID: O/u/hJ6mToaCrbDi3uryPQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15230034"
+   d="scan'208";a="15230051"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:36 -0800
+ by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:39 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	intel-gfx@lists.freedesktop.org
-Cc: Matthew Schwartz <matthew.schwartz@linux.dev>,
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 2/5] drm/i915/color: load the 3D LUT in the order the
- hardware indexes it
-Date: Wed,  9 Dec 2026 13:36:39 +0530
-Message-ID: <20261209080642.370926-3-chaitanya.kumar.borah@intel.com>
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 4/5] drm/i915/color: Don't skip 3D LUT programming on a
+ stale READY bit
+Date: Wed,  9 Dec 2026 13:36:41 +0530
+Message-ID: <20261209080642.370926-5-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
 References: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
@@ -72,104 +71,57 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matthew Schwartz <matthew.schwartz@linux.dev>
+The MMIO path skips loading the 3D LUT values and writing LUT_3D_CTL
+while LUT_3D_READY is set, whereas the DSB path programs the LUT
+regardless. READY is only cleared by hardware, so if the load from the
+previous commit has not completed, the MMIO path would carry that over
+and skip programming the LUT until hardware clears it.
 
-The 3D LUT colorop blob is laid out with red as the fastest axis,
-index = R + n * (G + n * B). glk_load_lut_3d() writes the blob to
-LUT_3D_DATA front to back, but the hardware walks its table with blue as
-the fastest axis and red as the slowest. Every entry whose red and blue
-coordinates differ lands at the node with the two exchanged.
+Log an error but program the LUT anyway, as the DSB path does, so that
+a problem with the previous commit's load does not stop the current
+commit from programming the LUT. If that load is still copying, a frame
+can use a mix of the previous and current commit's LUT values until the
+next load completes. Vblank evasion should avoid this situation by
+keeping a commit's writes within one frame.
 
-Measured on Lunar Lake by programming the pipe-bound LUT through
-LUT_3D_INDEX and LUT_3D_DATA directly and decoding the pipe CRC of solid
-color frames. A table holding each node's own stream position reads back
-position B + 17 * G + 289 * R, and an identity table written in that
-order reproduces all of 70 sampled colors exactly.
-
-Write the table in hardware order.
-
-v2:
-- Check that the blob has LUT_3D_SIZE^3 entries (Jani)
-
-Bspec: 68894
 Fixes: 65db7a1f9cf7 ("drm/i915/color: Add 3D LUT to color pipeline")
-Signed-off-by: Matthew Schwartz <matthew.schwartz@linux.dev>
-Reviewed-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com> #v1
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_color.c    | 22 ++++++++++++++++---
- drivers/gpu/drm/i915/display/intel_color.h    |  2 ++
- .../drm/i915/display/intel_color_pipeline.c   |  2 +-
- 3 files changed, 22 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_color.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index 742ae471540d..3583bef350a0 100644
+index f1d9b5572049..4c4bf595d7c4 100644
 --- a/drivers/gpu/drm/i915/display/intel_color.c
 +++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -4112,8 +4112,12 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
- {
- 	struct intel_display *display = to_intel_display(crtc->base.dev);
- 	const struct drm_color_lut32 *lut = blob->data;
--	int i, lut_size = drm_color_lut32_size(blob);
- 	enum pipe pipe = crtc->pipe;
-+	int r, g, b;
-+
-+	if (drm_WARN_ON(display->drm, drm_color_lut32_size(blob) !=
-+			LUT_3D_SIZE * LUT_3D_SIZE * LUT_3D_SIZE))
-+		return;
- 
- 	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
- 		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not loading LUTs\n",
-@@ -4121,9 +4125,21 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
+@@ -4119,11 +4119,9 @@ static void glk_load_lut_3d(struct intel_dsb *dsb,
+ 			LUT_3D_SIZE * LUT_3D_SIZE * LUT_3D_SIZE))
  		return;
- 	}
  
-+	/*
-+	 * The hardware walks the table with blue as the fastest axis, the
-+	 * colorop blob with red.
-+	 */
- 	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), LUT_3D_AUTO_INCREMENT);
--	for (i = 0; i < lut_size; i++)
--		intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe), glk_3dlut_10(&lut[i]));
-+	for (r = 0; r < LUT_3D_SIZE; r++) {
-+		for (g = 0; g < LUT_3D_SIZE; g++) {
-+			for (b = 0; b < LUT_3D_SIZE; b++) {
-+				int i = r + LUT_3D_SIZE * (g + LUT_3D_SIZE * b);
-+
-+				intel_de_write_dsb(display, dsb, LUT_3D_DATA(pipe),
-+						   glk_3dlut_10(&lut[i]));
-+			}
-+		}
-+	}
- 	intel_de_write_dsb(display, dsb, LUT_3D_INDEX(pipe), 0);
- }
+-	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
+-		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not loading LUTs\n",
++	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
++		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, loading LUTs anyway\n",
+ 			crtc->base.base.id, crtc->base.name);
+-		return;
+-	}
  
-diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
-index 9d11741423ef..02ef30390558 100644
---- a/drivers/gpu/drm/i915/display/intel_color.h
-+++ b/drivers/gpu/drm/i915/display/intel_color.h
-@@ -18,6 +18,8 @@ struct drm_property_blob;
- enum pipe;
- enum plane_id;
+ 	/*
+ 	 * The hardware walks the table with blue as the fastest axis, the
+@@ -4149,11 +4147,9 @@ static void glk_lut_3d_commit(struct intel_dsb *dsb, struct intel_crtc *crtc, bo
+ 	enum pipe pipe = crtc->pipe;
+ 	u32 val = 0;
  
-+#define LUT_3D_SIZE 17
-+
- void intel_color_init_hooks(struct intel_display *display);
- int intel_color_init(struct intel_display *display);
- void intel_color_crtc_init(struct intel_crtc *crtc);
-diff --git a/drivers/gpu/drm/i915/display/intel_color_pipeline.c b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-index 77f65182e3e3..0c73072819fb 100644
---- a/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-+++ b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
-@@ -88,7 +88,7 @@ struct intel_colorop *intel_color_pipeline_plane_add_colorop(struct drm_plane *p
- 		break;
- 	case INTEL_PLANE_CB_3DLUT:
- 		ret = drm_plane_colorop_3dlut_init(dev, &colorop->base, plane,
--						   &intel_colorop_funcs, 17,
-+						   &intel_colorop_funcs, LUT_3D_SIZE,
- 						   DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL,
- 						   true);
- 		break;
+-	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY) {
+-		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, not committing change\n",
++	if (!dsb && intel_de_read(display, LUT_3D_CTL(pipe)) & LUT_3D_READY)
++		drm_err(display->drm, "[CRTC:%d:%s] 3D LUT not ready, committing change anyway\n",
+ 			crtc->base.base.id, crtc->base.name);
+-		return;
+-	}
+ 
+ 	if (enable)
+ 		val = LUT_3D_ENABLE | LUT_3D_READY | LUT_3D_BIND_PLANE_1;
 -- 
 2.50.1
 
