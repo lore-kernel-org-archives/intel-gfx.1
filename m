@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB21A606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8B8606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rf7u9F7T
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=apYBZfuC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 789BB10ECBD;
-	Wed,  9 Dec 2026 22:26:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 91E4910E231;
+	Wed,  9 Dec 2026 22:26:36 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 007B710E231
- for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:26:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4BC3F10E8A1
+ for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796855186; x=1828391186;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=HohPfSRg0A/DbXv6eTC8WDSIrgGnfyMwBWHrrE6na7M=;
- b=Rf7u9F7Tp1X4OuF+MLDjVGD4zwhpYgOZ9JYTMx66TT39W7Xe0yrjMCEe
- 3/hYd9pK4GVnRHy9STPloH5Q+nNcFrjHqzWDQXAw+ILbqHFWbhI+AQ7wf
- lrUkqT+zpJn/nEO+u9uMqBrb7+ug3uE9/hSXl81pK6O3guyPEMxX0S4ad
- 2Tdoq9W2cSj0CgUwQBTKFdoqJNi04rMx1KTjA82SgOM1qVjUmvHdGIRqX
- LkZq6GeaFdmc8oAURG7LSb0SF//g/GT+vJa7oBkVztao1q/ZArc8rSTj4
- H9jHSJ/DoKXf9KOeCralD+D1j+KC99GGvmXmAsAB+K+ASMKmu390QFJq1 w==;
-X-CSE-ConnectionGUID: 9XosXkOfR+ODqOE1RskLsQ==
-X-CSE-MsgGUID: JK6IBqWqR1mjr0JggL8New==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5751582"
+ t=1796855191; x=1828391191;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=eRFkG51lcneNtm61GDw9C0vafa9NdQG0jgQvfBQ7u9U=;
+ b=apYBZfuCo4AxrislO4qyUlgNuHGtpwwFMXCsA1fsHrklZksrIyYw6qll
+ 0r+3yecSzHpmdP5gDGAwwzyUA1DwRqcQWUlauUGnuPtxi1bls86Xo3Yub
+ aEujU4VXskWUNzY9Ji33KdKFMAlg2wAG+mVxVyOv6buR4PlaHxwrwXwE+
+ 1xA+xKD3DxTaAzkngy7Iz+4X2SWI/NJrcjRVdO58Pel0FgDbr3yWO71bP
+ KwVAZhU+4iB4fl8ZRcICQqvHcSWlw5ecQi7B1FD3s3GyT7/noXL39ZkKE
+ H2QrsQkyxrnnZIKQxI1/yYTVijWo1xqEU2cb5mKyhjOeg5uArY5fj0yqM A==;
+X-CSE-ConnectionGUID: sqXDOIXyT8C3Q9EtHNh1Ig==
+X-CSE-MsgGUID: Mm1R2kXWQa2FY4G6Wm+cnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5751584"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5751582"
+   d="scan'208";a="5751584"
 Received: from fmviesa011.fm.intel.com ([10.60.135.151])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 14:26:25 -0800
-X-CSE-ConnectionGUID: 5rb79tjrSpKfJw6XAWUnLw==
-X-CSE-MsgGUID: gYV5rK6KSIuE0IxjP/szsw==
+ 09 Dec 2026 14:26:26 -0800
+X-CSE-ConnectionGUID: JGoKChdPSI20vFDuYaKPfw==
+X-CSE-MsgGUID: PJyZpraxQ4KW5gDstaKVaA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17151917"
+   d="scan'208";a="17151923"
 Received: from orsosgc001.jf.intel.com ([10.54.56.63])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
  09 Dec 2026 14:26:25 -0800
 From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: shekhar.chauhan@intel.com
-Subject: [PATCH 0/2] Minor fixes to OA in i915
-Date: Wed,  9 Dec 2026 14:26:24 -0800
-Message-ID: <20261209222623.4080906-4-umesh.nerlige.ramappa@intel.com>
+Subject: [PATCH 2/2] drm/i915/perf: Remove sysfs group on OA config
+ idr_alloc() failure
+Date: Wed,  9 Dec 2026 14:26:26 -0800
+Message-ID: <20261209222623.4080906-6-umesh.nerlige.ramappa@intel.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209222623.4080906-4-umesh.nerlige.ramappa@intel.com>
+References: <20261209222623.4080906-4-umesh.nerlige.ramappa@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -68,17 +71,41 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix 2 issues captured by static analysis to make the OA code more robust.
+If idr_alloc() fails, the error path jumps to sysfs_err, which only drops
+metrics_lock and falls through to reg_err, where i915_oa_config_put()
+releases the last reference and frees the config. The sysfs group is
+never removed. Fix the error path so that sysfs group is also cleaned up.
 
+Fixes: f89823c21224 ("drm/i915/perf: Implement I915_PERF_ADD/REMOVE_CONFIG interface")
+Reported-by: Martin Hodo <martin.hodo@intel.com>
 Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Assisted-by: Claude:claude-opus-5
+---
+ drivers/gpu/drm/i915/i915_perf.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Umesh Nerlige Ramappa (2):
-  drm/i915/perf: Enable the stream before installing its fd
-  drm/i915/perf: Remove sysfs group on OA config idr_alloc() failure
-
- drivers/gpu/drm/i915/i915_perf.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
-
+diff --git a/drivers/gpu/drm/i915/i915_perf.c b/drivers/gpu/drm/i915/i915_perf.c
+index 96823dcd3fae..abda7b1c4956 100644
+--- a/drivers/gpu/drm/i915/i915_perf.c
++++ b/drivers/gpu/drm/i915/i915_perf.c
+@@ -4728,7 +4728,7 @@ int i915_perf_add_config_ioctl(struct drm_device *dev, void *data,
+ 		drm_dbg(&perf->i915->drm,
+ 			"Failed to create sysfs entry for OA config\n");
+ 		err = oa_config->id;
+-		goto sysfs_err;
++		goto remove_sysfs;
+ 	}
+ 	id = oa_config->id;
+ 
+@@ -4738,6 +4738,8 @@ int i915_perf_add_config_ioctl(struct drm_device *dev, void *data,
+ 
+ 	return id;
+ 
++remove_sysfs:
++	sysfs_remove_group(perf->metrics_kobj, &oa_config->sysfs_metric);
+ sysfs_err:
+ 	mutex_unlock(&perf->metrics_lock);
+ reg_err:
 -- 
 2.55.0
 
