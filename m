@@ -2,53 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991C6606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD167606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TMQT8PrN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSL5GkTD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3290A1124E3;
-	Wed,  9 Dec 2026 17:12:55 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C0A861124D4;
- Wed,  9 Dec 2026 17:12:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DFCF1124E2;
+	Wed,  9 Dec 2026 17:13:01 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36CF01124E6;
+ Wed,  9 Dec 2026 17:12:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796836369; x=1828372369;
+ t=1796836375; x=1828372375;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=XAm7WDxm+jHhOZ+8ykCmXcqzI2c6wboKUmm62f9Sk+c=;
- b=TMQT8PrN45KOZ9qaTiHUv6B1tsAdjPCl/sYG3mnRkq8xZy+QxeeYSE6K
- DndCtYbNZ19QduDGjLd+9GafoOfv5vtiSXj7zPmeiaIMxrjjCwiI1MpiX
- +E67JWKliqtdAWWXWN84xFsluqFmUQ9E4htHlS5Aj/R99rfapFoHfls29
- /slRps+ReOGlDyNYVGMeID4iFFn9I+oVEtsy15e6kZz/DyuQaKlQPQIAK
- YeChdZwv9td0tS4pnNRrCrJna7+9wYCxB+MywnpYeNeGjHwlX65n+o7ut
- uDHRzS1W2DU71klEeruB467G09nos4m0XEIm6OMDegFe937lhgXPokKeq w==;
-X-CSE-ConnectionGUID: G3QeAfK+TVGEqjQYNBt6iQ==
-X-CSE-MsgGUID: 1LlFEZtUTICdh3jDI8CRcg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5802257"
+ bh=zbJBTrZ67Ma9GsU4cnvunkHjeMgX0krn/soHlPbc6Wc=;
+ b=QSL5GkTDJrKT6m82Bq/4ZoN+tIb06RPhAhrx0LHspIr+atC/73ZaZoge
+ 3LDKGzKKLjyYvkzfzKdF/tiNIs4doIcvZ9oI6KXUkxx9XrMkEffX04+Nv
+ /XNFoPf7EF+InCaSMV7dP/RB9nrVpaFClRsWakS2p6YwGQPLYTEMd7g6T
+ mqEFHRZTHDGRoMLavs/gjcGWquqybbXWpuh7MpLF1CFuSkFRb+2nr/Q9N
+ oKlJm5BLue3MHA+wQAN146PyqX4UfpSIfwOc7Wu7tFPf+mAuuMJcCRtWY
+ UVL+UNutqtyWpcm9sjjZmvz7nl7nSfcDlzK0WOQtnxjrEEAD5M4TCCpIO Q==;
+X-CSE-ConnectionGUID: h5UqyE9NQYGfjktDjyr/NQ==
+X-CSE-MsgGUID: +h0idiWHSoCWOhsns2ee/w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5756187"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5802257"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 09:12:49 -0800
-X-CSE-ConnectionGUID: EofvEa6pSL+tKrvSU8m43g==
-X-CSE-MsgGUID: dCeh/rx4RBW8m+MAM1xXkQ==
+   d="scan'208";a="5756187"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 09:12:55 -0800
+X-CSE-ConnectionGUID: HPEI5kjvSde4vwvB1M9eCg==
+X-CSE-MsgGUID: oRJvlQ40RL2meKd1fZUSog==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15336821"
+   d="scan'208";a="15128211"
 Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
  ([10.245.245.42])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 09:12:48 -0800
+ 09 Dec 2026 09:12:52 -0800
 From: Jani Nikula <jani.nikula@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: jani.nikula@intel.com
-Subject: [PATCH 3/6] drm/i915/dsi: stop including <drm/drm_crtc.h> from
- intel_dsi.h
-Date: Wed,  9 Dec 2026 19:12:29 +0200
-Message-ID: <62a5bc04a7762eff96242e69627b5fe9d4c4d5e5.1796836312.git.jani.nikula@intel.com>
+Subject: [PATCH 4/6] drm/i915/dp: reduce includes in intel_dp_link_training.h
+Date: Wed,  9 Dec 2026 19:12:30 +0200
+Message-ID: <8984f3326156fa194134bfdf312996e191c84b2a.1796836312.git.jani.nikula@intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796836312.git.jani.nikula@intel.com>
 References: <cover.1796836312.git.jani.nikula@intel.com>
@@ -71,32 +70,32 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dsi.h doesn't need anything from <drm/drm_crtc.h>. Remove it,
-although this doesn't really make a difference, as it does still get
-included via intel_display_types.h.
+The file only really needs <drm/display/drm_dp.h>, only include it.
 
 Signed-off-by: Jani Nikula <jani.nikula@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dsi.h | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_dp_link_training.h | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dsi.h b/drivers/gpu/drm/i915/display/intel_dsi.h
-index 9fcdabbf3740..83ef30306121 100644
---- a/drivers/gpu/drm/i915/display/intel_dsi.h
-+++ b/drivers/gpu/drm/i915/display/intel_dsi.h
-@@ -24,7 +24,6 @@
- #ifndef _INTEL_DSI_H
- #define _INTEL_DSI_H
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.h b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
+index 581f2361fdfd..2930239f38c0 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.h
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
+@@ -6,9 +6,7 @@
+ #ifndef __INTEL_DP_LINK_TRAINING_H__
+ #define __INTEL_DP_LINK_TRAINING_H__
  
--#include <drm/drm_crtc.h>
- #include <drm/drm_mipi_dsi.h>
+-#include <drm/display/drm_dp_helper.h>
+-
+-#include "intel_dp_link_caps.h"
++#include <drm/display/drm_dp.h>
  
- #include "intel_display_types.h"
+ struct intel_atomic_state;
+ struct intel_connector;
 -- 
 2.47.3
 
