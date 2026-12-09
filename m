@@ -2,49 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386DD606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E5D606A33E
 	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 12:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CLTYJUCz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUJY+AOh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78E4210E675;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 79A9410E6A4;
 	Wed,  9 Dec 2026 12:51:47 +0000 (UTC)
-Received: from proxy25214.mail.163.com (proxy25214.mail.163.com
- [103.129.252.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F6C910E4A9;
- Tue,  8 Dec 2026 14:51:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=zm
- wp+azBZuHFlmuqyfUxCZmMXNitQ/ls5fG7sbdJwg0=; b=CLTYJUCzP/rh7nzQqt
- jSJ/C4q3Di07cYsocCcvugjkP/Svf6Wwdn95s4F7aHcWF/FCTjxRI0moJKZIEQF3
- uiVK0TcDoq1qw8bakzFuhzFT2/qPLgj6KMtef8yrytiF0kISc0Db5nugqtZPNqxu
- 6dimjNU0JTi+4IPSjgpFQkXw8=
-Received: from localhost.localdomain (unknown [])
- by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id
- _____wD339avGBhrplMvMw--.43656S2; 
- Tue, 08 Dec 2026 22:48:17 +0800 (CST)
-From: GuangFei Luo <luogf2025@163.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, GuangFei Luo <luogf2025@163.com>
-Subject: Re: [PATCH] drm/i915: fix slab UAF when unloading the module
-Date: Tue,  8 Dec 2026 22:47:59 +0800
-Message-Id: <20261208144759.1001-1-luogf2025@163.com>
-X-Mailer: git-send-email 2.37.3.windows.1
-In-Reply-To: <20261208095737.1872-1-luogf2025@163.com>
-References: <20261208095737.1872-1-luogf2025@163.com>
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com
+ [209.85.128.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F352A112235
+ for <intel-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 11:38:11 +0000 (UTC)
+Received: by mail-wm1-f53.google.com with SMTP id
+ 5b1f17b1804b1-4bb64ef5a00so4308895e9.3
+ for <intel-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 03:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796816290; x=1797421090; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=fUJY+AOh5cs2V5Zecl38qFdemis6T+hEPi3ZiOoD2raivw/S8QqXBIeaqSiJqCLPd7
+ gEULPLEtLLmsSxrqTrikkfwrLJWMW+pOrhYJgXruIOkFchZ9S981Q6Ikz0OTLeg6cllT
+ xfbaGsLSnCWmOo0Awx5YOSmHTWYPGRCdqB5n2stPk5/PMYK3IoPXgicAixRg7AILHGGZ
+ hy96pouusGgtfI3wvY9LYT0Bk97pPuPyKloWBzBhX6igRFApUnlMipJk1N52fsLDiLk1
+ pIKDMwb1pVcsUART1Gj96cAGJAYjrJRzXFMqnU1OWCQeIT14rXgV7zqnZ15PTNM6SkuB
+ hVOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796816290; x=1797421090;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=322jMFElj17BXCy7NieBQtJKedkSk71wDmSMb6e3bow=;
+ b=hB6gDIwAxuqYlY+ntf6Q+qmEwf5A3QpXIPKelN/E6wrJJl8m7q19CwYxwkXeK9fLVP
+ q+FZ0EijSjhI6vjU3g205xJPZi7aiZIss01ZPUDrsqk0Ypls2kYuzrmy4RFPb7kEXX8y
+ Z09EbPJYzRiZYxtauw/Bfaxu+hgqab/R+yLpwF0mMOHD5iG6vwKxvRqHmDzusc/ayFT8
+ +VSOv5vypHvvkjgCOpXMx6SrN5QbaGrt7vuI/pbNB655HAhW1+01c3kvEIopbj1ufKn9
+ xyZQusFYXmtjYMRiAFXgkVgYhzrVYwKo1ZkXL6sVz/2ZO+JeUrMr2KRmsNEmqHmT8o5j
+ NLfQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGGXmRTjzd2lFgxM8nag1RXV/RyqeBCRemDznwzg28c7riHtkJPexNTk7rrcNcHAXuNz87bFB1TCVQ=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+rTmK7/Iaxswnr5A3+R3U0KSPW/eIDkbe7tT6z3t9n6iOIzkC3
+ 8GlTqrL/h4RpW4UakDPLlCxcxIUAnUHy4Qjtl6zZyU6SqJZ1OPsyA4iF
+X-Gm-Gg: AZFdTZfYoob85Qd3dkifl/T8ymfO4pBm0uOxrzPzZjE79dDR86U2vhcAFIPRCOfpp6J
+ x+/utHD2v+nSfnRJIiefNJ22DRqpbSNilXmmyblt+eZCYUy4hf1Um58IUpAaJafliDm8Q42uYQR
+ ub1USofSFbm41KAQufoSihlrdzYPo4PTTpdz3ZDD4SCyIpAzhc7VTYtH192NXY+njV5fNF5X3zC
+ WGNcR+KuR67A5Vj+lZjmEXECti0O3YAmS39iPbJLTirjmKXBApCgnn1EmAAdniLOXZ+31teE3W+
+ fdVKOiHbb7oG7WZ4nXBNMT8Kd6VAeFvNkOCznQuCFpoGeAuPSYShHkWfkSHZTVhIySBOqaannzl
+ Gj6CO9BJwDK3kgMuBERczAhjXbuBFmX/UBM5btP6qfIx2CQCF1AjO/TvCTafvfLiTfakeR38RdL
+ P3T18gXPooW5ZsHk7Gx8p9h2BgHchCVCAyKxar/vx8cIgMNb8RNvIjr7e+xwaG4ih8R+Xnyxco/
+ 3dFWLYoQAHVjofoi7g3zDsOkvHJrWZ/FfIGMv3P+6FhIUtEGcwHb2g3icuafQNqqgJKBTYgsiPJ
+ 6e3c+iVxYbnTxMnVgg6fcsLbCBk=
+X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id
+ 5b1f17b1804b1-4bc0ecc557dmr39210505e9.2.1796816290087; 
+ Wed, 09 Dec 2026 03:38:10 -0800 (PST)
+Received: from Fedora ([2a03:32c0:f001:923d:922b:1921:2b81:8045])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc11dad090sm25950545e9.14.2026.12.09.03.38.04
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 03:38:09 -0800 (PST)
+From: Yuri <urad3010@gmail.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>
+Cc: Arun R Murthy <arun.r.murthy@intel.com>, amd-gfx@lists.freedesktop.org,
+ andrealmeid@igalia.com, aot.lerwin@gmail.com, bbrezillon@kernel.org,
+ chenhuacai@kernel.org, chris@kode54.net, contact@emersion.fr,
+ dave.stevenson@raspberrypi.com, dharma.b@microchip.com,
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+ gustavo.padovan@collabora.com, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, jeffbai@aosc.io,
+ kernel-list@raspberrypi.com, linux-arm-msm@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-tegra@vger.kernel.org, liviu.dudau@arm.com, lumag@kernel.org,
+ lvjianmin@loongson.cn, manikandan.m@microchip.com, mcanal@igalia.com,
+ mripard@kernel.org, nouveau@lists.freedesktop.org,
+ wayland-devel@lists.freedesktop.org, wuqianhai@loongson.cn,
+ xaver.hugl@kde.org, xry111@xry111.site, zhengxingda@iscas.ac.cn
+Subject: Re: [PATCH 00/12] drm/atomic: Try to make atomic+async usable,
+ and clear up the "async update" helper confusion
+Date: Wed,  9 Dec 2026 16:36:51 +0500
+Message-ID: <20261209113651.30246-1-urad3010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD339avGBhrplMvMw--.43656S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCrW7Kry3WFy7GrW5XrW8Zwb_yoW5Ww15pF
- WIgFyUtr4kJr1Iqr97JF17uFW3CrZ5tF15u34kKrsruw1qyw1vyFn2y343WFyYkrs5uwsF
- vwnIg34aqryjqF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU4WlDUUUUU=
-X-CM-SenderInfo: poxrwwisqskqqrwthudrp/xtbC9RITrGsYGLK4sgAA3L
 X-Mailman-Approved-At: Wed, 09 Dec 2026 12:51:46 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -57,92 +99,44 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+On Mon, Nov 16, 2026 at 11:11:18AM +0200, Ville Syrjala wrote:
+> The weird uapi semantics of the atomic async flip support make it
+> really hard for drivers to implement. Try to fix that by filtering
+> out the no-op junk from the commit that userspace likes to put there.
 
-Please ignore the patch below.  It does not fix a real problem, and I
-would like to withdraw it.
+Tested the whole series on top of 7.3.8 (a linux-tkg build: Fedora config,
+BORE scheduler and tkg's misc patches; in drm those only touch amdgpu and
+add an eDP sink wake-up in intel_dp.c, nothing in the atomic/async paths)
+with KWin 6.8.4 on Tiger Lake-H (i5-11400H), eDP 1920x1080@144. This is
+the KWin case from
+https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13834 (KWin puts
+already disabled overlay/cursor planes into the async commit, i915 rejected
+it, KWin fell back to vsync). Arun pointed me to this series there.
 
-  Subject: [PATCH] drm/i915: fix slab UAF when unloading the module
-  Message-Id: <20261208095737.1872-1-luogf2025@163.com>
-  https://lore.kernel.org/intel-gfx/20261208095737.1872-1-luogf2025@163.com/
+Result: tearing works. Async flips from KWin are accepted (1809 async flips
+in an 8 s fullscreen mpv test; 0 with the stock Fedora 7.3.7 kernel, where
+every frame fell back to vsync). No problems in normal desktop use.
 
-What I got wrong:
+Backport notes, the series did not apply cleanly on 7.3.8 in 2 places:
+- 02/12: the amdgpu_dm_plane.c/.h and tests/amdgpu_dm_plane_test.c hunks
+  failed, in 7.3.8 amdgpu_dm_plane_atomic_async_update() is still static
+  and has no KUnit test. Did the same rename by hand (no AMD hw here).
+- 11/12: the hunk adding __drm_atomic_get_current_plane_state() to
+  drm_atomic.c failed on context only, inserted it unchanged after
+  drm_atomic_get_plane_state().
+The rest applied cleanly, full build without warnings.
 
-1) kfree_rcu() and kvfree_rcu() are the same macro, not two different
-   mechanisms:
+Not caused by this series, but noticed while testing: with VRR enabled
+(KWin adaptive sync "Automatic") the panel drops to ~48 Hz during async
+flips (vblank counter, panel VRR range 48-144 Hz), with VRR off it stays
+at 143.7 Hz. Reported separately: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18051
 
-     include/linux/rcupdate.h:1084:
-       #define kfree_rcu(ptr, rhf) kvfree_rcu_arg_2(ptr, rhf)
-     include/linux/rcupdate.h:1085:
-       #define kvfree_rcu(ptr, rhf) kvfree_rcu_arg_2(ptr, rhf)
-
-   My patch claimed that kmem_cache_destroy() only covers kvfree_rcu()
-   and therefore misses the kfree_rcu() in i915_vma_free().  There is
-   nothing to miss, they are the same thing.
-
-2) kmem_cache_destroy() does wait for the in-flight kfree_rcu() calls
-   on the cache it destroys:
-
-     mm/slab_common.c:542:
-       /* in-flight kfree_rcu()'s may include objects from our cache */
-     mm/slab_common.c:543:
-       kvfree_rcu_barrier_on_cache(s);
-
-   and with CONFIG_KVFREE_RCU_BATCHED (default, mm/Kconfig:168):
-
-     mm/slab_common.c:2199:
-     void kvfree_rcu_barrier_on_cache(struct kmem_cache *s)
-     mm/slab_common.c:2202:
-       deferred_work_barrier();
-     mm/slab_common.c:2204:
-       if (cache_has_sheaves(s)) {
-     mm/slab_common.c:2206:
-         flush_rcu_sheaves_on_cache(s);
-     mm/slab_common.c:2210:
-       rcu_barrier();
-     mm/slab_common.c:2211:
-       __kvfree_rcu_barrier();
-
-   That drains the RCU sheaves of this cache, waits for the RCU
-   callbacks and for the batched kfree_rcu() queue.  The
-   !CONFIG_KVFREE_RCU_BATCHED variant (mm/slab_common.c:1358) is
-   deferred_work_barrier() plus rcu_barrier() and covers kfree_rcu()
-   as well.
-
-   i915_vma_module_exit() (i915_vma.c:2310) calls
-   kmem_cache_destroy(slab_vmas), so slab_vmas is drained before it is
-   destroyed.  The rcu_barrier() my patch adds is a second, redundant
-   barrier.
-
-3) My claim that the device release path does not reliably do an
-   rcu_barrier() was wrong too:
-
-     drivers/gpu/drm/i915/i915_gem.c:1129:
-     void i915_gem_drain_workqueue(struct drm_i915_private *i915)
-     drivers/gpu/drm/i915/i915_gem.c:1135:       rcu_barrier();
-
-     drivers/gpu/drm/i915/gt/intel_gt.c:841:
-       /* We need to wait for inflight RCU frees to release their grip */
-     drivers/gpu/drm/i915/gt/intel_gt.c:842:       rcu_barrier();
-
-   Both are unconditional.  I looked at the callee and missed that the
-   callers do not make them conditional.
-
-The review comments on that patch were right.  The note that the
-Fixes: tag does not apply appears to come from a tree checked out
-before 4cd3c5bdf167: on v7.4-rc6 (HEAD 292ac9b693fa) that commit is an
-ancestor, i915_vma.c:70 is kfree_rcu(vma, rcu); and i915_vma_types.h:251
-has the matching struct rcu_head rcu;.
-
-Sorry for the noise, please ignore the patch.
-
-GuangFei Luo
-
+Tested-by: Yuri <urad3010@gmail.com>
