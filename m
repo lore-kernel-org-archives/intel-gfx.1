@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1170A606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 02:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB8B606A320
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 03:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdbXRldh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwCsUIr4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8296E10F86B;
-	Wed,  9 Dec 2026 02:55:14 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A05610EBDA;
- Wed,  9 Dec 2026 02:55:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796784908; x=1828320908;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=Ai2bJI7p4r+Wb79KQb9o0O88nXufzcwGRa0+dp1B654=;
- b=SdbXRldhJNhnq2B8JagKSwpQGcO1LylGZHRO4JvoM29aDmxWn8BWdape
- G07m6urSUpAIsn6XpLQTE3JBmTIzju2/mGKBqyifAtQgPN0kuYz94jJ+Q
- Xc9eb/JYz+PD2u5cX1seCZaFCrDd7uKdp32S9V7AXNRudQpzEs7wpcDtC
- xUSPAvhjTaQPKeRpxTAbYzgambessaVmA1z3WHtkOTfw/+OKNXXfVLSnk
- pGPaC9ZFZiuB1hoZAZLjCTvO/f8oRF0lPJ++wcz7YuLbIJuPkdTtz6m3n
- kyfY9Xa/uqQ7mqIoC1MQr3CqTpjw3x6ZO1ssjK9Y/FDr+tunCP1zmSki3 g==;
-X-CSE-ConnectionGUID: H+s/mD12RzOS9oQvSH2TJA==
-X-CSE-MsgGUID: MjBJLanwQPCO0BPHZaaqFg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5790885"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5790885"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:55:08 -0800
-X-CSE-ConnectionGUID: kb4Lf6PHQfOFV2TIovDRpw==
-X-CSE-MsgGUID: R6jM6GQtRGaUR/TF1ok71w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15753706"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 18:55:05 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
- Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v3 17/17] drm/i915/display: Use pipelock & disable Port Sync
- PTL
-Date: Wed,  9 Dec 2026 08:24:29 +0530
-Message-Id: <20261209025429.2998691-18-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209025429.2998691-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 80F3A10E62B;
+	Wed,  9 Dec 2026 03:14:48 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 263EA10E037;
+ Wed,  9 Dec 2026 03:14:42 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 400AF612BC;
+ Wed,  9 Dec 2026 03:14:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C56001F00A04;
+ Wed,  9 Dec 2026 03:14:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796786080;
+ bh=M9PmaECWyc6haiHLCG6C8ZoxuIK7fWYDi9roXmM7vzg=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=NwCsUIr46p78Dp/ciZy4kiF9A75FFp9CYJ976Dh9Pb3YhE3jxpbYF8Y0g/kl+aS4B
+ W9ztBjceQZT32ByY4/T5ZyWMcl238BeHIKOzHkL4dZqBeLugumEUKWoZGCQGv5IdEe
+ gGFeFFKv4R65rKP6hb3zYA+FdN46wvgMggeHC9vdkL1ABZ6b2vUiUkk42HTO3TQBLu
+ KgNnEX9pyMDAE8Ov29uwnvdZGOfnbxLNOF5PGO3QgTEXMYqCHK5bBOMbMja8oo6WEv
+ xmzYPiXiYWAW/uNSxHKIFVPFEl9PMdjMXK7ObqLQ6FVWa7dth2l3g04Ox4n3iJOGFW
+ 9Ola88288ZI7g==
+Message-ID: <sashiko-outbox-257965@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 08/17] drm/i915/pipelock: Keep SSC and CMRR off on
+ pipelock tiles
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261209025429.2998691-9-suraj.kandpal@intel.com>
 References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
+ <20261209025429.2998691-9-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 03:14:40 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,78 +51,71 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The pipelock fields of TRANS_DDI_FUNC_CTL2 are there since Xe3, so PTL
-can sync the tiles of a tiled display with pipelock, the same way as
-NVL. Enable it on PTL as well, which replaces port sync there.
-PTL uses the C10/C20 PHYs, so also keep SSC off for pipelock tiles in
-the CX0 PLL code.
-Now that Pipelock is present on PTL we can go ahead and disable
-Port Sync on PTL.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915: intel_lt_phy_pll_is_ssc_enabled() checks SST tile
+  state for DP MST
+--
 
-Bspec: 69965, 73521
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
-v2 -> v3:
-- Squash using pipelock and disabling port sync on PTL into one commit (Ankit)
+commit 5de1f310abdcb7d0d8f368cf3e5d138c0a27964d
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-v1 -> v2:
-- Check for a DP connector before the pipelock check (Sashiko)
-- Narrow HAS_PORT_SYNC() instead of the version check (Jani)
+drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
 
- drivers/gpu/drm/i915/display/intel_cx0_phy.c        | 6 ++++++
- drivers/gpu/drm/i915/display/intel_display_device.h | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+This commit adds intel_pipelock_connector_possible() to identify DP SST
+tiles on pipelock-capable platforms, and uses it to disable SSC, CMRR, and
+DC balance for those connectors during config computation.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_cx0_phy.c b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-index d13bb3b2750a..1d8906b5bcdf 100644
---- a/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-+++ b/drivers/gpu/drm/i915/display/intel_cx0_phy.c
-@@ -25,6 +25,7 @@
- #include "intel_hdmi.h"
- #include "intel_lt_phy.h"
- #include "intel_panel.h"
-+#include "intel_pipelock.h"
- #include "intel_psr.h"
- #include "intel_snps_hdmi_pll.h"
- #include "intel_tc.h"
-@@ -1992,6 +1993,11 @@ static void intel_cx0pll_update_ssc(struct intel_encoder *encoder,
- 	if (is_dp) {
- 		if (intel_panel_use_ssc(display)) {
- 			struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-+
-+			if (intel_dp->attached_connector &&
-+			    intel_pipelock_connector_possible(intel_dp->attached_connector))
-+				return;
-+
- 			pll_state->ssc_enabled =
- 				(intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
- 		}
-diff --git a/drivers/gpu/drm/i915/display/intel_display_device.h b/drivers/gpu/drm/i915/display/intel_display_device.h
-index 769a634f5a7e..34aee9a77910 100644
---- a/drivers/gpu/drm/i915/display/intel_display_device.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_device.h
-@@ -193,10 +193,10 @@ struct intel_display_platforms {
- #define HAS_OVERLAY(__display)		(DISPLAY_INFO(__display)->has_overlay)
- #define HAS_PEAK_BW_THRESHOLD(__display)	(DISPLAY_VER(__display) >= 30)
- #define HAS_PIPEDMC(__display)		(DISPLAY_VER(__display) >= 12)
--#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 35)
-+#define HAS_PIPELOCK(__display)		(DISPLAY_VER(__display) >= 30)
- #define HAS_PIXEL_NORMALIZER(__display)	(DISPLAY_VER(__display) >= 35)
- #define HAS_PMDEMAND(__display)		(DISPLAY_VER(__display) >= 14)
--#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 30))
-+#define HAS_PORT_SYNC(__display)	(IS_DISPLAY_VER(__display, 9, 20))
- #define HAS_PSR(__display)		(DISPLAY_INFO(__display)->has_psr)
- #define HAS_PSR_HW_TRACKING(__display)	(DISPLAY_INFO(__display)->has_psr_hw_tracking)
- #define HAS_PSR2_SEL_FETCH(__display)	(DISPLAY_VER(__display) >= 12)
--- 
-2.34.1
+> diff --git a/drivers/gpu/drm/i915/display/intel_lt_phy.c b/drivers/gpu/dr=
+m/i915/display/intel_lt_phy.c
+> index 86492651b01d5..35fa701eb9bee 100644
+> --- a/drivers/gpu/drm/i915/display/intel_lt_phy.c
+> +++ b/drivers/gpu/drm/i915/display/intel_lt_phy.c
 
+[ ... ]
+
+> @@ -1338,6 +1339,9 @@ intel_lt_phy_pll_is_ssc_enabled(struct intel_crtc_s=
+tate *crtc_state,
+>  		if (intel_panel_use_ssc(display)) {
+>  			struct intel_dp *intel_dp =3D enc_to_intel_dp(encoder);
+> =20
+> +			if (intel_pipelock_connector_possible(intel_dp->attached_connector))
+> +				return false;
+> +
+>  			return (intel_dp->dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
+>  		}
+>  	}
+
+[Severity: Medium]
+Can this check the wrong connector for DP MST streams?
+
+intel_crtc_has_dp_encoder() matches INTEL_OUTPUT_DP_MST, where
+intel_dp->attached_connector is still the root SST connector with
+mst.dp =3D=3D NULL.  Passing it to intel_pipelock_connector_possible()
+bypasses the !connector->mst.dp check.
+
+If a tiled DP SST display is replaced by a DP MST device on the same
+port, intel_dp_detect() leaves attached_connector->base.has_tile set
+until userspace probes the disconnected root SST connector.  An MST
+stream enabled before that probe gets ltpll.ssc_enabled =3D false.
+
+A second MST stream enabled on the same port after the probe then
+computes ltpll.ssc_enabled =3D true.  Because intel_find_dpll() compares
+the full intel_dpll_hw_state with memcmp(), the port PLL cannot be
+shared and the commit fails with -EINVAL.
+
+Gating the pipelock check on intel_crtc_has_type(crtc_state,
+INTEL_OUTPUT_DP) would avoid consulting attached_connector for MST.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209025429.2998=
+691-1-suraj.kandpal@intel.com?part=3D8
