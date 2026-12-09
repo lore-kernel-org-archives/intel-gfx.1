@@ -2,59 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E84606A335
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 13:24:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBuzZ6Sz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBC3606A33E
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 13:24:41 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AD70E10E84A;
-	Wed,  9 Dec 2026 13:24:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BAB610E81B;
- Wed,  9 Dec 2026 13:24:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796822664; x=1828358664;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=6U4EQUTrKlF3azLFdGqW0G7f53ggpN4DSYmVNfoM5DQ=;
- b=aBuzZ6SzqTFBr7lkTJuXG0+ye7kSfEAaTpQ+veBUbnXXg4DHhVNXl5mj
- YinDUOJ8KwCwxWbcu8gZ8nCNl4x5lQn0Wt6a2xJK93iiHUuWG0BGYX9Kq
- o7r7zh8z8vLisbdtXqhCTKREwEGFcoM/cHtGfnG5hvZB5RJBGuvnevz5f
- L+iSRIQLbCZWAS3XnN1U2UQHRxIZ8KhO4Gd/ZPggLGDxmuSt0R4I8faaW
- lXeYDv3uj5FqysRuNpgdGjZxU2JH+B/EW1DCMH8P55Aexo2zVvVzRu4nr
- AAJCQ705Y32xfdLhKSH9Uz06Ca88fZNjnFJv6O7NrOI86qPY01UP/FsY+ Q==;
-X-CSE-ConnectionGUID: p8bE7l1wQcWrCT+J/MFO7w==
-X-CSE-MsgGUID: 2kQDi0LCQm+uWwFnzHVanQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5773698"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5773698"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 05:24:16 -0800
-X-CSE-ConnectionGUID: 02WceJUKQdq5C1RPLI6myA==
-X-CSE-MsgGUID: L0MiOMHgSCS4kmLC0i/wdQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17219747"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.245.42])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 05:24:14 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Mika Kahola <mika.kahola@intel.com>, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org
-Cc: Mika Kahola <mika.kahola@intel.com>
-Subject: Re: [PATCH] drm/i915/dsi: Allow 5 ms for link readiness
-In-Reply-To: <20261209120341.2026634-1-mika.kahola@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261209120341.2026634-1-mika.kahola@intel.com>
-Date: Wed, 09 Dec 2026 15:24:11 +0200
-Message-ID: <834013101d0439639457d14d23167da584bf4e2d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6BE31120AB;
+	Wed,  9 Dec 2026 13:24:40 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 60FBA10EBF4;
+ Wed,  9 Dec 2026 13:24:39 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============1040417247663108616=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_gpu/buddy=3A_clear_only_t?=
+ =?utf-8?q?he_dirty_parts_of_mixed_blocks?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arunpravin Paneer Selvam" <arunpravin.paneerselvam@amd.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 09 Dec 2026 13:24:39 -0000
+Message-ID: <179682267939.214.6763674562108727347@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261209111536.253063-1-Arunpravin.PaneerSelvam@amd.com>
+In-Reply-To: <20261209111536.253063-1-Arunpravin.PaneerSelvam@amd.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,39 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026, Mika Kahola <mika.kahola@intel.com> wrote:
-> Some DSI panels take longer than 2.5 ms to assert LINK_READY.
-> Increase the wait timeout to 5 ms to accommodate them.
->
-> Signed-off-by: Mika Kahola <mika.kahola@intel.com>
+--===============1040417247663108616==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Should this have Fixes or Cc: stable?
+== Series Details ==
 
-> ---
->  drivers/gpu/drm/i915/display/icl_dsi.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/icl_dsi.c b/drivers/gpu/drm/i915/display/icl_dsi.c
-> index ea0cdb7822f39..921939ffa7ea8 100644
-> --- a/drivers/gpu/drm/i915/display/icl_dsi.c
-> +++ b/drivers/gpu/drm/i915/display/icl_dsi.c
-> @@ -864,7 +864,7 @@ gen11_dsi_configure_transcoder(struct intel_encoder *encoder,
->  
->  		ret = intel_de_wait_for_set_us(display,
->  					       DSI_TRANS_FUNC_CONF(dsi_trans),
-> -					       LINK_READY, 2500);
-> +					       LINK_READY, 5000);
->  		if (ret)
->  			drm_err(display->drm, "DSI link not ready\n");
->  	}
+Series: gpu/buddy: clear only the dirty parts of mixed blocks
+URL   : https://patchwork.freedesktop.org/series/180980/
+State : success
 
--- 
-Jani Nikula, Intel
+== Summary ==
+
+CI Bug Log - changes from CI_DRM_19703 -> Patchwork_180980v1
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/index.html
+
+Participating hosts (40 -> 38)
+------------------------------
+
+  Missing    (2): bat-dg2-13 bat-adls-6 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180980v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@i915_pm_rpm@module-reload:
+    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19703/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19703 -> Patchwork_180980v1
+
+  CI-20190529: 20190529
+  CI_DRM_19703: f6ba808c16e4df404be444015ea0f8496c2f749b @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9230: 9230
+  Patchwork_180980v1: f6ba808c16e4df404be444015ea0f8496c2f749b @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/index.html
+
+--===============1040417247663108616==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>gpu/buddy: clear only the dirty parts of mixed blocks</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180980/">https://patchwork.freedesktop.org/series/180980/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19703 -&gt; Patchwork_180980v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 38)</h2>
+<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180980v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@i915_pm_rpm@module-reload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19703/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180980v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19703 -&gt; Patchwork_180980v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19703: f6ba808c16e4df404be444015ea0f8496c2f749b @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9230: 9230<br />
+  Patchwork_180980v1: f6ba808c16e4df404be444015ea0f8496c2f749b @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============1040417247663108616==--
