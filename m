@@ -2,55 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E0F606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 08:29:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEF9606A32F
+	for <intel-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 09:07:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JSdYwjRP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nBR9Wona
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0ED111204E;
-	Wed,  9 Dec 2026 08:29:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8F36F112018;
- Wed,  9 Dec 2026 08:29:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6DD1D112088;
+	Wed,  9 Dec 2026 09:06:57 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 122A410F424;
+ Wed,  9 Dec 2026 09:06:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796804983; x=1828340983;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=PNIDsa49D6VjZs2qcZSS2Lgz2WRYdpqGDeho847l5es=;
- b=JSdYwjRPclQn04mBsAk8me2wMacjzd8Dv80QvYIzZQvgQ9lUCZyUjXoO
- wPULyQJ9D9jlRTqSIFN+5rZpZwLCVu94frR8zxvwe06VbnmMswqRTozso
- n4zFUyemFr5l5dkx2ejPsViJh1OFYpmJjmcGHreI/Gx/MbwVIVwzQ1HBs
- +1cGR6GFJFlQl1YFbmjrFUBwLxhBGfag5QU3lDtN9tmExogKoFxtTpICi
- h2E4wYUrLd5Lf6yLHXPxpRyHJcyJtW7T4TDGgEBnEHg1M2bbMOyoxwl3W
- 35iM8SodIw4eZhr4hO3mTXrGfWD6hD8fehOuYsodABA+7XUn99ACE9LU0 w==;
-X-CSE-ConnectionGUID: ZENUPVroQcaSxa9D2PZbuA==
-X-CSE-MsgGUID: liGo5QhcTw6RNp9s8q78vw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5687232"
+ t=1796807211; x=1828343211;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=OGR67KeQUUzl0+4LoB2vyZp35wAKNThYuoXeZjSmGZQ=;
+ b=nBR9Wonacudok7Inq0CAayvMQpt5HhQp/HvKO/Wrozlbv1o5EZSOO0HH
+ HFniSTH20IBBjl8gYgjJSf9COubxGaovyZEp1ndfv3su9qNr7/Yh6KMoO
+ rpM1yGeME35jJkYmRzrCB2yMYENoOO4uNz/prjQ6PJPKPvVyxpF3Xo43n
+ LZzFx2rAzJK3p1cn2atICyaYaNy9ZQJcp3ykg6xXa6x8kafdWeLg9BUJE
+ iovg/TsCLcwZmZIGnqStI706qmNQ/32QQVgwu8kpbhbOIi/jPBvHRCWN0
+ Xwqy87Nr1ITELOcP6zO9W1xeXS24iDS9MMGNe3zkBHxnlb5ppR0o1tLdI Q==;
+X-CSE-ConnectionGUID: 6wtUc7RUStO0+4XzHtucyA==
+X-CSE-MsgGUID: 8V2GJcB4Td2GhBLvPU/71w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5793482"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5687232"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 00:29:41 -0800
-X-CSE-ConnectionGUID: +u+gheFIRluC3A0pf57Khg==
-X-CSE-MsgGUID: /Uwkf6PXSzmfmiKu9Edp8Q==
+   d="scan'208";a="5793482"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 01:06:51 -0800
+X-CSE-ConnectionGUID: WTPGNeoWTZaBVquXmodKCQ==
+X-CSE-MsgGUID: ZY83TSUxRj2ESu9FntxwPQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15230059"
-Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by orviesa002.jf.intel.com with ESMTP; 09 Dec 2026 00:29:40 -0800
-From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: Swati Sharma <swati2.sharma@intel.com>,
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 5/5] drm/i915/color: Disable 3D LUT when its plane is
- disabled
-Date: Wed,  9 Dec 2026 13:36:42 +0530
-Message-ID: <20261209080642.370926-6-chaitanya.kumar.borah@intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
-References: <20261209080642.370926-1-chaitanya.kumar.borah@intel.com>
+   d="scan'208";a="15626924"
+Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
+ by fmviesa006.fm.intel.com with ESMTP; 09 Dec 2026 01:06:49 -0800
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
+ Suraj Kandpal <suraj.kandpal@intel.com>
+Subject: [PATCH v5 00/17] drm/i915/display: Sync tiled displays with pipelock
+Date: Wed,  9 Dec 2026 14:36:28 +0530
+Message-Id: <20261209090645.3316236-1-suraj.kandpal@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -73,86 +70,72 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Swati Sharma <swati2.sharma@intel.com>
+Port sync is deprecated from Xe3p onwards and replaced by pipelock, so
+the tiles of a DP tiled display currently run unsynchronized on NVL.
+This series syncs them with pipelock instead.
 
-LUT_3D_CTL is only written from the update path of the plane bound to
-the 3D LUT, so disabling that plane leaves the LUT enabled. That has no
-visible effect, since the LUT only applies to that plane's pixels and
-the next update of the plane rewrites LUT_3D_CTL from its new state,
-but it leaves the LUT enabled with no plane to drive it.
+The port sync topology is reused, renamed to primary/secondary. With
+pipelock the secondary is set up as a local genlock secondary of the
+primary in TRANS_DDI_FUNC_CTL2, the primary is enabled before its
+secondaries, and the DP link is no longer held in idle. The tiles need
+the same PLL, timings and SDPs, SSC, PSR and CMRR are kept off on them,
+and the guardband is raised to the largest one in the group. A link
+training fallback on one tile is applied to all of them, so they stay
+in sync.
 
-Clear the 3D LUT control register when the plane bound to it is
-disabled.
+The last commit move PTL from port sync to pipelock as well.
 
-v2:
-- Drop intel_crtc_for_pipe() and the intel_crtc.h include (Jani)
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 
-Fixes: 65db7a1f9cf7 ("drm/i915/color: Add 3D LUT to color pipeline")
-Signed-off-by: Swati Sharma <swati2.sharma@intel.com>
-Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
----
- drivers/gpu/drm/i915/display/intel_color.c         | 11 +++++++++++
- drivers/gpu/drm/i915/display/intel_color.h         |  4 ++++
- drivers/gpu/drm/i915/display/skl_universal_plane.c |  2 ++
- 3 files changed, 17 insertions(+)
+Suraj Kandpal (17):
+  drm/i915/display: Rename port sync master/slave to primary/secondary
+  drm/i915/display: Add HAS_PIPELOCK()
+  drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+  drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+  drm/i915/ddi: Don't hold the DP link in idle with pipelock
+  drm/i915/display: Enable the pipelock primary before its secondaries
+  drm/i915/display: Read out and verify pipelock state
+  drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+  drm/i915/pipelock: Document pipelock
+  drm/i915/display: Add HAS_PORT_SYNC()
+  drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+  drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+  drm/i915/vrr: Split out setting the guardband
+  drm/i915/pipelock: Equalize the guardband across a pipelock group
+  drm/i915/dp: Apply link training fallback to the whole tile group
+  drm/i915/display: Show transcoder sync state in i915_display_info
+  drm/i915/display: Use pipelock & disable Port Sync PTL
 
-diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index 4c4bf595d7c4..b40175436b1e 100644
---- a/drivers/gpu/drm/i915/display/intel_color.c
-+++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -4297,6 +4297,17 @@ void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 		glk_lut_3d_commit(dsb, crtc, !!plane_state->hw.lut_3d);
- }
- 
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(plane);
-+	struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
-+
-+	if (intel_color_plane_has_3dlut(display, plane->pipe, plane->id))
-+		glk_lut_3d_commit(dsb, crtc, false);
-+}
-+
- static void
- intel_color_load_plane_csc_matrix(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state)
-diff --git a/drivers/gpu/drm/i915/display/intel_color.h b/drivers/gpu/drm/i915/display/intel_color.h
-index 02ef30390558..9c7da2d2d77b 100644
---- a/drivers/gpu/drm/i915/display/intel_color.h
-+++ b/drivers/gpu/drm/i915/display/intel_color.h
-@@ -13,6 +13,7 @@ struct intel_crtc_state;
- struct intel_crtc;
- struct intel_display;
- struct intel_dsb;
-+struct intel_plane;
- struct intel_plane_state;
- struct drm_property_blob;
- enum pipe;
-@@ -49,6 +50,9 @@ void intel_color_plane_program_pipeline(struct intel_dsb *dsb,
- 					const struct intel_plane_state *plane_state);
- void intel_color_plane_commit_arm(struct intel_dsb *dsb,
- 				  const struct intel_plane_state *plane_state);
-+void intel_color_plane_disable_arm(struct intel_dsb *dsb,
-+				   struct intel_plane *plane,
-+				   const struct intel_crtc_state *crtc_state);
- bool intel_color_crtc_has_3dlut(struct intel_display *display, enum pipe pipe);
- bool intel_color_plane_has_3dlut(struct intel_display *display,
- 				 enum pipe pipe, enum plane_id plane_id);
-diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-index def4798f8502..e4f720569ca6 100644
---- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
-+++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-@@ -925,6 +925,8 @@ icl_plane_disable_arm(struct intel_dsb *dsb,
- 
- 	icl_plane_disable_sel_fetch_arm(dsb, plane, crtc_state);
- 
-+	intel_color_plane_disable_arm(dsb, plane, crtc_state);
-+
- 	if (plane_has_normalizer(plane))
- 		intel_de_write_dsb(display, dsb,
- 				   PLANE_PIXEL_NORMALIZE(plane->pipe, plane->id), 0);
+ Documentation/gpu/intel-display/index.rst     |   1 +
+ Documentation/gpu/intel-display/pipelock.rst  |   8 +
+ drivers/gpu/drm/i915/Makefile                 |   1 +
+ drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
+ drivers/gpu/drm/i915/display/intel_crtc.c     |   2 +-
+ .../drm/i915/display/intel_crtc_state_dump.c  |  12 +-
+ drivers/gpu/drm/i915/display/intel_cx0_phy.c  |   6 +
+ drivers/gpu/drm/i915/display/intel_ddi.c      | 161 +++++++++-----
+ drivers/gpu/drm/i915/display/intel_display.c  |  58 ++---
+ drivers/gpu/drm/i915/display/intel_display.h  |   5 +-
+ .../drm/i915/display/intel_display_debugfs.c  |  22 ++
+ .../drm/i915/display/intel_display_device.h   |   2 +
+ .../gpu/drm/i915/display/intel_display_regs.h |   6 +
+ .../drm/i915/display/intel_display_types.h    |  15 +-
+ drivers/gpu/drm/i915/display/intel_dp.c       |  13 +-
+ .../drm/i915/display/intel_dp_link_training.c |  82 ++++++++
+ drivers/gpu/drm/i915/display/intel_lt_phy.c   |   5 +
+ .../drm/i915/display/intel_modeset_setup.c    |  57 ++---
+ drivers/gpu/drm/i915/display/intel_pipelock.c | 198 ++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_pipelock.h |  25 +++
+ drivers/gpu/drm/i915/display/intel_psr.c      |  22 +-
+ drivers/gpu/drm/i915/display/intel_psr.h      |   3 +-
+ drivers/gpu/drm/i915/display/intel_vrr.c      |  42 ++--
+ drivers/gpu/drm/i915/display/intel_vrr.h      |   1 +
+ drivers/gpu/drm/xe/Makefile                   |   1 +
+ 25 files changed, 616 insertions(+), 134 deletions(-)
+ create mode 100644 Documentation/gpu/intel-display/pipelock.rst
+ create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
+ create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
+
 -- 
-2.50.1
+2.34.1
 
