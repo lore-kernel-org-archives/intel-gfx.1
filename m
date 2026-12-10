@@ -2,65 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94CB2606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 20:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59A7606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 20:50:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bnxlnhM8
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W5savpkD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 34E21112E97;
-	Thu, 10 Dec 2026 20:49:52 +0000 (UTC)
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED00C112E9C
- for <intel-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 20:49:45 +0000 (UTC)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-923c287b30eso4690876d6.1
- for <intel-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 12:49:45 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 44CF510EDD6;
+	Thu, 10 Dec 2026 20:49:55 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3EDF5112EA0
+ for <intel-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 20:49:47 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-93f33438950so41444985a.1
+ for <intel-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 12:49:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796935785; x=1797540585;
+ d=google.com; s=20260707; t=1796935786; x=1797540586;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=UAsER78HidkJQJAl7M1+xJUGbLzAj6y8mv9fS28Aa1c=;
- b=bnxlnhM8Ebs75ncFVB3xgYv9Wtt2xnP0mCzlociJhkUvS9O9zw2gPAWaFFV6lN9MW0
- QOY96UzmVAuig7jALfNKv5tWP5vlbaHr5isNu2hTnPyon11zEfZG1xM2dq9+IRQpgtCv
- earppLnpYEbyotHx6HHA+d9TVaK60yyEoHlstzbwnShxa+gxD+92WzQazSgIPRf3zzZ9
- RkcA+VTmbV2me974+wBGbGlebdTsMn6ZUritN11kPTEc0McM0Aycqh/wa1hReh86jhf1
- GFU0rGe8ErJAcHhyFPakcc2VdV4dJ2LgRbu3EnJNGzLN8no6s7Y9E7salazW/7EZLTiJ
- jrVQ==
+ :content-type; bh=n3L6avxBIrLvjmwRcVzbvOcWV58bDDwzrB/n9EVPxGg=;
+ b=W5savpkDMSqFTCIH8xe2l5elZDjLWdNeiHN4idbYtK6xRWiO94pUi0Uav2NDE6HOXP
+ pHHTxdST5jMrJz8jrHtbR3FJnN+qxqyyXvH2tDB2NoA5JK5/07eRxvaKOS3tT5ACyp7G
+ YU1fFWzyp3C42gYl9GoQK88ujACTOfrOP9Uo4ybSkIdncd1F3QWXN+y0WBkurLInyJ3I
+ 6YrpFZDhlFBcic30Sm3LIP6UKXHlKIwea3qvwjRwB5QLIDXHPtu/xVJXYl3S4vsuiErb
+ p6gG29PMOi2DgH+D3igxAhBPLuak1WnpzQDw52oCGqxz8nTPNbKB54vr2JQR+ny4LlQc
+ ZF5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796935785; x=1797540585;
+ d=1e100.net; s=20260707; t=1796935786; x=1797540586;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=UAsER78HidkJQJAl7M1+xJUGbLzAj6y8mv9fS28Aa1c=;
- b=l21fEUXjUUk6Rg8SrOKoqnvC30x6xpk4/tls16qtGb8KeYhUvim8FDK1fYZFkf4/ZV
- Uxe8/oD6HtJUeSCpKQG1htC7YLEHG6TgugNT4XYnKC4HFaDvrHFoZB+TM//COsR9Az6J
- 1LLMMKho3DoF427W1ydvTvaSa4iQDwzvsYnuyW7Deh84iBzv7UuohQJR4zzP2yeaG7KP
- UGKGssxBToT3lUKuPbq3/EPqKlsqqxI6awvAliL7/B6Cyv2OxKykO4KCEniiIlxi1wif
- YWkzB+ykJNSO4hYFtl2EuniiFQVRoEAiZsugk4tzE4HDCJ99fK2Jj93oSF33qaGcsQJU
- WCAQ==
+ bh=n3L6avxBIrLvjmwRcVzbvOcWV58bDDwzrB/n9EVPxGg=;
+ b=ldihbK8XPc9a5mGHZoN6QS2bV2+/RHfyVtj9D5qROwKKshG5+lc/RkdoFL78Ka5odf
+ SZx9/NzUvtDO4OuGnSQjpzUQ2AfFM3OntGcXCow1QLWgWy9P70uuB+GZswT065bC1fPi
+ FeEcCKT1niTa2Hqef8u6vKMwxjkYtLAzXWgk+qHQrRl8AncAu6IkjNsiL3yh8UOtUCvo
+ ccny6wr2SQ0RIcHJESbGeKJT8RTYz7mlmBT32LLT5yji3oawV2ECFLQxGxYVpcSOY6PM
+ BV8mttEQym42X2tt+kmrcEf6dJ3D6tEX7o+8a0uqgOBZTled0CRyMB34dj7ztz7KLAkp
+ haEQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFY0qCvFfrtYfjXqosA7rz7kgkqoS+1f2dS53d6NpYyxCfcJhR/y/kdbC0yT96nthw2xFw+I+Hf7nI=@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+V2/cbrQl4Kh5wAhV8r1/M6nd0XOoMtISVJ0AaHKg8g1mM7aZ7
- UJrTljWbB/4/Jv5U8AmESKGwqsZmu36BiOR51/jJR1icoF6O4eJuveSKRjTmRwwNUqQ49+CY4s1
- PI4gTzYK9QWWbZw==
-X-Received: from qkcbb2-n1.prod.google.com
- ([2002:a05:620a:6e82:10b0:945:fedd:e5df])
+ AL+hErF0CXfG511xZzo0HyrY0x/7f2aAB0f0vbsqdlTu8X6RYb2fxeW6FT22OwctsXzyZn/Y6cnYC1GeHh8=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+Y7jA0I/bekLnGsnBypxZwKQsdR89ay1kKGySO2r8kmsYT/e5X
+ 7uyVaHobMr/4v6QfBTu77zvwVICVHGJLz5hxJjpsiwiWw2jeraBV+5iWl4wF5WZ9oAJaIR6BMCb
+ MkA+8SCa4OEskzg==
+X-Received: from qkgl18.prod.google.com ([2002:ae9:f012:0:b0:949:511b:1cc])
  (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:45a5:b0:949:bed0:b895 with SMTP id
- af79cd13be357-94ae6f0b917mr33180285a.72.1796935784649; 
- Thu, 10 Dec 2026 12:49:44 -0800 (PST)
-Date: Thu, 10 Dec 2026 15:49:43 -0500
-In-Reply-To: <20261210091340.1257377-3-chaitanya.kumar.borah@intel.com>
+ 2002:a05:620a:3196:b0:949:ba12:58e3 with SMTP id
+ af79cd13be357-94ae6f30aadmr32419985a.80.1796935786046; 
+ Thu, 10 Dec 2026 12:49:46 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:49:45 -0500
+In-Reply-To: <20261210091340.1257377-4-chaitanya.kumar.borah@intel.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
- <20261210091340.1257377-3-chaitanya.kumar.borah@intel.com>
+ <20261210091340.1257377-4-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210204943.1270699-1-gildekel@google.com>
-Subject: Re: [PATCH v1 2/8] drm/i915/color: Pull the plane's colorops into the
- atomic state
+Message-ID: <20261210204945.1270907-1-gildekel@google.com>
+Subject: Re: [PATCH v1 3/8] drm/i915/color:
+ s/plane_color_changed/need_plane_color_dsb_space
 From: Gil Dekel <gildekel@google.com>
 To: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
@@ -81,47 +80,26 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Chaitanya,
 
-> Fixes: a78f1b6baf4d ("drm/i915/color: Add framework to program CSC")
-> Cc: stable@vger.kernel.org # v7.1+
+> Not every plane color change needs the extra space, e.g. the fixed
+> matrix CSC only changes bits in a register that is written anyway, so
+> the flag tracks only the color blobs.
 
-For stable backporting, it may help to note the two colorop core
-prerequisites: commit 0d9710aeb695 ("drm/colorop: Preserve bypass
-value in duplicate_state()") [1] and commit 235b333e2878
-("drm/colorop: Fix blob property reference tracking in state") [2].
-
-> @@ -994,6 +995,13 @@ static int plane_atomic_check(struct intel_atomic_state *state,
->  					   old_primary_crtc_plane_state,
->  					   new_primary_crtc_plane_state);
->  
-> +	if (new_primary_crtc_plane_state->uapi.color_pipeline) {
-> +		ret = drm_atomic_add_affected_colorops(&state->base,
-> +						       new_primary_crtc_plane_state->uapi.plane);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
->  	intel_plane_copy_uapi_to_hw_state(state,
->  					  new_plane_state,
->  					  new_primary_crtc_plane_state,
-
-Optional nit: since all colorops for the plane are now guaranteed to be
-in the atomic state, intel_plane_color_copy_uapi_to_hw_state() can
-switch its nested for_each_new_colorop_in_state() loop to a direct O(1)
-drm_atomic_get_new_colorop_state() lookup.
+Minor commit-message nit: on HDR planes, the fixed-matrix CSC also
+writes 12 PLANE_INPUT_CSC_* registers via icl_program_input_csc() on
+every update (still well within the default 1024-cmd DSB budget), so
+"only changes bits in a register that is written anyway" applies to SDR
+planes specifically.
 
 Reviewed-by: Gil Dekel <gildekel@google.com>
-
-[1] https://lore.kernel.org/all/20260310113238.3495981-2-chaitanya.kumar.borah@intel.com/
-[2] https://lore.kernel.org/all/20260312204145.829714-1-harry.wentland@amd.com/
 
 Assisted-by: Gemini, Claude
