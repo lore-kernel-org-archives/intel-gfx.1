@@ -2,72 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02DA606A325
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:57:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVaMMYeC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC52606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:58:49 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8B4BC1129DA;
-	Thu, 10 Dec 2026 10:57:47 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CF8510E4A8;
- Thu, 10 Dec 2026 10:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796900261; x=1828436261;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=4LgWEOMkkpAQRpk2rte3GAfIJ0D453EPOWhSgfw6PsY=;
- b=nVaMMYeCNfqrnkKF5e/lDcvBShXF55OVXPJpSBhli+sS0EoX0sARXNk7
- fbeJ2U5yVfiIIAUS4C1kbAZzAE5iK4f7J5tyrF9iqU3eYNnMkQ0KVp8SW
- pNvm+NFq8PBptCGAR1pRuhnIIui7ilQSXffOEZSfPbYmoFnKAV4pDJ2iP
- AUIC/olaWelNCWA+92nR9HCppEPgwXuWt7Il+3E/XHM9PYqND5/HTIKm8
- se3Eew8CoT91zWYTnyzMT8xznGnCp5pFlaWgUAiAYMOpFpqzy6XMHFFj7
- jDyozYvy1+BzS1zXHZuRaDjo2RAKqn/NvLWeQ3XFnK/YOFe9Gt8Pqp0TA g==;
-X-CSE-ConnectionGUID: P4o8Dr+2TsKeLQ+RyLD9IA==
-X-CSE-MsgGUID: h96euQc4SlO9CVy/G9jgWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5919045"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5919045"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:57:39 -0800
-X-CSE-ConnectionGUID: Tml5O/p8RNKNfOt1DcAQWw==
-X-CSE-MsgGUID: ir5P6h2xQMGFsahwKQEuzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15667928"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.32])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:57:34 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Matthew Brost <matthew.brost@intel.com>, Mario Limonciello
- <mario.limonciello@amd.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
- <alexander.deucher@amd.com>, Christian =?utf-8?Q?K=C3=B6nig?=
- <christian.koenig@amd.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Thomas
- =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Lyude Paul
- <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-Subject: Re: [PATCH v2 4/6] drm/xe: report the GPU type
-In-Reply-To: <axnGvuHHEADEz+wH@gsse-cloud1.jf.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-4-8d301401c16b@amd.com>
- <axnGvuHHEADEz+wH@gsse-cloud1.jf.intel.com>
-Date: Thu, 10 Dec 2026 12:57:30 +0200
-Message-ID: <6cf54a48505f052ea6d27e8a9ec5af70115b76bf@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 102F510E27F;
+	Thu, 10 Dec 2026 10:58:49 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A1B3D10E1DD;
+ Thu, 10 Dec 2026 10:58:48 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7197830409310368030=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/displayid=3A_cleanups?=
+ =?utf-8?q?_and_refactors_=28rev2=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Jani Nikula" <jani.nikula@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 10:58:48 -0000
+Message-ID: <179690032865.8020.6599043530157059084@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <cover.1796893097.git.jani.nikula@intel.com>
+In-Reply-To: <cover.1796893097.git.jani.nikula@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,56 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026, Matthew Brost <matthew.brost@intel.com> wrote:
-> On Wed, Dec 09, 2026 at 02:45:19PM -0600, Mario Limonciello wrote:
->> Set drm_device->gpu_type so that the generic gpu_type sysfs attribute
->> reports whether the device is discrete or integrated.  The type comes
->> from IS_DGFX().
->> 
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->>  drivers/gpu/drm/xe/xe_device.c | 2 ++
->>  1 file changed, 2 insertions(+)
->> 
->> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
->> index 7e6027f49a4ca..5235eaee5dc91 100644
->> --- a/drivers/gpu/drm/xe/xe_device.c
->> +++ b/drivers/gpu/drm/xe/xe_device.c
->> @@ -1049,6 +1049,8 @@ int xe_device_probe(struct xe_device *xe)
->>  	if (err)
->>  		return err;
->>  
->> +	xe->drm.gpu_type = IS_DGFX(xe) ? DRM_GPU_DISCRETE : DRM_GPU_INTEGRATED;
->
-> No opinion on if DRM_GPU_* is needed but should DRM provide an inline
-> helper to set the gpu_type field?
+--===============7197830409310368030==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Yeah, it would be helpful for future refactoring, should something
-arise.
+== Series Details ==
 
-BR,
-Jani.
+Series: drm/displayid: cleanups and refactors (rev2)
+URL   : https://patchwork.freedesktop.org/series/180179/
+State : success
 
->
-> Either way, if this series lands:
-> Reviewed-by: Matthew Brost <matthew.brost@intel.com>
->
->> +
->>  	err = drm_dev_register(&xe->drm, 0);
->>  	if (err)
->>  		return err;
->> 
->> -- 
->> 2.43.0
->> 
+== Summary ==
 
--- 
-Jani Nikula, Intel
+CI Bug Log - changes from CI_DRM_19709 -> Patchwork_180179v2
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_180179v2 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19709/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19709 -> Patchwork_180179v2
+
+  CI-20190529: 20190529
+  CI_DRM_19709: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9232: 9232
+  Patchwork_180179v2: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/index.html
+
+--===============7197830409310368030==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/displayid: cleanups and refactors (rev2)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180179/">https://patchwork.freedesktop.org/series/180179/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19709 -&gt; Patchwork_180179v2</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_180179v2 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19709/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19709 -&gt; Patchwork_180179v2</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19709: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9232: 9232<br />
+  Patchwork_180179v2: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============7197830409310368030==--
