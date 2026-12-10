@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A01606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 07:14:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJdbV5XQ
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09F7606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 07:34:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B98211220A;
-	Thu, 10 Dec 2026 07:14:25 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 43E3B10EC44;
- Thu, 10 Dec 2026 07:14:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F29014191A;
- Thu, 10 Dec 2026 07:14:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76591F0092B;
- Thu, 10 Dec 2026 07:14:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796886858;
- bh=/VuBe9XagSH97xef/oT3c9coeZSXLc2JZsSI4wDNK0Y=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=bJdbV5XQ7ds5CDCC2nV3hl2Nj34KjR2itXTk/+jVdBsjSrNL14v+eqyUYmhmVpnFY
- 4Vke5hx8pyEyzS1Bl+L7wJtOFoYwFZQ8H8SDkqoSLTjVqa0+j8FHHu7zIXrvScFkpM
- WZcVXO8/v9n57d4LCz2jjBjGEmgmm7ku8Avkz3ZQH0U8WfjCTC8r87jXU9To8zIKtT
- UcnEboyM3A4TibAsEfdU9LYyUx5WG6+BElE+3Wu60faA1U9OwhynjGRIXnwCLr55so
- gTU11l43a3KjtNJpVX8Tc9aRMd+peeHEcuTUlz0IA4YZWeAceJiWgX6Ogok3YCwBHS
- ajUdpu0Zuk05A==
-Message-ID: <sashiko-outbox-260387@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 12/17] drm/i915/pipelock: Compute pipelock groups for
- DP tiled displays
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210064158.3725998-13-suraj.kandpal@intel.com>
-References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
- <20261210064158.3725998-13-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40E8010E05E;
+	Thu, 10 Dec 2026 07:34:35 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8A3710E05E;
+ Thu, 10 Dec 2026 07:34:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8788912283466796796=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:14:18 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Sync_?=
+ =?utf-8?q?tiled_displays_with_pipelock_=28rev8=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 07:34:33 -0000
+Message-ID: <179688807386.6438.9768575086932627144@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261210064158.3725998-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,197 +34,332 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/i915: intel_ddi_compute_config() connects idle TC PHY in
-  atomic check
-- [Medium] drm/i915/pipelock: non-modeset sibling CRTCs included in sync
-  group
-- [Medium] drm/i915/tc: intel_tc_port_link_in_tbt_alt_mode() ignores
-  lane fallback
-- [Medium] drm/i915/pipelock: stale TC mode race in
-  intel_tc_port_link_in_tbt_alt_mode()
---
+--===============8788912283466796796==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 68016713355e1177779da7010b22956b0a17c90f
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+== Series Details ==
 
-drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+Series: drm/i915/display: Sync tiled displays with pipelock (rev8)
+URL   : https://patchwork.freedesktop.org/series/179689/
+State : success
 
-This commit computes pipelock sync groups for DP tiled displays on
-platforms with HAS_PIPELOCK(), checking Type-C TBT-alt mode and port PLL
-compatibility across tiles and disabling PSR, panel replay, and LOBF on
-pipelocked transcoders.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
-915/display/intel_ddi.c
-> index 393a3ed79160b..36aab8ff87df9 100644
-> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+CI Bug Log - changes from CI_DRM_19708 -> Patchwork_179689v8
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -4607,6 +4608,11 @@ static int intel_ddi_compute_config(struct intel_a=
-tomic_state *state,
->  	if (ret)
->  		return ret;
-> =20
-> +	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->co=
-nnector)))
-> +		pipe_config->pipelock.tbt_alt_mode =3D
-> +			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder),
-> +							   pipe_config->lane_count);
+  **SUCCESS**
 
-[Severity: Medium]
-Should intel_ddi_compute_config() connect an idle Type-C PHY during
-atomic check?
+  No regressions found.
 
-When a tiled DP connector on an idle Type-C port is checked via
-DRM_MODE_ATOMIC_TEST_ONLY or a commit that fails later,
-intel_tc_port_link_in_tbt_alt_mode() -> __intel_tc_port_lock() ->
-intel_tc_port_reset_mode() flushes async display power work, blocks
-TC-cold, enables TCSS power, claims XELPDP_TC_PHY_OWNERSHIP, and updates
-tc->mode and pin configuration.  intel_tc_port_unlock() then queues
-disconnect_phy_work for 1000 ms, leaving the idle PHY display-owned and
-TC-cold blocked even though nothing was committed.
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/index.html
 
-[ ... ]
+Participating hosts (39 -> 39)
+------------------------------
 
-> @@ -4699,9 +4705,18 @@ intel_ddi_port_sync_transcoder_mask(struct intel_a=
-tomic_state *state,
->  		if (!crtcs_port_sync_compatible(ref_crtc_state,
->  						crtc_state))
->  			continue;
-> +
-> +		if (HAS_PIPELOCK(display) &&
-> +		    (!intel_pipelock_possible(crtc_state, to_intel_connector(connector=
-)) ||
-> +		     !intel_pipelock_compatible(ref_crtc_state, crtc_state)))
-> +			continue;
-> +
->  		transcoder_mask |=3D BIT(crtc_state->cpu_transcoder);
->  	}
+  Additional (1): bat-adls-6 
+  Missing    (1): bat-dg2-13 
 
-[Severity: Medium]
-Can intel_ddi_port_sync_transcoder_mask() include a sibling tile CRTC
-that is not undergoing a modeset?
+Known issues
+------------
 
-If one tile shares a DP tunnel group with another connector,
-__intel_link_bw_reduce_bpp() -> intel_modeset_pipes_in_mask_early() can
-force a modeset on that tile alone after drm_atomic_helper_check_modeset()
-completes, without pulling in the sibling tile via
-intel_modeset_tile_group().  Because the non-modeset sibling skips
-intel_modeset_pipe_config() and intel_modeset_pipe_config_late(), only
-the modesetting CRTC updates its sync group, pipelock, and PSR/LOBF
-state, producing a one-sided pipelock group (triggering a state-check
-warning on sync_secondaries_mask or genlocking to a primary that still
-has PSR/LOBF enabled and sync_secondaries_mask =3D=3D 0).
+  Here are the changes found in Patchwork_179689v8 that come from known issues:
 
-In addition, pipelock.tbt_alt_mode is never read out in get_config, so a
-non-modeset sibling whose last modeset ran before has_tile was set has a
-stale false value and pipelock_dpll_hw_state() compares the wrong
-icl_port_dplls[] slot.
+### IGT changes ###
 
-[ ... ]
+#### Issues hit ####
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i9=
-15/display/intel_tc.c
-> index f878494bcb388..a374829bf229f 100644
-> --- a/drivers/gpu/drm/i915/display/intel_tc.c
-> +++ b/drivers/gpu/drm/i915/display/intel_tc.c
-> @@ -1936,6 +1936,32 @@ void intel_tc_port_unlock(struct intel_digital_por=
-t *dig_port)
->  	mutex_unlock(&tc->lock);
->  }
-> =20
-> +/**
-> + * intel_tc_port_link_in_tbt_alt_mode - check if a link enabled on the p=
-ort uses TBT-alt mode
-> + * @dig_port: digital port
-> + * @required_lanes: lanes the link needs
-> + *
-> + * Unlike intel_tc_port_in_tbt_alt_mode() this returns the mode a link e=
-nabled
-> + * now would use. An idle PHY gets connected in that mode, the same way =
-as when
-> + * enabling the link. With a link held, the PHY only switches to the tar=
-get mode
-> + * when the link gets re-enabled, so return the target mode then.
-> + */
-> +bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_p=
-ort,
-> +					int required_lanes)
-> +{
-> +	struct intel_tc_port *tc =3D to_tc_port(dig_port);
-> +	enum tc_port_mode mode;
-> +
-> +	if (!intel_encoder_is_tc(&dig_port->base))
-> +		return false;
-> +
-> +	__intel_tc_port_lock(tc, required_lanes);
-> +	mode =3D tc->link_refcount ? tc_phy_get_target_mode(tc) : tc->mode;
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - bat-adls-6:         NOTRUN -> [SKIP][1] ([i915#4613]) +3 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html
 
-[Severity: Medium]
-Does the tc->link_refcount branch miss DP-alt lane-count fallback to
-TC_PORT_TBT_ALT?
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][2] ([i915#15656])
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@gem_tiled_pread_basic@basic.html
 
-When a link is active (tc->link_refcount > 0), tc_phy_get_target_mode()
-only inspects live HPD and ignores required_lanes.  If an active 4-lane
-Type-C port is replugged or renegotiated to a 2-lane DP-alt sink (Pin
-Assignment D) while cached link caps still allow 4 lanes, atomic check
-sees DP-alt live HPD and enables pipelock assuming the PHY PLL.  During
-commit, intel_ddi_post_pll_disable() -> intel_tc_port_put_link()
-disconnects the PHY, and intel_ddi_pre_pll_enable() ->
-intel_tc_port_get_link(dig_port, 4) -> tc_phy_connect() fails the lane
-check and falls back to TC_PORT_TBT_ALT, leaving GENLOCK_ENABLE
-programmed across a TBT PLL tile and a PHY PLL partner.
+  * igt@intel_hwmon@hwmon-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][3] ([i915#7707]) +1 other test skip
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@intel_hwmon@hwmon-read.html
 
-> +	intel_tc_port_unlock(dig_port);
-> +
-> +	return mode =3D=3D TC_PORT_TBT_ALT;
-> +}
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - bat-adls-6:         NOTRUN -> [SKIP][4] ([i915#4103]) +1 other test skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
 
-[Severity: Medium]
-Can the Type-C port mode change between intel_tc_port_unlock() in atomic
-check and intel_ddi_pre_pll_enable() during commit?
+  * igt@kms_dsc@dsc-basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][5] ([i915#16361])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_dsc@dsc-basic.html
 
-pipelock.enable is frozen in atomic check, while Type-C DPLL selection
-remains live in commit via icl_update_active_dpll().  Because
-intel_tc_port_link_in_tbt_alt_mode() drops tc->lock without pinning
-tc->link_refcount, a Type-C mode change or TCSS connect fallback before
-enable switches the active DPLL without re-checking pipelock:
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-adls-6:         NOTRUN -> [SKIP][6] ([i915#17452])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html
 
-modeset / commit_work                 kworker / firmware
-intel_ddi_compute_config()
-  intel_tc_port_link_in_tbt_alt_mode()
-    __intel_tc_port_lock() -> DP-alt
-    intel_tc_port_unlock()
-intel_ddi_compute_config_late()
-  pipelock.enable =3D true
-                                      HPD / TCSS changes (e.g.
-                                      firmware updates HPD after
-                                      another port disconnects)
-intel_ddi_pre_pll_enable()
-  intel_tc_port_get_link()
-    tc_phy_connect() -> TBT-alt
-  icl_update_active_dpll() -> TBT PLL
-intel_ddi_enable_transcoder_func()
-  writes GENLOCK_ENABLE               <-- mismatched PLLs
+  * igt@kms_pm_backlight@basic-brightness:
+    - bat-adls-6:         NOTRUN -> [SKIP][7] ([i915#5354])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html
 
-Programming GENLOCK_ENABLE across tiles on different PLLs violates the
-same-PLL requirement and can stall secondary vblanks and flip_done
-waits, with no recovery from __intel_tc_port_link_needs_reset() when a
-port falls back to TC_PORT_TBT_ALT.
+  * igt@kms_psr@psr-primary-mmap-gtt:
+    - bat-adls-6:         NOTRUN -> [SKIP][8] ([i915#1072] / [i915#9732]) +3 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210064158.3725=
-998-1-suraj.kandpal@intel.com?part=3D12
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-adls-6:         NOTRUN -> [SKIP][9] ([i915#3555])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][10] ([i915#17448] / [i915#3291]) +2 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@prime_vgem@basic-fence-read.html
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][11] -> [DMESG-WARN][12] ([i915#13400])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-rpls-4/igt@vgem_basic@unload.html
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_module_load@reload:
+    - bat-apl-1:          [DMESG-WARN][13] ([i915#13735] / [i915#180]) -> [PASS][14] +3 other tests pass
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@i915_module_load@reload.html
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@i915_module_load@reload.html
+
+  * igt@i915_selftest@live@late_gt_pm:
+    - fi-cfl-8109u:       [DMESG-WARN][15] ([i915#13735]) -> [PASS][16] +80 other tests pass
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
+
+  * igt@i915_selftest@live@sanitycheck:
+    - fi-kbl-7567u:       [DMESG-WARN][17] ([i915#13735]) -> [PASS][18] +79 other tests pass
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+    - bat-apl-1:          [DMESG-WARN][19] ([i915#13735]) -> [PASS][20] +77 other tests pass
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_busy@basic@flip:
+    - fi-kbl-7567u:       [DMESG-WARN][21] ([i915#13735] / [i915#180]) -> [PASS][22]
+   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+
+  * igt@kms_pipe_crc_basic@read-crc:
+    - fi-cfl-8109u:       [DMESG-WARN][23] ([i915#13735] / [i915#15673]) -> [PASS][24] +49 other tests pass
+   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - fi-kbl-7567u:       [DMESG-WARN][25] ([i915#13735] / [i915#15673] / [i915#180]) -> [PASS][26] +52 other tests pass
+   [25]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [26]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+    - bat-apl-1:          [DMESG-WARN][27] ([i915#13735] / [i915#180] / [i915#18010]) -> [PASS][28] +45 other tests pass
+   [27]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [28]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  
+  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#18010]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010
+  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19708 -> Patchwork_179689v8
+
+  CI-20190529: 20190529
+  CI_DRM_19708: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9232: 9232
+  Patchwork_179689v8: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/index.html
+
+--===============8788912283466796796==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Sync tiled displays with pipelock (rev8)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/179689/">https://patchwork.freedesktop.org/series/179689/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19708 -&gt; Patchwork_179689v8</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/index.html</p>
+<h2>Participating hosts (39 -&gt; 39)</h2>
+<p>Additional (1): bat-adls-6 <br />
+  Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_179689v8 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-mmap-gtt:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-adls-6/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@i915_module_load@reload:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@i915_module_load@reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@i915_module_load@reload.html">PASS</a> +3 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@late_gt_pm:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">PASS</a> +80 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> +79 other tests pass</li>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">PASS</a> +77 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_busy@basic@flip:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> +49 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> +52 other tests pass</li>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19708/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010">i915#18010</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_179689v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> +45 other tests pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19708 -&gt; Patchwork_179689v8</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19708: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9232: 9232<br />
+  Patchwork_179689v8: 18466e1bd5d581ae83f365a8fe4b9b3f0b7b4d80 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============8788912283466796796==--
