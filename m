@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C212F606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 05:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC53606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 05:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cWBWeqIo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFpUDQ76
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45182112224;
-	Thu, 10 Dec 2026 05:17:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C9A5411233C;
+	Thu, 10 Dec 2026 05:17:49 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8941910FE60;
- Thu, 10 Dec 2026 05:17:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4026510E4D5;
+ Thu, 10 Dec 2026 05:17:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796879854; x=1828415854;
+ t=1796879863; x=1828415863;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=wAjBx22xxHly1hz17gFGfrCLkk0hZoI2MLWyRm/DCDs=;
- b=cWBWeqIo2F2uCcZMnsqahTyYo8Jh6iYVSyZFOUaduZ5M049RfQT1soy6
- 7YeKz9y0woURpAv2Q9xS3K7x3go61BFbPMjva+8FqRbxmheA3fldxNpHS
- ooaYxmvHj5TNejsmepxes5gj9ExT6U+gVOt26/OC+y/e+TNsjaNs2dBtO
- M0ZebhvvyuZgY+bl7V0g7J6q9c4nKIrM6Li3/neHmPH5cnsDYUtMhaTKY
- jcUMv5bvx7o2A3mVXRtu5NuXm8p23yzqriF9h43oQQjEYEC/mUYKihTdS
- NZ/KY5rrgrpeGxzpExvwcVpnLwS2trzIghwO50WPAhXowoLvvpkvw1qa4 w==;
-X-CSE-ConnectionGUID: 8QT2oYT2RrahUIV5Rb8uKg==
-X-CSE-MsgGUID: 6F6FrBH7TnGGQnOyKLD9sw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5778515"
+ bh=Cjj+oUBHi103FsqkJg6I2iNDuXUNxxCmfWD7goWHluM=;
+ b=LFpUDQ764eZWbDwraC6oaAqiINPNmU/yI3bzlfj9Efu7lzKAVtLxLCf/
+ NUZQ3+SesBF3qajlPaOgqeDrAIb1Wm9FS82VfvstW82Nty0g4kSI/2e+d
+ d/IHGjnupWUbT2lCxlTonu6Xu9oNHWm5iyWcr5gxkD1pFzXarWhumIxSs
+ OTvrhJ08D/m8wd28n2W/NaGR3Ar9be3rSE4Jvr2o7mQV16NYnhoYEHVMf
+ 9alw3UKwcT4X/anFuW7UgwUSMhe9vHcKpZcGGvaH8ZsBZpB4GSafSjiqU
+ nzRu28KIaVhiPkzthzu+eiYuOd07GSklBuAEKRs4D7bg9VWTYAwQZK5C2 A==;
+X-CSE-ConnectionGUID: 1nLBoUYSS120U5wKtCSKDQ==
+X-CSE-MsgGUID: Dwdm9VKtQ0O4IE2R73x+vA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5778524"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5778515"
+   d="scan'208";a="5778524"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 21:17:33 -0800
-X-CSE-ConnectionGUID: KopKssyDQQmlXJK1kxMEPA==
-X-CSE-MsgGUID: 0+nZWJ46RWSiuUh3Y76dPA==
+ 09 Dec 2026 21:17:42 -0800
+X-CSE-ConnectionGUID: pIkEy+kUQqGkirT8pszWyg==
+X-CSE-MsgGUID: eO92YVSkSuiuWqHIvGokEQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15380834"
+   d="scan'208";a="15380852"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa003.fm.intel.com with ESMTP; 09 Dec 2026 21:17:31 -0800
+ by fmviesa003.fm.intel.com with ESMTP; 09 Dec 2026 21:17:40 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v7 11/17] drm/i915/ddi: Rename the port sync transcoders to
- transcoder_mask
-Date: Thu, 10 Dec 2026 10:47:00 +0530
-Message-Id: <20261210051705.3694851-12-suraj.kandpal@intel.com>
+Subject: [PATCH v7 16/17] drm/i915/display: Show transcoder sync state in
+ i915_display_info
+Date: Thu, 10 Dec 2026 10:47:05 +0530
+Message-Id: <20261210051705.3694851-17-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210051705.3694851-1-suraj.kandpal@intel.com>
 References: <20261210051705.3694851-1-suraj.kandpal@intel.com>
@@ -68,96 +68,87 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_ddi_port_sync_transcoders() returns a bitmask of transcoders.
-Rename it to intel_ddi_port_sync_transcoder_mask(), and the variables
-holding the mask to match.
-
-No functional change.
+Print whether a CRTC is a port sync or pipelock primary or secondary,
+and the pipelock config of a secondary. This lets IGT check that the
+tiles of a tiled display are actually synced.
 
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_ddi.c | 25 ++++++++++++------------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/i915/display/intel_display.c  |  2 +-
+ drivers/gpu/drm/i915/display/intel_display.h  |  1 +
+ .../drm/i915/display/intel_display_debugfs.c  | 22 +++++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
-index c1d920b7c502..393a3ed79160 100644
---- a/drivers/gpu/drm/i915/display/intel_ddi.c
-+++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-@@ -4661,14 +4661,14 @@ static bool crtcs_port_sync_compatible(const struct intel_crtc_state *crtc_state
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index acab3d62508f..88965d872e3e 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -173,7 +173,7 @@ icl_wa_cursorclkgating(struct intel_display *display, enum pipe pipe,
+ 		     enable ? CURSOR_GATING_DIS : 0);
  }
  
- static u16
--intel_ddi_port_sync_transcoders(struct intel_atomic_state *state,
--				const struct intel_crtc_state *ref_crtc_state,
--				int tile_group_id)
-+intel_ddi_port_sync_transcoder_mask(struct intel_atomic_state *state,
-+				    const struct intel_crtc_state *ref_crtc_state,
-+				    int tile_group_id)
+-static bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
++bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
  {
- 	struct intel_display *display = to_intel_display(ref_crtc_state);
- 	struct drm_connector *connector;
- 	const struct drm_connector_state *conn_state;
--	u16 transcoders = 0;
-+	u16 transcoder_mask = 0;
- 	int i;
- 
- 	/*
-@@ -4699,10 +4699,10 @@ intel_ddi_port_sync_transcoders(struct intel_atomic_state *state,
- 		if (!crtcs_port_sync_compatible(ref_crtc_state,
- 						crtc_state))
- 			continue;
--		transcoders |= BIT(crtc_state->cpu_transcoder);
-+		transcoder_mask |= BIT(crtc_state->cpu_transcoder);
- 	}
- 
--	return transcoders;
-+	return transcoder_mask;
+ 	return crtc_state->sync_primary_transcoder != INVALID_TRANSCODER;
  }
+diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
+index 4b31eef229ce..3db20ef2a910 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.h
++++ b/drivers/gpu/drm/i915/display/intel_display.h
+@@ -366,6 +366,7 @@ intel_cpu_transcoder_mode_valid(struct intel_display *display,
+ enum phy intel_port_to_phy(struct intel_display *display, enum port port);
+ bool intel_crtc_in_sync_group(const struct intel_crtc_state *state);
+ bool intel_crtc_is_sync_primary(const struct intel_crtc_state *state);
++bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *state);
+ u8 intel_joiner_valid_primary_pipe_mask(struct intel_display *display, int num_joined_pipes);
+ u8 intel_crtc_joined_pipe_mask(const struct intel_crtc_state *crtc_state);
+ bool intel_crtc_is_joiner_secondary(const struct intel_crtc_state *crtc_state);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+index 3289535650aa..de9291a900d0 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
++++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+@@ -540,6 +540,26 @@ static void crtc_updates_add(struct intel_crtc *crtc)
+ }
+ #endif
  
- static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
-@@ -4712,7 +4712,7 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
++static void intel_crtc_sync_info(struct drm_printer *p,
++				 const struct intel_crtc_state *crtc_state)
++{
++	struct intel_display *display = to_intel_display(crtc_state);
++	const char *name = HAS_PIPELOCK(display) ? "Pipelock" : "Port sync";
++
++	if (intel_crtc_is_sync_primary(crtc_state)) {
++		drm_printf_indent(p, 1, "%s: primary, secondaries: 0x%x\n",
++				  name, crtc_state->sync_secondaries_mask);
++	} else if (intel_crtc_is_sync_secondary(crtc_state)) {
++		drm_printf_indent(p, 1, "%s: secondary of transcoder %s\n",
++				  name, transcoder_name(crtc_state->sync_primary_transcoder));
++
++		if (HAS_PIPELOCK(display))
++			drm_printf_indent(p, 2, "start delay: %u, per frame sync: %s\n",
++					  crtc_state->pipelock.tg_start_delay,
++					  str_yes_no(crtc_state->pipelock.per_frame_sync));
++	}
++}
++
+ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
  {
- 	struct intel_display *display = to_intel_display(encoder);
- 	struct drm_connector *connector = conn_state->connector;
--	u16 port_sync_transcoders = 0;
-+	u16 port_sync_transcoder_mask = 0;
- 	int ret = 0;
+ 	struct intel_display *display = to_intel_display(crtc);
+@@ -581,6 +601,8 @@ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
+ 				  crtc_state->joiner_pipes,
+ 				  intel_crtc_is_joiner_secondary(crtc_state) ? "slave" : "master");
  
- 	if (intel_crtc_has_dp_encoder(crtc_state))
-@@ -4726,21 +4726,22 @@ static int intel_ddi_compute_config_late(struct intel_atomic_state *state,
- 		    crtc_state->uapi.crtc->base.id, crtc_state->uapi.crtc->name);
++	intel_crtc_sync_info(p, crtc_state);
++
+ 	intel_vdsc_state_dump(p, 1, crtc_state);
  
- 	if (connector->has_tile)
--		port_sync_transcoders = intel_ddi_port_sync_transcoders(state, crtc_state,
--									connector->tile_group->id);
-+		port_sync_transcoder_mask =
-+			intel_ddi_port_sync_transcoder_mask(state, crtc_state,
-+							    connector->tile_group->id);
- 
- 	/*
- 	 * EDP Transcoders cannot be secondaries
- 	 * make them the primary always when present
- 	 */
--	if (port_sync_transcoders & BIT(TRANSCODER_EDP))
-+	if (port_sync_transcoder_mask & BIT(TRANSCODER_EDP))
- 		crtc_state->sync_primary_transcoder = TRANSCODER_EDP;
- 	else
--		crtc_state->sync_primary_transcoder = ffs(port_sync_transcoders) - 1;
-+		crtc_state->sync_primary_transcoder = ffs(port_sync_transcoder_mask) - 1;
- 
- 	if (crtc_state->sync_primary_transcoder == crtc_state->cpu_transcoder) {
- 		crtc_state->sync_primary_transcoder = INVALID_TRANSCODER;
--		crtc_state->sync_secondaries_mask = port_sync_transcoders &
-+		crtc_state->sync_secondaries_mask = port_sync_transcoder_mask &
- 			~REG_BIT(crtc_state->cpu_transcoder);
- 	}
- 
+ 	for_each_intel_encoder_mask(display->drm, encoder,
 -- 
 2.34.1
 
