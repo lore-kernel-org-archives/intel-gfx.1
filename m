@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E39E606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 09:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FDA606A323
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 09:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S55bUVVw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HC+itwbl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E22C610ECCE;
-	Thu, 10 Dec 2026 09:36:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF7CF1128A6;
+	Thu, 10 Dec 2026 09:36:54 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E6B7B112941;
- Thu, 10 Dec 2026 09:36:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 422F411295B;
+ Thu, 10 Dec 2026 09:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796895405; x=1828431405;
+ t=1796895407; x=1828431407;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=77c0whoMdcYVoe/1Oeexe0W33CmQdOkMemhU4MC73io=;
- b=S55bUVVwtdbkDWLZtzRCvJyJJrrAPX1RKBxFBD1a9mz+v5H93sHCtGpt
- 1SR2d/amdaSfu6DF9LYvEx81aXTky5PTi3p0ZHc9qgFxr96XJ+JSBBF/R
- ME3+tRoeZv9zLV9yKeEvRZ7U0bfaiI+fqVU4q62Y2yvPhxaxZqiDGFb/I
- fRotc3AyCYgog4Af0FlQSYVNUpF7qh7g7u8E7lRLMEKgYZSLBLPYLyOu9
- nh59dPh1vf/Upp7tO9Y9E592KE+xjsyZuScolE1E+m0VtIUxGwHMHS9BY
- SK8OdOkKVjji4b0bh7KSDKY8cvnfu+V1G17ItQGCZAP5TWK2EVzu5QsqQ A==;
-X-CSE-ConnectionGUID: 7ObKpz6CTNG3r78rPIyeKw==
-X-CSE-MsgGUID: lIAwYP+nTmeh+sa5a6FrTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871698"
+ bh=V1lAn1TKKNLU1NRBKk0pJiUmSJJyLiwvCVtSLp7suEo=;
+ b=HC+itwbl+r/mSjHIfLKZjBJnVLeAATmolcMC/hoGHz3Ow4Dc3RWCNzie
+ 4kS8VYoVuWwXhzt2TFjLPquJtDELs4z6Hwt+JFOxOjM8OjP5hls2iQgMw
+ ZCTqfoRvZV++JtrtP11pHw0LsiOTpXejEO4Uui+VA0C6d6YWLn3gFv/7h
+ l9tbOhqOEbAR3w9PrgKZpjMucU5RgIN9fWE7ECMwLm+nZnOMKiTghUxjt
+ oxqnXI8itQx/+l6O1IVgTfYbi11gQZFNe3DE0BUcL06YBrzsTuwWZjq3u
+ UNa8L0GHVQoPrPbMTZAZUB9xW8MrCAKYpyMGthCh0wiNonAK10JuZxmau Q==;
+X-CSE-ConnectionGUID: ZqawISwuTJmousyLCsiLSA==
+X-CSE-MsgGUID: m7uXm/LrRP+ic3bift4Y7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5871710"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5871698"
+   d="scan'208";a="5871710"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 01:36:45 -0800
-X-CSE-ConnectionGUID: KExg9LLySvijv2oqjr+u9A==
-X-CSE-MsgGUID: I/1Xw3/6SsqEfyPohW4azA==
+ 10 Dec 2026 01:36:47 -0800
+X-CSE-ConnectionGUID: 8IAcesoeRQyJXa7Eo4aqiw==
+X-CSE-MsgGUID: 2TZ63SADSC293tLoMMxn4Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15433904"
+   d="scan'208";a="15433916"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:43 -0800
+ by fmviesa004.fm.intel.com with ESMTP; 10 Dec 2026 01:36:45 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
@@ -47,10 +47,10 @@ Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
  Uma Shankar <uma.shankar@intel.com>,
  Pranay Samala <pranay.samala@intel.com>,
  Swati Sharma <swati2.sharma@intel.com>
-Subject: [PATCH v1 4/8] drm/i915/color: Don't enable plane color stages on the
- NV12 Y plane
-Date: Thu, 10 Dec 2026 14:43:29 +0530
-Message-ID: <20261210091340.1257377-5-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v1 5/8] drm/i915/color: Copy plane color_mgmt_changed to
+ joiner secondary planes
+Date: Thu, 10 Dec 2026 14:43:30 +0530
+Message-ID: <20261210091340.1257377-6-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
 References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
@@ -75,39 +75,35 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When linking an NV12 Y plane to its UV plane, the UV plane's
-PLANE_COLOR_CTL is copied to the Y plane. That includes the pre-CSC
-LUT, CSC and post-CSC LUT enables, which are derived from the UV
-plane's color blobs. The Y plane gets no color blobs, so its LUTs and
-CSC are never programmed, yet they end up enabled.
+drm_plane_state.color_mgmt_changed is set by the core on the plane
+userspace touched when COLOR_PIPELINE or one of its colorops changes.
+On joiner userspace only touches the primary pipe's planes, so the
+secondary pipe's planes never see the flag.
 
-Clear those enables on the Y plane.
+Copy it from the primary pipe's plane, the same way the crtc flag is
+copied to the joiner secondary crtc.
 
-This seems to be harmless as the rest of the color pipeline goes
-through the UV plane, but there is no reason to enable stages that
-were never programmed.
+Nothing uses the flag yet, so there is no functional change.
 
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/skl_universal_plane.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/i915/display/intel_plane.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-index def4798f8502..9fe9c6e213fc 100644
---- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
-+++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-@@ -2459,6 +2459,11 @@ void icl_link_nv12_planes(struct intel_plane_state *uv_plane_state,
+diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+index 8fe51418e107..7ac0146fd0f6 100644
+--- a/drivers/gpu/drm/i915/display/intel_plane.c
++++ b/drivers/gpu/drm/i915/display/intel_plane.c
+@@ -1007,6 +1007,9 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+ 					  new_primary_crtc_plane_state,
+ 					  crtc);
  
- 	y_plane_state->ctl |= PLANE_CTL_YUV420_Y_PLANE;
- 
-+	y_plane_state->color_ctl &= ~(PLANE_COLOR_PRE_CSC_GAMMA_ENABLE |
-+				      PLANE_COLOR_PLANE_CSC_ENABLE |
-+				      PLANE_COLOR_POST_CSC_GAMMA_MULTSEG_ENABLE);
-+	y_plane_state->color_ctl |= PLANE_COLOR_PLANE_GAMMA_DISABLE;
++	new_plane_state->uapi.color_mgmt_changed =
++		new_primary_crtc_plane_state->uapi.color_mgmt_changed;
 +
- 	if (icl_is_hdr_plane(display, uv_plane->id)) {
- 		switch (y_plane->id) {
- 		case PLANE_7:
+ 	new_plane_state->uapi.visible = false;
+ 	if (!new_crtc_state)
+ 		return 0;
 -- 
 2.50.1
 
