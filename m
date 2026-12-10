@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA74C606A323
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:09:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Op2K/Gr6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768A5606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:23:22 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C2D21129B5;
-	Thu, 10 Dec 2026 10:09:11 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A25510E2BB;
- Thu, 10 Dec 2026 10:09:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 595DE40DB8;
- Thu, 10 Dec 2026 10:09:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6CA1F0092B;
- Thu, 10 Dec 2026 10:09:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796897344;
- bh=d+tkyZdfUsDzKWeIdNqLnnlF+3Sjj4upebRibfWy384=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Op2K/Gr6pc1pJRPO46n+MMgfB6k4ZzEHOGoTPVGtlrOigY2ZGeMdF9RZEjoCdpqCJ
- HRyb0Calx6C9iOy9AC7WtlGdqyb0vLQZmYrxPqXMczNyBzDdOUfBUT5Xdpy//tSUWV
- 0mgIifsV99JtIc5VMGdjrI+d109alBgS3G48TEMLRqfwZDbIi7rlk73H0Gc8D6gzcv
- dYAyOOlPwOVj/JI/dDdOgOJQBdV5rikT22cH/dDXbyruG8VI+3MFb96JHi8jOL8tg5
- jzpdDKv1GSi58KYvLpE2vDrA6NDvYYgOP1psCiuTEsP4VA4UlnG9hRk7DX2Bcs6Y5l
- RmYhpqIwxpDfA==
-Message-ID: <sashiko-outbox-260752@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 8/8] drm/i915/color: Skip plane color pipeline
- programming when unchanged
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261210091340.1257377-9-chaitanya.kumar.borah@intel.com>
-References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
- <20261210091340.1257377-9-chaitanya.kumar.borah@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1436810F61D;
+	Thu, 10 Dec 2026 10:23:22 +0000 (UTC)
+Received: from a7b790ad6564 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A2E7010FCA8;
+ Thu, 10 Dec 2026 10:23:21 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7007407357945030625=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:09:03 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Add_suppor?=
+ =?utf-8?q?t_for_the_DP_symbol_based_timing_generator_=28rev7=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Murthy, Arun R" <arun.r.murthy@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Thu, 10 Dec 2026 10:23:21 -0000
+Message-ID: <179689820165.7748.9689414928996214852@a7b790ad6564>
+X-Patchwork-Hint: ignore
+References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
+In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,92 +34,113 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/i915/color: icl_plane_update_noarm() skips color restore on
-  fastset
-- [Medium] drm/i915: async flips drop plane colorop and force_black
-  updates permanently
---
+--===============7007407357945030625==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit f438dabf244af376955aa8bcb2d1bd13dab7678f
-Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+== Series Details ==
 
-drm/i915/color: Skip plane color pipeline programming when unchanged
+Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev7)
+URL   : https://patchwork.freedesktop.org/series/177002/
+State : success
 
-This commit skips writing the plane LUT, CSC, and 3D LUT registers in
-icl_plane_update_noarm() unless the plane's color_mgmt_changed flag is
-set or the CRTC needs a modeset, and moves the DSB space request to
-intel_plane_atomic_calc_changes().
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/skl_universal_plane.c b/drivers=
-/gpu/drm/i915/display/skl_universal_plane.c
-> index 9fe9c6e213fc8..aa8e0f8cda978 100644
-> --- a/drivers/gpu/drm/i915/display/skl_universal_plane.c
-> +++ b/drivers/gpu/drm/i915/display/skl_universal_plane.c
-> @@ -1580,7 +1580,9 @@ icl_plane_update_noarm(struct intel_dsb *dsb,
->  	plane_color_ctl =3D plane_state->color_ctl |
->  		glk_plane_color_ctl_crtc(crtc_state);
-> =20
-> -	intel_color_plane_program_pipeline(dsb, plane_state);
-> +	if (plane_state->uapi.color_mgmt_changed ||
-> +	    intel_crtc_needs_modeset(crtc_state))
-> +		intel_color_plane_program_pipeline(dsb, plane_state);
-> =20
->  	/* The scaler will handle the output position */
->  	if (plane_state->scaler_id >=3D 0) {
+CI Bug Log - changes from CI_DRM_19709 -> Patchwork_177002v7
+====================================================
 
-[Severity: High]
-Does this skip restoring plane LUT, CSC, and 3D LUT tables on a fastset
-resume?
+Summary
+-------
 
-Before suspend or display reset, drm_atomic_helper_duplicate_state()
-clears plane_state->uapi.color_mgmt_changed, and power-down loses the
-hardware tables.  On resume, intel_modeset_setup_hw_state() leaves a
-BIOS-enabled primary plane visible, so intel_plane_atomic_calc_changes()
-does not set color_mgmt_changed.
+  **SUCCESS**
 
-If the BIOS pipe state is compatible, intel_crtc_check_fastset()
-downgrades the resume commit to a fastset, leaving
-intel_crtc_needs_modeset() false.  icl_plane_update_noarm() then skips
-intel_color_plane_program_pipeline() while PLANE_COLOR_CTL and
-LUT_3D_CTL still enable those stages, resulting in persistent display
-corruption or a black primary plane.
+  No regressions found.
 
-Checking intel_crtc_needs_fastset(crtc_state) here, matching
-intel_crtc_needs_color_update(), would restore the tables on fastset
-commits without needing extra DSB space since fastsets commit via MMIO.
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v7/index.html
 
-[Severity: Medium]
-Can an async flip drop a plane color pipeline update or force_black
-change permanently?
+Participating hosts (40 -> 39)
+------------------------------
 
-drm_atomic_set_property() omits the async_flip check for
-DRM_MODE_OBJECT_COLOROP, and intel_async_flip_check_hw() does not reject
-uapi.color_mgmt_changed or force_black transitions.  When do_async_flip
-is set, intel_crtc_planes_update_noarm() returns early and skips
-icl_plane_update_noarm(), while the atomic state swap still commits the
-new plane color state.
+  Missing    (1): bat-dg2-13 
 
-On the next synchronous flip, __drm_atomic_helper_plane_duplicate_state()
-clears color_mgmt_changed, so icl_plane_update_noarm() enables the new
-color stages in PLANE_COLOR_CTL and LUT_3D_CTL without programming the
-tables.  The plane LUT, CSC, and 3D LUT tables stay stale or stuck at
-all-zero until a modeset, plane disable/re-enable, or another color
-change.
 
-Rejecting color_mgmt_changed in intel_async_flip_check_hw() would
-prevent async flips from consuming pending color updates.
+Changes
+-------
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210091340.1257=
-377-1-chaitanya.kumar.borah@intel.com?part=3D8
+  No changes found
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19709 -> Patchwork_177002v7
+
+  CI-20190529: 20190529
+  CI_DRM_19709: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9232: 9232
+  Patchwork_177002v7: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v7/index.html
+
+--===============7007407357945030625==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dp: Add support for the DP symbol based timing generator (rev7)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177002/">https://patchwork.freedesktop.org/series/177002/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v7/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v7/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19709 -&gt; Patchwork_177002v7</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v7/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Changes</h2>
+<p>No changes found</p>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19709 -&gt; Patchwork_177002v7</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19709: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9232: 9232<br />
+  Patchwork_177002v7: f055ffb5a80087df29113c38075a2dbfb29a8b34 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============7007407357945030625==--
