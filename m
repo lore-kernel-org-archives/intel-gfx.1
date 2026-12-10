@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C014606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 08:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484E3606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 08:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzmhsDuj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hhW9n5BH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8C5F1112892;
-	Thu, 10 Dec 2026 08:14:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E6A910E15B;
- Thu, 10 Dec 2026 08:14:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796890482; x=1828426482;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=2ag4GbnuTljlXKYqDmxIX0k5ssmKCWuw+crQeaA+oDg=;
- b=hzmhsDujjnCFdY8obsIiSRUXkIHjrNHJfT1wD4k0mks95/TV93aoxohJ
- MtwethRLKkPigj9sIjZiSFljfvXxY6xJbly3RRPR821vmiN1Psc+YMXCc
- wR/X5A8ofLUnFAWtba9ec6aLd83D3XaDK3INqV9yaF9+bIao6IC6AT24p
- /4uW8nZXJVjC3lyvFYoClBDAFR6w1rQub1m6sOrckuWpfdATSh298iT8l
- Xca8amlPkgWASzqNv7/hLgFcag/sFGhEnKeIefcg0fnVgaZjF5dycJn56
- L0BvlKzorZgA9JksXmFXHDVovo8tSq5TVZ4hShhDO4aFntKBkDU0+jUNp A==;
-X-CSE-ConnectionGUID: 2XnQOh3pRLyjlOwtfRDc/Q==
-X-CSE-MsgGUID: XXZh+RClQ1iIPpJv3cZCNA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5956587"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5956587"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 00:14:42 -0800
-X-CSE-ConnectionGUID: MAai4OriQuOj8UKGs8zMAg==
-X-CSE-MsgGUID: wax1qF6qRPKs/JDY/Np6aw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15479110"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa006.jf.intel.com with ESMTP; 10 Dec 2026 00:14:39 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 10 Dec 2026 13:39:11 +0530
-Subject: [PATCH v7 13/13] drm/i915/dp: Enable the DP symbol TG
+	by gabe.freedesktop.org (Postfix) with ESMTP id A32D810E590;
+	Thu, 10 Dec 2026 08:25:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B2EE10E1B3;
+ Thu, 10 Dec 2026 08:25:42 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F29D14531B;
+ Thu, 10 Dec 2026 08:25:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0FA51F00A06;
+ Thu, 10 Dec 2026 08:25:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796891141;
+ bh=pcbhw1Ot4Ev2r/qk0YROaxebjxx2rxv9DA8hTeGLpKA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=hhW9n5BHS/VkBzbT1DySblwei5S0rf4TRHEKS6dtdOL34ibOc/Hn1K9jPToyE5X8D
+ FEMPT159IVjfes1Fn8CNa7xnJyBBNIgBRyZLQCJkNrwYP6Exy092UL2UxtPr2moIun
+ 3gUt6+eNoH+7GJ3xHYe/imitBnK0ILUcIJ928ibnNr3HZL9rxLsYwgjC//W0MRNmCV
+ Y4msew+0SCtvAf232G/X8WYqHg6Ynrg83HAfSK4gHxulUx8/tC8v061bCGPyD9gxFM
+ Zsobymp5XD2tk0jj735xrWU9KknD5fCtKMgNuTPmSSyyoGZPY28+/eUbFjN+q84Qlz
+ MNXiMCc/i2Q0w==
+Message-ID: <sashiko-outbox-260523@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 03/13] drm/i915/display: Add the DP symbol timing
+ generator crtc state
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-3-3565f5ad9bf3@intel.com>
+References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
+ <20261210-vlk-64036-dp-symbol-tg-v7-3-3565f5ad9bf3@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-vlk-64036-dp-symbol-tg-v7-13-3565f5ad9bf3@intel.com>
-References: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
-In-Reply-To: <20261210-vlk-64036-dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+Date: Thu, 10 Dec 2026 08:25:41 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,125 +51,64 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable symbol TG for 8b/10b MST and 128b/132b SST/MST on the platforms
-supporting it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915/display: signed %lli formatting for u64 dp_symbol_tg
+  data_m/data_n
+--
 
-v6: dropped debugfs knob (Jani N)
+commit f79a4d0a15a42722a6669a1a446e749337525fe0
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_display_core.h  |  5 ++++
- .../gpu/drm/i915/display/intel_display_debugfs.c   |  3 ++
- drivers/gpu/drm/i915/display/intel_dp.c            | 32 ++++++++++------------
- 3 files changed, 23 insertions(+), 17 deletions(-)
+drm/i915/display: Add the DP symbol timing generator crtc state
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_core.h b/drivers/gpu/drm/i915/display/intel_display_core.h
-index 99fda50b0d1f397d54558fc3599dcb56e431fc36..b691fb12dd42f529e6c7610e7ca60bebcfadda86 100644
---- a/drivers/gpu/drm/i915/display/intel_display_core.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_core.h
-@@ -398,6 +398,11 @@ struct intel_display {
- 		u32 mmio_base;
- 	} dsi;
- 
-+	struct {
-+		/* Debugfs knob: use the pixel based DP timing generator instead */
-+		bool disable_symbol_tg;
-+	} dp;
-+
- 	struct {
- 		const struct dram_info *info;
- 	} dram;
-diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-index 3289535650aa2a8126b6adae7567d1f0665ce29c..08e11700d4ea9b6b2b3c8d3045ab45ad8d29d076 100644
---- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-@@ -838,6 +838,9 @@ void intel_display_debugfs_register(struct intel_display *display)
- 	debugfs_create_file("i915_fifo_underrun_reset", 0644, debugfs_root,
- 			    display, &i915_fifo_underrun_reset_ops);
- 
-+	debugfs_create_bool("i915_dp_disable_symbol_tg", 0644, debugfs_root,
-+			    &display->dp.disable_symbol_tg);
-+
- 	drm_debugfs_create_files(intel_display_debugfs_list,
- 				 ARRAY_SIZE(intel_display_debugfs_list),
- 				 debugfs_root, display->drm->primary);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index d812078de245a54e942f14cdc4d6a49f9bb6abd0..efcc704f18693c63b23f46bf00234162d4d3cba6 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1308,13 +1308,13 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
- }
- 
- /*
-- * The symbol based timing generator is to be used for 8b/10b MST and 128b/132b
-- * SST/MST, but only once all the pieces needed for that are in place, which is
-- * done by a later patch.
-+ * The symbol based timing generator is used for 8b/10b MST and 128b/132b
-+ * SST/MST, unless disabled by the i915_dp_disable_symbol_tg debugfs knob.
-  */
- bool intel_dp_use_symbol_tg(struct intel_display *display, bool is_mst, bool is_uhbr)
- {
--	return false;
-+	return HAS_DP_SYMBOL_TG(display) && !display->dp.disable_symbol_tg &&
-+		(is_mst || is_uhbr);
- }
- 
- static int
-@@ -4060,7 +4060,7 @@ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
- 
- 	/* MSO is only used with 8b/10b SST, where the symbol TG isn't used */
- 	if (drm_WARN_ON(display->drm, crtc_state->splitter.enable))
--		return 0;
-+		return -EINVAL;
- 
- 	ret = intel_dp_compute_dsc_slices_and_link_bpp(crtc_state, connector,
- 						       &dsc_slices, &link_bpp_x16);
-@@ -4075,12 +4075,11 @@ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
- 	hblank_cycles = cycles.hblank;
- 	chunk_cycles = cycles.chunk;
- 
--	if (!intel_dp_symbol_tg_cycles_in_range(&cycles)) {
--		drm_dbg_kms(display->drm,
--			    "LL symbol timings out of range (hactive %d, hblank %d, chunk %d), using pixel TG\n",
--			    hactive_cycles, hblank_cycles, chunk_cycles);
--		return 0;
--	}
-+	/* The link config search already checked that the timings fit. */
-+	if (drm_WARN(display->drm, !intel_dp_symbol_tg_cycles_in_range(&cycles),
-+		     "LL symbol timings out of range (hactive %d, hblank %d, chunk %d)\n",
-+		     hactive_cycles, hblank_cycles, chunk_cycles))
-+		return -EINVAL;
- 
- 	if (is_uhbr) {
- 		ch_num = 1568768;
-@@ -4133,12 +4132,11 @@ int intel_dp_compute_symbol_tg(struct intel_dp *intel_dp,
- 				     (u64)ch_num * (ssc_num / ssc_gcd),
- 				     data_n[ssc]);
- 
--		if (intel_dp_cmp_u128(data_m[ssc], data_n[ssc]) > 0) {
--			drm_dbg_kms(display->drm,
--				    "LL symbol data M/N ratio exceeds 1.0 (SSC %s), using pixel TG\n",
--				    str_enabled_disabled(ssc));
--			return 0;
--		}
-+		/* The link config search already checked that the stream fits. */
-+		if (drm_WARN(display->drm, intel_dp_cmp_u128(data_m[ssc], data_n[ssc]) > 0,
-+			     "LL symbol data M/N ratio exceeds 1.0 (SSC %s)\n",
-+			     str_enabled_disabled(ssc)))
-+			return -EINVAL;
- 	}
- 
- 	tg->enable = true;
+This commit adds the DP link layer symbol based timing generator parameters
+to struct intel_crtc_state, dumps them in intel_crtc_state_dump(), and
+checks them in intel_pipe_config_compare().
 
--- 
-2.25.1
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 19caae633d29f..5a58222e7b4f4 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5483,6 +5483,17 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+> =20
+>  	PIPE_CONF_CHECK_I(min_hblank);
+> =20
+> +	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
+> +	if (pipe_config->dp_symbol_tg.enable) {
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
+> +		PIPE_CONF_CHECK_LLI(dp_symbol_tg.data_m[0]);
+> +		PIPE_CONF_CHECK_LLI(dp_symbol_tg.data_m[1]);
+> +		PIPE_CONF_CHECK_LLI(dp_symbol_tg.data_n[0]);
+> +		PIPE_CONF_CHECK_LLI(dp_symbol_tg.data_n[1]);
+> +	}
 
+[Severity: Low]
+Should these u64 data_m and data_n limbs be checked with an unsigned hex
+macro instead of PIPE_CONF_CHECK_LLI()?
+
+PIPE_CONF_CHECK_LLI() formats mismatches with signed %lli, while data_m[2]
+and data_n[2] hold unsigned 128-bit values as {low, high} 64-bit limbs.
+When bit 63 is set on a mismatching limb, mismatch logs print negative
+decimal numbers instead of matching intel_crtc_state_dump()'s hex format.
+
+Using an unsigned hex macro such as PIPE_CONF_CHECK_LLX() or a dedicated
+128-bit M/N checker would keep the mismatch output consistent with the
+state dump.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vlk-64036-=
+dp-symbol-tg-v7-0-3565f5ad9bf3@intel.com?part=3D3
