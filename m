@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3306606A323
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 09:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2792606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 09:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dJnpl08q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4oq1gJj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4127B10E24E;
-	Thu, 10 Dec 2026 09:47:49 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E99C10E24E;
- Thu, 10 Dec 2026 09:47:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796896063; x=1828432063;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=0Pm0UFUFRzIr+QDoqLMsiDvSGEh2tKBvlZngFsVJ9rE=;
- b=dJnpl08qcI6mDyjJg1V7cgWi03E9T6QqMcBAwKPHNNKXwJq56xfyIJtj
- uOWDsACnFIPS0aQGNyfOMnEbPQ8izSku5K5FOAw4qkeAVJ4JLiB2Bk1PQ
- dN5b+bpNkObnkos96h8egcAI2pkOXCd8+z77JamX4NISPhwoHfGtpcfx9
- 6q9D37EKxeWPV3qOeUoTFLw1jDV+mPEfKkZ1rcp20RN0GKYRreV02+UW3
- 8yEZolPcVJBV4v8uxcnwE8dkDXDgTCBJXpJ86rudshoqFRElBw6vvolNk
- JLHKr3hRXY19hKGGIPJMsfYQtBRUFtjxi4soopFYhAKfGNr/j+nZ+CzpQ w==;
-X-CSE-ConnectionGUID: WcbjXV1tRiaKvT0+b9/8Pg==
-X-CSE-MsgGUID: +BL02ae2SwCW8ABoo8qQrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5893251"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5893251"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 01:47:42 -0800
-X-CSE-ConnectionGUID: 8ypteofZQraASft87MQVhQ==
-X-CSE-MsgGUID: sgHAHgq+Q/mbWxao5U30TA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15965133"
-Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 01:47:41 -0800
-Date: Thu, 10 Dec 2026 10:47:35 +0100
-From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 2/2] drm/xe: remove final compat i915 headerg
-Message-ID: <3h5ib3gi5psxu3wbwkbvxjd2vqaqkuvwvsw7i3a6pnj7u2c4fi@sq7t2slqjicm>
-References: <20261209134255.1713973-1-jani.nikula@intel.com>
- <20261209134255.1713973-2-jani.nikula@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 85DF31127EC;
+	Thu, 10 Dec 2026 09:48:18 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 41BDD1127EC;
+ Thu, 10 Dec 2026 09:48:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 098BA43261;
+ Thu, 10 Dec 2026 09:48:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50CA1F0092B;
+ Thu, 10 Dec 2026 09:48:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796896091;
+ bh=yK371f7ZkZiYYxmRlrroJC8/Q6THo/w9+Oc6wTKGEmw=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=D4oq1gJj+Z7S25RjQpsNPSkK1Mgh+C/SKM4Jy+F+LK7CjKbREstJ5qhmLLrGF9sGK
+ oITAhx+W9htNRj25qjWrUOGtUESHH/Ss94wlr8SHQMPIusd8a4e5FZAEbWHk198bQ6
+ rfcKMmVAN5VDYR0HGjSmtwS03QaW13DyY3/yjEJDuUjKAITej0uji3PkdlBIVHZvBp
+ j+Zep8worZpdfRlhPn3uJ2S/yPbGw6vfhXPeVDm+2TSE8uL4+ZMMu1Q2Xqzffc484V
+ EjogLPK04tLsC4Oovp48TumRj/9ewcSK2zg9ao7jr+nR5FMIshKfknhdPEu4JZiYCY
+ Jle33n/nKTnEg==
+Message-ID: <sashiko-outbox-260720@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 3/8] drm/i915/color:
+ s/plane_color_changed/need_plane_color_dsb_space
+To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210091340.1257377-4-chaitanya.kumar.borah@intel.com>
+References: <20261210091340.1257377-1-chaitanya.kumar.borah@intel.com>
+ <20261210091340.1257377-4-chaitanya.kumar.borah@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209134255.1713973-2-jani.nikula@intel.com>
+Date: Thu, 10 Dec 2026 09:48:11 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,85 +51,46 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 03:42:55PM GMT, Jani Nikula wrote:
-> Now that the last compat header user has been removed, remove the final
-> i915_reg_defs.h compat header, and all references to the subdirectory.
-> 
-> This is a small victory in the long saga of making display independent
-> of the i915 and xe core drivers. Yay! \o/
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915/color: inaccurate commit message on HDR fixed-matrix
+  CSC writes
+--
 
-Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
-Congratulated-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+commit 0f7a9dbc4a8b25ffd5f168519bf2be50f750f4dc
+Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 
-;D
+drm/i915/color: s/plane_color_changed/need_plane_color_dsb_space
 
-BR,
-Michał
+This commit renames plane_color_changed in struct intel_crtc_state to
+need_plane_color_dsb_space to reflect that it is only used to size the
+commit DSB.
 
-> 
-> v2: Also remove compat-i915-headers from MAINTAINERS (Sashiko)
-> 
-> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
-> ---
->  MAINTAINERS                                            | 1 -
->  drivers/gpu/drm/xe/Makefile                            | 3 +--
->  drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h | 6 ------
->  3 files changed, 1 insertion(+), 9 deletions(-)
->  delete mode 100644 drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 0c117eac98c5..dd13a1e16ab3 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -13390,7 +13390,6 @@ L:	intel-xe@lists.freedesktop.org
->  S:	Supported
->  F:	drivers/gpu/drm/i915/display/
->  F:	drivers/gpu/drm/xe/display/
-> -F:	drivers/gpu/drm/xe/compat-i915-headers
->  F:	include/drm/intel/
->  
->  INTEL DRM I915 DRIVER (Meteor Lake, DG2 and older excluding Poulsbo, Moorestown and derivative)
-> diff --git a/drivers/gpu/drm/xe/Makefile b/drivers/gpu/drm/xe/Makefile
-> index acd32476356c..3bfffdf5cbf6 100644
-> --- a/drivers/gpu/drm/xe/Makefile
-> +++ b/drivers/gpu/drm/xe/Makefile
-> @@ -216,7 +216,6 @@ endif
->  
->  # i915 Display compat #defines and #includes
->  subdir-ccflags-$(CONFIG_DRM_XE_DISPLAY) += \
-> -	-I$(src)/compat-i915-headers \
->  	-I$(srctree)/drivers/gpu/drm/i915/display/
->  
->  # Rule to build display code shared with i915
-> @@ -391,7 +390,7 @@ endif
->  # header test
->  hdrtest_find_args := -not -path xe_rtp_helpers.h
->  ifneq ($(CONFIG_DRM_XE_DISPLAY),y)
-> -	hdrtest_find_args += -not -path display/\* -not -path compat-i915-headers/\* -not -path xe_display.h
-> +	hdrtest_find_args += -not -path display/\* -not -path xe_display.h
->  endif
->  
->  always-$(CONFIG_DRM_XE_WERROR) += \
-> diff --git a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h b/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-> deleted file mode 100644
-> index 723279c975b1..000000000000
-> --- a/drivers/gpu/drm/xe/compat-i915-headers/i915_reg_defs.h
-> +++ /dev/null
-> @@ -1,6 +0,0 @@
-> -/* SPDX-License-Identifier: MIT */
-> -/*
-> - * Copyright © 2023 Intel Corporation
-> - */
-> -
-> -#include "../../i915/i915_reg_defs.h"
-> -- 
-> 2.47.3
-> 
+> Not every plane color change needs the extra space, e.g. the fixed
+> matrix CSC only changes bits in a register that is written anyway, so
+> the flag tracks only the color blobs.
+
+[Severity: Low]
+Is the claim that the fixed-matrix CSC only changes bits in a register
+written anyway accurate for HDR planes?
+
+HDR planes also expose INTEL_PLANE_CB_CSC_FF, and when
+plane_state->hw.csc_ff_enable is set, icl_plane_update_noarm() calls
+icl_program_input_csc() to emit 12 PLANE_INPUT_CSC_* DSB writes.
+
+Those writes still fit in the default 1024-command budget, so there is
+no runtime issue, but the commit message could reflect that HDR planes
+do write the input CSC registers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210091340.1257=
+377-1-chaitanya.kumar.borah@intel.com?part=3D3
