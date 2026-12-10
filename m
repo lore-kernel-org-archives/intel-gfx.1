@@ -2,58 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FF8606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 06:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A627606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 07:02:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZQ0QJDrw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EiiPOHkT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 125AE11267E;
-	Thu, 10 Dec 2026 06:42:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7DB02112803;
- Thu, 10 Dec 2026 06:42:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796884951; x=1828420951;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=Cjj+oUBHi103FsqkJg6I2iNDuXUNxxCmfWD7goWHluM=;
- b=ZQ0QJDrwCzedb8X+LEhrtQyZ/t00h/5Nqc+LuUT5NYyHtzMSR9ZOhRpX
- hkWERw0fuPHsF5FfOjrhyMHwQFz/ebZXnXgVrjo2RPJejkYhW/RRyZrhx
- fS7XWl07gRFElQvBFSaNQXrk+B5/IBx3bCaW4UbLLMYRrtGyoLnoXBjvX
- 08nqIhOo2uqKtTZW+wPcbJhXuz1GazvIsLCsue5TzLILiLXmfE13FwX1s
- 9sFLGQO3iJ8431HYf5R/9sG+egY65ZdV44/zV448oHGkFUp1QR94jTH2y
- UpfEcAthGZuzpzULs7e7dlYfvOBvGoq7KJhNY0hWNsYx43ku6vPJ9xLNm w==;
-X-CSE-ConnectionGUID: FePY07vzQeOHbN8LVh29kA==
-X-CSE-MsgGUID: 4Qo4l2XYT6m+uA7Ziub63Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5950008"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5950008"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 09 Dec 2026 22:42:26 -0800
-X-CSE-ConnectionGUID: A+O1QNZLReuy4Ulm/ANC3Q==
-X-CSE-MsgGUID: DM+KbTogRTiGHXySD2i5Ag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15619852"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa007.fm.intel.com with ESMTP; 09 Dec 2026 22:42:25 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com,
-	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v8 16/17] drm/i915/display: Show transcoder sync state in
- i915_display_info
-Date: Thu, 10 Dec 2026 12:11:57 +0530
-Message-Id: <20261210064158.3725998-17-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210064158.3725998-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9A1DE10E139;
+	Thu, 10 Dec 2026 07:02:32 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C32B10E139;
+ Thu, 10 Dec 2026 07:02:26 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E8F5D445F5;
+ Thu, 10 Dec 2026 07:02:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1C971F0092B;
+ Thu, 10 Dec 2026 07:02:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796886145;
+ bh=VzGrD4a8jFbualvpuOv1ll5afi7P8uEGtk4PcWqHtsE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=EiiPOHkT89N4CzyVQg4b+LNh7/HyltkoZsV0agGL6DU6mxZj52LSLBiY+aIFcoEp1
+ 1Bv18xA6MW5EbWwZ3yyPbtBabDULxOrCMXPS1w3KIl6/qyIOLycgdokWItKHIydF7K
+ 0cozRhtF7jcHziYWqP+JPu0wqeejvskSYDTDQvEqv52YmSY05JK6uFFI1TOH38VmvX
+ V70tYCssALrhlpyWQ7PVRGzFz0XwnIyu1L/S3eWWPRv9Lao7SnnwrtaZi4iZksUREP
+ ABtLCjrD1wEbs8l7G0Z+3SMBp44W7bkqgQaQFRjUqka9vxogywDZ6ueEOuzvKgmkCb
+ KBdhC3h53gDgw==
+Message-ID: <sashiko-outbox-260368@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 14/17] drm/i915/pipelock: Equalize the guardband
+ across a pipelock group
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261210064158.3725998-15-suraj.kandpal@intel.com>
 References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
+ <20261210064158.3725998-15-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 07:02:25 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,92 +51,107 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Print whether a CRTC is a port sync or pipelock primary or secondary,
-and the pipelock config of a secondary. This lets IGT check that the
-tiles of a tiled display are actually synced.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/pipelock: non-modesetting peer tile skips guardband
+  equalization
+--
 
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
----
- drivers/gpu/drm/i915/display/intel_display.c  |  2 +-
- drivers/gpu/drm/i915/display/intel_display.h  |  1 +
- .../drm/i915/display/intel_display_debugfs.c  | 22 +++++++++++++++++++
- 3 files changed, 24 insertions(+), 1 deletion(-)
+commit 0894bed58e346905cd0c37d462422648cd913d0a
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index acab3d62508f..88965d872e3e 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -173,7 +173,7 @@ icl_wa_cursorclkgating(struct intel_display *display, enum pipe pipe,
- 		     enable ? CURSOR_GATING_DIS : 0);
- }
- 
--static bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
-+bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
- {
- 	return crtc_state->sync_primary_transcoder != INVALID_TRANSCODER;
- }
-diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
-index 4b31eef229ce..3db20ef2a910 100644
---- a/drivers/gpu/drm/i915/display/intel_display.h
-+++ b/drivers/gpu/drm/i915/display/intel_display.h
-@@ -366,6 +366,7 @@ intel_cpu_transcoder_mode_valid(struct intel_display *display,
- enum phy intel_port_to_phy(struct intel_display *display, enum port port);
- bool intel_crtc_in_sync_group(const struct intel_crtc_state *state);
- bool intel_crtc_is_sync_primary(const struct intel_crtc_state *state);
-+bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *state);
- u8 intel_joiner_valid_primary_pipe_mask(struct intel_display *display, int num_joined_pipes);
- u8 intel_crtc_joined_pipe_mask(const struct intel_crtc_state *crtc_state);
- bool intel_crtc_is_joiner_secondary(const struct intel_crtc_state *crtc_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-index 3289535650aa..de9291a900d0 100644
---- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-@@ -540,6 +540,26 @@ static void crtc_updates_add(struct intel_crtc *crtc)
- }
- #endif
- 
-+static void intel_crtc_sync_info(struct drm_printer *p,
-+				 const struct intel_crtc_state *crtc_state)
-+{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+	const char *name = HAS_PIPELOCK(display) ? "Pipelock" : "Port sync";
-+
-+	if (intel_crtc_is_sync_primary(crtc_state)) {
-+		drm_printf_indent(p, 1, "%s: primary, secondaries: 0x%x\n",
-+				  name, crtc_state->sync_secondaries_mask);
-+	} else if (intel_crtc_is_sync_secondary(crtc_state)) {
-+		drm_printf_indent(p, 1, "%s: secondary of transcoder %s\n",
-+				  name, transcoder_name(crtc_state->sync_primary_transcoder));
-+
-+		if (HAS_PIPELOCK(display))
-+			drm_printf_indent(p, 2, "start delay: %u, per frame sync: %s\n",
-+					  crtc_state->pipelock.tg_start_delay,
-+					  str_yes_no(crtc_state->pipelock.per_frame_sync));
-+	}
-+}
-+
- static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
- {
- 	struct intel_display *display = to_intel_display(crtc);
-@@ -581,6 +601,8 @@ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
- 				  crtc_state->joiner_pipes,
- 				  intel_crtc_is_joiner_secondary(crtc_state) ? "slave" : "master");
- 
-+	intel_crtc_sync_info(p, crtc_state);
-+
- 	intel_vdsc_state_dump(p, 1, crtc_state);
- 
- 	for_each_intel_encoder_mask(display->drm, encoder,
--- 
-2.34.1
+drm/i915/pipelock: Equalize the guardband across a pipelock group
 
+This commit drops the VRR guardband equality check from
+intel_pipelock_compatible() and raises each pipelock group member's
+guardband to the maximum across the group during
+intel_pipelock_compute_config().
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 8a8ac8177bd0c..5520817221d5a 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
+
+[ ... ]
+
+> @@ -171,7 +172,6 @@ bool intel_pipelock_compatible(const struct intel_crt=
+c_state *crtc_state1,
+>  		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+>  		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+>  		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> -		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+>  		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
+>  		(crtc_state2->infoframes.enable & infoframes_mask) &&
+>  		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
+1),
+> @@ -185,8 +185,34 @@ bool intel_pipelock_enabled(const struct intel_crtc_=
+state *crtc_state)
+>  	return HAS_PIPELOCK(display) && intel_crtc_in_sync_group(crtc_state);
+>  }
+> =20
+> -void intel_pipelock_compute_config(struct intel_crtc_state *crtc_state)
+> +static int pipelock_group_guardband(struct intel_atomic_state *state, u1=
+6 transcoder_mask)
+>  {
+> +	const struct intel_crtc_state *crtc_state;
+> +	struct intel_crtc *crtc;
+> +	int guardband =3D 0;
+> +
+> +	for_each_new_intel_crtc_in_state(state, crtc, crtc_state) {
+> +		if (crtc_state->hw.enable &&
+> +		    transcoder_mask & BIT(crtc_state->cpu_transcoder))
+> +			guardband =3D max_t(int, guardband, crtc_state->vrr.guardband);
+> +	}
+> +
+> +	return guardband;
+> +}
+> +
+> +void intel_pipelock_compute_config(struct intel_atomic_state *state,
+> +				   struct intel_crtc_state *crtc_state,
+> +				   u16 transcoder_mask)
+> +{
+> +	int guardband;
+> +
+> +	if (!transcoder_mask)
+> +		return;
+> +
+> +	guardband =3D pipelock_group_guardband(state, transcoder_mask);
+> +	if (guardband !=3D crtc_state->vrr.guardband)
+> +		intel_vrr_set_guardband(crtc_state, guardband);
+
+[Severity: Medium]
+Can a peer tile CRTC in transcoder_mask skip guardband equalization if it
+is present in the atomic state without intel_crtc_needs_modeset() set?
+
+intel_atomic_check_config() only calls intel_modeset_pipe_config_late()
+for CRTCs that need a modeset, whereas intel_ddi_port_sync_transcoder_mask()
+includes any compatible peer tile CRTC in state without checking
+intel_crtc_needs_modeset().
+
+This happens when enabling a DP-tunneled connector sharing a tunnel group
+with an active tile while its peer tile is in state without a modeset.
+__intel_link_bw_reduce_bpp() flags only that single pipe for modeset and
+returns -EAGAIN, bypassing intel_modeset_tile_group().
+
+The non-modesetting peer then keeps its old vrr.guardband and unsynced
+state while the modesetting tile joins a pipelock group with it, causing a
+sync_secondaries_mask mismatch in intel_modeset_verify_crtc() or pipelock
+with mismatched guardbands.
+
+Checking intel_crtc_needs_modeset() in
+intel_ddi_port_sync_transcoder_mask() or propagating the modeset to peer
+tiles on late single-pipe modesets would keep the group consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210064158.3725=
+998-1-suraj.kandpal@intel.com?part=3D14
