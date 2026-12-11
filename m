@@ -2,25 +2,25 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BFF1606A32F
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 06:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7626A606A31A
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 06:55:25 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0F27411222A;
-	Fri, 11 Dec 2026 06:32:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id ECD1910E1CF;
+	Fri, 11 Dec 2026 06:55:24 +0000 (UTC)
 Received: from d490b13fa482 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F61711222A;
- Fri, 11 Dec 2026 06:32:50 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9FBA110E1CF;
+ Fri, 11 Dec 2026 06:55:23 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8531527334751661768=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_Fi=2ECI=2EDOCS=3A_warning_for_drm/i915/psr=3A_Fix_full_u?=
- =?utf-8?q?pdate_area_with_panel_fitting?=
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/psr=3A_Fix_full_?=
+ =?utf-8?q?update_area_with_panel_fitting?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Fri, 11 Dec 2026 06:32:50 -0000
-Message-ID: <179697077038.6044.17627951344558598180@d490b13fa482>
+Date: Fri, 11 Dec 2026 06:55:23 -0000
+Message-ID: <179697212364.6499.12961146459362437753@d490b13fa482>
 X-Patchwork-Hint: ignore
 References: <20261211055908.1967999-1-jouni.hogander@intel.com>
 In-Reply-To: <20261211055908.1967999-1-jouni.hogander@intel.com>
@@ -36,19 +36,130 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+
+--===============8531527334751661768==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
 Series: drm/i915/psr: Fix full update area with panel fitting
 URL   : https://patchwork.freedesktop.org/series/181206/
-State : warning
+State : success
 
 == Summary ==
 
-Error: patch https://patchwork.freedesktop.org/api/1.0/series/181206/revisions/1/mbox/ not found
+CI Bug Log - changes from CI_DRM_19718 -> Patchwork_181206v1
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_181206v1 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19718/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
 
 
+Build changes
+-------------
+
+  * Linux: CI_DRM_19718 -> Patchwork_181206v1
+
+  CI-20190529: 20190529
+  CI_DRM_19718: e965c13f328b4d144fe035bf7e0c4ad52955de38 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9235: 9235
+  Patchwork_181206v1: e965c13f328b4d144fe035bf7e0c4ad52955de38 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/index.html
+
+--===============8531527334751661768==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/psr: Fix full update area with panel fitting</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181206/">https://patchwork.freedesktop.org/series/181206/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19718 -&gt; Patchwork_181206v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181206v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19718/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19718 -&gt; Patchwork_181206v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19718: e965c13f328b4d144fe035bf7e0c4ad52955de38 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9235: 9235<br />
+  Patchwork_181206v1: e965c13f328b4d144fe035bf7e0c4ad52955de38 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============8531527334751661768==--
