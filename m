@@ -2,99 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4405606A339
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 14:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E07606A31A
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 15:17:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lj04uEdA
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=SbYtw2n5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2922710E3FD;
-	Fri, 11 Dec 2026 14:58:29 +0000 (UTC)
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com
- [209.85.208.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5631510E3FD
- for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 14:58:19 +0000 (UTC)
-Received: by mail-ed1-f48.google.com with SMTP id
- 4fb4d7f45d1cf-6a642495d81so1614307a12.2
- for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 06:58:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001098; cv=none;
- d=google.com; s=arc-20260327;
- b=LS76vmQkdVlIAlzYLT+bzZossuCw3jBc1ct6JZkwEoqPO3hvK5htXBSKdVTANEhJx7
- l8AIW2KhTgjHK+h/Seug3Ybc+ibT0Vnj6jmG20NH19SKDKPMtw7D8pEoxzGIVe3Gwygy
- x6+0H8HNaqWEiiwhjw3ASgbaehbQk5uo0aVaAEfnQt8mMsFNl7UQz+MnA56e4s3pGAYa
- F8ZR51xZwIWTNBWulrjbeJ8rNgXhXWuGXOWF75Ti090rMXQxRwFxBknq8HYr7+hBTTra
- GbpgLlKpyOQFHU4QMWDiX+DR2VtM+HcFIdURvliPUOnuxaE29NEqot/0ghufLDCxnos1
- 8pzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=u5c/LDsp+19o6GTk12dVVgiUoIqWjJObk0r5iFYf/N8=;
- fh=SNRvz7irdN2YtmXrzL5KJU1eMhMh/6QihQQh5H4msdI=;
- b=CW8TDLjpo1wSEw8aLRTfrJ9h5YnKtMo3CFqhUoCszvcI9NtrX9Zr+B4AFtZOQzSvnD
- DCDOuujWaJss1ZK1URrvRcwha7O/ckdsuTE4RueSzMFz8vuEvhqlKfErgLUwBxGjVLI+
- +ypLHbkTA2JTni5imTVqyjM2qdg+bYFhnzsdSmxwDhckG00VG/SgQyL+jStpNLF5wU3S
- lTwoCRiM7USdShjejCLn3aVuqe+u/VRIRLUnWVVihevgqyMhvLzQJAv9rBNlIZJd5JQz
- 84/3UM4Sx2Oad7L47rB7ETGbycNsV8Hg2YrTE5vyJQeP9lpF62nf6fw/w6EWhz7Zxnb4
- StrQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797001098; x=1797605898; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=u5c/LDsp+19o6GTk12dVVgiUoIqWjJObk0r5iFYf/N8=;
- b=Lj04uEdAEYJGgVGY16tt9lBGRYu82fMnTcCNdYOb54NvgF5ZRIdeJ6wpIhBtg6FzSY
- umngxiGbPxscFMassvtyjAGNBqyHMl/YSeqGoUjsKA7hKJslymDkhAI5aTyth1vKsPOs
- bZy6uuyuWtD70HGqTjhY7nEnRYwnVyW+fxP8SPME4cGQankPEC3jxFhebJkUeSFVjKnN
- icNVNmqBH0J4GOzJ3Peg6uZZXaxdbztENTxyDdMbCacX4KBmZrnHb3O1xW0AKGKBJXtd
- 7kAfa+mKiNj5oV7AS/feM/wrYoR/kJuyjmSR9T4FSklw0rlNlpaQmMWHFmL2aZxms4p3
- RIng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797001098; x=1797605898;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=u5c/LDsp+19o6GTk12dVVgiUoIqWjJObk0r5iFYf/N8=;
- b=VQO8w5XseZqzLucZm+6p+QF2dkkQbesbHHfXLGXSGGEzCTghrxj7EVIFG3x88n359u
- qvSVYrwe9rgLJVEVxa8ewiikdiv7iGyzMW9t929hcaz/tcRuSsA+B0Pi2POqpkDZZbog
- NQOZS5QJQ1LefrPv5VrxOtKzEpiVom4FE0vV0i8JVrPmxalpUa9JABAkow2CcgDKqGrj
- 7fqF12Qt2YFPNoKEAVY7D1IZZffrq6gtbm65QS3l8hIii1E/owEK/iuNzBLDZyhBhNzH
- hm/ytd7MzDOi1H9/AUZeXoUXHaMdJAY86e31xdPEf7zJz7r91PV//pYhCpcOuB9yhebI
- LIkQ==
-X-Gm-Message-State: AB4q+uERnxpLzJ+zoIFm6eu8l3yTFnAJjkOIC1KvOoktSHo2XzA/FdN4
- Eqk1oU3QObSMuEXL3dG3vwfsHM8XMz0ZYcXJWEp/GGpYF0GBFSFJ3gvKUY/a6PIdWR8vDohC4rG
- 2P7/XxvznNzSHu7MlbhzQw+zYUjzREUoBEWg7
-X-Gm-Gg: AZFdTZclc0VF4u8mWwE+mlGJLt08cDK+wFV68cu8S0ByG7O76lDr3HidMN8FNiATpLM
- DPjthKLJQnkMBLiBbxz+jvU6S9QOBNWAmcVqnUIrxQBB4VxGKgoyC2xMV5yf6R3TullUrlL1yM3
- Ec4dMrw4pz0ndE2fqWfiY67t6q6xZz/y6JFsnRrlWdnIovxsfJpS9PMJbik3RTL9RRr6yeBAQLG
- k/gvPZHdtyXvNFhRT+SN/ZzqTnhGoc6DHYubpbH9EIq9CHZLyjmDO1wranGkD24s59NuuxeA72/
- 0l5deSCwqZPgy+eRI8uMHipGhyiNvSn5ynRr9u8uIpgGCGnsT1XyCn2YW8UDm1bsY3H/3ipMxZg
- NHKAzR6CNAcD7pCo75t3krjDwD4ZVrSBl+AflstBvQhSmWwOVze1dYxC7m96wTprriAhZpTcjWY
- UAYlnPe48ORFypDXg=
-X-Received: by 2002:a05:6402:f23:b0:6bb:1124:708 with SMTP id
- 4fb4d7f45d1cf-6c168d61733mr1424998a12.1.1797001097489; Fri, 11 Dec 2026
- 06:58:17 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63EAA10E0FC;
+	Fri, 11 Dec 2026 15:17:29 +0000 (UTC)
+Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com
+ [203.205.221.235])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3607610E33C;
+ Fri, 11 Dec 2026 15:17:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797002241; bh=cq5fvr/XhYoEty228aTIF8W++wbqTGZw0rCJWVYSFRc=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References;
+ b=SbYtw2n5nJCHV7Y0moCE44ifPLNcqKpwIzCKMLpmPzq2PXL/Gry8wOfsnHRKp7JkF
+ rhckHhe/wuDwZu7O9Oe8HEj/0410K342JEWU94XHiKjnU03YcTDvnNt35xVJITVVsf
+ 1zhNZ4h1TV97gd2hQSp0wVN0dQwYtZWJZvTIK6Pw=
+Received: from ThinkPad-T14 ([240e:428:9025:7fb5:e2ec:2bb4:b99:b9cc])
+ by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+ id 4523A40E; Fri, 11 Dec 2026 23:17:18 +0800
+X-QQ-mid: xmsmtpt1797002239tnzmd5ay8
+Message-ID: <tencent_CAAA094404D3F3FC5DBD7785A5429242BA06@qq.com>
+X-QQ-XMAILINFO: Od8VqZhFMB3NH8DzB9jNxYdhqr90NY+CKJoY28VLiaFiIlC0A0zJQYFehq5D2m
+ BYzABKpyiCKcyub2DDZqCh777kXoRBHGaGShZUi5gMsqRw8UW1iAv6yJ+flhZOYRNry7ItBicgwZ
+ m0xaZPXIfuL8ztyTEFUyY9p3XxnWrP542GYGEIQzzwI3VF1ce4O7qQjzYlUy554fdmHahHECwX2q
+ amqXnUxwqLg9fkwZbH0x2QdJbe3UHQ3HY6YnlBIb/M8WpQ3dQ+Efl3LDNTsyIl2NCv4YJVkuwkOn
+ gdw/osqix+KdvMiUIF2HuSDftBfWWNpseFf4O68aX+aupSFkDVNZ08NsHGmSK3oQEXt6hc2aSV7I
+ HDou5XW78H7afrH9Euw+xs2M6J9QCVWu+RKSKc+Bb9znshBILp5QF02jiGeC5tUy06oUDKxoW2g5
+ E/8lft285XKn/mNcV0eNUziLWrkbxst3Cf7CkB21XlhQzGLBJ1T7WS1SwErbjJpDCMdFxEVLTeOr
+ 0zCON7PcOuFWB8Upcii9Nw8S1ZEPz0mzyfSP6fWGwxh/ZGRmeleoOe0GV59H8i5vOUVuLlmj+9mp
+ O+XWTOdfm4vjZHwFVj1g7HnpPlNciKrP435mhxmzW7SmEiA+9b3RUdJ18BVYMFTSnYe5SiXSymLy
+ y4mbHEhmEzNF0dXhFi057a0MIlD7leaKmkfMpYCk/FTsPa2CBFZ0Oft/riIkg9aO68QZp4lLhDLN
+ JMb8rkNUSHd2XokTqJOpwLEv7LNx+Clchbf1/1WVWoztKj3fb+JibDqPBP0Fiokgnu73TIcw0vAX
+ Ng577ipuEzc//4pV40g18Te6nSS2+OdU75lk1wt7WcsZdUjlJWqBL+UDjO3kHIZSxRohTHik7DvW
+ izCHht848/jZ72TewejXSHk7uVP/nR6Mp/izU/0UhuRSb1IfKuiYnVn7MPdx5a4RNU2a2GxYTqr5
+ n4p0Uv5t5CS1rtfjopl6TJ4S6S/sJFEsdLkkm2CYaTV+YmDFmRQnDbjGfxURpAtSzxEQHv2bmEWx
+ VSs468MQ==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Yitian Shao <fighters390@qq.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH v5 1/5] drm/i915/dp: Drop LSPCON check from
+ intel_dp_has_gamut_metadata_dip()
+Date: Fri, 11 Dec 2026 23:17:13 +0800
+X-OQ-MSGID: <20261211151717.178036-2-fighters390@qq.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211151717.178036-1-fighters390@qq.com>
+References: <20261211151717.178036-1-fighters390@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119145709.6735-1-javiermv@gmail.com>
- <CAG6q6aVe7=t0NPckgsq4UuvxXzHejyxKHu0m0Cw5pkZAoKLXzg@mail.gmail.com>
- <9abdcb32-c0cf-44fc-8388-ff19f5180838@ursulin.net>
- <CAG6q6aViXO-nF7rKNXoOuBKX+br0YdC5bD5CUn7mUr=OuwEf_g@mail.gmail.com>
-In-Reply-To: <CAG6q6aViXO-nF7rKNXoOuBKX+br0YdC5bD5CUn7mUr=OuwEf_g@mail.gmail.com>
-From: Javier MV <javiermv@gmail.com>
-Date: Fri, 11 Dec 2026 11:57:40 -0300
-X-Gm-Features: Aa3M54r9yVd201Do-5sTgx0ZbDvcvvsdC8Xl_3FjVK9rjXOG4jlF4lIf2gjOqfw
-Message-ID: <CAG6q6aXhtEF8cHdYoPgYwneNp16LwCsE5F8xKgeOyZxa5xF-=g@mail.gmail.com>
-Subject: Re: [PATCH v4 0/2] drm/i915/guc: Fix requests of a banned context
- never completing
-To: intel-gfx@lists.freedesktop.org
-Cc: Javier MV <javiermv@duck.com>, Tvrtko Ursulin <tursulin@ursulin.net>,
- jani.nikula@linux.intel.com, 
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com, 
- matthew.brost@intel.com, daniele.ceraolospurio@intel.com, 
- umesh.nerlige.ramappa@intel.com, 
- "vinay.belgaumkar@intel.com" <vinay.belgaumkar@intel.com>, 
- "jesus.narvaez@intel.com" <jesus.narvaez@intel.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,64 +65,55 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+intel_dp_has_gamut_metadata_dip() returns false for LSPCON encoders, which
+is not what the function is asking. The gamut metadata DIP exists regardless
+of whether LSPCON is in use; LSPCON just writes it through
+lspcon_write_infoframe().
 
-I have new test results for this series, on ADL-P with 7.3.8 and
-request_timeout_ms=500:
+The check only existed to keep intel_dp_add_properties() from attaching
+HDR_OUTPUT_METADATA before intel_lspcon_detect_hdr_capability() has probed
+the hardware. Move that check to intel_dp_add_properties() where the
+attach decision is made.
 
-- Without it, 3 of 35 GPU hangs left requests that never complete, with
-  7 to 8 GB pinned until reboot.
-- With it, 0 of 42.
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Yitian Shao <fighters390@qq.com>
+---
+ drivers/gpu/drm/i915/display/intel_dp.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-The counts alone aren't conclusive, but I traced one of those three. It
-doesn't need the full GT reset that patch 1 describes. Within 0.5 ms of
-the GuC context reset:
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index afd4169..2736a78 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -6672,9 +6672,6 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
+ 	struct intel_display *display = to_intel_display(encoder);
+ 	enum port port = encoder->port;
+ 
+-	if (intel_bios_encoder_is_lspcon(encoder->devdata))
+-		return false;
+-
+ 	if (DISPLAY_VER(display) >= 11)
+ 		return true;
+ 
+@@ -6715,7 +6712,9 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
+ 		intel_attach_dp_colorspace_property(&connector->base);
+ 	}
+ 
+-	if (intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
++	/* LSPCON attaches the property itself in intel_dp_connector_register() */
++	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
++	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
+ 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
+ 
+ 	if (HAS_VRR(display))
+-- 
+2.53.0
 
-1. The context is banned and its 9 incomplete requests are unwound.
-2. The late schedule disable done finds no requests to cancel, and
-   clears SCHED_STATE_BANNED.
-3. guc_context_unblock() re-enables the banned context.
-4. The requests are resubmitted, and __guc_add_request() completes only
-   the last one.
-5. GuC resets the context again. i915 ignores it, as the context is
-   already banned, and nothing else happens.
-
-Patch 2 prevents step 3. The context is then off the HW in step 4, so
-patch 1 completes all 9.
-
-This also hangs the next reboot, in all 6 cases I've seen. I crashed the
-kernel 3 minutes into the last one, and PID 1 was still running here:
-
-  intel_gt_retire_requests_timeout
-  intel_gt_wait_for_idle
-  intel_gt_suspend_prepare
-  i915_gem_suspend
-  i915_driver_shutdown
-
-From reading the code, intel_gt_retire_requests_timeout() waits only on
-the timeline's last request. That one is complete, so the wait returns
-at once with the timeout unused, but the earlier requests can't be
-retired. intel_gt_wait_for_idle() then loops forever and never returns
-the -ETIME that would wedge the GT.
-
-Rodrigo's watchdog series [1] makes this harder to hit, but I don't
-think it closes it. If the watchdog cancels a queued request while an
-earlier one is running and can't be preempted, the reset can still ban
-the context in the middle of the cancel. I haven't reproduced that.
-
-Umesh, Jesus, Vinay: could one of you review this? I can share the full
-trace and the crash dump, and test changes on ADL-P.
-
-Analysis done with the help of Claude Code. I ran the tests.
-
-[1] https://lore.kernel.org/intel-gfx/20261210195937.1486041-5-rodrigo.vivi@intel.com/
-
-Thanks,
-Javier MV
