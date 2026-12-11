@@ -2,56 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190A5606A31A
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 15:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F172606A335
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 15:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=r+aELJqn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq+FN4kQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7307611346D;
-	Fri, 11 Dec 2026 15:17:42 +0000 (UTC)
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com
- [162.62.57.252])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C1BF310EC49;
- Fri, 11 Dec 2026 15:17:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797002243; bh=Q5ibxWsU66hf9YBDEben1d7yWvpHcaD3pRbcZ/cJyf4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=r+aELJqnaQX8VP4k8c3cURoOgR5FxmEB4mx5IUBnQy6+riJAmdZUxXCveZX2d4vQh
- L0Eo+QHsIBcAIlRlbAYC8DSltRn2Ybt0a/kYwFW781eTptyeeRxGazX1I9wlhgypkM
- QXbDPj04th9/OQaTXW4gzcsOwBSJsL1/M88Le88Q=
-Received: from ThinkPad-T14 ([240e:428:9025:7fb5:e2ec:2bb4:b99:b9cc])
- by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
- id 4523A40E; Fri, 11 Dec 2026 23:17:18 +0800
-X-QQ-mid: xmsmtpt1797002241tq615gmn5
-Message-ID: <tencent_D692ECD2E54DAC23829E7BEECEBD192CCF09@qq.com>
-X-QQ-XMAILINFO: N42wP1VNxO3ruuyn9oREzo1Fn2HhTY75I1MTqnn5j7CQIhhIsn/sbt60ByN6iC
- wn+ZOg7TIvJvtWiCsxq7lv/zoEBz4IgAsmO+sRncY+0T/QU10lyhOXlfa0rIFd2lp3c2QtQNcoun
- xC9Sqx7eAjH8pZTp42ofDAhn2+3QEcDEvdytfjut+HEKBQHFQH2EQHidJ/bWcwLkSQVY/Ho2GScn
- xQOGLjXMfZKvOEFtS94nbdmNl02X+EVsw826PhGbqg7oKAjQQTnWXECNLvjuen9y+hwKgZZVLIMr
- njpV3Y5Ab653TRI+tGQHUC24OYLnU9DGpmrIhnCRjkgIIf/9MbLvtH6ivt+QSUJVO+h9qsnABUoN
- nxZoBND9G9L0IDGAami9ikrCWB9BGYXMzShE/5KOoFoMYRpqEe+HMTR1EpHrlCcHPvt/TMR4Tpjx
- XBz8P4gDJZwkiQcHaknlioqBSwdKMUoIcqykqKNBeMY4Ski8w+696+kFovowaUq2QrPNhWoQDS6b
- iluYPU/7FEUgQ585ErRuF1WQU/LnG/ZmqacfsJnaf8DuHRAwh/8rjNx8VXI0zRvii0JXffSdpoCi
- M/962cJZporge0EE/hGoMmX6WED27BgMkEd7yexSuy5zlLz8hM1fohsgC31eeJ6K/Y5e8Fj6bPVU
- deCJilWkPN2IAt0AnuHrNxim1GSwUTQE0OdTOvpkVYyiGOzmCq7XTpM4l0NqKofyAYxZjEIS4iUr
- XeCIMbzj68J27eNx47uzDoV53MMSJyKAEVNJhmAFxHRxmv/hnqSlDcjb8dDXqky4UmzsL/QwwAZt
- GrWTzDe8kmC3tZu/zjBbxJYj6MxUNqXWWL8A5B+2r5CUNGm9LCjc//emi1pf095WcaFZ5rYuYmLn
- EE7gWBTe15I8ree7bv8rVHJjlGgopm3/YG+cqoJkFbUZQeVceQ6Ona7rrCQDNVbdiIpQrCVR/wGd
- FnlUjpsVyfkqmWu6Fmgzt0SmrDaHfUtDCNWIqliedLyB0RbRhgW1ylb4JMQB5QcgdUrKBb6KAAjl
- 3icHXQSm1jAtEfwbN9
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yitian Shao <fighters390@qq.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v5 4/5] drm/i915/dp: Always write the HDR content luminance
-Date: Fri, 11 Dec 2026 23:17:16 +0800
-X-OQ-MSGID: <20261211151717.178036-5-fighters390@qq.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211151717.178036-1-fighters390@qq.com>
-References: <20261211151717.178036-1-fighters390@qq.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B4491134D4;
+	Fri, 11 Dec 2026 15:47:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A64D1134D1
+ for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 15:47:05 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 44B5944DB7;
+ Fri, 11 Dec 2026 15:47:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D864E1F01569;
+ Fri, 11 Dec 2026 15:46:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797004025;
+ bh=VZvWAvois8CBUgIVcamX2ZHNA+v2R02waCBAlFNS8Mg=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=Nq+FN4kQrKeIiyZZaQ+rwlEZ8lS5i3wZRhmw2NFlz4+AgzNSb7LNfPaZciTbumo7h
+ l5zwmAdcP73J/g1Q1OpWLuRI+8Vt463rBVnNDpnbAx/i8MLz9aiq6vxS30qQvdDMcu
+ etumsi1XqhymLhkj5GR0Pnt29KsX6Ly6dSdQTiLCIa6uGGHpKCun1CQh7xADFKVfp/
+ PfrFLW0kAYJH1UK8X8DujK50i/dql/QbuI9Dh0HjLlAXL5+qwsA9+gORmoOrsdBT1a
+ s7sLvvqq5sWu3qa/RNtuRix43WRXI3Y0cNbcHVlII9Uit68/H/UIzvvE7mrcvE3HPt
+ yRIlkqeHb3yTQ==
+Date: Fri, 11 Dec 2026 15:46:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>,
+ "Liam R. Howlett (Google)" <liam@infradead.org>, 
+ "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+ intel-gfx@lists.freedesktop.org, Juergen Gross <jgross@suse.com>, 
+ Stefano Stabellini <sstabellini@kernel.org>, xen-devel@lists.xenproject.org, 
+ Peter Zijlstra <peterz@infradead.org>, Christoph Hellwig <hch@lst.de>,
+ kernel-team@meta.com
+Subject: Re: [PATCH] mm/memory: don't let apply_to_page_range() get any more
+ users
+Message-ID: <axwa6R82B4-xK9wZ@gremlin>
+References: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c15ffec55f0d3bdcfd88230407bf82a605b31834.1796963858.git.chris@chrisdown.name>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,42 +63,50 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_aux_write_content_luminance() skips the DPCD write when the
-encoder cannot send a gamut metadata SDP. That is backwards: the DPCD
-register is what the AUX HDR interface uses on those platforms.
+On Thu, Dec 10, 2026 at 11:38:10PM -0500, Chris Down wrote:
+> apply_to_page_range() lets a driver write user PTEs directly without any
+> of the checks which vmf_insert_pfn() and friends do. Drivers should
+> absolutely not be (ab)using it.
+>
+> Unexporting it needs longer term discussion about what to do with i915,
+> gntdev, and privcmd, but for now let's make sure the tumour cannot grow
+> any further in the interim.
+>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Drop the check instead of inverting it. INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX
-already tells the TCON whether to use the SDP or the DPCD value, so the
-write is harmless where the SDP takes precedence.
+Nice, thanks!
 
-Tested-by: Daniel Green <danielgreenhome@gmail.com>
-Signed-off-by: Yitian Shao <fighters390@qq.com>
----
- drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c | 3 ---
- 1 file changed, 3 deletions(-)
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index 8c7fd99..6b33ba0 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -250,9 +250,6 @@ intel_dp_aux_write_content_luminance(struct intel_connector *connector,
- 	int ret;
- 	u8 buf[4];
- 
--	if (!intel_dp_has_gamut_metadata_dip(connector->encoder))
--		return;
--
- 	buf[0] = hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF;
- 	buf[1] = (hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF00) >> 8;
- 	buf[2] = hdr_metadata->hdmi_metadata_type1.max_fall & 0xFF;
--- 
-2.53.0
+> ---
+>  mm/memory.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7a0ed3a9ed2d..9abcc4e3a06a 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -3740,7 +3740,7 @@ int apply_to_page_range(struct mm_struct *mm, unsigned long addr,
+>  {
+>  	return __apply_to_page_range(mm, addr, size, fn, data, true);
+>  }
+> -EXPORT_SYMBOL_GPL(apply_to_page_range);
+> +EXPORT_SYMBOL_FOR_MODULES(apply_to_page_range, "i915,xen-gntdev,xen-privcmd");
+>
+>  /*
+>   * Scan a region of virtual memory, calling a provided function on
+>
+> base-commit: 5c05274b2f45e48d714ffe012533f104d3d67d5f
+> --
+> 2.56.1
+>
 
+--
+Cheers, Lorenzo
