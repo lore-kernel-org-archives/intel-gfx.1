@@ -2,92 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11943606A31A
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 14:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EB2606A325
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 14:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=DDtjTvwN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fCLApUsi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9653B10E99B;
-	Fri, 11 Dec 2026 14:38:05 +0000 (UTC)
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com
- [209.85.208.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A1BE710E986
- for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 14:37:59 +0000 (UTC)
-Received: by mail-ed1-f43.google.com with SMTP id
- 4fb4d7f45d1cf-6c2a323e1e8so280946a12.3
- for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 06:37:59 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 52F9011345B;
+	Fri, 11 Dec 2026 14:39:25 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA9F0113464;
+ Fri, 11 Dec 2026 14:39:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ursulin.net; s=google; t=1796999878; x=1797604678; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=iv2GafrCT/t4Xew6e9NiVJm1hlAgktloIDKDN3PDC5o=;
- b=DDtjTvwNYU1nZT7N5s6hLv//a09pG67uo/FxkdkH4rWIXB0ONPcRny+7qfP+ydTir8
- RHx6PHBQSqOcvPR+S8WGE8Bc9E7XFCuM5u4iscwhr7ObVxAah6NxTqhF6u+Z4wWvoAwt
- nQRz6Ke2wDfHhDKkWYSYFh+EhrGRK32l2oqhSrF+KcK/ymZorWqnoi+u9bJ9GyiIY6xp
- I6R6fnkJVi/L/vpbGFefeHwdDMGZrXRMGgyrsOHvl/1pSS7SriyLU2LVMbGnsYfTKysv
- Y1RGJqkrufTmBRRlI2fHIwFhXcoOIDQuYgQzSrsvPSroKHJPWl/8eNxPTCds/SW8348q
- ZO/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796999878; x=1797604678;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=iv2GafrCT/t4Xew6e9NiVJm1hlAgktloIDKDN3PDC5o=;
- b=1nnK0tYBoBHv507BOfEXFh5nH4Eu175l8u2/SOpDF7OE3DDvZObOYYnB1HYwHc/7tp
- FlljP2VnYiWH62oqUrYmpcG1GoxebnEOOm5xxsrzmAeiKsDa2fWmN830A6S6gaEr+XO2
- 7DMoaCFhQwtJwhDKl1lwf2P+Mvn7K4ea0gYpVarlRCOELIthn9FSyuhbU5Qi74gImnn8
- FUlfRWBOD3c8gWbopFnX6fTD28XvH6fA9n2ikayc/g3fsYM1GaY7CWDW3PzNlCQO0keK
- KF/VwKMenYEiYuj69QjyC2lpKRCzFbuW4ZCwVWNUh6g+cGyVt5jzrufBWo90pkrXioh2
- Kcqw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFSbyf59RPtJcA3YikjPE03eDyjGSi997iyvyrZaY/r80nR+hEnTo3KFauHvMB4k1GNW26vqWIjTy4=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHvY38QAepG2grr/GcR0Fur6YeCccHi4a5kf0A0Q9R1AFLpiX2g
- /7450UfX11GfqC3LKwWbmE5aShXK7en71chOYhC1t0sS4aE5Tdm5eB8KjMUQZKHog62A2bj83F0
- LLPLy
-X-Gm-Gg: AZFdTZfSyY9tZfcr514hc6RrqmIgAwA7k5WpFUi6XUEe+srCXeh3u2iAA23lr4+RNCy
- /p3Osx89KFvy7rb43HSXfZO6/D7+M45kiYYBYgaM8sOJxMhBDJja08ztez1H7/Mh/t1f8BOOcTn
- eiB7YChGhOITTvYwHWpsC0SDH+ffuNZzTsVjP7GkIMx6AcTHwM7ddC2hFz9ZWcNRe87CpkIvBvu
- AazCKyRXXHSRtkAbgU6krl2dbM6d8ns6vsTnlABZ1MWjvXAy9Yd1MnOPglg64DI0aq4vLvrfS8d
- usH7XUyC61nvuTccid7vJOXRbTiNk7T/LgXxSrVtc6xr7RSV0es0XFL93vc6RbozZzMA60+GHkS
- P/uENteWGHPXvvbeMyq/lrQ36GQr8h3LI6ulmGbRSvmxHG8YlvDigQtrop+EjA0rdliLF6QCkOf
- 2/fvGmM/0s7VqTfkvDpM6K1p7INH+OA4JLPsZf245HZ1cyolgj+FuLSpEkFnDZvDNfXn3nBfs5c
- XSOWOfDF5I5pJQ9ZMa0eDe8FhAvfg0ivr5Ntl5mJM51v2pcGgLkg118EgN3riXAo2rpOynU9CqF
- wEPx3wqWX2VGR10ssf0cnR7WR2MJAcWhY55Au8RpSw7UwA==
-X-Received: by 2002:a17:906:c145:b0:c55:678c:5cf0 with SMTP id
- a640c23a62f3a-c55d1111233mr216802366b.13.1796999877966; 
- Fri, 11 Dec 2026 06:37:57 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c55d0972f91sm85990166b.32.2026.12.11.06.37.57
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 11 Dec 2026 06:37:57 -0800 (PST)
-Message-ID: <e5c81af7-5675-4d91-9593-596fc1b7d454@ursulin.net>
-Date: Fri, 11 Dec 2026 14:37:57 +0000
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796999958; x=1828535958;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=BND2w+4rS42SXYRsV3hWD9FV5a34yvc1Z6V9XaVaaqI=;
+ b=fCLApUsi4/BlW3IhpzzCCcQ7b62Z6JxO4fYh88rmFi2zUI3yB8Fj1l+s
+ b+iLplIXi0H2hiXLayFOXUOXRQTq2nqQQf8eNOMz/WyMJ/4f/+1P8JOES
+ ZEeohQg7vrow3WjhGs8rvBzPRgG3QnLZvip9VZmGiZQJaVSy6vfh/UFge
+ GFSsLxJbynGpS8MNoQ2xhu6g6nO/GxXjv1U9GjaR5XOdBSzaNJ0/1XMT5
+ Tl7xOVklT29r4kHlNbhe8nepqzMSVVWSsqOHFSmsmUjeIowUYe6lV3Zv2
+ TGilkRVokXD2MU0cieK46sCmquHQq9TcLS6F5a8ax4qZQcEEoIouD5+AT w==;
+X-CSE-ConnectionGUID: c0zDbed0Tci5ClTc5GtHLQ==
+X-CSE-MsgGUID: FRtbGuWKQ5i4I3Dffz0cKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5900492"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5900492"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 06:39:18 -0800
+X-CSE-ConnectionGUID: CaPeageuRp2vCg4xpKOUzg==
+X-CSE-MsgGUID: jN3ae35tR4C4VJ4a8QHfLQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15646508"
+Received: from dev-417.igk.intel.com (HELO dev-417) ([10.91.214.181])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 06:39:17 -0800
+Date: Fri, 11 Dec 2026 15:39:11 +0100
+From: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
+To: Jani Nikula <jani.nikula@intel.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>
+Subject: Re: [PATCH 2/6] drm/i915/display: stop including <drm/drm_util.h>
+ from intel_display.h
+Message-ID: <kchnojryktd64xpgt3yebucepw4htf552mdbdgtibdfmo4ev2q@ht56tmzbfe3f>
+References: <cover.1796836312.git.jani.nikula@intel.com>
+ <09f4d2eec54f5de966ca42823e4c6200b5326a1d.1796836312.git.jani.nikula@intel.com>
+ <rbt23nsqxyor7jq6cvbq3thw5pyersxfj6a7vqw5f3jq2xkd7n@cdmmlxaa4m3b>
+ <ee5f5dbd784be563d6c77ecf330ad52da54479f9@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] drm/i915: Fix silent request watchdog cancellation
-To: "Vivi, Rodrigo" <rodrigo.vivi@intel.com>,
- "joonas.lahtinen@linux.intel.com" <joonas.lahtinen@linux.intel.com>,
- "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
- "simona@ffwll.ch" <simona@ffwll.ch>,
- "christian.koenig@amd.com" <christian.koenig@amd.com>
-Cc: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "Brost, Matthew" <matthew.brost@intel.com>,
- "Romanick, Ian D" <ian.d.romanick@intel.com>,
- "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>,
- "andi.shyti@kernel.org" <andi.shyti@kernel.org>,
- "thomas.hellstrom@linux.intel.com" <thomas.hellstrom@linux.intel.com>
-References: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
- <8a9fca7c-1f20-4ede-b1f6-f12a0177f022@ursulin.net>
- <179698617024.91948.11345040314442737388@jlahtine-mobl>
- <d08e822c1f8400f8ee31a55821894b398e7413d2.camel@intel.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <d08e822c1f8400f8ee31a55821894b398e7413d2.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ee5f5dbd784be563d6c77ecf330ad52da54479f9@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,129 +69,143 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Dec 11, 2026 at 11:31:03AM GMT, Jani Nikula wrote:
+> On Fri, 11 Dec 2026, Michał Grzelak <michal.grzelak@linux.intel.com> wrote:
+> > On Wed, Dec 09, 2026 at 07:12:28PM GMT, Jani Nikula wrote:
+> >> intel_display.h doesn't need anything from <drm/drm_util.h>. Remove it.
+> >
+> > looks like there are other files that could see the same:
+> >
+> > xe_gt.h
+> > xe_force_wake.c
+> > xe_device.h
+> > gt/intel_engine.h
+> >
+> > .. and even more outside of our drivers. Sorry for not drawing depedency
+> > graph but I'm plain lazy. :)
+> >
+> > Same question as with previous patch, but I guess here all that is not
+> > related to display code:
+> 
+> Same answer as previously, focusing on individual headers that do the
+> including. Further cleanups can follow.
+> 
+> IMO the most important part is for headers to include as little as
+> possible. This used to be *really* bad in i915 before we started
+> properly detaching display from it. Basically it ended up being
+> "everything includes everything", and when you touch a header,
+> everything gets rebuilt. That leads to a really poor developer
+> experience.
+> 
+> We still have headers in display that cause basically the entire driver
+> to be rebuilt, but those have structs that are so intertwined that it's
+> a lot of work to clean up. It would mean more allocations and using
+> opaque pointers in headers instead of embedding structs in structs.
+> 
+> But we should take care of the low-hanging fruit, and maintain the
+> *example* of keeping headers lean with minimal includes.
+> 
+> The broader point of setting the example is:
+> 
+> - Existing code establishes a precedent for subsequent contributions.
+> 
+> - Developers infer acceptable quality standards from the surrounding
+>   code.
+> 
+> - Technical debt directly increases the difficulty of implementing
+>   changes properly.
+> 
+> - Maintainers implicitly communicate acceptable standards through what
+>   they accept.
+> 
+> This is the logic behind a lot of my high-level review comments that
+> seem like nitpicking at times. It takes a lot of constant reminders to
+> maintain, let alone change, certain requirements or style in a driver
+> this size with this many contributors. It just doesn't happen by
+> "sending a memo" and expecting everyone to read it.
+> 
+> (See also the Broken Window Theory for software maintenance.)
+> 
+> > Reviewed-by: Michał Grzelak <michal.grzelak@linux.intel.com>
+> >
+> >> 
+> >> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+> >> ---
+> >>  drivers/gpu/drm/i915/display/intel_display.h | 2 --
+> >>  1 file changed, 2 deletions(-)
+> >> 
+> >> diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
+> >> index 8bb37dfe47fc..79c0621d6015 100644
+> >> --- a/drivers/gpu/drm/i915/display/intel_display.h
+> >> +++ b/drivers/gpu/drm/i915/display/intel_display.h
+> >> @@ -25,8 +25,6 @@
+> >>  #ifndef _INTEL_DISPLAY_H_
+> >>  #define _INTEL_DISPLAY_H_
+> >
+> > side question, but while checking I noticed there are header guards
+> > having varying form from file to file; should we stick to one
+> > convention, like __INTEL_HEADER_H__ instead of _INTEL_DISPLAY_H_?
+> 
+> Yes, absolutely. It's just a fight I've never really bothered fighting,
+> because it's something that should be automated, both the fixing and the
+> checking. Not as big of a deal.
+> 
+> There's also the mildly annoying fact that *both* of those forms violate
+> the C standard, "All identifiers that begin with an underscore and
+> either an uppercase letter or another underscore are always reserved for
+> any use."
+> 
 
-On 11/12/2026 13:46, Vivi, Rodrigo wrote:
-> On Fri, 2026-12-11 at 12:49 +0200, Joonas Lahtinen wrote:
->> Quoting Tvrtko Ursulin (2026-12-11 11:12:22)
->>> On 10/12/2026 19:59, Rodrigo Vivi wrote:
->>>> The i915 request watchdog (20 s default) has two problems that
->>>> break
->>>> long Vulkan compute, e.g. llama.cpp on DG2, ADL and MTL:
->>>>
->>>> 1. A cancelled request records no reset. ANV returns VK_SUCCESS
->>>> and
->>>>      apps silently get wrong results.
->>>> 2. Time spent queued counts. Short requests queued behind others
->>>> get
->>>>      cancelled, while xe only counts time spent running.
->>>
->>> Yes, and e8dbb566b338 that is referenced in patch 1 recorded that I
->>> was
->>> raising this issue from the start, but we still had to do it like
->>> it was
->>> done. :( Ie. tie it to dma-fence lifetime and not the actual
->>> execution.
->>
->> Indeed, the conclusion was that it needs to be tied to wall clock
->> time
->> and no amount of counter arguments changed that.
->>
->> If you only count the running time, you'll effectively introduce
->> unbounded dependency for completion time time for the dma-fences
->> and then indirectly to core MM.
-> 
-> Well, I agree that fences must stay bounded. But the contract itself
-> doesn't require that bound to be wall clock from submission.
-> This was an i915 decision.
+This came unexpected. Like when you man dup3 or man feature_test_macros
+you literally see _onionillions_ of macros named similar way, which are
+widely used I suppose. There is even an passage:
 
-For the public record, not quite an i915 decision.
+"According to which of the above feature test macros are defined,
+<features.h> internally defines various other macros  that  are  checked
+by  other glibc  header  files.   These macros have names prefixed by
+two underscores (e.g., __USE_MISC)."
 
-I don't mind relaxing the criteria to be clear. Maybe DRM opinions have 
-changed after 6 years. But AFAIR back then there was indeed no 
-discussion. If a fence can be exported then it has to be killed after 
-"reasonable" time no matter what. And reasonable time was "how long 
-before it feels to the user that the machine is dead and they will reach 
-for the power button".
+.. eh, what to do.
 
-The best I could do is count from the runnable point instead of from submit.
+> Yet the kernel has thousands of them. Again, pick your battles.
 
-Regards,
+> 
+> 
+> BR,
+> Jani.
 
-Tvrtko
+Besides, thanks for all the details on this thread, really! I never had
+the chance to better understand and get hands on actual maintainance
+work. And I'll need to read more thouroughly about Broken Window Theory
+during 0xmas ;)
 
-> "
-> Drivers may have different ideas of what completion within a
-> reasonable time means. Some hang recovery code uses a fixed timeout,
-> others a mix between observing forward progress and increasingly
-> strict timeouts.
-> "
-> 
-> You're right that patch 3 as posted re-arms a queued request without
-> limit. I've fixed that for v2, after the Sashiko review, and it now is
-> that second kind:
-> 
-> - A running request is still cancelled 20 s after it started.
-> - A queued request is only re-armed while the request ahead of it on
-> the
->    same timeline is still running. Once that one is done, a request that
->    still hasn't started is cancelled, as today.
-> 
-> v2 is here, before I post it:
-> https://github.com/rodrigovivi/linux/commits/i915-watchdog-v2
-> 
-> So every fence keeps making progress or gets cancelled, with no
-> dependency on userspace or on anything outside the queue.
-> 
-> This is also what every drm_sched driver does today (amdgpu, nouveau,
-> panfrost, and xe for dma-fence queues): the timeout starts when the job
-> reaches the HW and restarts as each job completes. xe additionally
-> checks the job's running time and re-arms (check_timeout() in
-> xe_guc_submit.c).
- > > If wall clock from submission really is a hard rule beyond i915, I'd
-> like to hear Sima and Christian on it, since then the drm_sched drivers
-> and xe have the same problem.
-> 
->>   This is because holding core MM locks
->> and waiting for dma-fences was deemed an OK use-case to simplify
->> code.
->>
->> So we're not going to revisit that discussion. The Kconfig options
->> and
->> modparams are there to allow one to build and run a kernel that'll be
->> disabling the limitations but moving the ownership of ensuring
->> forward
->> progress to the user.
-> 
-> None of the options we have now actually makes this work for users: the
-> modparam needs root and a reboot, and asking every app to throttle
-> itself hasn't worked either. DG2 users stay on i915, so llama.cpp and
-> friends either get garbage today or, with patch 1 only, a device lost.
-> 
-> Btw, patch 1 doesn't touch any of dma-fence rules, it only stops the
-> silent corruption, so I'd like to get it in regardless.
-> 
-> Thanks,
-> Rodrigo.
-> 
->>
->>> It could be that changing this requires revisiting the top level
->>> DRM/dma-fence discussion. Sounds like xe is already not compliant
->>> with
->>> the rules mandated back in late 2020/early 2021?
->>
->> I hope this is addressed by f784750c670f ("drm/xe/hw_engine_group:
->> Introduce xe_hw_engine_group") and the counting of running time only
->> applies to fault mode contexts. Added Thomas to chime in.
->>
->> For dma-fence submissions it definitely needs to be the same wall
->> clock time timeout as for other drivers.
->>
->> Regards, Joonas
+PS. apparently onionillion is an existent word and number. It's 10^Onion :)
 
+BR,
+Michał
+
+> 
+> 
+> >
+> > BR,
+> > Michał
+> >
+> >>  
+> >> -#include <drm/drm_util.h>
+> >> -
+> >>  #include "intel_display_reg_defs.h"
+> >>  #include "intel_display_limits.h"
+> >>  
+> >> -- 
+> >> 2.47.3
+> >> 
+> 
+> -- 
+> Jani Nikula, Intel
