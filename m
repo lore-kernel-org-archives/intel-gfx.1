@@ -2,62 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B67606A693
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 08:55:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D4D606A31D
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 09:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gfo1LXcB
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=GoKMYzs+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FAA9113232;
-	Fri, 11 Dec 2026 08:55:52 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D79F7113232;
- Fri, 11 Dec 2026 08:55:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 118D910E2DB;
+	Fri, 11 Dec 2026 09:12:31 +0000 (UTC)
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
+ [209.85.221.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D5FB310E926
+ for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 09:12:25 +0000 (UTC)
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-491971ac844so474940f8f.2
+ for <intel-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 01:12:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796979346; x=1828515346;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version:content-transfer-encoding;
- bh=7sqD+3uTffLERba1Ym0naif6ZNIwyZZBWpJfLDDpdoI=;
- b=gfo1LXcBGKz2XTcgUrvCwRUGTywVSyXhW6spat9YWeTIl5I2Fl5IQseZ
- PKOm8quDG+vBX9nnVs5lOBTalBg7sUyLEqgm4CLJffL7uxJovLvxwsLQM
- 9kCavYyz38omvljCRkpYwRppI4WFr2ESw4Qj4J+HzQTHIRGUqpF3tdTt6
- blOfeVXqAqw7+5EVy+ryEx3He/qF+/2ZbIsXDEtZ5a2eVYNCj2yzXKwik
- NnXba8Cei0aIxcUAe5xoSyuGwz6PTl8Ioew7ZVlhTq67n2EWt1O9oQEhG
- zBIP0p5NToLynFdmam1EQcq0jVr9XkBsv1SKgkec5K2Q5UCNBw0/3QzpQ Q==;
-X-CSE-ConnectionGUID: 0P/AI65OS9SI3aO9Gugxjg==
-X-CSE-MsgGUID: rs8B98HJQrCBet5ybyXT1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5916513"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5916513"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
- by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 00:55:46 -0800
-X-CSE-ConnectionGUID: YP+mHegSSuC/YtOnHVf5HQ==
-X-CSE-MsgGUID: pkgCP6OiTb6H3tXdlJBSgw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7314091"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.187])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 11 Dec 2026 00:55:44 -0800
-From: Jani Nikula <jani.nikula@intel.com>
-To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH 1/6] drm/i915/bw: stop including <drm/drm_atomic.h> from
- bw headers
-In-Reply-To: <aym6dxek4rmogsvbsvnqrsvxecjmh4ybknz2v6zlgik32y7ib2@e6col3vwt2xi>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <cover.1796836312.git.jani.nikula@intel.com>
- <d5292df0656ecc5da5133d4230092aed98b0bf47.1796836312.git.jani.nikula@intel.com>
- <aym6dxek4rmogsvbsvnqrsvxecjmh4ybknz2v6zlgik32y7ib2@e6col3vwt2xi>
-Date: Fri, 11 Dec 2026 10:55:41 +0200
-Message-ID: <006a906d582a914899232e0c305429f76aee9761@intel.com>
+ d=ursulin.net; s=google; t=1796980344; x=1797585144; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=aHId/spzyJpIGOXmg/A+NNdk2O0xp+ZLhvrfrIkRCME=;
+ b=GoKMYzs+rVZdoA+0t6KiZHCzilHCWZjj4wds5ILeUi+++b2/8HUmglgHmT0T8zvkKo
+ oFlHmn8vg+cEWc2RJVGytuzi6Bj9Sp6wYNiHe0pHhvZ746Q1ppcrrJAS2tV6y65LZ1Ti
+ JmUL9xCQXnzDgQzV+lhbfrV4enT+Fugu5Wsoxwca31JY/95TPCrdJNVfeUcBYDUMZVyy
+ i1LKEJi5ivHYDlkZHLW/U7D/sTZvCs6MbyAq9gzHgTZrYOZvb7R2KJ4R6wWaE67quyIX
+ XhuPp4bhCzjVYN6mohwCNxQz1ZBWlKuxTo1SlF7H2/ZtbhwVZ5TfPjX+9oaCF1e8hG7g
+ Y7Hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796980344; x=1797585144;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=aHId/spzyJpIGOXmg/A+NNdk2O0xp+ZLhvrfrIkRCME=;
+ b=SUbDVEcAT4scKJWy7963nhKk98yfYtbIi80PlQUdTRwiUOY1MyWZJYIDBbKUpjRu8P
+ NObGhBLdv/C0z2j5NLsNfz3F7YLPqh6561nr4y0UofyzsHj2N2l5gP+piGJExGM0XgDM
+ 3qyau1eqlm0+HGIjQb3bcVpKKEkFnbCQhOEVZdZOxlk/TUqLEN+VPy0h8Zu6f0HTfJcP
+ lr7JIYvD6RUjJnvUqFjUcnqe6Tk3TUpbWUIs6D1Kztu5b3VVnApK3KYNjYax58oddwBl
+ oJEHQult3fRm5YAyqROdbYt3QQGvZfAbgpDvU37c8pxs/haxL7cY2TV+7w9zMGrajh4x
+ QxsQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE3Jx6jfgDuOeiC/fPTZ6RVhJ0uZfBSQ64dJSeBf4SkY6ZMnwknlIaCCPCYH8LgCC//i6kVQcPj2rA=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9bIqugsKMdrJnARFfJtJShFoUSP9rbjTvwLJeewpcZ0uZ4tvRl
+ zTSe0+hBcTSRUNKD5OUX16Qx6K4d800TEa2XtWYB8nVzKHV0sMot/PisHwhSF2NgDPw=
+X-Gm-Gg: AZFdTZcFCI/XJ+KaJNBYsOg98lY7hb15S/WGJ6LDRqObXc4GehygpMy2OFwgt3RlC8V
+ s2U3Y21RqYLA3PwgrPgl43ULQrXWPZceVa1eb19fYSZLfGbiZjkVJ2vhYfKHBt75fpKCB854vf3
+ TzG4y8iKYTGv975NiloxQNXWqsbt9KrYnmC7nvN1EFSyQmDCHIDxYN7zI1518z6qckWM+f+WkfW
+ fLCC5mDIk2xD1e7srDmJ9CP2gmqgyYoHQMGfJNHFW3CLgw1vHyou+ZvHM3lfZyfIRKT/z0mPo41
+ GX9PaZKoyxsv24lYSJeGhLFI2F31Wls4H125r/3qij+/ZmkypDTAeyDoEbaXKOll9wBJ9IUIZmj
+ KULm3Y58O5HvgnkOPEgOXvb1CBhDdsDzb8EUbd8QPcvHBHiPzijxLA4n+Oy0XZtTFmHXJsNsZHT
+ jyK6kzwKrXAk0ES8f+fg1niF47BDaQn0LOB3p7hu61FTB2Elb9EUSnCy4Wopx+JxXJ/JYx6XqJW
+ jV/CBWP5CMdHIYA4eYwK954/9kyysbzPxSBDLfDLYWU8bKL+B1lrHRNoGMPQQkGgd1yIajBVV8o
+ R3BrRJAzlNXPcbFLXq6rWLJbaJ2ky5GEnCxop46zBkwZxw==
+X-Received: by 2002:a05:600c:3ba4:b0:49f:e772:6ddf with SMTP id
+ 5b1f17b1804b1-4bc27a4ef4bmr37573725e9.32.1796980343670; 
+ Fri, 11 Dec 2026 01:12:23 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a4a86fcsm35264315e9.10.2026.12.11.01.12.23
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 11 Dec 2026 01:12:23 -0800 (PST)
+Message-ID: <8a9fca7c-1f20-4ede-b1f6-f12a0177f022@ursulin.net>
+Date: Fri, 11 Dec 2026 09:12:22 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] drm/i915: Fix silent request watchdog cancellation
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+ Andi Shyti <andi.shyti@kernel.org>, Ian Romanick <ian.d.romanick@intel.com>
+References: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -69,88 +90,79 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 11 Dec 2026, Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com> w=
-rote:
-> On Wed, Dec 09, 2026 at 07:12:27PM GMT, Jani Nikula wrote:
->> Neither intel_bw.h nor intel_dbuf_bw.h need <drm/drm_atomic.h> for
->> anything. Replace with <linux/types.h>.
->
-> turns out most of display don't need to include drm_atomic.h at all:
->
-> intel_atomic.c _____________.
-> intel_dp_mst.c ____________. \
-> 			    \ \
-> 			     v v
-> 			intel_display_types.h -> drm_dp_mst_helper.h -> drm_atomic.h
-> 			     ^ ^
-> intel_vrr.c ________________/ /
-> intel_load_detect.c _________/
->
-> .. although thought my build system is broken.
->
-> should we include it in this series? or should I send a new series
-> dropping drm_atomic.h from the files above (excluding
-> drm_dp_mst_helper.h)?
 
-I'm doing this from the POV of who includes, not what gets included. IMO
-dropping the includes from intel_bw.h and intel_dbug_bw.h is obviously
-correct and easy to check. Further cleanups can follow.
 
-> otherwise:
->
-> Reviewed-by: Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com>
+On 10/12/2026 19:59, Rodrigo Vivi wrote:
+> The i915 request watchdog (20 s default) has two problems that break
+> long Vulkan compute, e.g. llama.cpp on DG2, ADL and MTL:
+> 
+> 1. A cancelled request records no reset. ANV returns VK_SUCCESS and
+>     apps silently get wrong results.
+> 2. Time spent queued counts. Short requests queued behind others get
+>     cancelled, while xe only counts time spent running.
 
-Thanks!
+Yes, and e8dbb566b338 that is referenced in patch 1 recorded that I was 
+raising this issue from the start, but we still had to do it like it was 
+done. :( Ie. tie it to dma-fence lifetime and not the actual execution.
 
->
-> BR,
-> Micha=C5=82
->
->>=20
->> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
->> ---
->>  drivers/gpu/drm/i915/display/intel_bw.h      | 2 +-
->>  drivers/gpu/drm/i915/display/intel_dbuf_bw.h | 2 +-
->>  2 files changed, 2 insertions(+), 2 deletions(-)
->>=20
->> diff --git a/drivers/gpu/drm/i915/display/intel_bw.h b/drivers/gpu/drm/i=
-915/display/intel_bw.h
->> index 99b447388245..661c8c44b4dd 100644
->> --- a/drivers/gpu/drm/i915/display/intel_bw.h
->> +++ b/drivers/gpu/drm/i915/display/intel_bw.h
->> @@ -6,7 +6,7 @@
->>  #ifndef __INTEL_BW_H__
->>  #define __INTEL_BW_H__
->>=20=20
->> -#include <drm/drm_atomic.h>
->> +#include <linux/types.h>
->>=20=20
->>  struct intel_atomic_state;
->>  struct intel_bw_state;
->> diff --git a/drivers/gpu/drm/i915/display/intel_dbuf_bw.h b/drivers/gpu/=
-drm/i915/display/intel_dbuf_bw.h
->> index 61875b9d5969..330a4464dd9b 100644
->> --- a/drivers/gpu/drm/i915/display/intel_dbuf_bw.h
->> +++ b/drivers/gpu/drm/i915/display/intel_dbuf_bw.h
->> @@ -6,7 +6,7 @@
->>  #ifndef __INTEL_DBUF_BW_H__
->>  #define __INTEL_DBUF_BW_H__
->>=20=20
->> -#include <drm/drm_atomic.h>
->> +#include <linux/types.h>
->>=20=20
->>  struct intel_atomic_state;
->>  struct intel_dbuf_bw_state;
->> --=20
->> 2.47.3
->>=20
+It could be that changing this requires revisiting the top level 
+DRM/dma-fence discussion. Sounds like xe is already not compliant with 
+the rules mandated back in late 2020/early 2021?
 
---=20
-Jani Nikula, Intel
+Regards,
+
+Tvrtko
+
+
+> Patch 1 reports the cancel as a context reset, so ANV returns
+> VK_ERROR_DEVICE_LOST. It's the stable fix.
+> 
+> Patches 2-3 stop counting queued time. A single request running past
+> the timeout is still cancelled, now with an error.
+> 
+> Why not exactly like xe: xe counts the context's own runtime, using a
+> marker written into the context image on every restore. That is a
+> bigger change to every context than this needs. Here, time preempted
+> by other clients still counts, so it is never stricter than today.
+> 
+> Testing on DG2 (Arc A370M, GuC), GPU capped at 900 MHz, same kernel,
+> only i915.ko swapped. llama.cpp GLM-OCR on a full page, 3 runs each:
+> - no patches: garbage output, exit 0, watchdog cancels in dmesg
+> - patch 1 only: ErrorDeviceLost
+> - all patches: correct text, no cancels
+> - xe (job timeout 10 s): correct text, byte-identical to i915
+> 
+> A synthetic Vulkan test gives the same results. Short jobs are
+> unaffected and IGT BAT is identical. Not tested: execlists and
+> virtual engines.
+> 
+> Tool use: the analysis, the patches and this letter were written
+> with Claude Code (Claude Opus 5.5) and reviewed by me.
+> 
+> Link: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16166
+> Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+> 
+> Rodrigo Vivi (3):
+>    drm/i915/gt: Report request watchdog cancellation as a context reset
+>    drm/i915/gt: Record request start time in the initial breadcrumb
+>    drm/i915: Don't count queued time in the request watchdog
+> 
+>   drivers/gpu/drm/i915/gt/gen8_engine_cs.c    | 14 +++++-
+>   drivers/gpu/drm/i915/gt/intel_gt_requests.c | 15 +++++++
+>   drivers/gpu/drm/i915/gt/intel_reset.c       | 18 +++++++-
+>   drivers/gpu/drm/i915/gt/intel_reset.h       |  1 +
+>   drivers/gpu/drm/i915/i915_request.c         | 50 +++++++++++++++++++++
+>   drivers/gpu/drm/i915/i915_request.h         |  1 +
+>   6 files changed, 96 insertions(+), 3 deletions(-)
+> 
+> 
+> base-commit: e83cb74fcf79862fb1034af8c6584ad407f01ed4
+
