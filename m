@@ -2,77 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED14606A329
-	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B67606A693
+	for <intel-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 08:55:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EfybvMD2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gfo1LXcB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3EFD1113122;
-	Fri, 11 Dec 2026 07:35:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD573112E12;
- Fri, 11 Dec 2026 07:35:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FAA9113232;
+	Fri, 11 Dec 2026 08:55:52 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D79F7113232;
+ Fri, 11 Dec 2026 08:55:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796974523; x=1828510523;
- h=mime-version:content-transfer-encoding:in-reply-to:
- references:subject:from:cc:to:date:message-id;
- bh=6bHBVw2mhwMvYyKUUKUHgI40qpbIscU3wJ3xvGnNCwM=;
- b=EfybvMD2vGOJie3mirJF6yxNql5msGw+hclRhc+MR4qLIYT++NfZT0Lx
- dnx53XrHLSoJMKtHMgmz9ma6Xy/rYQ5SkxfXUO5FhaVeYmN076psbIt6q
- 8mSk5KK1VWqH3pR2btRBCR5gJSLs3QmF/4wWc8OhOtQ7h7qt7HJjDT2kM
- VuY1YtqwC07I1dT7ld4CVWkchit0rI7XoVErwYf0Rwlcp+QE4v6R4hdjJ
- UJ6AP4yW9qXaQhW0SwOfHOWwCk+8f3ZrI5shql/vQytaSKEIJo5Pjb/Mw
- PdTFjl+XZmJx6FM8PJo8R5q3mDRfwSbCQ0i3p5/I3Xyx+2ezknJ+vPVtY w==;
-X-CSE-ConnectionGUID: FJE16BygS4mnE8w6EVnemg==
-X-CSE-MsgGUID: kKqHtnXqQZWAMfUR8mziGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5916050"
+ t=1796979346; x=1828515346;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version:content-transfer-encoding;
+ bh=7sqD+3uTffLERba1Ym0naif6ZNIwyZZBWpJfLDDpdoI=;
+ b=gfo1LXcBGKz2XTcgUrvCwRUGTywVSyXhW6spat9YWeTIl5I2Fl5IQseZ
+ PKOm8quDG+vBX9nnVs5lOBTalBg7sUyLEqgm4CLJffL7uxJovLvxwsLQM
+ 9kCavYyz38omvljCRkpYwRppI4WFr2ESw4Qj4J+HzQTHIRGUqpF3tdTt6
+ blOfeVXqAqw7+5EVy+ryEx3He/qF+/2ZbIsXDEtZ5a2eVYNCj2yzXKwik
+ NnXba8Cei0aIxcUAe5xoSyuGwz6PTl8Ioew7ZVlhTq67n2EWt1O9oQEhG
+ zBIP0p5NToLynFdmam1EQcq0jVr9XkBsv1SKgkec5K2Q5UCNBw0/3QzpQ Q==;
+X-CSE-ConnectionGUID: 0P/AI65OS9SI3aO9Gugxjg==
+X-CSE-MsgGUID: rs8B98HJQrCBet5ybyXT1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5916513"
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5916050"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 23:35:23 -0800
-X-CSE-ConnectionGUID: d0/zP0MbQ8KVJGXo8oao2g==
-X-CSE-MsgGUID: nJV3mys/TdmG2IBWWl0xiw==
+   d="scan'208";a="5916513"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 11 Dec 2026 00:55:46 -0800
+X-CSE-ConnectionGUID: YP+mHegSSuC/YtOnHVf5HQ==
+X-CSE-MsgGUID: pkgCP6OiTb6H3tXdlJBSgw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="15918593"
-Received: from kniemiec-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.140])
+   d="scan'208";a="7314091"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.187])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 23:35:17 -0800
-Content-Type: text/plain; charset="utf-8"
+ 11 Dec 2026 00:55:44 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: =?utf-8?Q?Micha=C5=82?= Grzelak <michal.grzelak@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH 1/6] drm/i915/bw: stop including <drm/drm_atomic.h> from
+ bw headers
+In-Reply-To: <aym6dxek4rmogsvbsvnqrsvxecjmh4ybknz2v6zlgik32y7ib2@e6col3vwt2xi>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <cover.1796836312.git.jani.nikula@intel.com>
+ <d5292df0656ecc5da5133d4230092aed98b0bf47.1796836312.git.jani.nikula@intel.com>
+ <aym6dxek4rmogsvbsvnqrsvxecjmh4ybknz2v6zlgik32y7ib2@e6col3vwt2xi>
+Date: Fri, 11 Dec 2026 10:55:41 +0200
+Message-ID: <006a906d582a914899232e0c305429f76aee9761@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
- <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
- <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
- <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
- <179691164619.136079.9426672205250245524@jlahtine-mobl>
- <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-To: "Lazar, Lijo" <lijo.lazar@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Christian =?utf-8?q?K=C3=B6nig?= <christian.koenig@amd.com>,
- Danilo Krummrich <dakr@kernel.org>, David Airlie <airlied@gmail.com>,
- Jani Nikula <jani.nikula@linux.intel.com>, Lyude Paul <lyude@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Mario Limonciello <superm1@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>,
- Thomas =?utf-8?q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin <tursulin@ursulin.net>
-Date: Fri, 11 Dec 2026 09:35:14 +0200
-Message-ID: <179697451416.14906.4974993424935964073@jlahtine-mobl>
-User-Agent: alot/0.13.dev2+g40c57d620
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -84,103 +69,88 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Quoting Mario Limonciello (2026-12-10 16:25:43)
->=20
->=20
-> On 12/10/26 08:07, Joonas Lahtinen wrote:
-> > Quoting Lazar, Lijo (2026-12-10 08:06:45)
-> >>
-> >>
-> >> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
-> >>>
-> >>>
-> >>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
-> >>>>
-> >>>>
-> >>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
-> >>>>> Userspace has no generic way to tell whether a DRM device is a
-> >>>>> discrete or an integrated GPU.=C2=A0 A sysfs file can be read direc=
-tly by
-> >>>>> scripts and udev rules, while an IOCTL needs a program to open the
-> >>>>> device and issue it.
-> >>>>>
-> >>>>> Add a gpu_type enum to struct drm_device that drivers can set before
-> >>>>> registering the device, and expose it as a read-only gpu_type file =
-on
-> >>>>> the card and render nodes.=C2=A0 It reads "integrated" or "discrete=
-".
-> >>>>>
-> >>>>> The file is only present when a driver sets the type, so a driver t=
-hat
-> >>>>> has not been converted does not report a wrong answer.
-> >>>>>
-> >>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> >>>>> ---
-> >>>>>  =C2=A0 Documentation/ABI/testing/sysfs-class-drm |=C2=A0 9 ++++++++
-> >>>>>  =C2=A0 drivers/gpu/drm/drm_sysfs.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 38 +++++++++++++++=
-+++++
-> >>>>> + ++++++++++
-> >>>>>  =C2=A0 include/drm/drm_device.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 25 =
-++++++++++++++++++++
-> >>>>>  =C2=A0 3 files changed, 72 insertions(+)
-> >>>>>
-> >>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
-> >>>>> Documentation/ABI/testing/sysfs-class-drm
-> >>>>> index d23fed5e29a74..fc28b32357293 100644
-> >>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
-> >>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
-> >>>>> @@ -6,3 +6,12 @@ Description:
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 used to dis=
-play the boot sequence.=C2=A0 If a display connected to
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 the device =
-was used to display the boot sequence the file will
-> >>>>>  =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be present =
-and contain "1".
-> >>>>> +
-> >>>>> +What:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /sys/class/drm/...=
-/gpu_type
-> >>>>
-> >>>> Can this be made as a generic dev_type?
-> >>>>
-> >>>> Thanks,
-> >>>> Lijo
-> >>>>
-> >>>
-> >>> Yeah of course.=C2=A0 Where are you going with this?=C2=A0 I wonder i=
-s the enum
-> >>> sufficient enough when making this generic?
-> >>
-> >> I thought accel type (+ any variants) could use the same.
-> >=20
-> > dev_type with "iGPU" or "dGPU" returns for integrated and discrete
-> > GPUs respectively might make this easier to consume, indeed.
-> >=20
->=20
-> As we have other types of accelerators besides GPUs, I'm cautious to use =
+On Fri, 11 Dec 2026, Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com> w=
+rote:
+> On Wed, Dec 09, 2026 at 07:12:27PM GMT, Jani Nikula wrote:
+>> Neither intel_bw.h nor intel_dbuf_bw.h need <drm/drm_atomic.h> for
+>> anything. Replace with <linux/types.h>.
+>
+> turns out most of display don't need to include drm_atomic.h at all:
+>
+> intel_atomic.c _____________.
+> intel_dp_mst.c ____________. \
+> 			    \ \
+> 			     v v
+> 			intel_display_types.h -> drm_dp_mst_helper.h -> drm_atomic.h
+> 			     ^ ^
+> intel_vrr.c ________________/ /
+> intel_load_detect.c _________/
+>
+> .. although thought my build system is broken.
+>
+> should we include it in this series? or should I send a new series
+> dropping drm_atomic.h from the files above (excluding
+> drm_dp_mst_helper.h)?
 
-> GPU in the name.
+I'm doing this from the POV of who includes, not what gets included. IMO
+dropping the includes from intel_bw.h and intel_dbug_bw.h is obviously
+correct and easy to check. Further cleanups can follow.
 
-But that'd be only returned for the GPU devices? I'd assume you would
-then return "iNPU", "dTPU" or whatever for other class of devices.
+> otherwise:
+>
+> Reviewed-by: Micha=C5=82 Grzelak <michal.grzelak@linux.intel.com>
 
-> That's why I intentionally picked 'integrated' and 'discrete'.
+Thanks!
 
-I'm not sure the classification of integrated vs. discrete is that
-clear cut outside of GPUs, or even within GPUs.
+>
+> BR,
+> Micha=C5=82
+>
+>>=20
+>> Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+>> ---
+>>  drivers/gpu/drm/i915/display/intel_bw.h      | 2 +-
+>>  drivers/gpu/drm/i915/display/intel_dbuf_bw.h | 2 +-
+>>  2 files changed, 2 insertions(+), 2 deletions(-)
+>>=20
+>> diff --git a/drivers/gpu/drm/i915/display/intel_bw.h b/drivers/gpu/drm/i=
+915/display/intel_bw.h
+>> index 99b447388245..661c8c44b4dd 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_bw.h
+>> +++ b/drivers/gpu/drm/i915/display/intel_bw.h
+>> @@ -6,7 +6,7 @@
+>>  #ifndef __INTEL_BW_H__
+>>  #define __INTEL_BW_H__
+>>=20=20
+>> -#include <drm/drm_atomic.h>
+>> +#include <linux/types.h>
+>>=20=20
+>>  struct intel_atomic_state;
+>>  struct intel_bw_state;
+>> diff --git a/drivers/gpu/drm/i915/display/intel_dbuf_bw.h b/drivers/gpu/=
+drm/i915/display/intel_dbuf_bw.h
+>> index 61875b9d5969..330a4464dd9b 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_dbuf_bw.h
+>> +++ b/drivers/gpu/drm/i915/display/intel_dbuf_bw.h
+>> @@ -6,7 +6,7 @@
+>>  #ifndef __INTEL_DBUF_BW_H__
+>>  #define __INTEL_DBUF_BW_H__
+>>=20=20
+>> -#include <drm/drm_atomic.h>
+>> +#include <linux/types.h>
+>>=20=20
+>>  struct intel_atomic_state;
+>>  struct intel_dbuf_bw_state;
+>> --=20
+>> 2.47.3
+>>=20
 
-Is it memory access over PCIe vs UMA? Is it presence of VRAM? What
-about accelerator without UMA but no VRAM? Being on same SoC as CPU?
-
-If it's about UMA or not, then wouldn't it make more sense to call
-it "is_uma" or something along those lines.
-
-Regards, Joonas
+--=20
+Jani Nikula, Intel
