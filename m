@@ -2,55 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C538606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810B9606A31A
 	for <intel-gfx@archiver.kernel.org>; Sat, 12 Dec 2026 05:21:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=v7vY/HZs
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=t1J0fjiL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E52A10E3B9;
-	Sat, 12 Dec 2026 05:20:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8813110E3BC;
+	Sat, 12 Dec 2026 05:20:56 +0000 (UTC)
 Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com
  [162.62.57.210])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A87B10E3B9;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 29D0B10E3BC;
  Sat, 12 Dec 2026 05:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797052844; bh=W/v8CdSHXIPpk0OvlMwVSPe2wzyiPNg32Q73Pwo7Vzo=;
+ t=1797052845; bh=z0Kj4JhqCeXbyn5gExp7JXPRaxKNYFVd3nPTkIAOY2I=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=v7vY/HZsC4WjKSFnOw5WFRMmKkXC63AJB24u1tPcQp9bpc53bJETTAfH/h3rySM11
- 1GVuLoevAi9Dlww84yDuduLdXdhWNQyNTOKnpxXCP+ojcdQ6iNsol4dps45k0AM2aw
- dmiic/fnSQseFQ4/G+uHahZJ98TOIULcia3tvkRc=
+ b=t1J0fjiL8HJTTf0oc8YjsQl8JDGj5IZrtbok72vJ2pcz+LTgMigZ1pnQUeIgT433X
+ oQd6JhY00x3knHuNxBWatvr/DiJi9JuhFIO2bi9fMEVEwauttR3EaKOKFJfS2gp/YG
+ asv5V3Etx5CCetKu6sIUbToOWLkeZeyaUWuaG480=
 Received: from ThinkPad-T14.mshome.net ([36.106.249.122])
  by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
  id 5279E085; Sat, 12 Dec 2026 13:20:39 +0800
-X-QQ-mid: xmsmtpt1797052843ta0m8b6ss
-Message-ID: <tencent_E4D6522889281DC8E42E22E1D9F98EDF1B05@qq.com>
-X-QQ-XMAILINFO: NU8eBzUWfc8FWuYwrzuiJo7Ox2DXWLCKJ6t26FLNc5lms63hmLH/Q6zNc7ucui
- 68Z2doVE2zr99/2d954QtBI6zdTjBMLaClCbYUYqtIS2xYF/XyyES/imAHN5Ua+2bNNgGhsfuaEt
- bIEmhLwVjKjoHqwatkvYWkCbbSscxz7X4HxCQzx2d9PnuL63eiUHT7r4EIWLSqxJkd6yYEI6pDUG
- xM3Y1UBQ09ZclzgyOW6JgdnJDyJfIBkssudRDmT8MDsZgjCP3rMTEtyG8WJ1gy4XN89CeUs++z2D
- 1wLeubbHAn/VivstFGxvoUOyD7Of7na0N8oDzk+k4VliLzee/VekxNFq+P1pxvMRWqeeER4e+do8
- 7pLyzp1geL8A4Qa6IciAkpCX7jDR53ATFKmAUVf+1Om4WgqNBZTAFHxXbJVwn1wgLtW2pGDy1fDn
- 63sXu+v8va8PcNqimisdQfv8DJ0dYdDrncjWGkMwGt3Zcjbi9lWkoZVrMsSSWhwvRuw2hJjzjqYZ
- swKPcRzRXPCdMiNo96aS6iXjTdSP3cZNhCm2xEq9zpBg0OCANQn6iIc93pX1eu0nlJR7erRY1ohB
- KEVRYDOHSfLnQl1L05FpBnCs8RKZpJJ1Eb59SVqwE8aDzQieI1rLvjvrO11b240K2NqViIKAeBAV
- I3fdZVAGifXm9AzZswZHzcb666SP4SQ4DKUDabw1cSXlWenXtsjq8UlpvFithCd7PhJNV/6hCxrW
- n5LPZktQXk4Jf6e1rogEn2n/5NgFfweoFXHc3g5ygfMpcdWTpyyYf7cp0FxC+z1GMn2WR1Ts7vDH
- IxnvbVhETlyOW5s/lWDj6q0fT6U8KTOBllIH1EX9gt6VYrrwmKWeeNwDKsKlsAfebkYy/hm5ezMe
- m/3bGFf7wHkIdoG2M7nYDhM3wgG+2Mtd7y/HJ7GosmK06uhggiHdZdvR7aFS8FmpouT37r6WuOBM
- nJ0MnokQDuXM8Dq7enGFeseFVMF+37jYfG+nYAT5hTU+0zL0h5o3HJ8nEF/MCk5sz/jjtVH/7r7N
- VDOvvcT9t6YiasoDSerGpdNBNSd90=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-mid: xmsmtpt1797052844tpr4ydr8o
+Message-ID: <tencent_22046F294BE6A4FA7431138988D067CCBB07@qq.com>
+X-QQ-XMAILINFO: Nj+lDvaLCxoM1ImDyrzXK7p1FiCYKveZPiYzvPnjjXcTjQJHfou4HzaEEvwRkH
+ h1hxXuC7oPV3lUu/XK5Mr9nsehaGdENBBR7/p1cN4VrSKh3kDNhZx5RwIg1xaAbJPhR4oCeExNmM
+ vdHczmBZIQlBKY36KRde/suQEty2F+ilxmcPBzXumg+F6uKUx0cp97FEgC6BoHk59F2bmBIcEl0j
+ uErAgQZQtat6cyfy0oflLts8JlB8GsDPS/HEn7nS1yTaRO56uNMlTaTgQBxo1faRRFaB65iIVqce
+ wh3HlU+6EPnL6WM81iUfyHrGni9rd6WHJMRJONZRBfHgQhegEifwEwp6rOz4ZVSEPXe9tyEz6fAz
+ aHPy8Pm0O2fbLehLTVlM1pITeZ/WBo5PtP0yBN3xOm9NsUoFMKuu7Z9eHX8CEaxtwce7icIBgqnv
+ X2/LcDA3DdpLWUMvi77/YP2/fOcBtieqIWDi8oYv3tjBG7xAkWEirRGU3KqFV3utDsgBE9Pr91Lq
+ p8yjRXfLvbtgtCUVLvUKmKUZr9wFocqShxa27c3axS+bA8QyFRa90V3WzYysPn/HjCydDog5q/KN
+ WREOPiJPrzFrrmCtHeHR0rje+fIyCUHou4GqiJdnjF16PLbBqz98TrHye39E7sSzrl9SP8IZxJWG
+ nNeoiqhbyy5dpm7If7Mh+VFtbnvz2Wr1TMql8zLcUNWlLtQo9EpuNfxXwI7nfNFhYYDqd8DNPtro
+ dblldroAI8KHATgZHoO4PEY2qQUxrGNYzTCJzxyrNoU98Y5Y8WXkTpyxfl/rcajklPTlbBsTqbci
+ wHLfmM0CTp/ovpjZygQ2B2TlrDYqiPwmnf+q0l/f7NPAjXHnb0nGIAdYWQ4D7pm1c4T+3v+vSbHo
+ MW0cawkhxzECkrMr9C1WqGEarmSAfsFb+rJCslt7zhqqqaXvl9ctwBtDyyNu8+nxHng94iNhXIx5
+ 7b+Yq3J+Sj6VnCHb/2Xl/zNd8+bOlORoBatWTX7B3digu1gm3OlsNO4LTUQZSbvfDQy84KJYvJSY
+ AU1Z7QoN1dTOcNfC85s2Q2LwuhgpfxGQmjMjfiww==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Yitian Shao <fighters390@qq.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v6 4/5] drm/i915/dp: Always write the HDR content luminance
-Date: Sat, 12 Dec 2026 13:20:38 +0800
-X-OQ-MSGID: <20261212052039.217059-5-fighters390@qq.com>
+Subject: [PATCH v6 5/5] drm/i915/display: Force a full modeset on HDR metadata
+ change
+Date: Sat, 12 Dec 2026 13:20:39 +0800
+X-OQ-MSGID: <20261212052039.217059-6-fighters390@qq.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212052039.217059-1-fighters390@qq.com>
 References: <20261212052039.217059-1-fighters390@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,34 +73,66 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_dp_aux_write_content_luminance() skips the DPCD write when the
-encoder cannot send a gamut metadata SDP. That is backwards: the DPCD
-register is what the AUX HDR interface uses on those platforms.
+intel_digital_connector_atomic_check() flags mode_changed when the HDR
+metadata changes. intel_crtc_check_fastset() then clears that flag again
+when the pipe configuration compares equal to the old one, and the fastset
+comparison ignores the infoframes entirely. A metadata-only change is
+therefore downgraded to a fastset, and intel_dp_aux_hdr_enable_backlight()
+never runs. That function also sets up the PQ decode and the segmented
+backlight, so switching between PQ and SDR without touching the rest of
+the mode leaves the TCON in its previous state.
 
-Drop the check instead of inverting it. INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX
-already tells the TCON whether to use the SDP or the DPCD value, so the
-write is harmless where the SDP takes precedence.
+Flag connectors_changed instead of mode_changed for connectors that use
+the Intel AUX HDR interface. connectors_changed is not cleared by the
+fastset check, so such a commit always results in a full modeset and the
+TCON is reprogrammed with the new metadata.
 
-Tested-by: Daniel Green <danielgreenhome@gmail.com>
+Proper fastset support for the AUX HDR interface can be added later.
+
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Yitian Shao <fighters390@qq.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_atomic.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index 1d113e7..b0d71bd 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -256,9 +256,6 @@ intel_dp_aux_write_content_luminance(struct intel_connector *connector,
- 	int ret;
- 	u8 buf[4];
+diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+index 8badcd4..a9e984c 100644
+--- a/drivers/gpu/drm/i915/display/intel_atomic.c
++++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+@@ -39,6 +39,7 @@
+ #include "intel_cdclk.h"
+ #include "intel_display_core.h"
+ #include "intel_display_types.h"
++#include "intel_dp_aux_backlight.h"
+ #include "intel_dp_tunnel.h"
+ #include "intel_fb.h"
+ #include "intel_global_state.h"
+@@ -141,10 +142,23 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
+ 	    new_conn_state->base.picture_aspect_ratio != old_conn_state->base.picture_aspect_ratio ||
+ 	    new_conn_state->base.content_type != old_conn_state->base.content_type ||
+ 	    new_conn_state->base.scaling_mode != old_conn_state->base.scaling_mode ||
+-	    new_conn_state->base.privacy_screen_sw_state != old_conn_state->base.privacy_screen_sw_state ||
+-	    !drm_connector_atomic_hdr_metadata_equal(old_state, new_state))
++	    new_conn_state->base.privacy_screen_sw_state != old_conn_state->base.privacy_screen_sw_state)
+ 		crtc_state->mode_changed = true;
  
--	if (!intel_dp_has_gamut_metadata_dip(connector->encoder))
--		return;
--
- 	buf[0] = hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF;
- 	buf[1] = (hdr_metadata->hdmi_metadata_type1.max_cll & 0xFF00) >> 8;
- 	buf[2] = hdr_metadata->hdmi_metadata_type1.max_fall & 0xFF;
++	if (!drm_connector_atomic_hdr_metadata_equal(old_state, new_state)) {
++		/*
++		 * The Intel AUX HDR interface sets up the PQ decode and the
++		 * segmented backlight as well, so the TCON has to be
++		 * reprogrammed even when nothing else changes. Force a full
++		 * modeset via connectors_changed so that
++		 * intel_dp_aux_hdr_enable_backlight() always runs.
++		 */
++		if (intel_dp_aux_is_hdr_backlight(to_intel_connector(conn)))
++			crtc_state->connectors_changed = true;
++		else
++			crtc_state->mode_changed = true;
++	}
++
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
