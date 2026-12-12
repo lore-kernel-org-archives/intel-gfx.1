@@ -2,97 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7C1606A31A
-	for <intel-gfx@archiver.kernel.org>; Sat, 12 Dec 2026 19:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F84606A31A
+	for <intel-gfx@archiver.kernel.org>; Sat, 12 Dec 2026 23:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M51Doj7i
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ev7UPmCu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E144310E5EF;
-	Sat, 12 Dec 2026 19:44:12 +0000 (UTC)
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com
- [209.85.208.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ADA1010E634
- for <intel-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 19:44:05 +0000 (UTC)
-Received: by mail-ed1-f42.google.com with SMTP id
- 4fb4d7f45d1cf-6c30ea07359so974023a12.2
- for <intel-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 11:44:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797104644; cv=none;
- d=google.com; s=arc-20260327;
- b=KBbeumZnW3BTtbW7mcyu/YhzUNsVBoOiEtrmR0/0cCubMkQf36XDL7GnAJMn3H8sXP
- M8IyNG7SzTcnJJCY0dCEERBGYrYFwn/3/bEqgBt6Uc7d0DlCJSixipocRRULlTg9J7BN
- HafQLcyAR1BdGCnE3R3iHIx6hCuSNzGjA8zt1h9pQOHklLsCr8YmReTHHOQINtrvY9dm
- bRcRYVhHnO7o9i2LNHfhNlhhwzqPVakFsV5dBGkQTcb9almnDZ4PqV1hXrcYHtWRkX3A
- VPudcmZVNA4Yng1bA1voo/5psWhjjnPeiIUWPUIGrTlxsjJ9uEWQ1LDSkU9meQTQJ+cZ
- wlqw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
- fh=ne1AfpdpkQj33y33W7QsCiYpLL7aRgkb0q/40paWEuY=;
- b=R7Cw4r2vfJW/Zrsr+4+FU3lASRlVnrGHFVWC3juf5QIAFokjFnkfBjwEvmjQFDdY2Q
- 3KPh6/Aj/TNuSaBlGD37Q+wHEDXeG2rEgpfigP4H908mpIuQxsX4svVzYr3vihIwxZe1
- YPnhfL1FNx1FHWzusPIINy+57aV2Y/h4QTHvhg0WKhQzwHh6GYveTntOoL2vDEq3tfjX
- zZ5nsMW2FZX9oZQutJQjLWtua12NkJy+i7M31ANzfs4/IOAq8wwke+StfgqUGn5DNdfX
- 7+fmVCJUGDAPvlP2YbFs6cL6tFIi8/y4VtdrKDOeiKphIxZ+Za8ehZ48Gfvlj3stjab2
- fIkw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7DFE810EA19;
+	Sat, 12 Dec 2026 23:06:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 06D2810EA19;
+ Sat, 12 Dec 2026 23:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797104644; x=1797709444; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
- b=M51Doj7iJIp/a89CIiS5asDt3BDiyRCdCvNwLa4WGgRvhcQbZYUONc15GQ3kN+9/wT
- ilV/bVCjdGaYMAxFokndpSsFIx/tDCoRUWBtpb7lnf0uTRQXni3+jbQA1ZPAGGTh6CgV
- JlcUOE5itvBz3vEFlFiAyoMCEleCSeLqeP3hkSQKpSSc/FaT7PZik9C8rMKGEcIbiiXb
- HZqZmyiB5cexunnMP3p0wpU6FVZYt8nlRt2ctwVL9R7j6Kw3OZ80RUArtzXgj+8oTWQu
- OHD2PvoA4VGPE75ysdGqv+zXICLFqzzhyCDjNKXwcXZoOpYg622VjHeo/xckm5qmE7MG
- uoSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797104644; x=1797709444;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=nethcnEwDEbWL+JkPwjzTANdMW7lh12iKjOdfzWlRNg=;
- b=Eq1VA5pNOUbT9D1nlgSzJboOrHgyvph5mBkgvkPSWM2NOxZcIEp5qdL8Cv1wpvIg/x
- lrhQStWBGDx1cQU9Ze0qBDGMY2ZdKHUmag0aR4GEoVQq4KDnMLM4aph9nF/46NVs5hFa
- FkshZ3GgeCrbjWhGxOvua2T6U6i5szidJYBKx3ts/Dr+CCKQ9wZRj4INv7DVQiSNLgVW
- NPjCsqjqN4rTcSRvYT31dH5YosH7Rj2cCzQLzIjhAWS7KCLsxAzVLCpejRald5KDvOhQ
- 2+pVLX6T16NkEIQSxF4jQbnKMU0sjN6Nlop60SBfDTJ4MP4Re48OqOzB05s01KSsOlTN
- Y7KQ==
-X-Gm-Message-State: AB4q+uHTf2O0NQGx0xaxfuiyADKpu8NlaspQgxnemlx0JUcrq8OI1mT8
- R8upLqLhsFVQBlyjiUHa/Cj9j9QVYYbEjKJfO9yIKs+HS+ac0RNK46SF8TaqnEOYKsHVO5SzKcK
- KGpYhmp4dvDAU83OP+Xx/eA0UBke9cgI=
-X-Gm-Gg: AZFdTZf09nxJsYC4lbskCdsxGCpEeE1xpFMrTUpiJYAQdRfExhoQFJR5E4cGhGLRdzL
- o9S96W8vZazaFw3BXe9QVm35HEMaY0ToUwH+0hWE3+Fbgwh8GWXHT+DhLPA5AktAHK0wg0oX+er
- ofr4Swm9gQQWxzrwJGsAC+sLFq6nD/zGqtRDh6M5B9pP2aMcw+nkTy+Ll3mWmhxroZrilwvIXGi
- J8JxJ5ELq+XNW26FkhcfbUt3eUb8WB7oKMZhRWAqT2qgcAq2E0TVC7fJHOLKA99kvOHLn029aoM
- JHRPfdqYWx2FuO0fbU7cZMdg33119thTSNrMmz05St9c7Vngr+5eQIh9DIjIoebDTPnAsyZWOOX
- PvWALIILEeCwzEJc+j2WtBSpDejcq+brP6M4EcyJbkYIeI3cYX9ZxbnqR9x8at7HoSB5bJeJjW1
- Dx3XojvlguqZMBVpA=
-X-Received: by 2002:a05:6402:c515:b0:6bc:d93f:b587 with SMTP id
- 4fb4d7f45d1cf-6c36c952f6dmr704269a12.26.1797104643832; Sat, 12 Dec 2026
- 11:44:03 -0800 (PST)
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797116794; x=1828652794;
+ h=message-id:date:mime-version:from:to:cc:subject:
+ content-transfer-encoding;
+ bh=BzGN/U3+sEZ9u8Ma9lD+XV6EQeg/wIQSt15z0c1+/HU=;
+ b=ev7UPmCu+rYkXFVu/HNLwnJXLZf9RzwR6qbAzyQ+OcelgiMcTnrwsLb+
+ 39pEjjduS5AL0YrWHoCKy9VCXf2xsJr/SryLxibBPKN2IB20PIxCTxUmc
+ ml2O2VPsy7OXZRw3Va01OUyc2TWLL0YkYEfbifOuZ6pjWkLTtm2rf9xDF
+ WrowLbmv33RU+qUBF/s6aRIr441q0OatY/l8OwYhClTd22eXVaGDHgXWc
+ lTJQRCilU43vVXisRKw48vTWuh5SSiUnG0IQXh1Sn20jBZmV5jjaeWdhz
+ efAYeh1OWZW9HnByyYihe8GX+VybJuUFHxlvKhxZj1t7vSjtiiygo2Ag/ g==;
+X-CSE-ConnectionGUID: Hodpvo3gSjeBv16p/Br2SQ==
+X-CSE-MsgGUID: caO2CvngQSCznc4kTbECrw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6088691"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6088691"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 12 Dec 2026 15:06:34 -0800
+X-CSE-ConnectionGUID: UoLRzNWMQZOSEcQt78u8GQ==
+X-CSE-MsgGUID: JYY9mv8/TYyQgB+uzI86gA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16150214"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO [10.245.245.84])
+ ([10.245.245.84])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 12 Dec 2026 15:06:29 -0800
+Message-ID: <1f78dabf-590c-4a71-9739-ef5ec4ce613f@linux.intel.com>
+Date: Sun, 13 Dec 2026 00:08:08 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210195937.1486041-5-rodrigo.vivi@intel.com>
- <20261210195937.1486041-6-rodrigo.vivi@intel.com>
-In-Reply-To: <20261210195937.1486041-6-rodrigo.vivi@intel.com>
-From: Javier MV <javiermv@gmail.com>
-Date: Sat, 12 Dec 2026 16:43:26 -0300
-X-Gm-Features: Aa3M54rVW0jq7Y-i0NZwXd-JKsVY7iwUn18Z9YUESm7ufD9EUhb9aWecOsGJV7A
-Message-ID: <CAG6q6aWdKrGzGZ+hRbmVh+OyUKg1yumAMQUYQ1ZVKFoOkj9F9Q@mail.gmail.com>
-Subject: Re: [PATCH 1/3] drm/i915/gt: Report request watchdog cancellation as
- a context reset
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
- Andi Shyti <andi.shyti@kernel.org>, 
- Ian Romanick <ian.d.romanick@intel.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+From: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Simona Vetter <simona.vetter@ffwll.ch>, Dave Airlie <airlied@gmail.com>
+Cc: dim-tools@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Oded Gabbay <ogabbay@kernel.org>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
+ <tursulin@ursulin.net>, Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>
+Subject: [PULL] drm-misc-next
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,69 +73,327 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rodrigo,
+Hi Dave, Sima,
 
-I tested patch 1 not as posted here but as it is in your unposted v2
-branch (i915-watchdog-v2, commit 0b850694bd56), on ADL-P (8086:46a8, GuC
-submission), kernel 7.3.8, Mesa 26.3.2, llama.cpp through Ollama, with
-request_timeout_ms=500 for llama-server so that long prompts hit the
-watchdog:
+A bit late, my apologies!
 
-- 20 runs: all got VK_ERROR_DEVICE_LOST, none returned a wrong answer
-  (without the patch, the same runs return wrong answers as success).
-- 20 runs with the series "drm/i915/guc: Fix requests of a banned
-  context never completing" (v5, posted today) on top: the same, no
-  conflict.
-- 300 runs with leak instrumentation on top and vkcube running: the
-  same, and no leak.
+Kind regards,
+~ Maarten Lankhorst
 
-If patch 1 is posted as in 0b850694bd56:
+drm-misc-next-2026-12-12:
+drm-misc-next for v7.5:
 
-Tested-by: Javier MV <javiermv@duck.com>
+UAPI Changes:
+- Document VKMS configfs abi.
 
-One thing I traced in the 300 runs, which is the ordering that the
-Sashiko review raised:
+Cross-subsystem Changes:
+- Update Sumit Semwal's email address.
 
-> + i915_request_cancel(rq, -EINTR);
-> +
-> + if (banned)
-> + intel_context_ban(rq->context, NULL);
+Core Changes:
+- Add helper to get plane type name.
+- Handle underflow/overflow in drm/rect better.
 
-Your branch keeps the ban after the cancel. Once in the 300 runs (one
-cancel each), a second request of the same context expired right after
-the ban, and its cancel ran on the banned context. __guc_add_request()
-then found the context non-schedulable with 40 of its 58 requests still
-pending, and completed only the last one. That is the sequence of the
-leak I traced on stock 7.3.8 and posted in that series' v4 thread:
-https://lore.kernel.org/intel-gfx/CAG6q6aXhtEF8cHdYoPgYwneNp16LwCsE5F8xKgeOyZxa5xF-=g@mail.gmail.com/
+Driver Changes:
+- Assorted fixes and updates to vc4, gud, nouveau, bridge/tc358762,
+  tegra, simple-panel, accel/ivpu, panthor, panfrost,
+  bridge/ti-sn65dsi86, bridge/parade-ps8640, vkms, meson, accel/qaic,
+  imagination.
+- Reorder edp panels, and add SEC LTL101DL02-002.
+- Optimize vkms LUT handling to pass a CI test that used to timeout.
+- Add support for GV11B devices to nouveau, and tegra fixes.
+- Remove V3D 3.3 and 4.1 support from v3d and remove BCM7268 and BCM7278
+  support as well.
+The following changes since commit 92722c4470ba3407aceacbe7ef1a489ae72477d7:
 
-This time it didn't leak: no engine reset landed in between, so the
-late GuC disable reply still found the requests on the context's list
-and cancelled them (47). In the traced leak, an engine reset had first
-put them back in the queue, the reply cancelled none, and they were
-never completed: about 7.5 GB held and a hung reboot. So patch 1 makes
-the race reachable on a plain watchdog cancel, and that series is still
-needed (its patch 1 makes __guc_add_request() cancel all of them),
-unless the ban moves before the cancel. Its v5:
-https://lore.kernel.org/intel-gfx/?q=s%3A%22PATCH+v5+0%2F2%22+s%3A%22banned+context+never+completing%22
+  drm/etnaviv: Add HWDB entry for VIPPico v3 (2026-12-04 10:24:46 +0100)
 
-Two smaller things:
+are available in the Git repository at:
 
-- The instrumentation also showed 100 GuC resets of already banned
-  contexts in the 300 runs. i915 skips those in
-  guc_handle_context_reset() and logs nothing, so they don't show up as
-  GPU hangs.
-- Every cancel logs "context reset due to GPU hang", although there was
-  no actual hang.
+  https://gitlab.freedesktop.org/drm/misc/kernel.git tags/drm-misc-next-2026-12-12
 
-Traced with the help of Claude Code.
+for you to fetch changes up to a2ed11ba63f14b369c5d52b524e83a796338218f:
 
-Thanks,
-Javier MV
+  dt-bindings: gpu: v3d: Remove BCM7268 and BCM7278 (2026-12-11 11:36:28 -0300)
+
+----------------------------------------------------------------
+drm-misc-next for v7.5:
+
+UAPI Changes:
+- Document VKMS configfs abi.
+
+Cross-subsystem Changes:
+- Update Sumit Semwal's email address.
+
+Core Changes:
+- Add helper to get plane type name.
+- Handle underflow/overflow in drm/rect better.
+
+Driver Changes:
+- Assorted fixes and updates to vc4, gud, nouveau, bridge/tc358762,
+  tegra, simple-panel, accel/ivpu, panthor, panfrost,
+  bridge/ti-sn65dsi86, bridge/parade-ps8640, vkms, meson, accel/qaic,
+  imagination.
+- Reorder edp panels, and add SEC LTL101DL02-002.
+- Optimize vkms LUT handling to pass a CI test that used to timeout.
+- Add support for GV11B devices to nouveau, and tegra fixes.
+- Remove V3D 3.3 and 4.1 support from v3d and remove BCM7268 and BCM7278
+  support as well.
+
+----------------------------------------------------------------
+Alexandre Marquet (2):
+      drm/panel-edp: put panel delays in lexical order
+      drm/panel-edp: Add SEC LTL101DL02-002 panel
+
+Guangshuo Li (3):
+      drm/tegra: gr2d: fix autosuspend cleanup during teardown
+      drm/tegra: gr3d: fix autosuspend cleanup during teardown
+      drm/tegra: nvdec: fix autosuspend cleanup during teardown
+
+Guillaume La Roque (11):
+      drm/meson: honor framebuffer offsets for the primary plane
+      drm/meson: isolate primary plane scaler setup
+      drm/meson: keep RGB scanout state per OSD
+      drm/meson: parameterize the G12A OSD color matrix setup
+      drm/meson: handle primary plane zpos allocation failure
+      drm/meson: select RGB plane registers by OSD index
+      drm/meson: serialize OSD state updates with the IRQ
+      drm/meson: publish pending plane updates with the flip event
+      drm/meson: release canvas slots after stopping scanout
+      drm/rect: avoid overflow when clipping distant rectangles
+      drm/meson: add a linear RGB overlay on G12A OSD2
+
+Haoming Gao (1):
+      drm/panthor: Fix overflow in fdinfo engine time conversion
+
+Haoxiang Li (1):
+      accel/qaic: Free the DBC buffer on management transfer errors
+
+Hemanth Selam (1):
+      drm: fix typos in comments
+
+Ian Rogers (3):
+      drm/nouveau: Handle NVIF_CONN_TV in nouveau_connector_create()
+      drm/nouveau: Fix error cleanup in nouveau_connector_create() default case
+      drm/nouveau/kms: Initialize primary_crc for RG CRC capture on GB20x
+
+Igor Velkov (1):
+      drm/panfrost: Enable GPU_PM_RT for RK3399
+
+Jiawen Liu (1):
+      drm/bridge: ti-sn65dsi86: fail PWM probe if runtime PM setup fails
+
+Jonathan Fouquart (1):
+      drm/nouveau/fb/ramnv50: Fixed DDR2 reclocking on NV50 architectures
+
+Jozef Wludzik (3):
+      accel/ivpu: Avoid taking the context lock when unmapping pages
+      accel/ivpu: Separate VA allocator locking from page-table locking
+      accel/ivpu: Shorten bo_list_lock hold time in BO free
+
+Karl Mehltretter (1):
+      drm/imagination: Fix PowerVR UAPI constant references in kernel-doc
+
+Karthik Sarvan (2):
+      drm/vkms: Add DRM_FORMAT_XBGR8888 support to writeback
+      drm/vkms: Set preferred_depth to 24 for XRGB8888 default
+
+Louis Chauvet (7):
+      Documentation: ABI: vkms: Add current VKMS ABI documentation
+      drm/vkms: Reset config->dev when the device creation fails
+      drm/vkms: Add error handling in plane config creation
+      drm/vkms: Simplify plane_release code
+      drm/vkms: Explicitly display plane type
+      drm/vkms: Use enabled/disabled instead of 1/0 for debug
+      drm/drm_mode_config: Add helper to get plane type name
+
+Maíra Canal (3):
+      drm/vc4: Use delayed_work for the BO cache timeout
+      drm/v3d: Remove V3D 3.3 and 4.1 support
+      dt-bindings: gpu: v3d: Remove BCM7268 and BCM7278
+
+Mikko Perttunen (16):
+      drm/nouveau/fault: Mask off instance aperture bits in GV100 fault-buffer entries
+      drm/nouveau: Add helpers for getting memory target's aperture
+      drm/nouveau: Supply aperture to FECS context methods
+      drm/nouveau: Allocate Volta USERD in host memory on VRAM-less GPUs
+      drm/nouveau/mmu: Set cpu_coherent flag at runtime for Tegra
+      drm/nouveau/instmem: Use the coherent aperture for DMA-coherent Tegra allocations
+      drm/nouveau: Use coherent firmware mappings on coherent Tegra devices
+      drm/nouveau/fifo: Allow coherent host pages for USERD
+      drm/nouveau/bar: Add a GPU-only BAR2 address space for GV11B
+      drm/nouveau/fifo: Map Volta copy-engine method buffers in GPU-only BAR2
+      drm/nouveau/fault: Support physical addresses for GV100 fault buffers
+      drm/nouveau: Add GV11B chipset/MMU/devfreq configuration data
+      drm/nouveau: Add ACR loader and PMU firmware boot on GV11B
+      drm/nouveau/gr: Wait for FECS watchdog timeout init completion
+      drm/nouveau: Add GR firmware and context support for GV11B
+      drm/nouveau/tegra: Separate DMA mask width from the IOMMU address bit
+
+Oarora Etimis (5):
+      drm/vkms: init vblank after modeset
+      drm/vkms: use the gamma LUT of the state being composed
+      drm/vkms: precompute the gamma LUT for every channel value
+      drm/vkms: add a KUnit test for the precomputed LUT table
+      drm/ci: drop the kms_plane pixel-format xfails for vkms
+
+Pengpeng Hou (1):
+      drm/bridge: parade-ps8640: select REGMAP_I2C
+
+Ruben Wauters (1):
+      drm/gud: move format init from gud_probe()
+
+Sumit Semwal (2):
+      mailmap: Update Sumit Semwal's email address
+      MAINTAINERS: Update Sumit Semwal's email address and cleanup
+
+Thierry Reding (2):
+      drm/nouveau: Program aperture field where necessary
+      drm/nouveau/fault: Widen engine field
+
+Tomi Valkeinen (13):
+      drm/bridge: tc358762: Clean up register defines
+      drm/bridge: tc358762: Improve SYSCTRL register defines
+      drm/bridge: tc358762: Improve LCDCTRL defines
+      drm/bridge: tc358762: Configure SYSCTRL first
+      drm/bridge: tc358762: Drop SPICMR write
+      drm/bridge: tc358762: Improve DPI enable handling
+      drm/bridge: tc358762: Update comment about the number of lanes
+      drm/bridge: tc358762: Support VTG
+      drm/bridge: tc358762: Fix sync polarities
+      drm/bridge: tc358762: Move tc358762_init() into tc358762_enable()
+      drm/bridge: tc358762: Drop drm_bridge_funcs.mode_set
+      drm/bridge: tc358762: Set DE_POL and DCLK_POL properly
+      drm/panel-simple: Fix powertip,ph800480t013-idf02 timings
+
+ .mailmap                                           |   3 +-
+ Documentation/ABI/testing/configfs-vkms            | 123 ++++++
+ .../devicetree/bindings/gpu/brcm,bcm-v3d.yaml      |  87 ++---
+ MAINTAINERS                                        |   6 +-
+ drivers/accel/ivpu/ivpu_gem.c                      |   5 +-
+ drivers/accel/ivpu/ivpu_mmu_context.c              |  22 +-
+ drivers/accel/ivpu/ivpu_mmu_context.h              |   5 +-
+ drivers/accel/qaic/qaic_control.c                  |   2 +
+ drivers/gpu/drm/bridge/Kconfig                     |   1 +
+ drivers/gpu/drm/bridge/tc358762.c                  | 209 +++++++----
+ drivers/gpu/drm/bridge/ti-sn65dsi86.c              |   5 +-
+ drivers/gpu/drm/ci/xfails/vkms-none-fails.txt      |   2 -
+ drivers/gpu/drm/drm_gem_framebuffer_helper.c       | 116 +++---
+ drivers/gpu/drm/drm_mode_config.c                  |  16 +
+ drivers/gpu/drm/drm_rect.c                         |  19 +-
+ drivers/gpu/drm/gud/gud_drv.c                      | 186 +++++----
+ drivers/gpu/drm/meson/meson_crtc.c                 | 208 ++++++++---
+ drivers/gpu/drm/meson/meson_drv.c                  | 138 ++++++-
+ drivers/gpu/drm/meson/meson_drv.h                  |  46 ++-
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c         |   3 +
+ drivers/gpu/drm/meson/meson_encoder_dsi.c          |   2 +
+ drivers/gpu/drm/meson/meson_osd_afbcd.c            |  36 +-
+ drivers/gpu/drm/meson/meson_overlay.c              |   5 +-
+ drivers/gpu/drm/meson/meson_plane.c                | 416 +++++++++++++--------
+ drivers/gpu/drm/meson/meson_plane.h                |   2 +-
+ drivers/gpu/drm/meson/meson_registers.h            |   5 +
+ drivers/gpu/drm/meson/meson_viu.c                  |  57 ++-
+ drivers/gpu/drm/meson/meson_vpp.c                  |   3 +-
+ drivers/gpu/drm/nouveau/dispnv50/crcca7d.c         |   1 +
+ drivers/gpu/drm/nouveau/include/nvkm/core/device.h |   2 +-
+ drivers/gpu/drm/nouveau/include/nvkm/core/memory.h |   6 +
+ drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |   1 +
+ drivers/gpu/drm/nouveau/include/nvkm/engine/gr.h   |   1 +
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h  |   1 +
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/bar.h  |   1 +
+ .../gpu/drm/nouveau/include/nvkm/subdev/fault.h    |   2 +-
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/mmu.h  |   1 +
+ drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h  |   1 +
+ drivers/gpu/drm/nouveau/nouveau_chan.c             |   4 +-
+ drivers/gpu/drm/nouveau/nouveau_connector.c        |   5 +-
+ drivers/gpu/drm/nouveau/nouveau_platform.c         |   3 +
+ drivers/gpu/drm/nouveau/nvkm/core/firmware.c       |   4 +-
+ drivers/gpu/drm/nouveau/nvkm/core/memory.c         |  25 ++
+ drivers/gpu/drm/nouveau/nvkm/engine/device/base.c  |  28 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/device/pci.c   |   2 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c |  11 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/cgrp.c    |   4 +
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/cgrp.h    |   1 +
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/gf100.c   |   8 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/gk104.c   |  15 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/gv100.c   |  28 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/Kbuild      |   1 +
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf100.c  |   5 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgf100.h  |   1 +
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/ctxgv100.c  |   2 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c     |  15 +-
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h     |   1 +
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gv11b.c     | 113 ++++++
+ drivers/gpu/drm/nouveau/nvkm/falcon/gm200.c        |  11 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild     |   1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c    |  11 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c    |  71 ++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h     |   1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.c    |  15 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gf100.h    |   2 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gm107.c    |   2 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/gm20b.c    |  28 ++
+ drivers/gpu/drm/nouveau/nvkm/subdev/bar/priv.h     |   1 +
+ .../drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c    |  12 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/fault/base.c   |   1 -
+ drivers/gpu/drm/nouveau/nvkm/subdev/fault/gv100.c  |  19 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramnv50.c   |   3 +
+ .../gpu/drm/nouveau/nvkm/subdev/instmem/gk20a.c    |  17 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c     |   3 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/gv100.c    |  17 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/mem.c      |  63 ++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmgf100.c |  35 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmmnv50.c  |  42 +--
+ drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild     |   1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c    |   6 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c    |   3 +-
+ drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c    | 185 +++++++++
+ drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h     |   5 +
+ drivers/gpu/drm/panel/panel-edp.c                  | 204 +++++-----
+ drivers/gpu/drm/panel/panel-simple.c               |  14 +-
+ drivers/gpu/drm/panfrost/panfrost_drv.c            |   1 +
+ drivers/gpu/drm/panthor/panthor_drv.c              |   5 +-
+ drivers/gpu/drm/tegra/gr2d.c                       |   1 +
+ drivers/gpu/drm/tegra/gr3d.c                       |   1 +
+ drivers/gpu/drm/tegra/hdmi.c                       |   2 +-
+ drivers/gpu/drm/tegra/nvdec.c                      |   1 +
+ drivers/gpu/drm/tests/drm_rect_test.c              |  29 ++
+ drivers/gpu/drm/v3d/Kconfig                        |   6 +-
+ drivers/gpu/drm/v3d/v3d_debugfs.c                  | 150 +++-----
+ drivers/gpu/drm/v3d/v3d_drv.c                      |  46 +--
+ drivers/gpu/drm/v3d/v3d_drv.h                      |  17 -
+ drivers/gpu/drm/v3d/v3d_gem.c                      | 120 +-----
+ drivers/gpu/drm/v3d/v3d_irq.c                      |  17 +-
+ drivers/gpu/drm/v3d/v3d_perfmon.c                  |  10 +-
+ drivers/gpu/drm/v3d/v3d_power.c                    |   1 -
+ drivers/gpu/drm/v3d/v3d_regs.h                     |  43 +--
+ drivers/gpu/drm/v3d/v3d_sched.c                    |  18 +-
+ drivers/gpu/drm/v3d/v3d_submit.c                   |  13 -
+ drivers/gpu/drm/vc4/vc4_bo.c                       |  24 +-
+ drivers/gpu/drm/vc4/vc4_drv.h                      |   3 +-
+ drivers/gpu/drm/vkms/tests/vkms_color_test.c       |  54 +++
+ drivers/gpu/drm/vkms/vkms_composer.c               |  47 ++-
+ drivers/gpu/drm/vkms/vkms_composer.h               |   3 +
+ drivers/gpu/drm/vkms/vkms_config.c                 |  20 +-
+ drivers/gpu/drm/vkms/vkms_config.h                 |   2 +-
+ drivers/gpu/drm/vkms/vkms_configfs.c               |   8 +-
+ drivers/gpu/drm/vkms/vkms_crtc.c                   |  24 ++
+ drivers/gpu/drm/vkms/vkms_drv.c                    |  17 +-
+ drivers/gpu/drm/vkms/vkms_drv.h                    |   6 +
+ drivers/gpu/drm/vkms/vkms_formats.c                |  10 +
+ drivers/gpu/drm/vkms/vkms_writeback.c              |   1 +
+ drivers/gpu/host1x/hw/intr_hw.c                    |   2 +-
+ include/drm/drm_gem_framebuffer_helper.h           |   3 +
+ include/drm/drm_mode_config.h                      |   3 +
+ include/uapi/drm/pvr_drm.h                         |   8 +-
+ 120 files changed, 2312 insertions(+), 1198 deletions(-)
+ create mode 100644 Documentation/ABI/testing/configfs-vkms
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/engine/gr/gv11b.c
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c
