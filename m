@@ -2,61 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D804D606A327
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932EC606A329
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=cKuzEywz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UffjysL3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2DBBE10E836;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42CDD10EBE6;
 	Mon, 14 Dec 2026 13:33:32 +0000 (UTC)
-Received: from out02.mxguardian.net (out02.mxguardian.net [67.202.9.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8DFC10E4FD;
- Mon, 14 Dec 2026 04:10:10 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by out02.mxguardian.net (Postfix) with ESMTP id B554364BA8;
- Mon, 14 Dec 2026 04:10:09 +0000 (UTC)
-X-MXG-Results: DI:6449; PI:0; C:C; S:0
-Received: from smtp01.mxguardian.net ([172.16.1.26])
- by localhost (out02.mxguardian.net [172.16.2.140]) (MXG, port 10024)
- with ESMTP id A6pVxAIrPgrA; Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-Received: from mhn.org (mhn.org [52.14.61.233])
- by smtp01.mxguardian.net (Postfix) with ESMTPS id 37ADA60AC3;
- Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
-Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
- [136.56.27.198] (may be forged)) (authenticated bits=0)
- by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BE49uid013350
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
- Sun, 13 Dec 2026 23:10:07 -0500
-DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BE49uid013350
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
- t=1797221407; bh=xQjxZeT8jIaXVCnQhhSNXK19Sz8+KbDv+4eAmjPFdxg=;
- h=From:To:Cc:Subject:Date:From;
- b=cKuzEywz33TeCJ/9aQrShnVUbzfFFBNLgkMEjVEnziL6z6uPNVmxDWCj8501nIzSQ
- pHJrlhLBkYtLb5GEUe4bmvDGxsE0fgkX6u57xicKPzbtZGoJizeLcmuANdcViIvINy
- HnvBcMVVYHMi1CStfvmxyvG2Bfdk3c7/eRdwExME=
-From: Graham Mainwaring <graham@mhn.org>
-To: intel-gfx@lists.freedesktop.org
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Graham Mainwaring <graham@mhn.org>
-Subject: [PATCH v3 0/2] drm/i915/pps: Fix eDP probe after lid-closed docked
- boot
-Date: Sun, 13 Dec 2026 23:09:51 -0500
-Message-ID: <20261214040953.12934-1-graham@mhn.org>
-X-Mailer: git-send-email 2.56.1
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A2DA10F258;
+ Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id D5E02612AE;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797194739;
+ b=erxZFmfSRxZtZ45XUp1+HVpxmqFEvrbHt2pGfJdrCxzM1M9xXUP5ERufbZCY6r/eBKwP
+ A1haokv2aXYN3TD24GNJb38Yfl9UeVkD0SDFg+O0pZY8xvQ+hzWLd9CkMUP7IwQ81aC1j
+ P3VPEAqacjoqVYFdbjpKw0tKCXeprX8f6wmIv8EUqm1zLWx7/GmzbwwK3alRuVVqJ1Q6h
+ YqgUZ/0alMaTH6JWWOCsA/Nx3c2o8HjMVA1xmb0Xs9hnU7qF170mD3btyJeNGCP5SNIIg
+ FL/zjrYmTD+WXa/DocCiOv43AtMVjdHjEdnym8B6SFU7X1BkMkZOSi384vGP3jpMzOw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797194739;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=MV+2ycfpVmTvgnFGtcJK3R3tj17HTijWbJL6Zhxm0j0=;
+ b=RTTR+A0dqNvTZotXWQgYO13VYq2aO7oKgLfUSYL0vBdfgpZ3GquoNrbEWRT1DQLT7jXG
+ zFJ/AgwpRU1jZF6iQ3iBGEHjsybf69DVdMXJkFGblgjV6P719n3mC/6rabgQrVLRZP4L/
+ UiqS7qD6Bf8dcK1W+pMGFw4dTDk/WgQcCuq8Ba9ojID0tRBljc+JcV67ZTC3xsGUhxyeD
+ W8gsRrTCy5Wcu3zQbm5Otc2BLg1iIgWsNRmH78yLKi1Pmglm/2XXjVZfnRfd7TdIyLyDc
+ haVNN61hEbtvtpZkrVE+auDpFKqaQMUdLK8aOeS6mm5ijGS3P6i/eEOZPEzGoCI9trA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 719F31F01566;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797194739;
+ bh=MV+2ycfpVmTvgnFGtcJK3R3tj17HTijWbJL6Zhxm0j0=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=UffjysL3EOcSt3QKt9t0+lWkfJWDxf4D2k8icL5WsI1CAss1/E5Q5xXXjUV/2XAZP
+ /SvmY+QVnzl3uw6EVMn4RdabNmj84lwcQumIEXNHlVWg0fWWJKEoIpeY2InEJY9vG3
+ KwrpB5PcrBXgNeGQ4mNaOpICYVb+TpQB3ehiJ22+YrM14HKr38axUXHBwjT1OQu6eA
+ i/uttD7TgEu4kagE1J0sK3qydK4eMzyilQn3vh00VodC0wNF8G6/oZotO9yFGuH5by
+ QJBioUL4HhJ9tWVl7VyBeor0dUrxx5IPJYkugrWIvHA0QtSPa72kxhlnHJhTAJ01b0
+ R0ed+K0Mpeyuw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id F0949536C6;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Sun, 13 Dec 2026 20:45:38 +0000
+Subject: [PATCH 4/9] drm/probe-helper: Use drm_connector_for_each_mode()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-4-3d30b2915dfa@hsal.es>
+References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1743; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=t87GylkbAqZlesZHPdVGzZILaXlsLS6brSOEdkKxOqM=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ30vuqNf92nNQ+/NqpsM2zK0HbIs1kiq//2Btj
+ rHMuVrAdqejlIVBjItBVkyRRfeGJwPLxMkzc4qeL4GZw8oEMoSBi1MAJhKsw/A/hvnJ8iO+JW79
+ PmIPElnVjKs0pGqMD+jOX+xVG1Vt/H8Cw/9UvcawGxNLAq4meHj9+HEy9ZWcaPBTzxuveyt3Cc+
+ uK+QGACz8R84=
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,87 +109,61 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hugo@hsal.es
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Hugo Sales <hugo@hsal.es>
 
-On my Dell Precision 5680 with a Dell WD25TB5 dock, booting with the
-lid closed leaves the internal panel black after opening the lid and
-undocking. Booting with the lid open initializes the panel normally.
+drm_helper_probe_single_connector_modes() and
+__drm_helper_update_and_validate() run under mode_config.mutex. Walk
+connector->modes with drm_connector_for_each_mode() so lockdep checks
+it, not only the WARN_ON() at the start of the probe
 
-I reproduced this on drm-tip at commit 7d1d3796a8f2 with drm.debug=3D0x1e=
-.
-i915 selects PPS 1 for DDI A, rejects it as unusable, and disables eDP.
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+---
+ drivers/gpu/drm/drm_probe_helper.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-After correcting PPS selection, the panel was detected and the backlight
-came on, but the screen stayed black. A longer wait before the first AUX
-access let i915 read the panel capabilities and train the link at 2.7
-Gb/s per lane over two lanes.
+diff --git a/drivers/gpu/drm/drm_probe_helper.c b/drivers/gpu/drm/drm_probe_helper.c
+index 856b40fdaac4..65c8b1db9dcc 100644
+--- a/drivers/gpu/drm/drm_probe_helper.c
++++ b/drivers/gpu/drm/drm_probe_helper.c
+@@ -460,7 +460,7 @@ static int __drm_helper_update_and_validate(struct drm_connector *connector,
+ 	if (connector->stereo_allowed)
+ 		mode_flags |= DRM_MODE_FLAG_3D_MASK;
+ 
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		if (mode->status != MODE_OK)
+ 			continue;
+ 
+@@ -582,7 +582,7 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+ 		WARN_ON(ret < 0);
+ 
+ 	/* set all old modes to the stale state */
+-	list_for_each_entry(mode, &connector->modes, head)
++	drm_connector_for_each_mode(mode, connector)
+ 		mode->status = MODE_STALE;
+ 
+ 	old_status = connector->status;
+@@ -714,7 +714,7 @@ int drm_helper_probe_single_connector_modes(struct drm_connector *connector,
+ 	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] probed modes:\n",
+ 		    connector->base.id, connector->name);
+ 
+-	list_for_each_entry(mode, &connector->modes, head) {
++	drm_connector_for_each_mode(mode, connector) {
+ 		drm_mode_set_crtcinfo(mode, CRTC_INTERLACE_HALVE_V);
+ 		drm_dbg_kms(dev, "Probed mode: " DRM_MODE_FMT "\n",
+ 			    DRM_MODE_ARG(mode));
 
-Patch 1 prefers usable, unowned sequencers during the fallback scan.
-If only an unusable sequencer is free, i915 selects it so the existing
--ENODEV path can turn off VDD left on by the BIOS. Patch 2 uses the
-existing 210 ms eDP power-up limit as a minimum wait before cold AUX
-probing when the VBT supplies no power-up delay.
+-- 
+2.56.0
 
-I boot-tested v3 on drm-tip at 28a267bdafae, docked with the lid
-closed. DDI A selected PPS 0 and waited 210 ms before reading DPCD.
-The internal link trained at 2.7 Gb/s per lane over two lanes before
-undocking, after undocking, and after redocking.
-
-DDI B had an initial assignment of PPS 1 and i915 cleared BIOS VDD
-on that sequencer. I tested the new last-resort fallback in a local
-harness with simulated PPS states. With PPS 0 in use and PPS 1 free
-but unusable, the code selected PPS 1 and returned -ENODEV. With both
-sequencers in use it returned -EBUSY.
-
-Debug logs from drm-tip and Fedora 45 boots are here:
-
-https://github.com/ghjm/kernel-patch-i915-pps/tree/main/logs
-
-I also opened an issue here, which has additional context, system
-information and discussion:
-
-https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/18025
-
-I used OpenAI Codex to help analyze the logs, develop and test the
-fixes, and draft the commit messages and this cover letter.
-
-Thanks,
-
--Graham
-
-Changes in v3:
-- Preserve BIOS VDD cleanup when the fallback scan finds only an
-  unusable sequencer free, as pointed out by Sashiko.
-- Patch 2 is unchanged.
-
-v2: https://lore.kernel.org/r/20261213014101.9920-1-graham@mhn.org
-
-Changes in v2:
-- Limit PPS validity filtering to the fallback scan. Preserve the
-  existing -ENODEV path and BIOS VDD cleanup for an unusable PPS
-  explicitly assigned by the VBT.
-- Add a Fixes tag to patch 1.
-- Patch 2 is unchanged.
-
-v1: https://lore.kernel.org/r/20261212092046.11598-1-graham@mhn.org
-
-Graham Mainwaring (2):
-  drm/i915/pps: Prefer usable sequencers in the fallback scan
-  drm/i915/pps: Use the eDP power-up limit for cold AUX probing
-
- drivers/gpu/drm/i915/display/intel_pps.c | 39 +++++++++++++++---------
- 1 file changed, 25 insertions(+), 14 deletions(-)
-
-
-base-commit: 28a267bdafae334b83ffd9aed878725e8dd6a71a
---=20
-2.56.1
 
