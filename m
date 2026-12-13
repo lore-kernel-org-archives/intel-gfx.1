@@ -2,68 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DBF606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705DB606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbTPCi66
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXoWuDQu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C855610F63B;
-	Mon, 14 Dec 2026 13:33:47 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D9ED10F264;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF1C510F633;
+	Mon, 14 Dec 2026 13:33:48 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ECDE210F261;
  Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3747244263;
+ by tor.source.kernel.org (Postfix) with ESMTP id 426B16011C;
  Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
  t=1797194739;
- b=FTfmZV3fv8aUs9Z6WE4usa3YnUEsGKF+zpHoK5XjxZQ3k6lIOs/Mh8tDb8s9VQB0PCp3
- ROloRuu2fayb32eIia5K3KZ6/4axXuny++/Bqe42ya2DfnOhOzrhvTPooGijoczEmtns5
- +Nlvix/nx9QG8e2j68/y80kpMlyhrg6wpAcfL6rscVLNHgIN3Iu24dE3ad6gBzBmVA6ZX
- 5Wdb34ENYNbazr9ltA4oiMQcwDw4/+CR7EdpVTtGwqthLLPnlFENBJKw3LVvduKdFvxin
- 14pxm/KOsQ8/ik31eCakoO79URA3eBmdgMEpg0BHIBKAE8t437jgAeKriVgxPvpzvFg==
+ b=rc/sAj0EFVcKJv9l9K/a5BnMtESSy++yAXhxRxUpSZ49UUhzfHo5ljXD+zWpTbYj9qaY
+ jRoTcg/Ofh0rPPtvlil/leKzsrsdxi1UGAQjBfRONLJGmN4H/N5IE5iy6kb4pAoVOr+Y7
+ e727pnpqa87gaqyqUNZdMdJHgJhMUDHAOg6Bo9H+BTtW6jWGarFsjc8DstjcFnSfAwUHg
+ Odjmx8mL41OEmFrNeJQoKFpJESNQotsRaayP+lbVUbm2oi6Sg9Dqzrx5dR3EM3plbms6f
+ 7A+gC692LuTazlopCqABe84nWW4ojugtLgwhJU/orBV/Gjzas7A/p+eu5ZfRAs7yKXA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
  c=relaxed/relaxed; t=1797194739;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
- b=VANUynhuRiALUdJmZDuX0J7CQqOEpfTsSmDhdHs/DC+2U5Twb7uH2L+jRPzZe1WweTma
- M8LcNUlV/qaMHc8tUaaJYTpZwZxKwWUNSXNsO8TbFIyP57dx6R3wzPxtjPePhkmKeRwPs
- 6kUvabC9+Ip803Vw7msl4wLZGlzsROtREzAxJxC6bu3urDUIHNK19iyDWoveubw1FYmKo
- ufOBm4jb3xtYb6a/XBD2IF56lax210ftTbfTQJxrEB9kAsRRp8Wixg8LJIqL/1ieLwYez
- 1p1lEGd5iSg6QYa6yZc6jStuuC2xkv67SFKZoGoHrA1c3WyyuKwGheUWfFilm9vSsWw==
+ bh=7UxpBXQ/3E6tHD+s0EEhgDLBgZ4LjW+VPiBqk+HV4xs=;
+ b=JIR4HvcRtKkpnWb8cOL0zyaJHsEjq2YToWkE/KgAKgaL6eC33ltBmY5Gv7BePp10Df6g
+ yMLfLAZJHsq1BPiS7kb9JZdKtgPypHQWjoUx9ye3eDQ47ZbABQxBs55DfmI9gadkykn5o
+ 2r+0WzbAOU3v2fH11fCFlhZF2mKBT7Kjt0x8/ZxVs65vG9un1ypxQtE4m1plKgC85lJ2D
+ H64vXM8vVSrZIXRSfz5i55xd/iLBuzPkkVOVA7Sv1To3lcBCl25fNzHzP7hXvlDXT1bBi
+ jNGaD/uVUL+QNkwx4bCH6CkPnTxI3OZctMgWhD2KA+787RP4ZNYowGvpHsORT6icexQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 042491F01563;
- Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id C55391F01562;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797194739;
- bh=iE7SLtxfHeQWFw3s4E9z9b7SXdLFUmlJWjRaZtQp4Bg=;
+ s=k20260515; t=1797194738;
+ bh=7UxpBXQ/3E6tHD+s0EEhgDLBgZ4LjW+VPiBqk+HV4xs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=GbTPCi66jMdwpKNogeKSAj3tiiBzn7bHgHdJzCT3ZEMCngl6siHLc9p9bJ50ZZk74
- HPG/n3ijpH7drfCJKJWR+NJt5oXJsdPa6TZ04aWKs3ExtCo6dJunY2gWgQEpjt2Xax
- q9ATBWLmuB6Wd6RBDIvHcnvMYTVbvA1BhY/PiV98CyQwXgIJq5AioFy8WtdJIbEXqM
- 3ze7hY0lR7QUwAdWxG3rW+OdwvyMiLKNhf25WhdAx6K9TzkLcevwPwz3ok2KhtnARm
- WDf3D9qzasmvg1HGXw/2RGm7UlZ8QY1oVqoDVWyfzPgoezsgb1bwf1kTW94P0v1hga
- OD7e+isgYWiCg==
+ b=fXoWuDQumZue2C7e3vl2CxhNpAYp3pXS6Z1EsOKPWQP3nTbr1D7Ki5/dXJuFnC81M
+ WSVTnAYhdG9Sl8dGDX7Z2fRoWdANB4uxPYYVdbsGaUQbpQew/Ii3AiF1xyRqYeIqaf
+ V6IicYtfPMBuShUyAbcgLJbnPgOlwf7HKU8ZJywDX1/uoWpwzhK69ZKp71rzAOvwFp
+ GZ4UtikuGcUuy/Cca5fnML5YEfeYs9ioRX2Gq39G/zM38gsD7kfTlwZmbRHtwEI+CP
+ 5dGcaAOGMUZI8zm//To8EiOlrnByd8pUZIJbISNoZW48PDDKKcdbbGWHDPXbciYvep
+ DHC553FaIA+DQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 84BBD536BE;
+ by lkml.kernel.org (Postfix) with ESMTP id 529F8536B5;
  Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
 From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sun, 13 Dec 2026 20:45:36 +0000
-Subject: [PATCH 2/9] drm/connector: Use drm_connector_for_each_mode() in
- GETCONNECTOR
+Date: Sun, 13 Dec 2026 20:45:35 +0000
+Subject: [PATCH 1/9] drm/connector: Add drm_connector_for_each_mode()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-2-3d30b2915dfa@hsal.es>
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-1-3d30b2915dfa@hsal.es>
 References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -87,18 +86,18 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
  Hugo Sales <hugo@hsal.es>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1620; i=hugo@hsal.es;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2298; i=hugo@hsal.es;
  h=from:subject:message-id;
- bh=1jjIZKzoQlaFVVVNpUnYeTn4YcfWxXntx5XAifwQArw=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ38fxtez4mhL5d8/sQt2i6BmnJEuq9ATiy0Ved
- O95ZLb3bH1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATGT9eUaGFf2LPupW+Cwr
- 9HByOP0mYxvLY76KzVGLNp5KvN5j+/gHFyPDu5TWeE4HgUL5Myv7lq78eqdh08S4bgeZZU/2ZcX
- n3JDhBgArxUrZ
+ bh=JKHqg5OMNipcN3YDMNUICGXlNgXAZhU0v5utbzB8BIw=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3ye6rUoVN+ZSst/07ODOqc/E/i58nDyh19Ts0
+ jcZuTu+QnM7SlkYxLgYZMUUWXRveDKwTJw8M6fo+RKYOaxMIEMYuDgFYCKHrRkZVsiJh+9POxkY
+ tvHT0cAL1bKuDMrTXzF1nxc1T54bUXfiLsN/D/knS03ObrbZff9wNrdiT/jEkElBD1w6wvTn9Z1
+ 7b5zKDABmKEgp
 X-Developer-Key: i=hugo@hsal.es; a=openpgp;
  fpr=193D095149CF7E8737B39064D912B0DB205A91C1
 X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
 X-Original-From: Hugo Sales <hugo@hsal.es>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -122,45 +121,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Hugo Sales <hugo@hsal.es>
 
-drm_mode_getconnector() holds mode_config.mutex. Walk connector->modes
-with drm_connector_for_each_mode() so the loops assert it
+Add drm_connector_for_each_mode(), which asserts mode_config.mutex
+with lockdep like drm_client_for_each_modeset(), and
+drm_connector_assert_modes_held() for callers that use
+list_empty() or list_first_entry()
 
+Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Link: https://lore.kernel.org/r/auh8pUx_kXUYSdZ8@intel.com
 Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
- drivers/gpu/drm/drm_connector.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/drm/drm_connector.h | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index da0b16f25ac4..75e64d5fbbd7 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -3701,7 +3701,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 	out_resp->connection = connector->status;
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index 2f9dd780809f..c5d20bc830c7 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -2433,7 +2433,8 @@ struct drm_connector {
+ 	/**
+ 	 * @modes:
+ 	 * Modes available on this connector (from fill_modes() + user).
+-	 * Protected by &drm_mode_config.mutex.
++	 * Protected by &drm_mode_config.mutex. Walk it with
++	 * drm_connector_for_each_mode(), which asserts the lock.
+ 	 */
+ 	struct list_head modes;
  
- 	/* delayed so we get modes regardless of pre-fill_modes state */
--	list_for_each_entry(mode, &connector->modes, head) {
-+	drm_connector_for_each_mode(mode, connector) {
- 		WARN_ON(mode->expose_to_userspace);
+@@ -3062,4 +3063,29 @@ int drm_connector_attach_color_format_property(struct drm_connector *connector,
+ 	drm_for_each_encoder_mask(encoder, (connector)->dev, \
+ 				  (connector)->possible_encoders)
  
- 		if (drm_mode_expose_to_userspace(mode, &connector->modes,
-@@ -3718,7 +3718,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 	if ((out_resp->count_modes >= mode_count) && mode_count) {
- 		copied = 0;
- 		mode_ptr = (struct drm_mode_modeinfo __user *)(unsigned long)out_resp->modes_ptr;
--		list_for_each_entry(mode, &connector->modes, head) {
-+		drm_connector_for_each_mode(mode, connector) {
- 			if (!mode->expose_to_userspace)
- 				continue;
- 
-@@ -3751,7 +3751,7 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
- 		}
- 	} else {
- 		/* Clear the tag for the next time around */
--		list_for_each_entry(mode, &connector->modes, head)
-+		drm_connector_for_each_mode(mode, connector)
- 			mode->expose_to_userspace = false;
- 	}
- 
++/**
++ * drm_connector_assert_modes_held - check that the mode list of a connector is locked
++ * @connector: &struct drm_connector pointer
++ *
++ * Asserts with lockdep that the caller holds &drm_mode_config.mutex, which
++ * protects &drm_connector.modes
++ */
++#define drm_connector_assert_modes_held(connector) \
++	lockdep_assert_held(&(connector)->dev->mode_config.mutex)
++
++/**
++ * drm_connector_for_each_mode - iterate over the modes of a connector
++ * @mode: &struct drm_display_mode pointer used as cursor
++ * @connector: &struct drm_connector pointer
++ *
++ * Iterates over &drm_connector.modes. The caller must hold
++ * &drm_mode_config.mutex. The loop body must not remove @mode from the list
++ */
++#define drm_connector_for_each_mode(mode, connector) \
++	for (({ drm_connector_assert_modes_held(connector); }), \
++	     mode = list_first_entry(&(connector)->modes, \
++				     struct drm_display_mode, head); \
++	     !list_entry_is_head(mode, &(connector)->modes, head); \
++	     mode = list_next_entry(mode, head))
++
+ #endif
 
 -- 
 2.56.0
