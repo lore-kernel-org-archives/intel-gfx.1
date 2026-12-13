@@ -2,75 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1707606A32D
-	for <intel-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62DC606A32C
+	for <intel-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=markrose.ca header.i=@markrose.ca header.a=rsa-sha256 header.s=google header.b=TJw+WnML
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=PluNqWrz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 141F610E7A2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AAB2210E803;
 	Sun, 13 Dec 2026 17:33:25 +0000 (UTC)
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com
- [209.85.214.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F3DCA10EAF9
- for <intel-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 03:31:34 +0000 (UTC)
-Received: by mail-pl1-f179.google.com with SMTP id
- d9443c01a7336-2f046b0adc0so12932875ad.1
- for <intel-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 19:31:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=markrose.ca; s=google; t=1797132694; x=1797737494; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=pBxycX1dWYiw1MN4M7G1+00hja9rYU0OkacxUm13s44=;
- b=TJw+WnMLOg5ztsp/5QCXZNdSVSmzaHH2N8VScFPrS52qUF1o1ZYkEDurW86Z0Yhv5k
- ZpzUyj7iL7Q2+hW+RRMrJ/eMkO9Paf4mdJZ6egdZmt6TtRsAj8gsvJwSrpYS4jUvHlb6
- 2IsIlbaOBU1hvCUKP8cTELyVhOcRA80CyaUp4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797132694; x=1797737494;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=pBxycX1dWYiw1MN4M7G1+00hja9rYU0OkacxUm13s44=;
- b=NXIJK7MY3rn9GV5D7Z8y4n0DXIrBpayYbfQG/3UO6wTQvtJ1uqpWXxTOnohJLdyaAq
- EnZKyy4cf23F47yG7q9JleUns1rh54My4caoISp6bIM+NyhSkvp3cSv17vMg44ZrSDXC
- 1lnpIy2zW3ea71lpvgK+4f2PwDHL2wTG67eirqscZ0NM787NmN2e9SKgK2z+ZaUQ1psv
- aQu7gp0u6LNLiObwjuiknztt5HRk0pGvOjZDpnefFcbUaxFeFPurUMnr7N+K592pDiNY
- BDfO8c8QvzqO6gIzGJztCFCtpaO4gAVk2A3COxtLzknKMpsig9pR1hsL9yl9gWrx6EVa
- 1KdA==
-X-Gm-Message-State: AB4q+uE1pmxDInzNdtDMy3mIUTMKailyov7GV8Z7o8N9y3cRQwikm9V3
- kwPsbVRfZHgGR8KUjMUdQDuJ5Nr3t4LkRToi1LR2TBD8vN18phkewEtqAh6sQiBp4goPfRXJNaj
- htTjd3JMPIw==
-X-Gm-Gg: AZFdTZfk5dsyNvM0DQDU9A2uAj3NXHURBd45C4z3lCfnbZ1TXUXUEO3UChd2URFqo7w
- qOxuh3iJ6QmrelB1rXiSJ3CYEzs1eyEx8oZK9JIm08cVSsGnD9DEVtBFCoeDdKzNt7z4EIaVx0M
- GP85rRWUeoZGbo+X/AR+2aTl0VTIBmY/y97xwd+WMmRVdmC6XtKlTO1rhokZk43Qzue16TA8gt3
- O5oEitY6FGgjdpp5KmqcbusAt0/1bq5Vtvh2MOR/CqlKKkscjLbMRrF5EZ1vd77hJ/Giercj9Vu
- 7LRpsZW5Slh912iyMk+IsfyjxLU9TmaPAUjGZwkEdkZ8cq4FpDJq/LW/4LzBoGxl8Ezt841CUl3
- /T5m53m+c1D/my9i0ohw1fsKsHTySu4eTex/dogky+BvVEXoVHiKPp4+KXt9w7qMzLhFrym1aFi
- nUIOCI7qio047LgVbh9zzQQTyfhAx5k3XQ5VYpUqKPARMRh25jbh0PcSfoLTLfjhVn9edAT8ER7
- YCVAopJvclPrc50+Zqt6A3p19AHY6HYql/4WBwcHTaPwFAR5H32v/ejXMGIxqs9EkK8GWdoxY+M
- K+JoZH56arX5QiyZn0JFp7WGVIH3b5GItuFFeCgYIDHATPeaRd0Pdl8=
-X-Received: by 2002:a17:903:3d0c:b0:2ef:e9df:2432 with SMTP id
- d9443c01a7336-2f49f585d39mr24849885ad.68.1797132694427; 
- Sat, 12 Dec 2026 19:31:34 -0800 (PST)
-Received: from mark-precision7750.localdomain ([44.32.181.45])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f4b307b73asm11192785ad.15.2026.12.12.19.31.32
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 12 Dec 2026 19:31:32 -0800 (PST)
-From: Mark Rose <markrose@markrose.ca>
+Received: from out01.mxguardian.net (out01.mxguardian.net [54.88.152.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7DC310EA09;
+ Sun, 13 Dec 2026 01:41:19 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by out01.mxguardian.net (Postfix) with ESMTP id AEC6864C09;
+ Sun, 13 Dec 2026 01:41:18 +0000 (UTC)
+X-MXG-Results: DI:6449; PI:0; C:C; S:0
+Received: from smtp01.mxguardian.net ([172.16.1.26])
+ by localhost (out01.mxguardian.net [172.16.1.181]) (MXG, port 10024)
+ with ESMTP id L_e1_AIqrJQU; Sun, 13 Dec 2026 01:41:17 +0000 (UTC)
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+Received: from mhn.org (mhn.org [52.14.61.233])
+ by smtp01.mxguardian.net (Postfix) with ESMTPS id 18AC160324;
+ Sun, 13 Dec 2026 01:41:16 +0000 (UTC)
+Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
+ [136.56.27.198] (may be forged)) (authenticated bits=0)
+ by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BD1f8dQ3951297
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Sat, 12 Dec 2026 20:41:15 -0500
+DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BD1f8dQ3951297
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
+ t=1797126076; bh=wzQG6oVqRku/VimqBySKidMrgPiZer3sPy0qssuwja0=;
+ h=From:To:Cc:Subject:Date:From;
+ b=PluNqWrzkh9kDQQ9VoMzj5qC7HfFLev4vFtlDxYxZDvr8YaK1HXphsNusbG7KPD1t
+ 0wMM1KbgeNtgzdFEoEsYxbvQyp3ADo5lTe/CN+ETZns4+aL5MAvE7DxX2uFmp5tp2N
+ DvHAyamh8nHZPTh9BEzazVfQOPKhJCj90zhcukD8=
+From: Graham Mainwaring <graham@mhn.org>
 To: intel-gfx@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
  Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/i915/gem: Unpin userptr pages if submit_init fails
-Date: Sat, 12 Dec 2026 21:31:30 -0600
-Message-ID: <20261213033130.12160-1-markrose@markrose.ca>
+ Tvrtko Ursulin <tvrtko.ursulin@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Graham Mainwaring <graham@mhn.org>
+Subject: [PATCH v2 0/2] drm/i915/pps: Fix eDP probe after lid-closed docked
+ boot
+Date: Sat, 12 Dec 2026 20:40:59 -0500
+Message-ID: <20261213014101.9920-1-graham@mhn.org>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 13 Dec 2026 17:33:15 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -83,56 +71,77 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-i915_gem_object_userptr_submit_init() hands its pinned page vector to
-obj->userptr.pvec and then drops its page reference with a bare
-decrement. If ____i915_gem_object_get_pages() fails (the object was
-marked I915_MADV_DONTNEED, or allocation or DMA mapping failed), that
-was the last reference: page_ref goes back to 0 with pvec still set, and
-nothing unpins the pages again, even after the object and the process
-are gone.
+Hi,
 
-The next execbuf also spins: submit_init returns early because pvec is
-set and the notifier sequence is unchanged, userptr_get_pages() returns
--EAGAIN because page_ref is 0, and the slow path retries until an
-invalidation hits the range.
+On my Dell Precision 5680 with a Dell WD25TB5 dock, booting with the
+lid closed leaves the internal panel black after opening the lid and
+undocking. Booting with the lid open initializes the panel normally.
 
-Any client of the render node can trigger it with I915_GEM_USERPTR,
-I915_GEM_MADVISE(DONTNEED) and an execbuf using the object.
+I reproduced this on drm-tip at commit 7d1d3796a8f2 with drm.debug=3D0x1e=
+.
+i915 selects PPS 1 for DDI A, rejects it as unusable, and disables eDP.
 
-Use i915_gem_object_userptr_drop_ref(), which unpins and frees the
-vector when the last reference goes.
+After correcting PPS selection, the panel was detected and the backlight
+came on, but the screen stayed black. A longer wait before the first AUX
+access let i915 read the panel capabilities and train the link at 2.7
+Gb/s per lane over two lanes.
 
-Fixes: b4b9731b02c3 ("drm/i915: Simplify userptr locking")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mark Rose <markrose@markrose.ca>
----
-This was found by an AI-assisted review (Claude) of the i915 driver; the
-assistant also wrote this fix. I reproduced the leak on v7.4-rc6
-(Comet Lake) and confirmed the fix.
+Patch 1 skips unusable sequencers in the fallback scan and preserves
+VDD cleanup for an unusable sequencer explicitly assigned by the VBT.
+Patch 2 uses the existing 210 ms eDP power-up limit as a minimum wait
+before cold AUX probing when the VBT supplies no power-up delay.
 
- drivers/gpu/drm/i915/gem/i915_gem_userptr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I boot-tested the v2 patches rebased onto drm-tip commit 28a267bdafae,
+with the laptop docked and the lid closed. The external display
+initialized, and the built-in panel rendered after opening the lid and
+remained usable after undocking. With drm.debug=3D0x1e, the log shows
+i915 selecting PPS 0, waiting 210 ms before reading DPCD over AUX, and
+training eDP at 2.7 Gb/s per lane over two lanes. Link training also
+succeeded after undocking and redocking.
 
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-index 043095f93a..e20785d62a 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-@@ -294,7 +294,7 @@ int i915_gem_object_userptr_submit_init(struct drm_i915_gem_object *obj)
- 		ret = ____i915_gem_object_get_pages(obj);
- 	}
- 
--	obj->userptr.page_ref--;
-+	i915_gem_object_userptr_drop_ref(obj);
- 
- out_unlock:
- 	i915_gem_object_unlock(obj);
--- 
+Debug logs from unpatched drm-tip, both patched drm-tip tests, and
+comparable Fedora 45 boots are here:
+
+https://github.com/ghjm/kernel-patch-i915-pps/tree/main/logs
+
+I also opened an issue here, which has additional context, system
+information and discussion:
+
+https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/18025
+
+I used GPT-6.2-Sol to help analyze the logs, develop and port the
+fixes, and draft the commit messages and this cover letter.
+
+Thanks,
+
+-Graham
+
+
+Changes in v2:
+- Limit PPS validity filtering to the fallback scan. Preserve the
+  existing -ENODEV path and BIOS VDD cleanup for an unusable PPS
+  explicitly assigned by the VBT.
+- Add a Fixes tag to patch 1.
+- Patch 2 is unchanged.
+
+v1: https://lore.kernel.org/r/20261212092046.11598-1-graham@mhn.org
+
+Graham Mainwaring (2):
+  drm/i915/pps: Skip unusable sequencers in the fallback scan
+  drm/i915/pps: Use the eDP power-up limit for cold AUX probing
+
+ drivers/gpu/drm/i915/display/intel_pps.c | 28 +++++++++++++++---------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+
+base-commit: 28a267bdafae334b83ffd9aed878725e8dd6a71a
+--=20
 2.56.1
 
