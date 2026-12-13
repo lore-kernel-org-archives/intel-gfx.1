@@ -2,82 +2,105 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E31606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7292C606A32D
 	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g0zyTPdN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD27v2aB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9CBEB10F5F9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ACA2E10F5FE;
 	Mon, 14 Dec 2026 13:33:32 +0000 (UTC)
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com
- [209.85.214.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACADD10E21F
- for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 08:16:48 +0000 (UTC)
-Received: by mail-pl1-f169.google.com with SMTP id
- d9443c01a7336-2f066274caeso19265495ad.2
- for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 00:16:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797236208; x=1797841008; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=YlqCEFrrvyLQedgJT94gp5uia2sGHcMO6lXcKbRwbso=;
- b=g0zyTPdNvUNRdbsZDj41KuXGOmV3R/PnJMsGmY5fM4U9rywrzapmzn7SkVJqz2MSjx
- wCNu318ZaEpsFh8H6Pu+OsmihVeo9FBfYs0EhOzupLAuNFoDAtT5Bzzvw2kEmvhWY/oz
- OwQyU//Jvi+X0dRYAvPJ2sZAVLsvIf0SiQ9YGtJHuo/igiPav/9syHsYBsR7TnR/149y
- OPBEEWsRg6a8cfgKfVDbMcaqEITJpMyySqdt/Sufda0Hr8KSWPjECK+aGGA9kx9/O7Ra
- 5AknPJ++kRTYAvV9r+XdtIDwVHhYlOfdpx3/eIGzopEswEZ371CUvqQ7r09Q22O+u0Ux
- 0bMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797236208; x=1797841008;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YlqCEFrrvyLQedgJT94gp5uia2sGHcMO6lXcKbRwbso=;
- b=U/nD6R9ZYmqMjtsbMCd0Z8ifciUO+IWbdwUWe7L8N5JrdGoZYuNejmuanwqOTobViC
- Ba9h7Y47N7yyK/wsczPNpxqVvm/KttxqeROG/3ohBzfavg1Xw/Jx1/JdRqS7Q5nCsmmd
- Tl6XDvfrwGD3JrqODlQdKj753uwDq7pOx8JyuROPythF1B6CmCBnG3IErVL0M+2Vrtjx
- 8C7YIyanxQTXvLLK/+6Ua+pTYnCd7HHOR1REJkyhixiay5Adwzn721PDkuEtkJjsHN2o
- pO7dedBO6oVIJchcqtt81UGdPEXE/9djdRCedQspLp1lcZ2HLZtwB4RcZktCl3UUsrT9
- 2anw==
-X-Gm-Message-State: AB4q+uFR/MfykMBSfb/MoHVVzeYBG7Bgzl/HtJVofHLKHy3l0DyuChE6
- R/DfLgl9UAn1MUYLwGIOFHVczMctvolplPNeLXqIHvE2s4ljqcOFB3A3IBqtfzN/y2TpO2YKdA0
- VXkq0pFw=
-X-Gm-Gg: AZFdTZdmhnazqc9V8PIwKHBLj39MUKflBISCgYFfgE1JKBI6zoFoxTVBcMKcE2HxQZz
- Ju1yu1W3nz5qykP8TTtZZt39+8QGOv/cD8bkUBxt+JWnuezypaF1GnmG4gU30rYHnryA4C/loMv
- hSZb6XyeBtL1W0ke0bTdBXtOWpYbMD+xzohbB0KsIIOwlUXYA2yzL1+fD2fy7KQK0i0QILt6axB
- QYFaHFzibo85/wKpJrn/1xGdwouw9H3Wv+LMEfP/B2qd5VXs0/b6Uc0QGPJ6h78WHT9eEK4vSxi
- yvEUCsPpEe6iHO9Hg3TQMMccZK+OFYr6z4cxx6mJCCmzVAhwU6ErUP9EaKwuoh59lvlFcD3siIw
- w1l5ob3RdNJ/EI3U8uaD2Yu4VbqPMytZ28uuEl7Igeff/wz/wWG9p74nntX3fww7vSIG7NM9Hrb
- 07TOMOqVH0BsygHbooMPgwNfW6kvS0iuvUEvuDNeb7iQ9xIIUZhzRe5qVwVvpUnURt+1Un5/0gj
- dmSpyXPlv16vWh7uXDFQN10ieTSQLmUZpH+ZDRiwDMDDyadjayxgpvKSbvtN9o/9lPZVtFTxLGo
- 4x3YN+SXJZN1T4f3teO4K/Dg7v1BeG4ceQsbgzNhWlGRTKP+jwA59AqKRj03UvU=
-X-Received: by 2002:a17:90b:4a46:b0:3ac:7556:8eed with SMTP id
- 98e67ed59e1d1-3b8ea02d612mr3422315a91.44.1797236208077; 
- Mon, 14 Dec 2026 00:16:48 -0800 (PST)
-Received: from zjn.huaqin.com ([103.117.77.128])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 00:16:47 -0800 (PST)
-From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, jani.nikula@linux.intel.com,
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Subject: [PATCH v4 1/2] drm/edid: prefer the highest vrefresh native mode for
- adaptive sync panels
-Date: Mon, 14 Dec 2026 16:16:30 +0800
-Message-Id: <20261214081631.1543137-2-cengjianeng@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
-References: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7059C10F263;
+ Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id AE720600EE;
+ Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797194738;
+ b=GWcrqkpI4MuUSiaRcQ4Tgd4wHbXLW1ckvBwc7dUHGbntMxMwdoHK1lxsQKk4P/k8GeH5
+ ls/iptABBTBCe8WLdsBYmaZDhawmeyjSDGRHfw8YaeCrSZpClc8GDASdVNRgcGSQSBluT
+ VPwfNgOJpeFsO7OLTACRvaKJ1EWdUHe4YK5Rs41Fp+/7jWPcI0HZLtFFBpgYHPefki/up
+ TkgTkmGSROCWsi/ouE5blmLgDW2N3tX0ZDFO3J7TnfDHfjRpdc1JXbGOIwWm9/LkAbj+p
+ Sngf9NZ2qGRhEyFLgiK1Tp9fxKfQwhh32ssp3VfXFm5CgU73CI/8R830iu+MIncqxIA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797194738;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
+ b=VAciGw0cJKS1XuDeCKFnni7iLSXwvsIt6LbEjZmws+Te1SUQdOuiKcirue8o/ES2e3lB
+ UbJeZH7b6FwJ3RPMXo0bwYxNZfYlQCfg1JoR78QMmgRSjBsXxfI8FBHOvt9fqzrKWxQpP
+ DpL/QNs+fkWbQp7OUzvaBcx8lZO/xTGgWUuir3hVUDeT06z7mZYLq5iU8WtmpGwXp0zZY
+ ncHec+c5ciuQduUrYQl0yiY5x7oDLO4NtdTs4b/9fraGZ2smHyA0ZB4fnzwFAszDl4Q6T
+ iBF62NYdqKOc611uLEeVD/4j/cTJvMIB7J1eqC54JpxdHqqt666nE3gL66afW2ukkPw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id B32BC1F00936;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797194738;
+ bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=KD27v2aB1QEH6Md/XZ8P9h0Rwu+FnI70VJfk6+9xL9t9uq+4tacY8rMPjN79q4jln
+ U++clGCE0mFodm6kZkoVFBD7QjYosmTIeUu8DOoTW7OiEZjusX1yLjajVPzLnJfjzL
+ EyGlCmQcv9GpdDUIOsOX2TWmZOTtGFXNYT1YF9qs9QjErUvrJgElOOGHdJTO5Bfamh
+ ue5PHlhiaOSmBtkpej+LIrfApXt4MPTAYJYXQwWwb3YmjASkjKtlRhF+J3lHWwCEJs
+ TDDaxRYHvyCwNXeLJhYokd53XJMpBzGKDgSD8JxH7z8yLE2bqr+ISlEE0f0UjnCEZd
+ Rug54YWF88k9Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 11B40536BA;
+ Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Subject: [PATCH 0/9] drm: Assert mode_config.mutex when walking
+ connector->modes
+Date: Sun, 13 Dec 2026 20:45:34 +0000
+Message-Id: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm3CEB3QqxgX2KlalSlp1ZgQ7
+ s6gy7f4fwJnE3Y4VBMYf8RFc0HYVEC3Pl8ZJRVDUzcxhHqLyQYkzZnppYaDJnZ8Kj0Sj0gd7WP
+ f7qjtIpTDaHyR7+9+PP3t7/O9pOsS5nkBdoxVmX8AAAA=
+X-Change-ID: 20261104-drm-connector-modes-lockdep-c8c96a75c786
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3100; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=I6kpu/iKW7AhUHeD4gdeZuk2JRA1lpjU5k9dtx9wUwc=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3/+IzHgiPqs7/M+KYzIB9k8LV5XOeHq97u/qf
+ 8m1K8/Wiq3rKGVhEONikBVTZNG94cnAMnHyzJyi50tg5rAygQxh4OIUgImssWFk2G3wVCa9+3B8
+ WmL/2RP/uTKLk78K/vC+cW+2f2Jkg5DZV0aGSccm3E7coP9uS8bj+rIzvvqy5V9LE9i4Y1KO5H2
+ 47/iIFQCRYE13
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,277 +112,75 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hugo@hsal.es
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some eDP panels advertise several detailed timings with the same native
-resolution but a different refresh rate, and the preferred (first detailed)
-timing is not the highest refresh rate one. Drivers that need a stable
-anchor for VRR based refresh rate switching cannot rely on the EDID
-preferred timing in that case: anchoring the pipe on the low refresh rate
-clock family makes every switch to the high refresh rate require a full
-modeset and the panel blinks.
+mode_config.mutex protects connector->modes, but nothing checks that
+readers hold it. amdgpu_dm walked the list from atomic_check without the
+lock, and nothing warned. Ville suggested lockdep asserts where
+connector->modes is read, through list iterators that include the assert:
+https://lore.kernel.org/r/auh8pUx_kXUYSdZ8@intel.com
 
-Add a new EDID quirk that makes the mode probing promote the highest
-refresh rate mode of the preferred mode's resolution to be the preferred
-mode. The candidates are limited to the timing descriptors of the panel
-itself by running the fixup right after the detailed timings have been
-added.
+Patch 1 adds drm_connector_for_each_mode(), which asserts the lock the
+way drm_client_for_each_modeset() does, and
+drm_connector_assert_modes_held() for list_empty() and list_first_entry()
+users. Patches 2 to 5 and 7 convert the core and helper readers, which
+already hold the lock. Patch 6 makes the drm_client_modeset tests take
+the lock, so the assert patch 7 adds doesn't fire in them. Patch 8
+converts i915's debugfs, and patch 9 the HDMI state helper tests, which
+already take the lock
 
-The DisplayID paths can also provide the preferred mode, and they run both
-before and after the base EDID block, depending on the block order. Handle
-them as well: a DisplayID mode that is flagged preferred overrides the
-earlier pick, and otherwise it can become the preferred mode when it has
-the same resolution and a higher refresh rate.
+Readers that run under the modeset locks without mode_config.mutex, and
+can't take it there, are left alone. Each one needs its own fix:
 
-The refresh rate comparison is done with cross multiplication to avoid
-truncation from drm_mode_vrefresh(), and the timings are sanity checked
-before being used, so an unusable descriptor leaves the preferred mode
-alone.
+- exynos: hdmi_mode_fixup()
+- shmobile: shmob_drm_encoder_mode_fixup()
+- stm/lvds: lvds_connector_atomic_check(), lvds_config_mode() from
+  atomic_enable, and lvds_pixel_clk_determine_rate()
+- amdgpu_dm: create_stream_for_sink() and
+  amdgpu_dm_get_highest_refresh_rate_mode() from atomic_check. My amdgpu
+  series [1] copies the two modes they need at probe time
 
-Quirked panels:
+None of them use the new iterator, so they don't warn yet, and this
+series doesn't depend on [1]. I'll convert the amdgpu_dm readers that
+do hold the lock once [1] lands
 
-- BOE NE140QD0-ML1
-- BOE NS140WU1-M62
-- CSOT MNE007DX1-3
-- CSOT MNE007QB5-2
-- TMA TM140ADXY03
+[1] https://lore.kernel.org/r/20261114-amdgpu-modes-four-v1-0-f11e2a6cd407@hsal.es
 
-Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
 ---
- drivers/gpu/drm/drm_edid.c | 166 +++++++++++++++++++++++++++++++++++++
- include/drm/drm_edid.h     |   8 ++
- 2 files changed, 174 insertions(+)
+Hugo Sales (9):
+      drm/connector: Add drm_connector_for_each_mode()
+      drm/connector: Use drm_connector_for_each_mode() in GETCONNECTOR
+      drm/sysfs: Use drm_connector_for_each_mode() in modes_show()
+      drm/probe-helper: Use drm_connector_for_each_mode()
+      drm/modes: Use drm_connector_for_each_mode() in drm_connector_list_update()
+      drm/tests: Hold mode_config.mutex for drm_connector_pick_cmdline_mode()
+      drm/client: Assert mode_config.mutex when reading connector->modes
+      drm/i915/display: Use drm_connector_for_each_mode() in debugfs
+      drm/tests: Use drm_connector_for_each_mode() in the HDMI state helper tests
 
-diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index b8f882a17c8f..35cd2cde6dd5 100644
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -196,6 +196,17 @@ static const struct edid_quirk {
- 	/* BOE model on HP Pavilion 15-n233sl reports 8 bpc, but is a 6 bpc panel */
- 	EDID_QUIRK('B', 'O', 'E', 0x78b, BIT(EDID_QUIRK_FORCE_6BPC)),
- 
-+	/* BOE NE140QD0-ML1: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('B', 'O', 'E', 0x390f, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* BOE NS140WU1-M62: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('B', 'O', 'E', 0x3921, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* CSOT MNE007DX1-3: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('C', 'S', 'W', 0x14a3, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* CSOT MNE007QB5-2: anchor VRR on the highest refresh rate fixed mode */
-+	EDID_QUIRK('C', 'S', 'W', 0x14a6, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+	/* TMA TM140ADXY03: preferred timing is not the highest refresh rate */
-+	EDID_QUIRK('T', 'M', 'A', 0x2174, BIT(DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE)),
-+
- 	/* CPT panel of Asus UX303LA reports 8 bpc, but is a 6 bpc panel */
- 	EDID_QUIRK('C', 'P', 'T', 0x17df, BIT(EDID_QUIRK_FORCE_6BPC)),
- 
-@@ -3076,6 +3087,147 @@ static void edid_fixup_preferred(struct drm_connector *connector)
- 	preferred_mode->type |= DRM_MODE_TYPE_PREFERRED;
- }
- 
-+/* Returns true if @a has a strictly higher refresh rate than @b. */
-+static bool mode_vrefresh_gt(const struct drm_display_mode *a,
-+			     const struct drm_display_mode *b)
-+{
-+	/* Avoid integer truncation of the vrefresh computation. */
-+	return (u64)a->clock * b->htotal * b->vtotal >
-+	       (u64)b->clock * a->htotal * a->vtotal;
-+}
-+
-+static bool mode_is_valid_timing(const struct drm_display_mode *mode)
-+{
-+	return mode->clock && mode->htotal && mode->vtotal &&
-+	       mode->hdisplay && mode->vdisplay &&
-+	       mode->hdisplay <= mode->htotal &&
-+	       mode->vdisplay <= mode->vtotal &&
-+	       mode->hsync_start <= mode->htotal &&
-+	       mode->hsync_end <= mode->htotal &&
-+	       mode->hsync_start <= mode->hsync_end &&
-+	       mode->vsync_start <= mode->vtotal &&
-+	       mode->vsync_end <= mode->vtotal &&
-+	       mode->vsync_start <= mode->vsync_end;
-+}
-+
-+/*
-+ * Prefer the highest refresh rate mode among the modes matching the preferred
-+ * mode's resolution.
-+ *
-+ * Some eDP panels provide several detailed timings with the same resolution
-+ * but a different refresh rate, and the first (preferred) one is not the
-+ * highest refresh rate. Drivers that need a stable anchor for VRR based
-+ * refresh rate switching cannot rely on the EDID preferred timing in that
-+ * case. Promote the highest refresh rate mode with the same resolution to be
-+ * the preferred mode.
-+ *
-+ * Should be called right after the detailed timings have been added, to make
-+ * sure the candidates only come from the panel's own timing descriptors.
-+ */
-+static void
-+edid_fixup_preferred_max_vrefresh(struct drm_connector *connector)
-+{
-+	struct drm_display_mode *cur_mode, *preferred_mode, *candidate = NULL;
-+
-+	if (list_empty(&connector->probed_modes))
-+		return;
-+
-+	preferred_mode = list_first_entry(&connector->probed_modes,
-+					  struct drm_display_mode, head);
-+
-+	if (!mode_is_valid_timing(preferred_mode)) {
-+		drm_dbg_kms(connector->dev,
-+			    "[CONNECTOR:%d:%s] invalid preferred timing, not fixing up\n",
-+			    connector->base.id, connector->name);
-+		return;
-+	}
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-+		if (cur_mode->hdisplay != preferred_mode->hdisplay ||
-+		    cur_mode->vdisplay != preferred_mode->vdisplay)
-+			continue;
-+
-+		if (!mode_is_valid_timing(cur_mode))
-+			continue;
-+
-+		if (!candidate || mode_vrefresh_gt(cur_mode, candidate))
-+			candidate = cur_mode;
-+	}
-+
-+	if (!candidate || candidate == preferred_mode)
-+		return;
-+
-+	drm_dbg_kms(connector->dev,
-+		    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
-+		    " replaced by " DRM_MODE_FMT "\n",
-+		    connector->base.id, connector->name,
-+		    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(candidate));
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-+
-+	candidate->type |= DRM_MODE_TYPE_PREFERRED;
-+}
-+
-+/*
-+ * Handle the preferred mode coming from DisplayID rather than the base EDID
-+ * block: either it overrides the previously picked preferred mode, or, for the
-+ * highest refresh rate fixup, it can become the new preferred mode if it has
-+ * the same resolution and a higher refresh rate.
-+ */
-+static void edid_prefer_displayid_mode(struct drm_connector *connector,
-+				       struct drm_display_mode *newmode)
-+{
-+	struct drm_display_mode *cur_mode, *preferred_mode = NULL;
-+
-+	if (!newmode)
-+		return;
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head) {
-+		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-+			preferred_mode = cur_mode;
-+			break;
-+		}
-+	}
-+
-+	if (!preferred_mode) {
-+		if (newmode->type & DRM_MODE_TYPE_PREFERRED)
-+			return;
-+
-+		newmode->type |= DRM_MODE_TYPE_PREFERRED;
-+		return;
-+	}
-+
-+	if (newmode->type & DRM_MODE_TYPE_PREFERRED) {
-+		list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+			cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-+
-+		newmode->type |= DRM_MODE_TYPE_PREFERRED;
-+		return;
-+	}
-+
-+	if (newmode->hdisplay != preferred_mode->hdisplay ||
-+	    newmode->vdisplay != preferred_mode->vdisplay)
-+		return;
-+
-+	if (!mode_is_valid_timing(newmode) || !mode_is_valid_timing(preferred_mode))
-+		return;
-+
-+	if (!mode_vrefresh_gt(newmode, preferred_mode))
-+		return;
-+
-+	drm_dbg_kms(connector->dev,
-+		    "[CONNECTOR:%d:%s] preferred mode: " DRM_MODE_FMT
-+		    " replaced by DisplayID " DRM_MODE_FMT "\n",
-+		    connector->base.id, connector->name,
-+		    DRM_MODE_ARG(preferred_mode), DRM_MODE_ARG(newmode));
-+
-+	list_for_each_entry(cur_mode, &connector->probed_modes, head)
-+		cur_mode->type &= ~DRM_MODE_TYPE_PREFERRED;
-+
-+	newmode->type |= DRM_MODE_TYPE_PREFERRED;
-+}
-+
- static bool
- mode_is_rb(const struct drm_display_mode *mode)
- {
-@@ -7119,6 +7271,9 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
- 		if (!newmode)
- 			continue;
- 
-+		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+			edid_prefer_displayid_mode(connector, newmode);
-+
- 		drm_mode_probed_add(connector, newmode);
- 		num_modes++;
- 	}
-@@ -7179,6 +7334,9 @@ static int add_displayid_formula_modes(struct drm_connector *connector,
- 		if (!newmode)
- 			continue;
- 
-+		if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+			edid_prefer_displayid_mode(connector, newmode);
-+
- 		drm_mode_probed_add(connector, newmode);
- 		num_modes++;
- 	}
-@@ -7229,6 +7387,14 @@ static int _drm_edid_connector_add_modes(struct drm_connector *connector,
- 	 * XXX order for additional mode types in extension blocks?
- 	 */
- 	num_modes += add_detailed_modes(connector, drm_edid);
-+
-+	/*
-+	 * Do this right after the detailed timings were added, so that the
-+	 * candidates are limited to the panel's own timing descriptors.
-+	 */
-+	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE))
-+		edid_fixup_preferred_max_vrefresh(connector);
-+
- 	num_modes += add_cvt_modes(connector, drm_edid);
- 	num_modes += add_standard_modes(connector, drm_edid);
- 	num_modes += add_established_modes(connector, drm_edid);
-diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
-index a2617aa34edf..cf9d9b2640b8 100644
---- a/include/drm/drm_edid.h
-+++ b/include/drm/drm_edid.h
-@@ -113,6 +113,14 @@ enum drm_edid_quirk {
- 	/* Do a dummy read before DPCD accesses, to prevent corruption. */
- 	DRM_EDID_QUIRK_DP_DPCD_PROBE,
- 
-+	/*
-+	 * The panel advertises several refresh rates for the same resolution,
-+	 * but the EDID preferred (first detailed) timing is not the highest
-+	 * refresh rate one. Prefer the highest refresh rate mode so that the
-+	 * driver has a stable anchor for VRR based refresh rate switching.
-+	 */
-+	DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE,
-+
- 	DRM_EDID_QUIRK_NUM,
- };
- 
--- 
-2.34.1
+ drivers/gpu/drm/drm_client_modeset.c               | 14 ++++++-----
+ drivers/gpu/drm/drm_connector.c                    |  6 ++---
+ drivers/gpu/drm/drm_modes.c                        |  2 +-
+ drivers/gpu/drm/drm_probe_helper.c                 |  6 ++---
+ drivers/gpu/drm/drm_sysfs.c                        |  2 +-
+ .../gpu/drm/i915/display/intel_display_debugfs.c   |  2 +-
+ drivers/gpu/drm/tests/drm_client_modeset_test.c    |  6 ++---
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c |  6 ++---
+ include/drm/drm_connector.h                        | 28 +++++++++++++++++++++-
+ 9 files changed, 49 insertions(+), 23 deletions(-)
+---
+base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
+change-id: 20261104-drm-connector-modes-lockdep-c8c96a75c786
+
+Best regards,
+--  
+Hugo Sales <hugo@hsal.es>
+
 
