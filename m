@@ -2,64 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B316606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6105606A330
 	for <intel-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 17:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=eEC4azuA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kq/LUIwQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 02FC110E0DC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0561310E4A9;
 	Sun, 13 Dec 2026 17:33:16 +0000 (UTC)
-Received: from out02.mxguardian.net (out02.mxguardian.net [67.202.9.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 055B010F09D;
- Sun, 13 Dec 2026 01:41:20 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by out02.mxguardian.net (Postfix) with ESMTP id 2E6F864B48;
- Sun, 13 Dec 2026 01:41:20 +0000 (UTC)
-X-MXG-Results: DI:6449; PI:0; C:C; S:0
-Received: from smtp01.mxguardian.net ([172.16.1.26])
- by localhost (out02.mxguardian.net [172.16.2.140]) (MXG, port 10024)
- with ESMTP id 7tG7agIqrJS6; Sun, 13 Dec 2026 01:41:19 +0000 (UTC)
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-X-MXG-Auth: 52.14.61.233
-Received: from mhn.org (mhn.org [52.14.61.233])
- by smtp01.mxguardian.net (Postfix) with ESMTPS id DE89E60324;
- Sun, 13 Dec 2026 01:41:18 +0000 (UTC)
-Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
- [136.56.27.198] (may be forged)) (authenticated bits=0)
- by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BD1f8dS3951297
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
- Sat, 12 Dec 2026 20:41:17 -0500
-DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BD1f8dS3951297
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
- t=1797126078; bh=loLMeS7tq7GezKRk8QI1axURV5FzBMbqd52I5GE4iqU=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=eEC4azuAUv4o6iMJrC7dylsqc0xYYAEdX0snDJ8JAEfnw2bjsKSAERBd2gIlV4BJS
- ODs89ClWt9uYlRf8dkzs2eky2bOk1godF+1225tmTXteAabtVNn1IDmanqy/H60FPc
- 3dTiv9OPSVkWqQrtU8G200RQJZcE642wFB4OAU2s=
-From: Graham Mainwaring <graham@mhn.org>
-To: intel-gfx@lists.freedesktop.org
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tvrtko.ursulin@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Graham Mainwaring <graham@mhn.org>
-Subject: [PATCH v2 2/2] drm/i915/pps: Use the eDP power-up limit for cold AUX
- probing
-Date: Sat, 12 Dec 2026 20:41:01 -0500
-Message-ID: <20261213014101.9920-3-graham@mhn.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213014101.9920-1-graham@mhn.org>
-References: <20261213014101.9920-1-graham@mhn.org>
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com
+ [209.85.217.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0FDF110E011
+ for <intel-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 16:33:57 +0000 (UTC)
+Received: by mail-vs1-f47.google.com with SMTP id
+ ada2fe7eead31-7d2d1b4a83aso678375137.3
+ for <intel-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 08:33:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797179636; cv=none;
+ d=google.com; s=arc-20260327;
+ b=gKsVgksGZziC3pWlqoeu0LuzJ53uYwqgjMQRhgRvKgdvFMwJ2rs12A/3jJF5r4Knc9
+ 7TgmkTicHslTqiMjkQS+HkdbWbvFoXMKM8G/vOzelWJo6vosZEKabnVFK0DvFcdMGwKj
+ GXrwaojwgKz11/PQznt8tyU86XFtR7orfCleODZzSJXSzVxskY4g+me26kcUka+qhxCH
+ it0pVuqkW5wo/8Pb5E2oFhOofQfZna9XPxIoSp9BfnhLG/YU9JAgVD+/at+Isk2kj1TI
+ Pxfxd6ckhKQz1ks2mhX1Q1pxpD/AchQY+CXbj2WCkQGjFCbOKKzax8ktj38/bNIClbwH
+ EYuw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
+ fh=PiQol9XOxCxfHLHdLVpTTuHy6gw0PgbMcaBTWCuhSz0=;
+ b=rZRuQlMGFtLPGLZQ839Ea89s6oU3u2KWCqTf0P8ZSqIeBaOBaW/os16bC908bt1qa8
+ F3/JD9HbyM5zeSRwtYtrSaoyV2ql5BDPbIeQrstfD9wc1+z8OOZmq2o40iQ67zQmeJB/
+ WEZ9O/tDCG/uT3z8+sOmKPlJflatSa7KeYoRzk7OgZyF7YYWPpBx8cOKmGmjmMP0LGq7
+ ZY7AXs4CCR7PZmH6DyOG4Xx+gLgIsSCZSG8SxYI5uzv9Ad1K4C/5LyF6CMy4QCiSqE/e
+ XpM+1dSIQ7MwvHpHMun5eNgGNqu8rsAZ6H0bc0AihyKS4comrX2lqIVrSjm0akAEdV0l
+ 6Weg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797179636; x=1797784436; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:subject:message-id:date
+ :from:in-reply-to:references:mime-version:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
+ b=kq/LUIwQPtGa1KOcrnugwaXRWPppgiVdxnfNHWdahOwhoUUYzi/N4OBYk6oAN6wzrN
+ l05UqBBed7Z1+3EI4wRjqZDs9+nVIghH/LsKHO08w2r/r2RHwlrHASTSIW61MdjDaPoL
+ qAsd/eSvdseuCLp3fnVPYBlCYSV6doPAJG0tDdRnfylnudot0cdubmsy753zwXih+h3y
+ XRZTC9FDOt7ULzCeFXLOMO/qT3gBn43JMXp8JgZ1EjBQ1/c4Zb5qBfLsrnlEN3NlDR19
+ eI4AR/Eb40M5irYwQmyWlKP8fH+t+br6ISw9LV2lRA/l9P48FPnoXvhi009bsorYXt01
+ h+vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797179636; x=1797784436;
+ h=content-transfer-encoding:content-type:cc:subject:message-id:date
+ :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=ICZGDTj7ffLPXcFI4ZeLckFfv0K+e+PJP5hQFazDuLc=;
+ b=ODfluhHiEWt7LvzLAwepiOnzVsd9/R3bOPZk7ICxLNM3DdlZAIAdoq5yrgG0NO8AZ0
+ YO29gvU/DsL+hNte9Rm2zmYTOZAHpqrCOgb61feWYXQcrw6YWvPhZeKKdhR9ZiS34eGg
+ 07RA2juyFgBXAYiRQuZkbXFSftqCt6NQ3R8jpqng0FT9xC9Vy8cP4t7DfvyMXQ7TCg9c
+ of3fqaiGvIZhpiB3TyWduusExp+zJraIeKThLrJTkjZp3VC3Z05AWDq9eGt9LUIFiaf6
+ AUloZME3dFDh+4ZNgOw/0d7KLg2kZr9Oh47c+cIZaX09pPj16202ymUttNrh3P+k7w6H
+ HKKw==
+X-Gm-Message-State: AB4q+uHW34/gnWI7XnoUg4KeUuwW31tpYxxq0nAlYr42Vngv37xjLF1t
+ XZXO4qQz5Qtu9rL/rt0ybSDvoq+P6GJwMTBayOAUWaPoAWXXUhd6x+Y2ffiwUZFURF6Ud0cQj6r
+ CXW0nehU8ufe266jhNtXRaKMVvM6m055SrwQI
+X-Gm-Gg: AZFdTZe1WMnCTtniCQH+9hTPbquGLffOWxKD4BPQj4+JVdcXzl/UwoukQlE04VRCTlr
+ TzWkzr3KQvp8NZlxsrBaHhMK0UeKgO0rMbOWjSJvvJSVpocVPVDvx8TTaL7geFXDpI39X5TGB5y
+ B9mvgaG64NDntjbOLatBcGYbkcfhV5WHy2uBGc7X8kf3Vaj+C2xS3F7niAZG1DDiBsvlAzTiQV8
+ hw3owTSIComJ7HY/Mjak4vGnnonbJvb6U+lhvXiy8ET0IABLXGY4OpTErMWr3TUj/QNwbLVzPPD
+ 8VJASR9C1mhrcWawIv1X/lvc81zpd23fTdG5K51QIpuDVpHJF4OeVzSpkiDSGdZeykxN7eBp0qc
+ +BzgFhOSimHKsjdwskMlh17eqk0Q1QsITNeEOWhYf4s2gAVJbZcoH5uGhsnWEUalPvtrga1P7GU
+ uYZVznaRJgJ3R5LRQHkE4vgTJQ47DfKNrXXd1kZMSSr9+LCYfoqxWrQ7yE
+X-Received: by 2002:a05:6102:3746:b0:7db:75dc:714c with SMTP id
+ ada2fe7eead31-7db8e1c3c59mt1671373137.23.1797179635749; Sun, 13 Dec 2026
+ 08:33:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
+In-Reply-To: <20261127-xps9520-psr-setup-time-v1-1-692c17859301@gmail.com>
+From: Ani Aggarwal <antiani100@gmail.com>
+Date: Sun, 13 Dec 2026 08:33:18 -0800
+X-Gm-Features: Aa3M54pGGu5qhUwj4l8sGMlCytOjOIaIjPi_rWwKQf1BapBPhWXLGybR4_ryzMw
+Message-ID: <CAOE9uVYKYpocOvv2aNJZsR63dzCxM1Ke1xpvooTzQSj11QVWhA@mail.gmail.com>
+Subject: Re: [PATCH] drm/i915/psr: Add quirk to ignore PSR setup time on Dell
+ XPS 15 9520
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ =?UTF-8?Q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Sun, 13 Dec 2026 17:33:15 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
@@ -73,82 +102,150 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MISSING_HEADERS,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After correcting PPS selection on a Dell Precision 5680, the
-backlight can come on while the panel remains black. Waiting longer
-before the initial AUX access lets the driver read the panel
-capabilities and train the link at 2.7 Gb/s per lane over two lanes.
+Hi,
 
-During initialization, if the panel is off and the VBT supplies no
-power-up delay, wait at least the existing eDP T1+T3 upper limit
-of 210 ms. Keep longer delays and leave the normal runtime path
-unchanged.
+Gentle ping on this one, no rush. Happy to rework it if a different
+approach is preferred (e.g. matching on the panel EDID instead of the
+PCI subsystem ID).
 
-OpenAI Codex assisted with the code and commit message.
+The Xe.CI.FULL CI failures (xe_pmu on PTL, kms_hdmi_audio_bw skip on
+BMG) look unrelated to me, since the quirk only matches 8086:46a6 /
+1028:0b19.
 
-Signed-off-by: Graham Mainwaring <graham@mhn.org>
----
- drivers/gpu/drm/i915/display/intel_pps.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Cheers,
+Ani Aggarwal
 
-diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
-915/display/intel_pps.c
-index 79d0df2409a0..3838c363eba8 100644
---- a/drivers/gpu/drm/i915/display/intel_pps.c
-+++ b/drivers/gpu/drm/i915/display/intel_pps.c
-@@ -31,6 +31,8 @@ static void vlv_steal_power_sequencer(struct intel_disp=
-lay *display,
- static void pps_init_delays(struct intel_dp *intel_dp);
- static void pps_init_registers(struct intel_dp *intel_dp, bool force_dis=
-able_vdd);
-=20
-+#define EDP_PANEL_POWER_UP_MAX_MS (10 + 200) /* T1+T3 */
-+
- static const char *pps_name(struct intel_dp *intel_dp)
- {
- 	struct intel_display *display =3D to_intel_display(intel_dp);
-@@ -820,11 +822,18 @@ bool intel_pps_vdd_on_unlocked(struct intel_dp *int=
-el_dp)
- 	 * If the panel wasn't on, delay before accessing aux channel
- 	 */
- 	if (!edp_have_panel_power(intel_dp)) {
-+		int delay =3D intel_dp->pps.panel_power_up_delay;
-+
-+		/* Panel-specific timings may be unavailable until EDID is read. */
-+		if (intel_dp->pps.initializing &&
-+		    !intel_dp->attached_connector->panel.vbt.edp.pps.power_up)
-+			delay =3D max(delay, EDP_PANEL_POWER_UP_MAX_MS);
-+
- 		drm_dbg_kms(display->drm,
--			    "[ENCODER:%d:%s] %s panel power wasn't enabled\n",
-+			    "[ENCODER:%d:%s] %s panel power wasn't enabled, waiting %d ms for=
- AUX\n",
- 			    dig_port->base.base.base.id, dig_port->base.base.name,
--			    pps_name(intel_dp));
--		msleep(intel_dp->pps.panel_power_up_delay);
-+			    pps_name(intel_dp), delay);
-+		msleep(delay);
- 	}
-=20
- 	return need_to_disable;
-@@ -1545,7 +1554,7 @@ static void pps_init_delays_spec(struct intel_dp *i=
-ntel_dp,
- 	lockdep_assert_held(&display->pps.mutex);
-=20
- 	/* Upper limits from eDP 1.3 spec */
--	spec->power_up =3D msecs_to_pps_units(10 + 200); /* T1+T3 */
-+	spec->power_up =3D msecs_to_pps_units(EDP_PANEL_POWER_UP_MAX_MS);
- 	spec->backlight_on =3D msecs_to_pps_units(50); /* no limit for T8, use =
-T7 instead */
- 	spec->backlight_off =3D msecs_to_pps_units(50); /* no limit for T9, mak=
-e it symmetric with T8 */
- 	spec->power_down =3D msecs_to_pps_units(500); /* T10 */
---=20
-2.56.1
 
+On Fri, Nov 27, 2026 at 10:22=E2=80=AFAM Ani Aggarwal via B4 Relay
+<devnull+antiani100.gmail.com@kernel.org> wrote:
+>
+> From: Ani Aggarwal <antiani100@gmail.com>
+>
+> The Samsung OLED panel (EDID SDC 0x414d, sink OUI ba:41:59) in the
+> Dell XPS 15 9520 reports a PSR setup time of 330 us: DPCD 0x071 bits
+> 3:1 are 000b, the default encoding. Its only mode, 3456x2160@60 with a
+> 528.19 MHz pixel clock, htotal 4016 and vtotal 2192, has a 32 line
+> vertical blank of about 243 us. intel_psr_entry_setup_frames()
+> therefore rejects PSR on this display version 13 (ADL-P) platform:
+>
+>   PSR condition failed: PSR setup time (330 us) too long
+>
+> so the panel never gets PSR, DC5/DC6 are never entered and the package
+> does not go below PC3 with the panel on.
+>
+> Forcing the check to pass (a 220 us setup time, which fits the vblank)
+> lets PSR1 enable. The sink enters self refresh on a static screen, no
+> PSR aux or sink errors were seen, and idle package C-state residency
+> moves from PC2/PC3 to PC6 and PC8.
+>
+> Before display version 20 the setup time is only compared with the
+> vblank length and is not programmed into the hardware, so add a DPCD
+> quirk for this machine and panel that skips the check.
+>
+> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17943
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ani Aggarwal <antiani100@gmail.com>
+> ---
+> Tested on 6.18.64 with this backported; build-tested with W=3D1 on
+> drm-intel-next.
+>
+> This is my first patch, please let me know if I need to change anything!
+> ---
+>  drivers/gpu/drm/i915/display/intel_psr.c    |  9 +++++++++
+>  drivers/gpu/drm/i915/display/intel_quirks.c | 16 ++++++++++++++++
+>  drivers/gpu/drm/i915/display/intel_quirks.h |  1 +
+>  3 files changed, 26 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
+915/display/intel_psr.c
+> index 438cb1502..5a7a35bfb 100644
+> --- a/drivers/gpu/drm/i915/display/intel_psr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+> @@ -1347,6 +1347,15 @@ static int intel_psr_entry_setup_frames(struct int=
+el_dp *intel_dp,
+>                 return -ETIME;
+>         }
+>
+> +       /*
+> +        * Before display version 20 the setup time is only checked again=
+st
+> +        * the vblank length, never programmed, so a quirk can skip the c=
+heck
+> +        * for panels that report a setup time they don't need.
+> +        */
+> +       if (DISPLAY_VER(display) < 20 &&
+> +           intel_has_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME))
+> +               return 0;
+> +
+>         if (intel_usecs_to_scanlines(adjusted_mode, psr_setup_time) >
+>             adjusted_mode->crtc_vtotal - adjusted_mode->crtc_vdisplay - 1=
+) {
+>                 if (DISPLAY_VER(display) >=3D 20) {
+> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/dr=
+m/i915/display/intel_quirks.c
+> index ec3a79c87..cce29a9b6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_quirks.c
+> +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+> @@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct inte=
+l_dp *intel_dp)
+>         drm_info(display->drm, "Applying disable Panel Replay quirk\n");
+>  }
+>
+> +static void quirk_ignore_psr_setup_time(struct intel_dp *intel_dp)
+> +{
+> +       struct intel_display *display =3D to_intel_display(intel_dp);
+> +
+> +       intel_set_dpcd_quirk(intel_dp, QUIRK_IGNORE_PSR_SETUP_TIME);
+> +       drm_info(display->drm, "Applying ignore PSR setup time quirk\n");
+> +}
+> +
+>  static void quirk_disable_psr2(struct intel_display *display)
+>  {
+>         intel_set_quirk(display, QUIRK_DISABLE_PSR2);
+> @@ -303,6 +311,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quir=
+ks[] =3D {
+>                 .sink_oui =3D SINK_OUI(0x00, 0x22, 0xb9),
+>                 .hook =3D quirk_disable_edp_panel_replay,
+>         },
+> +       /* Dell XPS 15 9520 with the 3.5K OLED panel */
+> +       {
+> +               .device =3D 0x46a6,
+> +               .subsystem_vendor =3D 0x1028,
+> +               .subsystem_device =3D 0x0b19,
+> +               .sink_oui =3D SINK_OUI(0xba, 0x41, 0x59),
+> +               .hook =3D quirk_ignore_psr_setup_time,
+> +       },
+>         /* Dell XPS 16 DA16260 */
+>         {
+>                 .device =3D DEVICE_ID_ANY,
+> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/dr=
+m/i915/display/intel_quirks.h
+> index c64d0fc39..1d05fd439 100644
+> --- a/drivers/gpu/drm/i915/display/intel_quirks.h
+> +++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+> @@ -25,6 +25,7 @@ enum intel_quirk_id {
+>         QUIRK_DISABLE_PSR2,
+>         QUIRK_ENABLE_DPCD_BACKLIGHT,
+>         QUIRK_ALLOW_EDP_JOINER,
+> +       QUIRK_IGNORE_PSR_SETUP_TIME,
+>  };
+>
+>  void intel_init_quirks(struct intel_display *display);
+>
+> ---
+> base-commit: accacc0e5e1f1446af365770e88d344b7786ac82
+> change-id: 20261124-xps9520-psr-setup-time-c24d3512cf2b
+>
+> Best regards,
+> --
+> Ani Aggarwal <antiani100@gmail.com>
+>
+>
