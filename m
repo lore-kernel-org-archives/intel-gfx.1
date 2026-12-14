@@ -2,29 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3A2606A32C
-	for <intel-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 23:15:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BE8606A33E
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 01:16:46 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E53110F2E4;
-	Sun, 13 Dec 2026 23:15:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 964F210E1C6;
+	Mon, 14 Dec 2026 01:16:45 +0000 (UTC)
 Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0A76010F2BA;
- Sun, 13 Dec 2026 23:15:10 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 87DE510E1C6;
+ Mon, 14 Dec 2026 01:16:44 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/aux=3A?=
- =?utf-8?q?_Ivy_Bridge_AUX_transfers_use_the_full_10_ms_timeout_during_early?=
- =?utf-8?q?_boot_=28rev2=29?=
+Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/guc=3A?=
+ =?utf-8?q?_Fix_requests_of_a_banned_context_never_completing_=28rev7=29?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Manuel_J=2E_L=C3=B3pez?= <sabale140621@gmail.com>
+To: "Javier MV" <javiermv@gmail.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Sun, 13 Dec 2026 23:15:10 -0000
-Message-ID: <179720371003.4020.7954312063591422308@6630a4f26a2b>
+Date: Mon, 14 Dec 2026 01:16:44 -0000
+Message-ID: <179721100455.4099.6048372447350608365@6630a4f26a2b>
 X-Patchwork-Hint: ignore
-References: <6b844c19-5c1a-44eb-99dc-d4d31d4a4997@gmail.com>
-In-Reply-To: <6b844c19-5c1a-44eb-99dc-d4d31d4a4997@gmail.com>
+References: <20261213203942.26168-1-javiermv@gmail.com>
+In-Reply-To: <20261213203942.26168-1-javiermv@gmail.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -44,15 +43,15 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 == Series Details ==
 
-Series: drm/i915/aux: Ivy Bridge AUX transfers use the full 10 ms timeout during early boot (rev2)
-URL   : https://patchwork.freedesktop.org/series/181384/
+Series: drm/i915/guc: Fix requests of a banned context never completing (rev7)
+URL   : https://patchwork.freedesktop.org/series/178201/
 State : failure
 
 == Summary ==
 
-Series author address 'sabale140621@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
+Series author address 'javiermv@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
 If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
 Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195556/ (on built-in)
+Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195560/ (on built-in)
 
 
