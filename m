@@ -2,28 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6750606A31F
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 19:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C3E606A31F
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 19:55:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu3QCdwp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67F7410FA14;
-	Mon, 14 Dec 2026 19:55:42 +0000 (UTC)
-Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA76310FA0F;
- Mon, 14 Dec 2026 19:55:41 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7478610308235995628=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id B8D9C10FA0D;
+	Mon, 14 Dec 2026 19:55:44 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2950510FA17;
+ Mon, 14 Dec 2026 19:55:38 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E724044434;
+ Mon, 14 Dec 2026 19:55:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FAF51F00936;
+ Mon, 14 Dec 2026 19:55:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797278137;
+ bh=8tL2G4D0ywQI/Lm5+ZzSdFEguatP1Xh2rVgnRuTRXyg=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=hu3QCdwpOmI2p+t77s/UDMcUNUjhPo/Z3njnBJ5Juy75vrHDLKQeQDgFy0Y/0lqho
+ eUT2jagF0UNKxqVbHAYhQewSFLcKnV/qJfxn2OfhPTbblKn9fhR9CKwgd5+d5TJO8Z
+ bmJUpJcjRZJhC5JVfI2rX5wcKz3AgnqHcgmT6G/6i+76OPT4JPdfO7yNhImWPIKwfE
+ VfB7zIumZuRaQuyuatbi9MUJjV8o//ltNrUepbCfbXGpeB0jSheMOCHrlAnv938ea2
+ q1Jc7dWMFK+mpSeb2EgxhKX2ws4YqAUs1BsFb69quzatTIUCav9aQCFdv/5xS+jHrJ
+ 2lLYiDQUJikiw==
+Message-ID: <sashiko-outbox-269389@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 15/16] PCI: Keep the range of fixed resources when
+ releasing them
+To: =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
+ linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+ <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/displayid=3A_cleanups?=
- =?utf-8?q?_and_refactors_=28rev3=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jani Nikula" <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 19:55:41 -0000
-Message-ID: <179727814180.10919.17730106008764668034@6630a4f26a2b>
-X-Patchwork-Hint: ignore
-References: <cover.1797270804.git.jani.nikula@intel.com>
-In-Reply-To: <cover.1797270804.git.jani.nikula@intel.com>
+Date: Mon, 14 Dec 2026 19:55:37 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,151 +53,77 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7478610308235995628==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI: released fixed BARs omit IORESOURCE_UNSET, bypassing
+  mapping guards
+- [Low] PCI: preserved start on fixed BAR release can wrap in
+  pci_resize_resource()
+--
 
-== Series Details ==
+commit 45b5b55b9ed7f1aaa22e4f07420455740a24b3c0
+Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
 
-Series: drm/displayid: cleanups and refactors (rev3)
-URL   : https://patchwork.freedesktop.org/series/180179/
-State : success
+PCI: Keep the range of fixed resources when releasing them
 
-== Summary ==
+This commit changes pci_resource_post_release() to return early for
+IORESOURCE_PCI_FIXED resources, preserving their start/end range and
+flags instead of zeroing the range and setting IORESOURCE_UNSET.
 
-CI Bug Log - changes from CI_DRM_19739 -> Patchwork_180179v3
-====================================================
+> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> index 17b0ecf44826f..effddf7ca252b 100644
+> --- a/drivers/pci/setup-res.c
+> +++ b/drivers/pci/setup-res.c
+> @@ -492,6 +492,10 @@ static void pci_resource_post_release(struct pci_dev=
+ *dev, int resno)
+> =20
+>  	pci_info(dev, "%s %pR: released\n", res_name, res);
+> =20
+> +	/* Keep the range so that the fixed resource can be claimed again */
+> +	if (res->flags & IORESOURCE_PCI_FIXED)
+> +		return;
+> +
+>  	res->end =3D resource_size(res) - 1;
+>  	res->start =3D 0;
+>  	res->flags |=3D IORESOURCE_UNSET;
 
-Summary
--------
+[Severity: Medium]
+Can omitting IORESOURCE_UNSET and keeping res->start non-zero here let
+callers map a detached fixed resource?
 
-  **SUCCESS**
+__pci_do_resource_release_and_resize() releases sibling fixed BARs or ROMs
+sharing the bridge window with a resized BAR.  When reclaiming a fixed
+resource fails in pdev_assign_fixed_resources(), pci_resize_resource()
+still returns 0 with res->parent left NULL.
 
-  No regressions found.
+Mapping helpers such as __pci_ioremap_resource() and pci_iomap_range()
+check IORESOURCE_UNSET or !start instead of res->parent, so callers can
+map a physical range that now belongs to another BAR or device.  For a
+detached fixed ROM, pci_map_rom() similarly maps the unclaimed range.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/index.html
+[Severity: Low]
+Does preserving a non-zero res->start break pci_resize_resource() when the
+target BAR itself has IORESOURCE_PCI_FIXED set?
 
-Participating hosts (39 -> 38)
-------------------------------
+Neither pci_resize_resource() nor __pci_do_resource_release_and_resize()
+rejects a fixed BAR.  After releasing resno, pci_resize_resource_set_size()
+calls resource_set_size(res, res_size), which computes res->start +
+res_size - 1 assuming res->start was zeroed.
 
-  Missing    (1): bat-dg2-13 
+With res->start kept non-zero, this mutates the fixed BAR's end address and
+can wrap resource_size_t so res->end < res->start, leaving a detached,
+corrupted resource after pci_resize_resource() returns 0.  Should
+pci_resize_resource() reject IORESOURCE_PCI_FIXED resources up front?
 
-Known issues
-------------
-
-  Here are the changes found in Patchwork_180179v3 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live@migrate:
-    - bat-rpls-4:         [PASS][1] -> [INCOMPLETE][2] ([i915#18012]) +1 other test incomplete
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/bat-rpls-4/igt@i915_selftest@live@migrate.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/bat-rpls-4/igt@i915_selftest@live@migrate.html
-
-  * igt@vgem_basic@unload:
-    - fi-skl-6600u:       [PASS][3] -> [INCOMPLETE][4] ([i915#18013])
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/fi-skl-6600u/igt@vgem_basic@unload.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/fi-skl-6600u/igt@vgem_basic@unload.html
-    - bat-rpls-4:         [PASS][5] -> [DMESG-WARN][6] ([i915#13400])
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/bat-rpls-4/igt@vgem_basic@unload.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#18012]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18012
-  [i915#18013]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18013
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19739 -> Patchwork_180179v3
-
-  CI-20190529: 20190529
-  CI_DRM_19739: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9242: 9242
-  Patchwork_180179v3: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/index.html
-
---===============7478610308235995628==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/displayid: cleanups and refactors (rev3)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/180179/">https://patchwork.freedesktop.org/series/180179/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19739 -&gt; Patchwork_180179v3</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/index.html</p>
-<h2>Participating hosts (39 -&gt; 38)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_180179v3 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live@migrate:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/bat-rpls-4/igt@i915_selftest@live@migrate.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/bat-rpls-4/igt@i915_selftest@live@migrate.html">INCOMPLETE</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18012">i915#18012</a>) +1 other test incomplete</li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>fi-skl-6600u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/fi-skl-6600u/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/fi-skl-6600u/igt@vgem_basic@unload.html">INCOMPLETE</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18013">i915#18013</a>)</li>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19739/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180179v3/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19739 -&gt; Patchwork_180179v3</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19739: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9242: 9242<br />
-  Patchwork_180179v3: a6bde1ece8b3e9c4adb8e7d7cc79773ea6635f4f @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============7478610308235995628==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214193310.1954=
+-1-ilpo.jarvinen@linux.intel.com?part=3D15
