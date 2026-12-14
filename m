@@ -2,102 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE6C606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E7F606A32D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Q1W8HYuH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PiPSDmHL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7880310F42B;
-	Mon, 14 Dec 2026 10:00:54 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010049.outbound.protection.outlook.com [52.101.56.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A07A10F42B;
- Mon, 14 Dec 2026 10:00:38 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yYmAXRxyPqvFzJPE/zSqPaE61bBM27U869txqxslQa6KtD25C3RiroL4zax/yifROf9KGKbqG03I+EGnbcaxenFwD8skoxxWvkNkMwx6Ts/7TFHxWFZCQtXrdXmZ9AtPfHOspYF0yMsvWezZ6VyC3T/btsB4GA6I1ZEjFRysH1YhR7fmbK63AdWRZd0BRIWm8Aeu488aFsIAk2LGj9pK1sP3dumnMAEx/x3zZfSLNw5vBPLpg68VmuCia+N1kvgiCbX3ekB8UwxUQW8FDhyeUWx0xWG6ethkVlexxukxm4XbIHzmmXbLkBnRwyRLjfwJ+cNKKgYw8HvSnsQi+RrAzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NUBpNmqoGjSNb8drckUEjeAveNnY8WNwTXGmbgFL3b0=;
- b=VpRrD3BHaSLaHsaZTCPrlnuxHDENxZm1SfEVHFttzQjw1dJEYOq12saY105QkldvLA6iL2EIio9Q8Uf2llSbGai5h6OpFLmazPkyJxvM4wAjL9nPq2uCeLeF0dkUwlsNrVEBy/y0dAX9Tat3LGNgIt8p+f3iVkb0tR6twLMSSFyj/Twqs7yzsRdZNHaLkPyrt1RW+UoU/UDEQDLBbVn9mX93VjMp8wWLMceBRjleu0s/MvxbLigSs+DtqlU8ItKYv2RoD242vsfRG5Eu7AOM7CDHy3iqJB4dG9nr0kdyToeRcEVAcLGYtZOHJqVhAhg7CCM5p5U9KiLEu+tjuYj5Mg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NUBpNmqoGjSNb8drckUEjeAveNnY8WNwTXGmbgFL3b0=;
- b=Q1W8HYuHNighfvgXPnPfkvPpxMnP/I9u9ELHf7CJqn3GJxN24+9chPQXjZwtozT+0K1lAe7OnA/jYbE/ZqakLnhcFgYSnlhUEND7dlGcTjwhtt6XQPlK0SbiChIYMRxo+Al/su6KDmjXzjswWGc1ihv9wsbhmbnVVYGHD8hQDg4=
-Received: from PH7PR13CA0019.namprd13.prod.outlook.com (2603:10b6:510:174::16)
- by PH7PR12MB6980.namprd12.prod.outlook.com (2603:10b6:510:1ba::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Mon, 14 Dec
- 2026 10:00:32 +0000
-Received: from CY4PEPF000392D8.namprd03.prod.outlook.com
- (2603:10b6:510:174:cafe::1b) by PH7PR13CA0019.outlook.office365.com
- (2603:10b6:510:174::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Mon, 14
- Dec 2026 10:00:32 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CY4PEPF000392D8.mail.protection.outlook.com (10.167.247.118) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 10:00:31 +0000
-Received: from arun-X570-AORUS-ELITE-WIFI.amd.com (10.180.168.240) by
- satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 14 Dec 2026 04:00:27 -0600
-From: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-To: <matthew.auld@intel.com>, <dri-devel@lists.freedesktop.org>,
- <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
- <amd-gfx@lists.freedesktop.org>
-CC: <christian.koenig@amd.com>, <alexander.deucher@amd.com>,
- <Pierre-eric.Pelloux-prayer@amd.com>, Arunpravin Paneer Selvam
- <Arunpravin.PaneerSelvam@amd.com>
-Subject: [PATCH v2 2/2] drm/amdgpu: clear only the dirty ranges of partially
- clear blocks
-Date: Mon, 14 Dec 2026 15:29:33 +0530
-Message-ID: <20261214095933.791794-2-Arunpravin.PaneerSelvam@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
-References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4257F10F43F;
+	Mon, 14 Dec 2026 10:01:28 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50D1910F42F;
+ Mon, 14 Dec 2026 10:01:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797242481; x=1828778481;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=pWuVDxQX4VG/L0VQ1S00yYtKm4SIMciYLA5VNMPIVCI=;
+ b=PiPSDmHL5sNonauw/rGhx5+KmA5n/5kPKHM6iphwwKh70JK+vg7HiQJ8
+ 8ssKsufRPorAvtGkUwRPPGkT902fkW3nzBqqzKwmrGU3wZIGZ670QUohv
+ +S70+6N/Gs2RDjkX1Z4m2tOinzNugivKpBV47acJks5Be2/wAG3T2MLkC
+ GpJAmtjr7sWz4QYziNrjTNcVAIlv/W1nBmD/+pGVSSjOMXiY6n8mE3OEF
+ itsXRpnOy2gqC82010iBbqTr4t0QEZPI8GR3QmgIHElsjk1G/f1B8yZJb
+ 71vk9oOkaFPrBQBiqNlwBumAVWShi0+Xb/aUjl8lWb3Qh6wy2uUs8nOo3 g==;
+X-CSE-ConnectionGUID: gvC0tvG3Qsqv184H0d9rew==
+X-CSE-MsgGUID: ik73altDQzmZ1bGmTJ3AJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275688"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6275688"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 02:01:21 -0800
+X-CSE-ConnectionGUID: MxtZ2cReRfe7AmjgsRw5Yg==
+X-CSE-MsgGUID: Reg6vJKoSUCFkknTUW0yzQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="17193621"
+Received: from dut-2a59.iind.intel.com ([10.190.239.113])
+ by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:19 -0800
+From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>,
+ Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
+ Jani Nikula <jani.nikula@intel.com>, Imre Deak <imre.deak@intel.com>
+Subject: [PATCH v2 00/16] drm/i915/dp: Add the MSA placement Data M/N WA
+ (Wa_14027342164)
+Date: Mon, 14 Dec 2026 15:08:11 +0530
+Message-ID: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D8:EE_|PH7PR12MB6980:EE_
-X-MS-Office365-Filtering-Correlation-Id: 38100d96-34e5-4c6f-0937-08df59c9171a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|261026121527099003|261022105027099003|261026140227099003|6133799003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info: Ak/twuo4umTlqnmQiHwca4EooezbxH+32ZnwwCuNT7d+Hs5p+bKPcTVX1iNuPWWMy8K24nch3GBf3uoIrZOyEGgLKS/tHOis9tUCjt0utNzr3Oho/AGAskcLv2aOhcJ3sOHo9Kvh3O227/NtiCBrcA94pa62r3ws6MXltfFb2arU9vVnC8eJ01L/Ba8y0QKuhUVhAaEoYSBLETruFViBjFwuVRao6JMR8aH0FsalRRcZt4eK1lydMU+umPHCp3OtGALWbzaOAGXGX+elm0iBkSBee0X6K0XEBw1qBC6CFCxbtCCRXJKrw+3xx/0pbx/k1K8C/2JEPUQ0i1QEGwHdGJTPYd97B6TWbBjFPyFuOhSxplYuRoB0VCPE2/fj5/nPCi48Vidy3wdFXRl7GbuDSkaean6IB3vd0Xz1tk9Ehhx6kPa7aFLVPgfZaiTU5/Qg+J5eejrnTIHMJuujIl2/UUczPu3SDXc6o7gMpLoOuLGOFIcLxnDFuPcItLuOPqzNmhdVIOFqhaiWV3EfoDkxpXF8rULVKqNhNZWYTA/jyAAuq6Q1MjfkYs6UhFlbMZhI8hA+6LWTomNa3jzONhLMjikyC8hXGk/s55i/VktUUmPtFIn+sSc0YnyG7cFwe5isf70xXUfdC1VtZcCwerGFMAKyjaPQ/RU50Oq6nv/7/u8meR0tHHNQuIzfEyVAloWdTU+nlkUE5FACRVPhG8t85w==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022105027099003)(261026140227099003)(6133799003)(5023799004)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 7KnN4DW5dU5Tfy1D7OGbbrr3RI7/Drzsz8bUpOeWQ6qztQjP5QZ8s/92/wDmaLV0zEy6efBH+6+YBbF5Oet/jnvYeEtpNczkCDe8Mn3NHq4SEuzme7st1fQbNY0XogMR/6Qq5v6z48qq2byxvWms5fraxR3ESi7KMtNH/qMmCnBc+0h0sZFQkXYBYUvFlyQ4dgDeBx7JO8JYKW58UM/8thZBl6zNOmsTxU8pXKtdsrlNjQ1ww/5mYGBcvZaR0jI8VhMMEw+/fSnwZlgc+a3UqJ6wRG3JieOPpv0vmhZ/0LYf0FAuKNitkL7TLSxemncZV41skCSAIcZfwzCIvVIPinm46SxFqIxRBlmZSyrysjnel9gsYYxn6R7RsaPwq5jO/EZzot9OGQpQgUrfwqImMIeuXbf4zIFFqIpYcw2p6D9QWJ9gje5WvJogKtP4GG0d
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 10:00:31.9896 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38100d96-34e5-4c6f-0937-08df59c9171a
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY4PEPF000392D8.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6980
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -109,190 +65,166 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A partially clear VRAM block is cleared in full, even if only a small
-part of it is dirty.
+Some old TCONs can't handle an Audio SDP followed immediately by the
+MSA. On the pixel based timing generator the active data, dictated by
+the Data M/N, ends before the timing generator's end of line, dictated
+by the Link M/N. An SDP can be inserted in the window between the two,
+right before the MSA.
 
-Use gpu_buddy_for_each_dirty_range() to clear only the dirty ranges,
-with one job per 256MiB window. If the ranges need more fill packets
-than fit in one 256 byte IB pool slot, clear the whole window instead.
+Bspec 68922 avoids this by adjusting the Data M/N so that the end of
+line of the data is either moved right, past the point where the MSA is
+inserted, leaving no window for an SDP, or, if that leaves too little
+H. Blank for the audio, moved left, leaving a gap between the Audio SDP
+and the MSA. Moving it left needs the Audio Hblank Early programming
+adjusted too.
 
-v2: Split out of the buddy patch. Use gpu_buddy_for_each_dirty_range()
-    and fill the whole window if the packets do not fit in one IB slot.
+This series implements the WA for 8b/10b SST streams with audio on
+Xe3p (display version 35). It isn't applicable to MST, to 128b/132b, or
+to split Audio SDPs.
 
-Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 132 ++++++++++++++++++++++--
- 1 file changed, 122 insertions(+), 10 deletions(-)
+v2: Fixes for the issues found by the review of v1 [1], two new patches:
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 30ec5cb9ddf5c4..3f3c81600f9e11 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -2652,6 +2652,102 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_device *adev,
- 	return 0;
- }
- 
-+static void amdgpu_ttm_emit_fill(struct amdgpu_device *adev,
-+				 struct amdgpu_ib *ib, u64 addr, u64 size,
-+				 u32 max_bytes)
-+{
-+	while (size) {
-+		u32 len = min_t(u64, size, max_bytes);
-+
-+		amdgpu_emit_fill_buffer(adev, ib, 0, addr, len);
-+		addr += len;
-+		size -= len;
-+	}
-+}
-+
-+/*
-+ * Fill the dirty ranges of the VRAM @block inside [start, start + size)
-+ * with one job. If they need more fill packets than fit in one IB pool
-+ * slot, fill the whole range instead. @fence is set to NULL if nothing
-+ * in the range is dirty.
-+ */
-+static int amdgpu_ttm_fill_dirty(struct amdgpu_device *adev,
-+				 struct amdgpu_ttm_buffer_entity *entity,
-+				 struct gpu_buddy_block *block,
-+				 u64 start, u64 size,
-+				 struct dma_resv *resv,
-+				 struct dma_fence **fence,
-+				 u64 k_job_id)
-+{
-+	const struct amdgpu_buffer_funcs *funcs = adev->mman.buffer_funcs;
-+	struct gpu_buddy *mm = &adev->mman.vram_mgr.mm;
-+	unsigned int num_packets, max_packets, num_dw;
-+	u64 range_start, range_end, base, end;
-+	struct gpu_dirty_range range;
-+	struct amdgpu_job *job;
-+	bool fill_window;
-+	u32 max_bytes;
-+	int r;
-+
-+	*fence = NULL;
-+
-+	base = amdgpu_ttm_domain_start(adev, TTM_PL_VRAM);
-+	end = start + size;
-+	max_bytes = ALIGN_DOWN(funcs->fill_max_bytes, SZ_256);
-+	max_packets = SZ_256 / (funcs->fill_num_dw * 4);
-+
-+	/* Count the fill packets, stop once they exceed one IB pool slot */
-+	num_packets = 0;
-+	gpu_buddy_for_each_dirty_range(mm, block, &range) {
-+		range_start = max(range.start, start);
-+		range_end = min(range.end, end);
-+		if (range_start >= range_end)
-+			continue;
-+
-+		num_packets += DIV_ROUND_UP_ULL(range_end - range_start,
-+						max_bytes);
-+		if (num_packets > max_packets)
-+			break;
-+	}
-+
-+	if (!num_packets)
-+		return 0;
-+
-+	/* Too many packets for one IB pool slot, fill the whole window */
-+	fill_window = false;
-+	if (num_packets > max_packets) {
-+		num_packets = DIV_ROUND_UP_ULL(size, max_bytes);
-+		fill_window = true;
-+	}
-+
-+	num_dw = ALIGN(num_packets * funcs->fill_num_dw, 8);
-+	r = amdgpu_ttm_prepare_job(adev, entity, num_dw, resv,
-+				   false, &job, k_job_id);
-+	if (r)
-+		return r;
-+
-+	if (fill_window) {
-+		/* Fill the whole window */
-+		amdgpu_ttm_emit_fill(adev, &job->ibs[0], base + start, size,
-+				     max_bytes);
-+	} else {
-+		/* Fill only the dirty ranges inside the window */
-+		gpu_buddy_for_each_dirty_range(mm, block, &range) {
-+			range_start = max(range.start, start);
-+			range_end = min(range.end, end);
-+			if (range_start >= range_end)
-+				continue;
-+
-+			amdgpu_ttm_emit_fill(adev, &job->ibs[0],
-+					     base + range_start,
-+					     range_end - range_start, max_bytes);
-+		}
-+	}
-+
-+	*fence = amdgpu_ttm_job_submit(adev, entity, job, num_dw);
-+	return 0;
-+}
-+
- /**
-  * amdgpu_ttm_clear_buffer - fill a buffer with 0
-  * @entity: entity to use
-@@ -2685,7 +2781,7 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
- 	mutex_lock(&entity->lock);
- 	while (dst.remaining) {
- 		struct dma_fence *next;
--		uint64_t cur_size, to;
-+		u64 cur_size, to;
- 
- 		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
- 			amdgpu_res_next(&dst, dst.size);
-@@ -2695,19 +2791,35 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
- 		/* Never fill more than 256MiB at once to avoid timeouts */
- 		cur_size = min(dst.size, 256ULL << 20);
- 
--		r = amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
--					  0, false, &cur_size, &to, &vm_needs_flush, false);
--		if (r)
--			goto error;
-+		/* Only clear the dirty parts of a partially clear block */
-+		if (consider_clear_status && dst.mem_type == TTM_PL_VRAM) {
-+			r = amdgpu_ttm_fill_dirty(adev, entity, dst.node,
-+						  dst.start, cur_size, resv,
-+						  &next, k_job_id);
-+		} else {
-+			r = amdgpu_ttm_map_buffer(entity, &bo->tbo,
-+						  bo->tbo.resource, &dst, 0,
-+						  false, &cur_size, &to,
-+						  &vm_needs_flush, false);
-+			if (r)
-+				goto error;
- 
--		r = amdgpu_ttm_fill_mem(adev, entity,
--					0, to, cur_size, resv,
--					&next, vm_needs_flush, k_job_id);
-+			r = amdgpu_ttm_fill_mem(adev, entity,
-+						0, to, cur_size, resv,
-+						&next, vm_needs_flush, k_job_id);
-+		}
- 		if (r)
- 			goto error;
- 
--		dma_fence_put(fence);
--		fence = next;
-+		if (next) {
-+			dma_fence_put(fence);
-+			fence = next;
-+		}
-+
-+		/* The dirty ranges of a block are not needed once it is cleared */
-+		if (consider_clear_status && dst.mem_type == TTM_PL_VRAM &&
-+		    cur_size == dst.size)
-+			gpu_buddy_block_free_dirty_ranges(dst.node);
- 
- 		amdgpu_res_next(&dst, cur_size);
- 	}
+  - Patch 6 clears the Hblank Early start count and the samples per line
+    fields of AUD_CONFIG_BE on each enable. They were cleared only for
+    4k DSC modes, so a later modeset on the same transcoder inherited
+    the values of an earlier one. The shift left case of the WA would
+    have added one more way to leave the 128 start count behind.
+  - Patch 9 computes the DSC slice config before the pipe bpp. The link
+    configuration selection saw a zeroed slice config, so the WA check
+    in it was done without the DSC overhead and could accept a
+    configuration the Data M/N computation rejected later.
+
+  The other patches are unchanged, apart from the rebase and the new
+  patch numbers.
+
+Series structure, with the WA enabled only by the second to last patch,
+so patches 1-14 have no functional changes:
+
+  1      The WA computation, a pure function of the mode and link
+  2-4    KUnit tests for it, and building them in xe
+  5-7    Audio Hblank Early programming for the shifted left case,
+         preceded by a rename and a fix for stale values
+  8      Code move needed by patches 10 and 11
+  9      Computing the DSC slice config before the link configuration
+         selection
+  10     Skipping the link configurations failing the WA
+  11     Pruning the uncompressed modes failing the WA
+  12     Code move needed by patch 13
+  13     Pruning the DSC modes failing the WA
+  14     Applying the WA to the Data M/N
+  15     Enabling the WA on Xe3p
+  16     A per-connector debugfs knob to disable the WA, for testing
+
+Patches 8 and 12 only move code, which git diff --color-moved shows.
+
+Design decisions:
+
+- eDP is excluded from the WA. The Bspec doesn't exclude it, but the WA
+  doesn't account for eDP specifics (a fixed link configuration, the
+  compressed bpp not being lowered, MSO), and eDP panels generally don't
+  support audio.
+
+- The WA computes its own Data M with the Bspec fixed N formula, rounded
+  up and accounting for the H. Active padding and the DSC symbols,
+  instead of reusing the regular Data M/N computation, so that the end
+  of line positions and the shifted values come from one consistent
+  model. Sharing the model with the regular computation can be a
+  follow-up.
+
+- The Bspec adjusts the Data M by the SSC efficiency. That is taken as 1,
+  like in the regular 8b/10b SST Data M/N computation, and marked with a
+  TODO in patch 1.
+
+- The WA result isn't monotonic in the bpp, so in the mode validation an
+  uncompressed mode is valid if any pipe bpp passes the WA, and for DSC
+  the minimum compressed bpp is checked first and the higher ones only
+  if it fails.
+
+- If the line ends exactly on a TU boundary, the Bspec TU counting, as we
+  read it, counts the full last TU twice. In that case the WA takes the
+  shift left, to be conservative. The expected result is covered by a
+  KUnit test.
+
+- For DSC streams the Audio Hblank Early start count override applies on
+  top of the existing 4k DSC calculation, which is not run for DSC modes
+  below 4k.
+
+Testing:
+
+- KUnit: 13 vectors for the WA computation, passing in the i915 build,
+  with the expected values computed with a reference model of the Bspec
+  formulas, not taken from hardware. The xe build compiles the same tests.
+- HW, NVL-S with a Dell U2720Q (v1): displaying a test pattern with
+  modetest while playing audio with speaker-test, blanking was observed
+  without the WA. Commands used:
+
+    speaker-test -Dplughw:0,3 -c 2 -r 192000 -F S16_LE -tsine
+    sudo modetest -M xe -w 717:max\ bpc:8
+    modetest -M xe -s 717@200:3840x2160-60
+
+  To toggle the WA, the connector was modeset to another mode and back to
+  recompute the configuration:
+
+    modetest -M xe -s 717@200:1920x1080-60
+
+  The bpc is limited to 8 to widen the window between the end of the
+  data and the MSA, which makes the issue easier to hit.
+- HW, NVL-S with a UCD-500 (v1): verified the sequence of the SDPs and
+  the MSA with and without the WA using the same commands as above.
+  Without the WA the sequence was wrong (SDP|MSA) in 17 out of 44
+  frames, with the WA it was correct (MSA|SDP) in all 44 frames.
+
+[1] https://lore.kernel.org/intel-gfx/20261130043253.2165877-1-chaitanya.kumar.borah@intel.com/
+
+Bspec: 68922, 68943
+Cc: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
+Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Cc: Jani Nikula <jani.nikula@intel.com>
+Cc: Imre Deak <imre.deak@intel.com>
+
+Chaitanya Kumar Borah (16):
+  drm/i915/dp: Add the MSA placement Data M/N WA computation
+  drm/i915/kunit: Export the MSA placement WA Data M/N helper for
+    testing
+  drm/i915/kunit: Add MSA placement WA Data M/N tests
+  drm/xe/kunit: Build the MSA placement WA display tests
+  drm/i915/audio: Rename enable_audio_dsc_wa()
+  drm/i915/audio: Reset the Hblank Early fields on each enable
+  drm/i915/audio: Program Hblank Early for the MSA WA shift left
+  drm/i915/dp: Move intel_dp_has_audio() and intel_dp_port_has_audio()
+    up
+  drm/i915/dp: Compute the DSC slice config before the pipe bpp
+  drm/i915/dp: Account for the MSA WA in SST link config selection
+  drm/i915/dp: Prune uncompressed modes failing the MSA WA
+  drm/i915/dp: Move intel_dp_mode_valid_format() and
+    intel_dp_mode_valid() down
+  drm/i915/dp: Account for the MSA WA in DSC mode validation
+  drm/i915/dp: Apply the MSA WA to the Data M/N
+  drm/i915/display: Enable Wa_14027342164 on Xe3p
+  drm/i915/dp: Add a debugfs knob to disable the MSA placement WA
+
+ drivers/gpu/drm/i915/display/intel_audio.c    |   25 +-
+ .../drm/i915/display/intel_crtc_state_dump.c  |    5 +-
+ drivers/gpu/drm/i915/display/intel_display.c  |   20 +-
+ .../drm/i915/display/intel_display_debugfs.c  |    5 +
+ .../drm/i915/display/intel_display_types.h    |    8 +
+ .../gpu/drm/i915/display/intel_display_wa.c   |    2 +-
+ .../gpu/drm/i915/display/intel_display_wa.h   |    1 +
+ drivers/gpu/drm/i915/display/intel_dp.c       | 1400 +++++++++++++----
+ drivers/gpu/drm/i915/display/intel_dp.h       |   30 +
+ drivers/gpu/drm/i915/display/tests/Makefile   |    3 +-
+ .../i915/display/tests/intel_dp_msa_wa_test.c |  189 +++
+ drivers/gpu/drm/xe/display/tests/Makefile     |    3 +-
+ 12 files changed, 1327 insertions(+), 364 deletions(-)
+ create mode 100644 drivers/gpu/drm/i915/display/tests/intel_dp_msa_wa_test.c
+
 -- 
-2.53.0
+2.50.1
 
