@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44B5606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9292606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g9e820HN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RZnDuHml
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A7E910F44D;
-	Mon, 14 Dec 2026 10:01:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 680BB10F459;
+	Mon, 14 Dec 2026 10:01:45 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E71110F44D;
- Mon, 14 Dec 2026 10:01:33 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8D82010F46F;
+ Mon, 14 Dec 2026 10:01:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797242493; x=1828778493;
+ t=1797242498; x=1828778498;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=JWdobH+ls4UdyMsRozxw6bczaq5iiDD9aiBrGfRX7iE=;
- b=g9e820HNh3gXhSfSbKB2mQ0Ocgcg7enmSyFqEzN8RLBYetDolfEyth67
- NEaUCYU6kPRfpBnHvfpwTFwYMpjSkb3bU9DB03ORNfRtb760Ej1h7ztIz
- /LV0C0aJZBYc9DZ6qpfemgIebvIkRqgmXVzCWD/zGkKrvlKxtF/EbKodU
- nll0ZK/rltQHArx+7KWWL3TrKx3wfYU5QtClSSCtJXpjX3OT8ve47OM3K
- MQMXjUk7K+Gq08ffdj9R4ttmmiex7iCmbPs7JeXbCdiwrpLLxbnujOs+E
- cnXPmPYCeI9JRQ5xthmIYjw7zQbux/jPry91wHCuhQH4SVkcaj3TGs2EB w==;
-X-CSE-ConnectionGUID: y28KOrN/ROS4IzL2kG3UDg==
-X-CSE-MsgGUID: Ovdni4OYTimJ6eQ+LViS2w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275700"
+ bh=viKy22o2DVQwFSbAQ91StQjv7bqXjyomFGia9LIXC+c=;
+ b=RZnDuHmllLNrZWUKkLmlOSNDB9dRgs4HtIpMMYjSSA1SFVk4gw+2RDKV
+ zvkfV2C6xgroDv8mM4snImXWlNb3DO413arNFkGap/jpWcBOueJ8oAYm9
+ OGhaoO/8Ki78YOsQ91f7iUvt4++b3Rw/4+vz2J6Jm38vKoUDirIqU6o+3
+ wszeWAnVmlrvvtcP2vCu8wVZ20r6jA5lqztnMvC0XVyffO5LoMmTtGet4
+ JwjPxN5xk/f8t0rdjH83xYAbj4vtpkgTlyCxCGkLpaCt2ka0/qOwb+cYC
+ akbqYonZXs8QrKNtUaGNDEgKmFpckMjh6aSPiY8InEjNIcI98dyCZnNPk g==;
+X-CSE-ConnectionGUID: ETDn5kVxTEiFaTzYBgblaw==
+X-CSE-MsgGUID: ACIWieaRTFeklybVejw7oQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275704"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6275700"
+   d="scan'208";a="6275704"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 02:01:31 -0800
-X-CSE-ConnectionGUID: DSLtnpkiT32L2ZiwhEyNag==
-X-CSE-MsgGUID: dk/SVOiZQyywOIFTIHTQ9A==
+ 14 Dec 2026 02:01:35 -0800
+X-CSE-ConnectionGUID: nyiI+ikFQqGH8UQQGvr6rA==
+X-CSE-MsgGUID: 9KkaW+EaSA2ETi441hjEKg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17193661"
+   d="scan'208";a="17193676"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:30 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:34 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 07/16] drm/i915/audio: Program Hblank Early for the MSA WA
- shift left
-Date: Mon, 14 Dec 2026 15:08:18 +0530
-Message-ID: <20261214093829.2227331-8-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 10/16] drm/i915/dp: Account for the MSA WA in SST link
+ config selection
+Date: Mon, 14 Dec 2026 15:08:21 +0530
+Message-ID: <20261214093829.2227331-11-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
 References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
@@ -67,95 +67,100 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the MSA placement WA shifts the data end of line left, the Bspec
-requires the Audio Hblank Early to be adjusted for a total of 512
-pixels.
+Shifting the data end of line left for the MSA placement WA raises the
+Data M/N, which may exceed 1.0 for a link configuration that has
+otherwise enough bandwidth for the mode. Skip such link configurations
+while selecting the link configuration, for both the uncompressed and
+compressed cases.
 
-Add a helper to determine the need for the TRANS_CONF scaling, used
-both by the enable and disable sequence, covering also the existing
-Wa_1409098942 DSC case.
+The WA also fails if a shift left is needed with an H. Active too small
+for the Audio Hblank Early programming. That doesn't depend on the link
+configuration, so no link configuration passes then.
 
-No functional change, since the MSA placement WA isn't enabled yet.
+Add a helper determining whether the WA applies, returning false for now,
+the WA being enabled by a follow-up change.
 
-Bspec: 68922, 68943
+No functional changes.
+
+Bspec: 68922
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_audio.c   | 11 +++++++++++
- drivers/gpu/drm/i915/display/intel_display.c | 20 ++++++++++++++------
- 2 files changed, 25 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 44 ++++++++++++++++++++++++-
+ 1 file changed, 43 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 152198977463..ad672c1b6b83 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -550,6 +550,17 @@ static void enable_audio_hblank_early(struct intel_encoder *encoder,
- 			val |= NUMBER_SAMPLES_PER_LINE(cpu_transcoder, 0x0);
- 	}
- 
-+	/*
-+	 * Wa_14027342164: With the MSA placement WA shifting the data end of
-+	 * line left, the Hblank Early must be 128 pixels, scaled by 4 via
-+	 * TRANS_CONF for a total of 512 pixels. With DSC this overrides only
-+	 * the Hblank Early start count computed above.
-+	 */
-+	if (crtc_state->dp_m_n.msa_wa_shift_left) {
-+		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
-+		val |= HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
-+	}
-+
- 	intel_de_write(display, AUD_CONFIG_BE, val);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 6e6298bd1193..6cbb7af98521 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -1859,6 +1859,36 @@ int intel_dp_msa_wa_compute_m_n(const struct intel_crtc_state *crtc_state,
+ 					     crtc_state->fec_enable, m_n);
  }
  
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 19caae633d29..9889fc869543 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -465,6 +465,18 @@ static void assert_planes_disabled(struct intel_crtc *crtc)
- 		assert_plane_disabled(plane);
- }
- 
-+static bool needs_audio_hblank_early_scaling(const struct intel_crtc_state *crtc_state)
++/*
++ * The MSA placement WA applies only to 8b/10b SST streams. Callers must check
++ * separately that the stream has audio.
++ */
++static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_mst,
++				   int link_rate)
 +{
-+	struct intel_display *display = to_intel_display(crtc_state);
-+
-+	/* Wa_1409098942:adlp+ */
-+	if (DISPLAY_VER(display) >= 13 && crtc_state->dsc.compression_enable)
-+		return true;
-+
-+	/* Wa_14027342164: x4 scaled Audio Hblank Early for the MSA WA shift left */
-+	return crtc_state->dp_m_n.msa_wa_shift_left;
++	/* Wa_14027342164: Enabled by a follow-up change. */
++	return false;
 +}
 +
- void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
++static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
++					      const struct intel_crtc_state *crtc_state,
++					      const struct drm_connector_state *conn_state,
++					      int link_rate, int lane_count,
++					      int link_bpp_x16, bool dsc)
++{
++	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
++	struct intel_link_m_n m_n = {};
++
++	if (!intel_dp_msa_wa_needed(intel_dp,
++				    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST),
++				    link_rate) ||
++	    !intel_dp_has_audio(encoder, conn_state))
++		return true;
++
++	return intel_dp_msa_wa_compute_m_n(crtc_state, link_rate, lane_count,
++					   link_bpp_x16, dsc, &m_n) == 0;
++}
++
+ static int intel_dp_mso_pixel_clock(struct intel_dp *intel_dp, int pixel_clock)
  {
- 	struct intel_display *display = to_intel_display(new_crtc_state);
-@@ -521,9 +533,7 @@ void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
- 		return;
- 	}
+ 	if (!intel_dp->mso_link_count)
+@@ -2365,7 +2395,12 @@ intel_dp_compute_link_config_wide(struct intel_dp *intel_dp,
+ 								 link_config.rate,
+ 								 link_config.lane_count);
  
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    new_crtc_state->dsc.compression_enable) {
-+	if (needs_audio_hblank_early_scaling(new_crtc_state)) {
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
- 				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
-@@ -575,9 +585,7 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
- 	if (!display->platform.i830)
- 		val &= ~TRANSCONF_ENABLE;
+-			if (mode_rate <= link_avail) {
++			if (mode_rate <= link_avail &&
++			    intel_dp_msa_wa_link_config_valid(intel_dp, pipe_config,
++							      conn_state,
++							      link_config.rate,
++							      link_config.lane_count,
++							      link_bpp_x16, false)) {
+ 				pipe_config->lane_count = link_config.lane_count;
+ 				pipe_config->pipe_bpp = bpp;
+ 				pipe_config->port_clock = link_config.rate;
+@@ -2625,6 +2660,13 @@ static int dsc_compute_link_config(struct intel_atomic_state *state,
+ 							     dsc_bpp_x16,
+ 							     bw_overhead_flags))
+ 				continue;
++
++			if (!intel_dp_msa_wa_link_config_valid(intel_dp, pipe_config,
++							       conn_state,
++							       link_config.rate,
++							       link_config.lane_count,
++							       dsc_bpp_x16, true))
++				continue;
+ 		}
  
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    old_crtc_state->dsc.compression_enable)
-+	if (needs_audio_hblank_early_scaling(old_crtc_state))
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 
- 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
+ 		err = 0;
 -- 
 2.50.1
 
