@@ -2,23 +2,23 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0059606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D804D606A327
 	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=eQ11FUHM
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=cKuzEywz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 20C3610E79D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2DBBE10E836;
 	Mon, 14 Dec 2026 13:33:32 +0000 (UTC)
-Received: from out03.mxguardian.net (out03.mxguardian.net [54.88.130.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE59B10E554;
- Mon, 14 Dec 2026 04:10:11 +0000 (UTC)
+Received: from out02.mxguardian.net (out02.mxguardian.net [67.202.9.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8DFC10E4FD;
+ Mon, 14 Dec 2026 04:10:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by out03.mxguardian.net (Postfix) with ESMTP id 4C112AF6;
- Mon, 14 Dec 2026 04:10:11 +0000 (UTC)
+ by out02.mxguardian.net (Postfix) with ESMTP id B554364BA8;
+ Mon, 14 Dec 2026 04:10:09 +0000 (UTC)
 X-MXG-Results: DI:6449; PI:0; C:C; S:0
 Received: from smtp01.mxguardian.net ([172.16.1.26])
- by localhost (out03.mxguardian.net [172.16.3.238]) (MXG, port 10024)
- with ESMTP id geVbtgIrPgty; Mon, 14 Dec 2026 04:10:10 +0000 (UTC)
+ by localhost (out02.mxguardian.net [172.16.2.140]) (MXG, port 10024)
+ with ESMTP id A6pVxAIrPgrA; Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
 X-MXG-Auth: 52.14.61.233
 X-MXG-Auth: 52.14.61.233
 X-MXG-Auth: 52.14.61.233
@@ -28,20 +28,20 @@ X-MXG-Auth: 52.14.61.233
 X-MXG-Auth: 52.14.61.233
 X-MXG-Auth: 52.14.61.233
 Received: from mhn.org (mhn.org [52.14.61.233])
- by smtp01.mxguardian.net (Postfix) with ESMTPS id DF7BB60AC3;
- Mon, 14 Dec 2026 04:10:09 +0000 (UTC)
+ by smtp01.mxguardian.net (Postfix) with ESMTPS id 37ADA60AC3;
+ Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
 Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
  [136.56.27.198] (may be forged)) (authenticated bits=0)
- by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BE49uif013350
+ by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BE49uid013350
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
- Sun, 13 Dec 2026 23:10:08 -0500
-DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BE49uif013350
+ Sun, 13 Dec 2026 23:10:07 -0500
+DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BE49uid013350
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
- t=1797221409; bh=QkInFtJdUOgFmy+p/vLZFO0vwYGIl/RSvYxsbsgnugA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=eQ11FUHMPxmsJmGFdNJzQLz/4AVu6lfVrLJxuBDzwAQb9qgGRef3isPtUKsQpQAoo
- gjd1OuqJXaFP7GNM6kqRjgkYzQ8XM3L96OSErrl3Efz6QK/O4bXwbzN39FPe+qaE7C
- pVyYW11J1EqS3hvbMOxIukVE5P/ra1HNO7kfCSMs=
+ t=1797221407; bh=xQjxZeT8jIaXVCnQhhSNXK19Sz8+KbDv+4eAmjPFdxg=;
+ h=From:To:Cc:Subject:Date:From;
+ b=cKuzEywz33TeCJ/9aQrShnVUbzfFFBNLgkMEjVEnziL6z6uPNVmxDWCj8501nIzSQ
+ pHJrlhLBkYtLb5GEUe4bmvDGxsE0fgkX6u57xicKPzbtZGoJizeLcmuANdcViIvINy
+ HnvBcMVVYHMi1CStfvmxyvG2Bfdk3c7/eRdwExME=
 From: Graham Mainwaring <graham@mhn.org>
 To: intel-gfx@lists.freedesktop.org
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
@@ -49,13 +49,11 @@ Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  Graham Mainwaring <graham@mhn.org>
-Subject: [PATCH v3 2/2] drm/i915/pps: Use the eDP power-up limit for cold AUX
- probing
-Date: Sun, 13 Dec 2026 23:09:53 -0500
-Message-ID: <20261214040953.12934-3-graham@mhn.org>
+Subject: [PATCH v3 0/2] drm/i915/pps: Fix eDP probe after lid-closed docked
+ boot
+Date: Sun, 13 Dec 2026 23:09:51 -0500
+Message-ID: <20261214040953.12934-1-graham@mhn.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214040953.12934-1-graham@mhn.org>
-References: <20261214040953.12934-1-graham@mhn.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -72,81 +70,85 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After correcting PPS selection on a Dell Precision 5680, the
-backlight can come on while the panel remains black. Waiting longer
-before the initial AUX access lets the driver read the panel
-capabilities and train the link at 2.7 Gb/s per lane over two lanes.
+Hi,
 
-During initialization, if the panel is off and the VBT supplies no
-power-up delay, wait at least the existing eDP T1+T3 upper limit
-of 210 ms. Keep longer delays and leave the normal runtime path
-unchanged.
+On my Dell Precision 5680 with a Dell WD25TB5 dock, booting with the
+lid closed leaves the internal panel black after opening the lid and
+undocking. Booting with the lid open initializes the panel normally.
 
-OpenAI Codex assisted with the code and commit message.
+I reproduced this on drm-tip at commit 7d1d3796a8f2 with drm.debug=3D0x1e=
+.
+i915 selects PPS 1 for DDI A, rejects it as unusable, and disables eDP.
 
-Signed-off-by: Graham Mainwaring <graham@mhn.org>
----
- drivers/gpu/drm/i915/display/intel_pps.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+After correcting PPS selection, the panel was detected and the backlight
+came on, but the screen stayed black. A longer wait before the first AUX
+access let i915 read the panel capabilities and train the link at 2.7
+Gb/s per lane over two lanes.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
-915/display/intel_pps.c
-index 049dd2912e60..a4c8749fc810 100644
---- a/drivers/gpu/drm/i915/display/intel_pps.c
-+++ b/drivers/gpu/drm/i915/display/intel_pps.c
-@@ -31,6 +31,8 @@ static void vlv_steal_power_sequencer(struct intel_disp=
-lay *display,
- static void pps_init_delays(struct intel_dp *intel_dp);
- static void pps_init_registers(struct intel_dp *intel_dp, bool force_dis=
-able_vdd);
-=20
-+#define EDP_PANEL_POWER_UP_MAX_MS (10 + 200) /* T1+T3 */
-+
- static const char *pps_name(struct intel_dp *intel_dp)
- {
- 	struct intel_display *display =3D to_intel_display(intel_dp);
-@@ -823,11 +825,18 @@ bool intel_pps_vdd_on_unlocked(struct intel_dp *int=
-el_dp)
- 	 * If the panel wasn't on, delay before accessing aux channel
- 	 */
- 	if (!edp_have_panel_power(intel_dp)) {
-+		int delay =3D intel_dp->pps.panel_power_up_delay;
-+
-+		/* Panel-specific timings may be unavailable until EDID is read. */
-+		if (intel_dp->pps.initializing &&
-+		    !intel_dp->attached_connector->panel.vbt.edp.pps.power_up)
-+			delay =3D max(delay, EDP_PANEL_POWER_UP_MAX_MS);
-+
- 		drm_dbg_kms(display->drm,
--			    "[ENCODER:%d:%s] %s panel power wasn't enabled\n",
-+			    "[ENCODER:%d:%s] %s panel power wasn't enabled, waiting %d ms for=
- AUX\n",
- 			    dig_port->base.base.base.id, dig_port->base.base.name,
--			    pps_name(intel_dp));
--		msleep(intel_dp->pps.panel_power_up_delay);
-+			    pps_name(intel_dp), delay);
-+		msleep(delay);
- 	}
-=20
- 	return need_to_disable;
-@@ -1548,7 +1557,7 @@ static void pps_init_delays_spec(struct intel_dp *i=
-ntel_dp,
- 	lockdep_assert_held(&display->pps.mutex);
-=20
- 	/* Upper limits from eDP 1.3 spec */
--	spec->power_up =3D msecs_to_pps_units(10 + 200); /* T1+T3 */
-+	spec->power_up =3D msecs_to_pps_units(EDP_PANEL_POWER_UP_MAX_MS);
- 	spec->backlight_on =3D msecs_to_pps_units(50); /* no limit for T8, use =
-T7 instead */
- 	spec->backlight_off =3D msecs_to_pps_units(50); /* no limit for T9, mak=
-e it symmetric with T8 */
- 	spec->power_down =3D msecs_to_pps_units(500); /* T10 */
+Patch 1 prefers usable, unowned sequencers during the fallback scan.
+If only an unusable sequencer is free, i915 selects it so the existing
+-ENODEV path can turn off VDD left on by the BIOS. Patch 2 uses the
+existing 210 ms eDP power-up limit as a minimum wait before cold AUX
+probing when the VBT supplies no power-up delay.
+
+I boot-tested v3 on drm-tip at 28a267bdafae, docked with the lid
+closed. DDI A selected PPS 0 and waited 210 ms before reading DPCD.
+The internal link trained at 2.7 Gb/s per lane over two lanes before
+undocking, after undocking, and after redocking.
+
+DDI B had an initial assignment of PPS 1 and i915 cleared BIOS VDD
+on that sequencer. I tested the new last-resort fallback in a local
+harness with simulated PPS states. With PPS 0 in use and PPS 1 free
+but unusable, the code selected PPS 1 and returned -ENODEV. With both
+sequencers in use it returned -EBUSY.
+
+Debug logs from drm-tip and Fedora 45 boots are here:
+
+https://github.com/ghjm/kernel-patch-i915-pps/tree/main/logs
+
+I also opened an issue here, which has additional context, system
+information and discussion:
+
+https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/18025
+
+I used OpenAI Codex to help analyze the logs, develop and test the
+fixes, and draft the commit messages and this cover letter.
+
+Thanks,
+
+-Graham
+
+Changes in v3:
+- Preserve BIOS VDD cleanup when the fallback scan finds only an
+  unusable sequencer free, as pointed out by Sashiko.
+- Patch 2 is unchanged.
+
+v2: https://lore.kernel.org/r/20261213014101.9920-1-graham@mhn.org
+
+Changes in v2:
+- Limit PPS validity filtering to the fallback scan. Preserve the
+  existing -ENODEV path and BIOS VDD cleanup for an unusable PPS
+  explicitly assigned by the VBT.
+- Add a Fixes tag to patch 1.
+- Patch 2 is unchanged.
+
+v1: https://lore.kernel.org/r/20261212092046.11598-1-graham@mhn.org
+
+Graham Mainwaring (2):
+  drm/i915/pps: Prefer usable sequencers in the fallback scan
+  drm/i915/pps: Use the eDP power-up limit for cold AUX probing
+
+ drivers/gpu/drm/i915/display/intel_pps.c | 39 +++++++++++++++---------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
+
+
+base-commit: 28a267bdafae334b83ffd9aed878725e8dd6a71a
 --=20
 2.56.1
 
