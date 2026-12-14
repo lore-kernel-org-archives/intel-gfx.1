@@ -2,105 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7292C606A32D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA0B606A327
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KD27v2aB
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=aA7sAIgj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ACA2E10F5FE;
-	Mon, 14 Dec 2026 13:33:32 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7059C10F263;
- Sun, 13 Dec 2026 20:45:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AE720600EE;
- Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797194738;
- b=GWcrqkpI4MuUSiaRcQ4Tgd4wHbXLW1ckvBwc7dUHGbntMxMwdoHK1lxsQKk4P/k8GeH5
- ls/iptABBTBCe8WLdsBYmaZDhawmeyjSDGRHfw8YaeCrSZpClc8GDASdVNRgcGSQSBluT
- VPwfNgOJpeFsO7OLTACRvaKJ1EWdUHe4YK5Rs41Fp+/7jWPcI0HZLtFFBpgYHPefki/up
- TkgTkmGSROCWsi/ouE5blmLgDW2N3tX0ZDFO3J7TnfDHfjRpdc1JXbGOIwWm9/LkAbj+p
- Sngf9NZ2qGRhEyFLgiK1Tp9fxKfQwhh32ssp3VfXFm5CgU73CI/8R830iu+MIncqxIA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797194738;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
- b=VAciGw0cJKS1XuDeCKFnni7iLSXwvsIt6LbEjZmws+Te1SUQdOuiKcirue8o/ES2e3lB
- UbJeZH7b6FwJ3RPMXo0bwYxNZfYlQCfg1JoR78QMmgRSjBsXxfI8FBHOvt9fqzrKWxQpP
- DpL/QNs+fkWbQp7OUzvaBcx8lZO/xTGgWUuir3hVUDeT06z7mZYLq5iU8WtmpGwXp0zZY
- ncHec+c5ciuQduUrYQl0yiY5x7oDLO4NtdTs4b/9fraGZ2smHyA0ZB4fnzwFAszDl4Q6T
- iBF62NYdqKOc611uLEeVD/4j/cTJvMIB7J1eqC54JpxdHqqt666nE3gL66afW2ukkPw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B32BC1F00936;
- Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797194738;
- bh=VtyU3a43nYtvy51c8h5JxJ75ouc4ZqA0MRY5cTofzhs=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=KD27v2aB1QEH6Md/XZ8P9h0Rwu+FnI70VJfk6+9xL9t9uq+4tacY8rMPjN79q4jln
- U++clGCE0mFodm6kZkoVFBD7QjYosmTIeUu8DOoTW7OiEZjusX1yLjajVPzLnJfjzL
- EyGlCmQcv9GpdDUIOsOX2TWmZOTtGFXNYT1YF9qs9QjErUvrJgElOOGHdJTO5Bfamh
- ue5PHlhiaOSmBtkpej+LIrfApXt4MPTAYJYXQwWwb3YmjASkjKtlRhF+J3lHWwCEJs
- TDDaxRYHvyCwNXeLJhYokd53XJMpBzGKDgSD8JxH7z8yLE2bqr+ISlEE0f0UjnCEZd
- Rug54YWF88k9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 11B40536BA;
- Sun, 13 Dec 2026 20:45:37 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Subject: [PATCH 0/9] drm: Assert mode_config.mutex when walking
- connector->modes
-Date: Sun, 13 Dec 2026 20:45:34 +0000
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9CB9410F609;
+	Mon, 14 Dec 2026 13:33:37 +0000 (UTC)
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com
+ [209.85.210.178])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C8CBF10F0E0
+ for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 08:16:41 +0000 (UTC)
+Received: by mail-pf1-f178.google.com with SMTP id
+ d2e1a72fcca58-8e8f515955eso1579881b3a.1
+ for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 00:16:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
+ t=1797236201; x=1797841001; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+ b=aA7sAIgj/Iw1KhJIQbSXusTJ3xKhTJa9NtG11nOZieAM3her1q/2sjOP65vUSscd2L
+ 0hZPan9l4wcW67Ikep/IL/DSPcOfjluQ3vYpwO05xxY1+LnuC4sIxxcF0Nxv3JbtBrd1
+ vgvJgNwtCXgrNPfUqWRfGBSMj2b9yIjqh2QF7N40+7WR7EfWXN/AhHkoqmbn0XikX1PE
+ GDyr6DRQeB71GXMNO4valsJZym3E1X6yq7r4KoDoSs76tUABw4H1/wHkxojMtrzHq6y2
+ Gn6b9kkxfp+4jIu+2UbPzl/OoDa7j8smB6KpCVagMGnefeGwyeLDkZvtFCjopw1ql8kn
+ vp4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797236201; x=1797841001;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=kaVowuzfZBgVvzf4KglZ6nhYO8uPvq3Xo580qYcja2U=;
+ b=leEkws/ZeycuiyfLvsVRiNuqWNHml+wKj93+JN3QhlkPpbeAOuQZbHLiXIHWo8rsia
+ rvidusDIBrD9DHaMG0cBja45u6zJrxEk5zfOCIZbEr48y+C1mcAWAN04DL9dGVf878RR
+ pGriCxmpjkyk+ngZB0sS3lfmGhmYi60cKDPlYExBPM00+1BSvlhxeVkTyaaQ3Q49HxGp
+ 3hTVqlyWE6LbbZU7mwPQPZINkcW6JRN8CJXM8c8B81dgtBfwKKXricUtrAtSxWFDeiCD
+ a5qg2kXwTo2uxjzI22d5HwaTiP/RO7lfOXDKsKo/LZreSEFo9RSDQkTeCimEL3lPmunt
+ /qPQ==
+X-Gm-Message-State: AB4q+uHam/mVjhJtZDm0CfoD538tTLySOAp6NZvw4f/kJks1hl7S0MkJ
+ Pcn/HIz1Oi6Vam05igfr/IcEZBqLa/a8SWPSIx06MrYMtttKEIlYX5kN7+sAGyID0/pketTLa+u
+ u4ouQkDQ=
+X-Gm-Gg: AZFdTZeQI4oxCOJYtYrHIx8i31YYtnGYFH/Glak6InwuOIOxVKtpSQTZatOyzqwwIds
+ ZGbU43K9aGeWRKSB3XP7BrHO+Vw0lpVuvO6yxy+v7WIjNMq3NuiRyPmYYA4RM+iyc20Jy+Oahhd
+ N8WE1PnDyQQxeGTrOg/ojL4hkZ+aEWSCZ/phARkPwkPhb8vzc+c9vebCe0hTzfMYdasYKr9Is7m
+ /OxOrCNqaIqWDnBzqOz9kv3mRIqwF85KK/kFEztiAu7LIaNJgJB399kWgOtWMHT9el9eRSOoh7n
+ 6HtX1cOizlHkPY1RrZBIKsmUn+Dk+vzESGbtsmGLYtMS6/GHf6D/LOPEBXqd0/jyjX1N8iOAz2W
+ FQKdyDdwQUZ/Y0FbOssq8ak8ShyglEfRLTgFX32woqJ7jbvJsGQ7Jo+tWkinFRtPzKNTBJnHQWn
+ GLSmcinyeriecBE8NHyRd1G3mbdBI6dyXlLZvfpYibeEjdFzwhSGscSKEbED8lCa4sGF54fN3OJ
+ HCkWe5jY6qksCKd56ILBVmZPeQQXTUgPUDirL8h2cgCgAwUawz4ZyjY/3CbtFc8T8065xJPma5V
+ Bu8XvWgWVPYIZ6kQ3KosfeiWl3pAuLHrrn02nLNJPv0sTBCthqVUhLjllOIcMrOw
+X-Received: by 2002:a05:6a00:ba02:b0:8e0:bb65:66fc with SMTP id
+ d2e1a72fcca58-8e981d21482mr4122933b3a.4.1797236201148; 
+ Mon, 14 Dec 2026 00:16:41 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 00:16:40 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, jani.nikula@linux.intel.com,
+ joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+Subject: [PATCH v4 0/2] drm: prefer the highest vrefresh native mode for
+ adaptive sync panels
+Date: Mon, 14 Dec 2026 16:16:29 +0800
+Message-Id: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm3CEB3QqxgX2KlalSlp1ZgQ7
- s6gy7f4fwJnE3Y4VBMYf8RFc0HYVEC3Pl8ZJRVDUzcxhHqLyQYkzZnppYaDJnZ8Kj0Sj0gd7WP
- f7qjtIpTDaHyR7+9+PP3t7/O9pOsS5nkBdoxVmX8AAAA=
-X-Change-ID: 20261104-drm-connector-modes-lockdep-c8c96a75c786
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
- Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3100; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=I6kpu/iKW7AhUHeD4gdeZuk2JRA1lpjU5k9dtx9wUwc=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3/+IzHgiPqs7/M+KYzIB9k8LV5XOeHq97u/qf
- 8m1K8/Wiq3rKGVhEONikBVTZNG94cnAMnHyzJyi50tg5rAygQxh4OIUgImssWFk2G3wVCa9+3B8
- WmL/2RP/uTKLk78K/vC+cW+2f2Jkg5DZV0aGSccm3E7coP9uS8bj+rIzvvqy5V9LE9i4Y1KO5H2
- 47/iIFQCRYE13
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -112,75 +86,42 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hugo@hsal.es
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mode_config.mutex protects connector->modes, but nothing checks that
-readers hold it. amdgpu_dm walked the list from atomic_check without the
-lock, and nothing warned. Ville suggested lockdep asserts where
-connector->modes is read, through list iterators that include the assert:
-https://lore.kernel.org/r/auh8pUx_kXUYSdZ8@intel.com
+Some eDP panels expose several fixed modes of the same resolution with
+different refresh rates while the EDID preferred timing is not the
+highest refresh rate one. Anchoring the pipe on the low refresh rate
+clock family turns every refresh rate switch into a full modeset with a
+visible flicker, also after resume.
 
-Patch 1 adds drm_connector_for_each_mode(), which asserts the lock the
-way drm_client_for_each_modeset() does, and
-drm_connector_assert_modes_held() for list_empty() and list_first_entry()
-users. Patches 2 to 5 and 7 convert the core and helper readers, which
-already hold the lock. Patch 6 makes the drm_client_modeset tests take
-the lock, so the assert patch 7 adds doesn't fire in them. Patch 8
-converts i915's debugfs, and patch 9 the HDMI state helper tests, which
-already take the lock
+Patch 1 adds an EDID quirk that promotes the highest refresh rate mode
+of the preferred mode's resolution to be the preferred mode. Patch 2
+anchors the VRR pipe of quirked panels on the highest refresh rate
+fixed mode, so seamless switches stay on the same pixel clock family.
 
-Readers that run under the modeset locks without mode_config.mutex, and
-can't take it there, are left alone. Each one needs its own fix:
+Changes in v4:
+- Update the quirk panel IDs to the production panels (CSOT
+  MNE007DX1-3, CSOT MNE007QB5-2, TMA TM140ADXY03), and adjust the
+  MNE007QB5-2 entry comment: its EDID preferred timing is already the
+  highest refresh rate one, the entry only drives the i915 anchor.
+- Fix an unused variable warning in intel_panel_fixed_mode_vrr_highest().
 
-- exynos: hdmi_mode_fixup()
-- shmobile: shmob_drm_encoder_mode_fixup()
-- stm/lvds: lvds_connector_atomic_check(), lvds_config_mode() from
-  atomic_enable, and lvds_pixel_clk_determine_rate()
-- amdgpu_dm: create_stream_for_sink() and
-  amdgpu_dm_get_highest_refresh_rate_mode() from atomic_check. My amdgpu
-  series [1] copies the two modes they need at probe time
+cengjianeng (2):
+  drm/edid: prefer the highest vrefresh native mode for adaptive sync
+    panels
+  drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-None of them use the new iterator, so they don't warn yet, and this
-series doesn't depend on [1]. I'll convert the amdgpu_dm readers that
-do hold the lock once [1] lands
+ drivers/gpu/drm/drm_edid.c                 | 166 +++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_panel.c | 151 ++++++++++++++++++-
+ include/drm/drm_edid.h                     |   8 +
+ 3 files changed, 322 insertions(+), 3 deletions(-)
 
-[1] https://lore.kernel.org/r/20261114-amdgpu-modes-four-v1-0-f11e2a6cd407@hsal.es
-
----
-Hugo Sales (9):
-      drm/connector: Add drm_connector_for_each_mode()
-      drm/connector: Use drm_connector_for_each_mode() in GETCONNECTOR
-      drm/sysfs: Use drm_connector_for_each_mode() in modes_show()
-      drm/probe-helper: Use drm_connector_for_each_mode()
-      drm/modes: Use drm_connector_for_each_mode() in drm_connector_list_update()
-      drm/tests: Hold mode_config.mutex for drm_connector_pick_cmdline_mode()
-      drm/client: Assert mode_config.mutex when reading connector->modes
-      drm/i915/display: Use drm_connector_for_each_mode() in debugfs
-      drm/tests: Use drm_connector_for_each_mode() in the HDMI state helper tests
-
- drivers/gpu/drm/drm_client_modeset.c               | 14 ++++++-----
- drivers/gpu/drm/drm_connector.c                    |  6 ++---
- drivers/gpu/drm/drm_modes.c                        |  2 +-
- drivers/gpu/drm/drm_probe_helper.c                 |  6 ++---
- drivers/gpu/drm/drm_sysfs.c                        |  2 +-
- .../gpu/drm/i915/display/intel_display_debugfs.c   |  2 +-
- drivers/gpu/drm/tests/drm_client_modeset_test.c    |  6 ++---
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c |  6 ++---
- include/drm/drm_connector.h                        | 28 +++++++++++++++++++++-
- 9 files changed, 49 insertions(+), 23 deletions(-)
----
-base-commit: a2ed11ba63f14b369c5d52b524e83a796338218f
-change-id: 20261104-drm-connector-modes-lockdep-c8c96a75c786
-
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
-
+-- 
+2.34.1
 
