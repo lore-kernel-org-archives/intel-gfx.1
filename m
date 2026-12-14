@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453F9606A329
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0092B606A329
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QccotMP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBgIdE3C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DC21F10F4B2;
-	Mon, 14 Dec 2026 10:14:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9C4A910F4A5;
- Mon, 14 Dec 2026 10:14:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9B81610F4BD;
+	Mon, 14 Dec 2026 10:15:34 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4ACAF10F4A5;
+ Mon, 14 Dec 2026 10:15:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1F28B62049;
- Mon, 14 Dec 2026 10:14:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1E01F01576;
- Mon, 14 Dec 2026 10:14:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0BD3A4308C;
+ Mon, 14 Dec 2026 10:15:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5BA61F01564;
+ Mon, 14 Dec 2026 10:15:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797243254;
- bh=5eG3dQjWrXGaOs5BfHHQOC2Pipb/qpty11S7cX8EGzI=;
+ s=k20260515; t=1797243325;
+ bh=4duYuOchC9yfts5c5RdTavO7Mr3Wj0sEoG4e9oAkJSY=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QccotMP/VWp5vu2JhIHL+0ug/VcuFUXA4CBv5xYOOjbO4EH1q++8iHTa+OgpH9MYV
- D9bE9tpDxr1JeugqpmBaYsCvRuc+Xe32lg3aZcAeNRimI6rY79Upzduuloqbput4uX
- +XZFUSWRnEfEs4KhuX9OYv8PXeGFweo9DT1JauvusMHAk1jg7xyjv2ydvIDBXphy61
- JAwoE0YjtFXMPZmMUHc0MHNidrVmH8kqGwJb/sDX0xxb+TfkMvBIy2TX228n87MXKE
- 0BAyfOxbmjxexsC5sRjR4TjKzWOvzZU3UT8OcFTS+L4OY3H71WGk9JpLNItfrKDrm9
- Zbrk9HwP3Pqig==
-Message-ID: <sashiko-outbox-268281@kernel.org>
+ b=MBgIdE3C4ey9J9/hgy08vqNXtbTWRuFPZgIL4nc8afzF2SlJBxFch9srn0guHDGWL
+ 9Ny9yWmUb9zi2j/I+AimJf5fFsaTqhYCVmsCRFtA5NQjb4TIx3pcMkRNGm3gUZUQLh
+ byAqmk7z5y6Z/oL8gMlwU3neYhiLmzp7AqUpDFe7t0dd72ZrEZBm3IkjRTS7AS6wks
+ LSy57eQiT1NhZO7JYOg3tUh/SsDun7rjeL4yZ+rWNGE4aIkGsAqonyO5FAfFnYgqw2
+ NIwGOf+hfSY+FqQTfKhebsWCYR9Waf9KPY/+aNQydba401s3/lx7eRWzLbNKm19bTO
+ aeSNrnOtiJUJA==
+Message-ID: <sashiko-outbox-268283@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 02/16] drm/i915/kunit: Export the MSA placement WA
- Data M/N helper for testing
+Subject: Re: [PATCH v2 10/16] drm/i915/dp: Account for the MSA WA in SST
+ link config selection
 To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214093829.2227331-3-chaitanya.kumar.borah@intel.com>
+In-Reply-To: <20261214093829.2227331-11-chaitanya.kumar.borah@intel.com>
 References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
- <20261214093829.2227331-3-chaitanya.kumar.borah@intel.com>
+ <20261214093829.2227331-11-chaitanya.kumar.borah@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:14:14 +0000
+Date: Mon, 14 Dec 2026 10:15:23 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,121 +60,119 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/display: triplicate KUnit test-ops export boilerplate
-  in intel_dp
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/i915/dp: stale fec_enable used by MSA WA check in
+  dsc_compute_link_config()
+- [Low] drm/i915/dp: commit message misstates small H. Active MSA WA
+  behavior
+- [Low] drm/i915/dp: MSA WA link check omits ELD check in
+  intel_audio_compute_config()
 --
 
-commit 183897a8fbfa672fb362c56a6bdcec10135095b6
+commit e831d854bc5a44a59a3eb62ad3ee54c77772134b
 Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 
-drm/i915/kunit: Export the MSA placement WA Data M/N helper for testing
+drm/i915/dp: Account for the MSA WA in SST link config selection
 
-This commit exports intel_dp_msa_wa_compute_m_n() via a KUnit test ops table
-under separate i915 and xe symbol names for upcoming tests.
+This commit adds MSA placement WA validation to DP SST link configuration
+selection for both uncompressed and DSC modes, with the WA check stubbed
+out to return false until a follow-up patch enables it.
+
+> The WA also fails if a shift left is needed with an H. Active too small
+> for the Audio Hblank Early programming. That doesn't depend on the link
+> configuration, so no link configuration passes then.
+
+[Severity: Low]
+Is this accurate about no link configuration passing when H. Active is too
+small?
+
+In __intel_dp_msa_wa_compute_m_n(), the hactive <=3D 128 * 4 check is only
+reached when msa_wa_audio_fits() fails and a shift left is needed.
+Whether shift right fits audio depends on link_rate, lane_count, and
+fec_enable.
+
+A mode with hactive <=3D 512 that fails on a narrower or slower 8b/10b link
+can still pass on a wider or faster 8b/10b link, and UHBR links bypass the
+8b/10b-only WA altogether.
 
 > diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
 15/display/intel_dp.c
-> index e9ce38152455f..9fb284c7d5d47 100644
+> index 6e6298bd1193d..6cbb7af98521a 100644
 > --- a/drivers/gpu/drm/i915/display/intel_dp.c
 > +++ b/drivers/gpu/drm/i915/display/intel_dp.c
 
 [ ... ]
 
-> @@ -8262,3 +8264,32 @@ void intel_dp_link_cleanup(struct intel_dp *intel_=
-dp)
->  	intel_dp_link_caps_cleanup(intel_dp->link.caps);
->  	intel_dp_link_training_cleanup(intel_dp->link.training);
->  }
+> +static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
+> +					      const struct intel_crtc_state *crtc_state,
+> +					      const struct drm_connector_state *conn_state,
+> +					      int link_rate, int lane_count,
+> +					      int link_bpp_x16, bool dsc)
+> +{
+> +	struct intel_encoder *encoder =3D &dp_to_dig_port(intel_dp)->base;
+> +	struct intel_link_m_n m_n =3D {};
 > +
-> +#if IS_ENABLED(CONFIG_KUNIT)
+> +	if (!intel_dp_msa_wa_needed(intel_dp,
+> +				    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST),
+> +				    link_rate) ||
+> +	    !intel_dp_has_audio(encoder, conn_state))
+> +		return true;
 > +
-> +#define __INIT_MEMBER(__name, __fn) \
-> +	.__name =3D __fn,
-> +
-> +#define INTEL_DP_MSA_WA_TEST_OPS_INIT \
-> +	INTEL_DP_MSA_WA_TEST_OPS_MEMBERS(__INIT_MEMBER)
-> +
-> +#ifdef I915
-> +
-> +const struct intel_dp_msa_wa_test_ops i915_display_dp_msa_wa_test_ops =
-=3D {
-> +	INTEL_DP_MSA_WA_TEST_OPS_INIT
-> +};
-> +EXPORT_SYMBOL_IF_KUNIT(i915_display_dp_msa_wa_test_ops);
-> +
-> +#else
-> +
-> +const struct intel_dp_msa_wa_test_ops intel_display_dp_msa_wa_test_ops =
-=3D {
-> +	INTEL_DP_MSA_WA_TEST_OPS_INIT
-> +};
-> +EXPORT_SYMBOL_IF_KUNIT(intel_display_dp_msa_wa_test_ops);
-> +
-> +#endif	/* I915 */
-> +
-> +#undef INTEL_DP_MSA_WA_TEST_OPS_INIT
-> +#undef __INIT_MEMBER
-> +
-> +#endif	/* CONFIG_KUNIT */
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i9=
-15/display/intel_dp.h
-> index 3265d8424b309..873f717e8eb65 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.h
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.h
-> @@ -256,4 +256,30 @@ int intel_dp_msa_wa_compute_m_n(const struct intel_c=
-rtc_state *crtc_state,
->  				int link_rate, int lane_count, int link_bpp_x16,
->  				bool dsc, struct intel_link_m_n *m_n);
-> =20
-> +#if IS_ENABLED(CONFIG_KUNIT)
-> +
-> +#define INTEL_DP_MSA_WA_TEST_OPS_MEMBERS(__X) \
-> +	__X(msa_wa_compute_m_n,	intel_dp_msa_wa_compute_m_n)
-> +
-> +#define __DECLARE_MEMBER(__name, __fn) \
-> +	typeof(__fn) *__name;
-> +
-> +#define INTEL_DP_MSA_WA_TEST_OPS_DECLARE \
-> +	INTEL_DP_MSA_WA_TEST_OPS_MEMBERS(__DECLARE_MEMBER)
-> +
-> +struct intel_dp_msa_wa_test_ops {
-> +	INTEL_DP_MSA_WA_TEST_OPS_DECLARE
-> +};
-> +
-> +#undef INTEL_DP_MSA_WA_TEST_OPS_DECLARE
-> +#undef __DECLARE_MEMBER
-> +
-> +#ifdef I915
-> +extern const struct intel_dp_msa_wa_test_ops i915_display_dp_msa_wa_test=
-_ops;
-> +#else
-> +extern const struct intel_dp_msa_wa_test_ops intel_display_dp_msa_wa_tes=
-t_ops;
-> +#endif	/* I915 */
-> +
-> +#endif	/* CONFIG_KUNIT */
-> +
->  #endif /* __INTEL_DP_H__ */
+> +	return intel_dp_msa_wa_compute_m_n(crtc_state, link_rate, lane_count,
+> +					   link_bpp_x16, dsc, &m_n) =3D=3D 0;
+> +}
 
 [Severity: Low]
-Can this KUnit test-ops boilerplate be factored into shared display helper
-macros?
+Can this apply the MSA WA constraint when audio will not actually be
+enabled?
 
-Both the struct/extern declaration in intel_dp.h and the table definition
-with EXPORT_SYMBOL_IF_KUNIT() in intel_dp.c duplicate the same pattern
-already copied in intel_dp_link_caps.{c,h} and intel_dp_link_training.{c,h}.
-Within this patch itself, the #ifdef I915 / #else branches repeat the
-declarations and definitions with only the i915_display_ and intel_display_
-symbol prefixes differing.
+intel_dp_audio_compute_config() sets pipe_config->has_audio only when both
+intel_dp_has_audio() and intel_audio_compute_config() succeed.
 
-Any change to the display KUnit export convention, like bb2635be7646
-("drm/i915/dp: use EXPORT_SYMBOL_IF_KUNIT() for kunit helpers"), has to be
-replicated across all three file pairs, and intel_dp.h reuses the
-__DECLARE_MEMBER macro name from intel_dp_link_caps.h, relying on manual
-#undef cleanup to avoid redefinition warnings.
+When force_audio is HDMI_AUDIO_ON on an EDID-less sink (connector->eld[0]
+is 0), intel_audio_compute_config() returns false, yet link selection
+still enforces the WA and can needlessly skip valid 8b/10b link
+configurations or reject the mode.
+
+[ ... ]
+
+> @@ -2625,6 +2660,13 @@ static int dsc_compute_link_config(struct intel_at=
+omic_state *state,
+>  							     dsc_bpp_x16,
+>  							     bw_overhead_flags))
+>  				continue;
+> +
+> +			if (!intel_dp_msa_wa_link_config_valid(intel_dp, pipe_config,
+> +							       conn_state,
+> +							       link_config.rate,
+> +							       link_config.lane_count,
+> +							       dsc_bpp_x16, true))
+> +				continue;
+>  		}
+> =20
+>  		err =3D 0;
+
+[Severity: Medium]
+Can pipe_config->fec_enable be stale here when evaluating 8b/10b DSC link
+configurations?
+
+intel_dp_dsc_compute_config() computes pipe_config->fec_enable once up
+front, and dsc_compute_link_config() never refreshes it after updating
+pipe_config->port_clock.
+
+If dsc_compute_compressed_bpp() tries a UHBR rate for a higher bpp and
+fails, intel_dp_mtp_tu_compute_config() clears pipe_config->fec_enable to
+false, so subsequent lower-bpp 8b/10b iterations pass fec_enable =3D=3D fal=
+se
+into intel_dp_msa_wa_compute_m_n().
+
+That omits the FEC Data M factor and FEC H. Blank symbol clocks, allowing
+invalid 8b/10b DSC link configurations to pass and leaving FEC disabled on
+the selected link.  Refreshing pipe_config->fec_enable via
+intel_dp_needs_8b10b_fec(pipe_config, true) in the non-UHBR branch would
+avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093829.2227=
-331-1-chaitanya.kumar.borah@intel.com?part=3D2
+331-1-chaitanya.kumar.borah@intel.com?part=3D10
