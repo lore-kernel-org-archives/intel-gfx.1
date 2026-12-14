@@ -2,55 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6F7606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:01:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE06B606A32C
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:02:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ce4Cuiiz
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rjz8Io0h
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B1DE510F45E;
-	Mon, 14 Dec 2026 10:01:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4841B10F451;
+	Mon, 14 Dec 2026 10:01:57 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2199410F44B;
- Mon, 14 Dec 2026 10:01:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E174510F454;
+ Mon, 14 Dec 2026 10:01:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797242507; x=1828778507;
+ t=1797242502; x=1828778502;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=vjZtRrTLIpk4irWa3CJX3HjrAb3MhLUkRpk8Tu1zw7A=;
- b=Ce4Cuiiza+kfVt3kcxvoxwlquAePinGfs/dK2eme609jpMYPd28ymITA
- 5RWFGqPDBqy7xRBHcRUvq+/6WmXrvwYHcrWZ3KXnS5MnN2HkHHQSc3Vjf
- UVPZGvqBvUK1LLX0U22NgEYCCk3IQJaeu+AHGpovIKcgt9L35HnCXWLjV
- fkfnJ+yrj4oCUFr3WLEvygq3rI9u0yWdH36nyoDv9x/jxER7pIS+UWE1M
- bCgG/UQtjvcAKOCKp2K2nYOgZe2NkEngz97VggWwPAWrXUvAioptuO6e+
- AxOB3x+1/1plu8d+IPADggeQJw/QvzU8V658mv+BRW8akdXwOkBkcx9wB A==;
-X-CSE-ConnectionGUID: o6lVjaCATpS+B9ZyAQSSmw==
-X-CSE-MsgGUID: /GZJq+o9QLeQQ7n1vmgquA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275719"
+ bh=hlnSvL/07zOeBthZQx7UzpsbXgPbWmUOEWucah63ZFk=;
+ b=Rjz8Io0h0Z8jTPKL+PqejlhopYnE8DRwrQa/1qw9LtLzdDreZcMVUzpu
+ cTwliP/bpriNI3ayjmhjODXlrDx3tMQoPvzfztBFick//NySOUDj3Z+g3
+ ogtI9x+efMgoacIKSA0l0HDnuBqTaQVc5N2f+X2hcJhWejyKFi03WLY0g
+ PaGkbE6YLqD2QnfcNUDC2tMQ7JAHhBY6vLG7vceipOUgN138XSqRLtetA
+ rKTt6HMo1ddQ2gdBvfk45AYWHezs3CD2fEbt014d2dwAAYnIQFk7LHX0C
+ vMJtSrivqnlfCcXz7Ww8po3fHeDv6Y4l/60QSvFv/+KIEKcMRAMCyRu2t g==;
+X-CSE-ConnectionGUID: xGwsf8lCTlmDX0m1Xjim2w==
+X-CSE-MsgGUID: h88PONN3T1+Y9zmvPJTv2g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6275709"
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6275719"
+   d="scan'208";a="6275709"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 02:01:45 -0800
-X-CSE-ConnectionGUID: pQNIY8rcQQqJkopEmf9j8A==
-X-CSE-MsgGUID: 6nKi0OXqQDGW76D++0W15w==
+ 14 Dec 2026 02:01:38 -0800
+X-CSE-ConnectionGUID: aOkf++QRSFCfEL1stNSq9g==
+X-CSE-MsgGUID: BoIv1soaQP6OiyFb1l+5Cg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17193741"
+   d="scan'208";a="17193692"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:42 -0800
+ by fmviesa010.fm.intel.com with ESMTP; 14 Dec 2026 02:01:37 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v2 15/16] drm/i915/display: Enable Wa_14027342164 on Xe3p
-Date: Mon, 14 Dec 2026 15:08:26 +0530
-Message-ID: <20261214093829.2227331-16-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v2 12/16] drm/i915/dp: Move intel_dp_mode_valid_format() and
+ intel_dp_mode_valid() down
+Date: Mon, 14 Dec 2026 15:08:23 +0530
+Message-ID: <20261214093829.2227331-13-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
 References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,87 +68,439 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the MSA placement Data M/N workaround on Xe3p for 8b/10b SST
-streams with audio.
+Move intel_dp_mode_valid_format() and intel_dp_mode_valid() after the
+DSC compressed bpp helpers, so that a follow-up change can validate the
+MSA placement WA for DSC modes using these helpers, without a forward
+declaration.
 
-Exclude eDP from the WA. The WA doesn't account for eDP specifics today:
-the link configuration may be fixed, with DSC the compressed bpp isn't
-lowered and with MSO the link is split into segments. eDP panels
-generally don't support audio, so excluding eDP shouldn't leave any
-affected configurations unhandled. Bspec doesn't exclude eDP, so this is
-a deliberate deviation.
+No functional changes.
 
-While at it, group the cases of the WAs applying to the same display
-version 35 condition under a single return statement.
-
-Bspec: 68922
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- .../gpu/drm/i915/display/intel_display_wa.c   |  2 +-
- .../gpu/drm/i915/display/intel_display_wa.h   |  1 +
- drivers/gpu/drm/i915/display/intel_dp.c       | 19 +++++++++++++++++--
- 3 files changed, 19 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 398 ++++++++++++------------
+ 1 file changed, 199 insertions(+), 199 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_wa.c b/drivers/gpu/drm/i915/display/intel_display_wa.c
-index cc0b28d524f6..6bffb55ec682 100644
---- a/drivers/gpu/drm/i915/display/intel_display_wa.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_wa.c
-@@ -114,8 +114,8 @@ bool __intel_display_wa(struct intel_display *display, enum intel_display_wa wa,
- 	case INTEL_DISPLAY_WA_14022081154:
- 		return DISPLAY_VER(display) == 30;
- 	case INTEL_DISPLAY_WA_14025769978:
--		return DISPLAY_VER(display) == 35;
- 	case INTEL_DISPLAY_WA_14026643300:
-+	case INTEL_DISPLAY_WA_14027342164:
- 		return DISPLAY_VER(display) == 35;
- 	case INTEL_DISPLAY_WA_15013987218:
- 		return DISPLAY_VER(display) == 20;
-diff --git a/drivers/gpu/drm/i915/display/intel_display_wa.h b/drivers/gpu/drm/i915/display/intel_display_wa.h
-index 2086c7da710d..378468517a38 100644
---- a/drivers/gpu/drm/i915/display/intel_display_wa.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_wa.h
-@@ -38,6 +38,7 @@ enum intel_display_wa {
- 	INTEL_DISPLAY_WA_14022081154,
- 	INTEL_DISPLAY_WA_14025769978,
- 	INTEL_DISPLAY_WA_14026643300,
-+	INTEL_DISPLAY_WA_14027342164,
- 	INTEL_DISPLAY_WA_15013987218,
- 	INTEL_DISPLAY_WA_15018326506,
- 	INTEL_DISPLAY_WA_16011181250,
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 639420569927..1a9a4dec0e95 100644
+index f5b54ebb19f2..e785a1488c1b 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1866,8 +1866,23 @@ int intel_dp_msa_wa_compute_m_n(const struct intel_crtc_state *crtc_state,
- static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_mst,
- 				   int link_rate)
- {
--	/* Wa_14027342164: Enabled by a follow-up change. */
--	return false;
-+	struct intel_display *display = to_intel_display(intel_dp);
-+
-+	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
-+		return false;
-+
-+	/*
-+	 * The WA doesn't account for eDP specifics today: the link
-+	 * configuration may be fixed, with DSC the compressed bpp isn't
-+	 * lowered and with MSO the link is split into segments. eDP panels
-+	 * generally don't support audio, so excluding eDP shouldn't leave any
-+	 * affected configurations unhandled.
-+	 */
-+	if (intel_dp_is_edp(intel_dp))
-+		return false;
-+
-+	/* The WA applies only to 8b/10b SST */
-+	return !is_mst && !drm_dp_is_uhbr_rate(link_rate);
+@@ -2017,205 +2017,6 @@ static bool intel_dp_mode_valid_m_n(struct intel_dp *intel_dp, int pixel_clock)
+ 	return found;
  }
  
- static bool intel_dp_msa_wa_link_config_valid(struct intel_dp *intel_dp,
+-static enum drm_mode_status
+-intel_dp_mode_valid_format(struct intel_connector *connector,
+-			   const struct drm_display_mode *mode,
+-			   int target_clock,
+-			   enum intel_output_format sink_format)
+-{
+-	struct intel_display *display = to_intel_display(connector);
+-	struct intel_dp *intel_dp = intel_attached_dp(connector);
+-	enum intel_output_format output_format;
+-	int max_rate, mode_rate, max_lanes, max_link_clock;
+-	struct intel_dp_link_config max_bw_config;
+-	u16 dsc_max_compressed_bpp = 0;
+-	enum drm_mode_status status;
+-	bool msa_wa_uncompressed_valid;
+-	bool msa_wa_needed;
+-	bool dsc = false;
+-	int num_joined_pipes;
+-	int link_bpp_x16;
+-
+-	status = intel_dp_sink_format_valid(connector, mode, sink_format);
+-	if (status != MODE_OK)
+-		return status;
+-
+-	output_format = intel_dp_output_format(connector, sink_format);
+-
+-	intel_dp_link_caps_get_max_bw_config(intel_dp->link.caps, &max_bw_config);
+-	max_link_clock = max_bw_config.rate;
+-	max_lanes = max_bw_config.lane_count;
+-
+-	max_rate = intel_dp_max_link_data_rate(intel_dp, max_link_clock, max_lanes);
+-
+-	link_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode,
+-						      output_format);
+-	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
+-					   target_clock, mode->hdisplay,
+-					   link_bpp_x16, 0);
+-
+-	msa_wa_needed = intel_dp_msa_wa_mode_needed(intel_dp, connector, max_link_clock);
+-	msa_wa_uncompressed_valid = !msa_wa_needed ||
+-		intel_dp_msa_wa_mode_valid_uncompressed(intel_dp, connector, mode,
+-							output_format, target_clock,
+-							max_link_clock, max_lanes,
+-							max_rate);
+-
+-	/*
+-	 * We cannot determine the required pipe‑join count before knowing whether
+-	 * DSC is needed, nor can we determine DSC need without knowing the pipe
+-	 * count.
+-	 * Because of this dependency cycle, the only correct approach is to iterate
+-	 * over candidate pipe counts and evaluate each combination.
+-	 */
+-	status = MODE_CLOCK_HIGH;
+-	for_each_joiner_candidate(connector, mode, num_joined_pipes) {
+-		int dsc_slice_count = 0;
+-
+-		status = intel_pfit_mode_valid(display, mode, output_format, num_joined_pipes);
+-		if (status != MODE_OK)
+-			continue;
+-
+-		if (intel_dp_has_dsc(connector)) {
+-			int pipe_bpp;
+-
+-			dsc_slice_count = intel_dp_dsc_get_slice_count(connector,
+-								       target_clock,
+-								       mode->hdisplay,
+-								       num_joined_pipes);
+-
+-			/*
+-			 * TBD pass the connector BPC,
+-			 * for now U8_MAX so that max BPC on that platform would be picked
+-			 */
+-			pipe_bpp = intel_dp_dsc_compute_max_bpp(connector, U8_MAX);
+-
+-			/*
+-			 * Output bpp is stored in 6.4 format so right shift by 4 to get the
+-			 * integer value since we support only integer values of bpp.
+-			 */
+-			if (intel_dp_is_edp(intel_dp)) {
+-				dsc_max_compressed_bpp =
+-					drm_edp_dsc_sink_output_bpp(connector->dp.dsc_dpcd) >> 4;
+-
+-				dsc = dsc_max_compressed_bpp && dsc_slice_count;
+-			} else if (drm_dp_sink_supports_fec(connector->dp.fec_capability)) {
+-				unsigned long bw_overhead_flags = 0;
+-
+-				if (!drm_dp_is_uhbr_rate(max_link_clock))
+-					bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
+-
+-				dsc = intel_dp_mode_valid_with_dsc(connector,
+-								   max_link_clock, max_lanes,
+-								   target_clock, mode->hdisplay,
+-								   num_joined_pipes,
+-								   output_format, pipe_bpp,
+-								   bw_overhead_flags);
+-			}
+-		}
+-
+-		if (intel_dp_joiner_needs_dsc(display, num_joined_pipes) && !dsc) {
+-			status = MODE_CLOCK_HIGH;
+-			continue;
+-		}
+-
+-		if (mode_rate > max_rate && !dsc) {
+-			status = MODE_CLOCK_HIGH;
+-			continue;
+-		}
+-
+-		if (!dsc && !msa_wa_uncompressed_valid) {
+-			status = MODE_CLOCK_HIGH;
+-			continue;
+-		}
+-
+-		status = intel_mode_valid_max_plane_size(display, mode, num_joined_pipes);
+-		if (status != MODE_OK)
+-			continue;
+-
+-		if (!dsc)
+-			dsc_slice_count = 0;
+-
+-		if (!intel_dp_dotclk_valid(display,
+-					   target_clock,
+-					   mode->htotal,
+-					   dsc_slice_count,
+-					   num_joined_pipes)) {
+-			status = MODE_CLOCK_HIGH;
+-			continue;
+-		}
+-
+-		break;
+-	}
+-
+-	if (status != MODE_OK)
+-		return status;
+-
+-	return intel_dp_mode_valid_downstream(connector, mode,
+-					      target_clock, sink_format);
+-}
+-
+-static enum drm_mode_status
+-intel_dp_mode_valid(struct drm_connector *_connector,
+-		    const struct drm_display_mode *mode)
+-{
+-	struct intel_display *display = to_intel_display(_connector->dev);
+-	struct intel_connector *connector = to_intel_connector(_connector);
+-	const struct drm_display_info *info = &connector->base.display_info;
+-	struct intel_dp *intel_dp = intel_attached_dp(connector);
+-	int target_clock = mode->clock;
+-	enum drm_mode_status status;
+-
+-	status = intel_cpu_transcoder_mode_valid(display, mode);
+-	if (status != MODE_OK)
+-		return status;
+-
+-	if (mode->flags & DRM_MODE_FLAG_DBLCLK)
+-		return MODE_H_ILLEGAL;
+-
+-	if (mode->clock < 10000)
+-		return MODE_CLOCK_LOW;
+-
+-	if (intel_dp_hdisplay_bad(display, mode->hdisplay))
+-		return MODE_H_ILLEGAL;
+-
+-	if (intel_dp_is_edp(intel_dp)) {
+-		status = intel_panel_mode_valid(connector, mode, &target_clock);
+-		if (status != MODE_OK)
+-			return status;
+-	}
+-
+-	if (!intel_dp_mode_valid_m_n(intel_dp, target_clock))
+-		return MODE_CLOCK_HIGH;
+-
+-	/*
+-	 * TODO: Even when using a 4:2:0 sink_format intel_dp_output_format()
+-	 * will always choose a 4:4:4 output_format if the DFP can do the
+-	 * 4:4:4->4:2:0 conversion for us. Thus a mode may still be rejected
+-	 * if we only have enough DP link bandwidth for 4:2:0 but not for
+-	 * 4:4:4. Another attempt with an explicit 4:2:0 output_format might
+-	 * be needed here. intel_dp_compute_config() would need the same
+-	 * logic, or else the actual modeset would still fail.
+-	 *
+-	 * Also a lot of the checks only depend on output_format but not
+-	 * sink_format, so we are potentially doing redundant work by
+-	 * testing the same output_format for two different sink_formats.
+-	 */
+-	if (drm_mode_is_420_only(info, mode)) {
+-		status = intel_dp_mode_valid_format(connector, mode, target_clock,
+-						    INTEL_OUTPUT_FORMAT_YCBCR420);
+-	} else {
+-		status = intel_dp_mode_valid_format(connector, mode, target_clock,
+-						    INTEL_OUTPUT_FORMAT_RGB);
+-
+-		if (status != MODE_OK && drm_mode_is_420_also(info, mode))
+-			status = intel_dp_mode_valid_format(connector, mode, target_clock,
+-							    INTEL_OUTPUT_FORMAT_YCBCR420);
+-	}
+-
+-	return status;
+-}
+-
+ bool intel_dp_source_supports_tps3(struct intel_display *display)
+ {
+ 	return DISPLAY_VER(display) >= 9 ||
+@@ -3300,6 +3101,205 @@ bool intel_dp_mode_valid_with_dsc(struct intel_connector *connector,
+ 					       bw_overhead_flags);
+ }
+ 
++static enum drm_mode_status
++intel_dp_mode_valid_format(struct intel_connector *connector,
++			   const struct drm_display_mode *mode,
++			   int target_clock,
++			   enum intel_output_format sink_format)
++{
++	struct intel_display *display = to_intel_display(connector);
++	struct intel_dp *intel_dp = intel_attached_dp(connector);
++	enum intel_output_format output_format;
++	int max_rate, mode_rate, max_lanes, max_link_clock;
++	struct intel_dp_link_config max_bw_config;
++	u16 dsc_max_compressed_bpp = 0;
++	enum drm_mode_status status;
++	bool msa_wa_uncompressed_valid;
++	bool msa_wa_needed;
++	bool dsc = false;
++	int num_joined_pipes;
++	int link_bpp_x16;
++
++	status = intel_dp_sink_format_valid(connector, mode, sink_format);
++	if (status != MODE_OK)
++		return status;
++
++	output_format = intel_dp_output_format(connector, sink_format);
++
++	intel_dp_link_caps_get_max_bw_config(intel_dp->link.caps, &max_bw_config);
++	max_link_clock = max_bw_config.rate;
++	max_lanes = max_bw_config.lane_count;
++
++	max_rate = intel_dp_max_link_data_rate(intel_dp, max_link_clock, max_lanes);
++
++	link_bpp_x16 = intel_dp_mode_min_link_bpp_x16(connector, mode,
++						      output_format);
++	mode_rate = intel_dp_link_required(max_link_clock, max_lanes,
++					   target_clock, mode->hdisplay,
++					   link_bpp_x16, 0);
++
++	msa_wa_needed = intel_dp_msa_wa_mode_needed(intel_dp, connector, max_link_clock);
++	msa_wa_uncompressed_valid = !msa_wa_needed ||
++		intel_dp_msa_wa_mode_valid_uncompressed(intel_dp, connector, mode,
++							output_format, target_clock,
++							max_link_clock, max_lanes,
++							max_rate);
++
++	/*
++	 * We cannot determine the required pipe‑join count before knowing whether
++	 * DSC is needed, nor can we determine DSC need without knowing the pipe
++	 * count.
++	 * Because of this dependency cycle, the only correct approach is to iterate
++	 * over candidate pipe counts and evaluate each combination.
++	 */
++	status = MODE_CLOCK_HIGH;
++	for_each_joiner_candidate(connector, mode, num_joined_pipes) {
++		int dsc_slice_count = 0;
++
++		status = intel_pfit_mode_valid(display, mode, output_format, num_joined_pipes);
++		if (status != MODE_OK)
++			continue;
++
++		if (intel_dp_has_dsc(connector)) {
++			int pipe_bpp;
++
++			dsc_slice_count = intel_dp_dsc_get_slice_count(connector,
++								       target_clock,
++								       mode->hdisplay,
++								       num_joined_pipes);
++
++			/*
++			 * TBD pass the connector BPC,
++			 * for now U8_MAX so that max BPC on that platform would be picked
++			 */
++			pipe_bpp = intel_dp_dsc_compute_max_bpp(connector, U8_MAX);
++
++			/*
++			 * Output bpp is stored in 6.4 format so right shift by 4 to get the
++			 * integer value since we support only integer values of bpp.
++			 */
++			if (intel_dp_is_edp(intel_dp)) {
++				dsc_max_compressed_bpp =
++					drm_edp_dsc_sink_output_bpp(connector->dp.dsc_dpcd) >> 4;
++
++				dsc = dsc_max_compressed_bpp && dsc_slice_count;
++			} else if (drm_dp_sink_supports_fec(connector->dp.fec_capability)) {
++				unsigned long bw_overhead_flags = 0;
++
++				if (!drm_dp_is_uhbr_rate(max_link_clock))
++					bw_overhead_flags |= DRM_DP_BW_OVERHEAD_FEC;
++
++				dsc = intel_dp_mode_valid_with_dsc(connector,
++								   max_link_clock, max_lanes,
++								   target_clock, mode->hdisplay,
++								   num_joined_pipes,
++								   output_format, pipe_bpp,
++								   bw_overhead_flags);
++			}
++		}
++
++		if (intel_dp_joiner_needs_dsc(display, num_joined_pipes) && !dsc) {
++			status = MODE_CLOCK_HIGH;
++			continue;
++		}
++
++		if (mode_rate > max_rate && !dsc) {
++			status = MODE_CLOCK_HIGH;
++			continue;
++		}
++
++		if (!dsc && !msa_wa_uncompressed_valid) {
++			status = MODE_CLOCK_HIGH;
++			continue;
++		}
++
++		status = intel_mode_valid_max_plane_size(display, mode, num_joined_pipes);
++		if (status != MODE_OK)
++			continue;
++
++		if (!dsc)
++			dsc_slice_count = 0;
++
++		if (!intel_dp_dotclk_valid(display,
++					   target_clock,
++					   mode->htotal,
++					   dsc_slice_count,
++					   num_joined_pipes)) {
++			status = MODE_CLOCK_HIGH;
++			continue;
++		}
++
++		break;
++	}
++
++	if (status != MODE_OK)
++		return status;
++
++	return intel_dp_mode_valid_downstream(connector, mode,
++					      target_clock, sink_format);
++}
++
++static enum drm_mode_status
++intel_dp_mode_valid(struct drm_connector *_connector,
++		    const struct drm_display_mode *mode)
++{
++	struct intel_display *display = to_intel_display(_connector->dev);
++	struct intel_connector *connector = to_intel_connector(_connector);
++	const struct drm_display_info *info = &connector->base.display_info;
++	struct intel_dp *intel_dp = intel_attached_dp(connector);
++	int target_clock = mode->clock;
++	enum drm_mode_status status;
++
++	status = intel_cpu_transcoder_mode_valid(display, mode);
++	if (status != MODE_OK)
++		return status;
++
++	if (mode->flags & DRM_MODE_FLAG_DBLCLK)
++		return MODE_H_ILLEGAL;
++
++	if (mode->clock < 10000)
++		return MODE_CLOCK_LOW;
++
++	if (intel_dp_hdisplay_bad(display, mode->hdisplay))
++		return MODE_H_ILLEGAL;
++
++	if (intel_dp_is_edp(intel_dp)) {
++		status = intel_panel_mode_valid(connector, mode, &target_clock);
++		if (status != MODE_OK)
++			return status;
++	}
++
++	if (!intel_dp_mode_valid_m_n(intel_dp, target_clock))
++		return MODE_CLOCK_HIGH;
++
++	/*
++	 * TODO: Even when using a 4:2:0 sink_format intel_dp_output_format()
++	 * will always choose a 4:4:4 output_format if the DFP can do the
++	 * 4:4:4->4:2:0 conversion for us. Thus a mode may still be rejected
++	 * if we only have enough DP link bandwidth for 4:2:0 but not for
++	 * 4:4:4. Another attempt with an explicit 4:2:0 output_format might
++	 * be needed here. intel_dp_compute_config() would need the same
++	 * logic, or else the actual modeset would still fail.
++	 *
++	 * Also a lot of the checks only depend on output_format but not
++	 * sink_format, so we are potentially doing redundant work by
++	 * testing the same output_format for two different sink_formats.
++	 */
++	if (drm_mode_is_420_only(info, mode)) {
++		status = intel_dp_mode_valid_format(connector, mode, target_clock,
++						    INTEL_OUTPUT_FORMAT_YCBCR420);
++	} else {
++		status = intel_dp_mode_valid_format(connector, mode, target_clock,
++						    INTEL_OUTPUT_FORMAT_RGB);
++
++		if (status != MODE_OK && drm_mode_is_420_also(info, mode))
++			status = intel_dp_mode_valid_format(connector, mode, target_clock,
++							    INTEL_OUTPUT_FORMAT_YCBCR420);
++	}
++
++	return status;
++}
++
+ bool
+ intel_dp_get_connector_max_link_config(struct intel_connector *connector,
+ 				       const struct link_config_limits *limits,
 -- 
 2.50.1
 
