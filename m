@@ -2,103 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5E5606A327
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FD7606A334
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTDYn2+q
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mhn.org header.i=@mhn.org header.a=rsa-sha256 header.s=default header.b=S+gxHePu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 315C110E83D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 380AE10E84B;
 	Mon, 14 Dec 2026 13:33:32 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0EBF810F256;
- Sun, 13 Dec 2026 20:45:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9B96661890;
- Sun, 13 Dec 2026 20:45:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797194740;
- b=AZ8u5WMVys/5SP/gyRvOqn54ISHPfijILqJvyMN89RQkCxMOdFVnnk5Bd6usRfYTp9bN
- qurhe3jqQjIXfHMnTR8WDNN6yjh3WZBHclTYqNw9lAT+zktR1zpzJpuZFhWwFRi+vsACW
- 0GP/2cIBrA1fuZ3RgdOfsZdDGF8hNSNl8iVM5zsCLgFASdhn94Hpj+SHvlLit7oOlgMkI
- Pl+KAawXGfpgXU+U1NDom/TNpVulZiZkV/zv8VMShYUWPE8idhTDc8MWcWgmBDddAZ9Jt
- st8sKcf08Cj39EH8scF/XphIMjGokpg+XONBdcLl+hcIlq+3ISjGHoufug60kdEDI4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797194740;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=u49IZjH/3601CYaywlyZcbJ9nGoKYEd+sT72xk4WwrI=;
- b=oloGJHdEePVkan8k4v7VEOjqo3LrR1yvfMiToy2Ml5fDNRMxMlYEV4cDcNILim0cOAN2
- GDrvkZMc1FXYsGUHqVRDghkG8EbQJBRaudcz2t65FEjAjQLtI6dDLdRNE18iCscjkFNbN
- /pTrkvdbVxDUGQ/cbk6J5fLD/9w8SSCW5OjmSEEvAS+1vlgDAyQuOdmbq77a30Y3P3y8r
- tEgn3yUja8JYiLD7bhOGqBeL++CVlw9Znhr03VOSc12I7qIMRAuChuatZnI3aSYkLF7l8
- vufrPEOv1LcVjNG8wY5YXJj2BXtgVTdBPT68IxNPiuU2hKE5Cyw6YSPsJXBoONe8mmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id F38101F01568;
- Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797194740;
- bh=u49IZjH/3601CYaywlyZcbJ9nGoKYEd+sT72xk4WwrI=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=LTDYn2+qfYqglnDQTcwlCE/Pi0sv4cD7xiEEGRErcG0Sdlh9RynPMTmQkcl9s1A8e
- hyyfm699gf27te01lG+LFFUWWwbey3keS8prM8fa2oS/Ta61Rr0tkGQ8dt06RiefbU
- aUcnic0z50L3kwOSdqP/Fdmux7Cdsua2BVc4OUCAe+d53NEXnSqRlXzWP4RAQYux0y
- V2EGp/NaCsmTNegl6RWODQXcSgHGKjxDXE8IDnStTeyxmRc36vKGqdAXga1SybQApr
- vrNyvbgGO63Yt5UMejv9a/dHSHTSAjy1PmirCyh4k6gcOQm8g2ROoZjVznJ1DjrFDT
- iK+0wPPOCZ2rw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 66993536CE;
- Sun, 13 Dec 2026 20:45:38 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Sun, 13 Dec 2026 20:45:40 +0000
-Subject: [PATCH 6/9] drm/tests: Hold mode_config.mutex for
- drm_connector_pick_cmdline_mode()
+Received: from out03.mxguardian.net (out03.mxguardian.net [54.88.130.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B14210E4DE;
+ Mon, 14 Dec 2026 04:10:11 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by out03.mxguardian.net (Postfix) with ESMTP id 9729CAF5;
+ Mon, 14 Dec 2026 04:10:10 +0000 (UTC)
+X-MXG-Results: DI:6449; PI:0; C:C; S:0
+Received: from smtp02.mxguardian.net ([172.16.2.117])
+ by localhost (out03.mxguardian.net [172.16.3.238]) (MXG, port 10024)
+ with ESMTP id 622e0AIrPgso; Mon, 14 Dec 2026 04:10:09 +0000 (UTC)
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+X-MXG-Auth: 52.14.61.233
+Received: from mhn.org (mhn.org [52.14.61.233])
+ by smtp02.mxguardian.net (Postfix) with ESMTPS id 51321400AA;
+ Mon, 14 Dec 2026 04:10:08 +0000 (UTC)
+Received: from graham-precision.int.mhn.org (136-56-27-198.googlefiber.net
+ [136.56.27.198] (may be forged)) (authenticated bits=0)
+ by mhn.org (8.16.1/8.16.1) with ESMTPSA id 6BE49uie013350
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+ Sun, 13 Dec 2026 23:10:08 -0500
+DKIM-Filter: OpenDKIM Filter v2.11.0 mhn.org 6BE49uie013350
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mhn.org; s=default;
+ t=1797221408; bh=ZzyDr8Htvx+vcpbxAOV/ocphGfBIRqN2RoOZpYr+iXE=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+ b=S+gxHePudjRiTynrREh1VbrLTf9HQ/XiSqsG6wcEoFEgfp98W9WEhG1Cgmp8TNdeZ
+ hPG5AlfL8TB/qsviMNKvtwNBd3uU0HW3ZDHt9AqDYwFVBzpWTjJ0YxXKE+FaIuJi5g
+ ZL7JWDh7Thw0Yz05JsfQv7QfE286JLgAC45jCsIQ=
+From: Graham Mainwaring <graham@mhn.org>
+To: intel-gfx@lists.freedesktop.org
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Graham Mainwaring <graham@mhn.org>
+Subject: [PATCH v3 1/2] drm/i915/pps: Prefer usable sequencers in the fallback
+ scan
+Date: Sun, 13 Dec 2026 23:09:52 -0500
+Message-ID: <20261214040953.12934-2-graham@mhn.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214040953.12934-1-graham@mhn.org>
+References: <20261214040953.12934-1-graham@mhn.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-drm-connector-modes-lockdep-v1-6-3d30b2915dfa@hsal.es>
-References: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
-In-Reply-To: <20261213-drm-connector-modes-lockdep-v1-0-3d30b2915dfa@hsal.es>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
- Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1739; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=Ut58d+JFx/v/0e313cngVToZRdQtNh5IG1vISQpyZc8=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsuWZ3y/v4J/yyIj7Gotvpe2inI6tlblGE87fF1/wt
- nTXDN8PR853lLIwiHExyIopsuje8GRgmTh5Zk7R8yUwc1iZQIYwcHEKwESqKxn+57EFM0fNX117
- nPeRhf7Z5lDbdxV6CaJeKVN37NQL5J03i5Fhq8T+RZLya/95+a7ryCtL+1N0YVmfftwLNhXd90o
- zbl5nBQDc/kh5
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -110,60 +70,112 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hugo@hsal.es
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hugo Sales <hugo@hsal.es>
+On a Dell Precision 5680 booted with the lid closed and a dock
+connected, i915 can select PPS 1 for DDI A and then reject it as
+unusable, disabling eDP. The internal panel stays black when the
+lid is opened or the dock is disconnected.
 
-The cmdline tests drop mode_config.mutex before
-drm_connector_pick_cmdline_mode() reads connector->modes. Hold the lock
-until it picks the mode, so the assert a later patch adds doesn't fire
+Prefer usable power sequencers during the fallback scan so the
+driver can select PPS 0 even when the BIOS has left VDD enabled
+on an unusable PPS 1.
 
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+If no usable sequencer is available, fall back to an unowned
+unusable sequencer so the existing -ENODEV path can clean up
+any VDD left enabled by the BIOS. Continue to return -EBUSY when
+all sequencers are already in use.
+
+OpenAI Codex assisted with the code and commit message.
+
+Fixes: ba21bb24810f ("drm/i915: Reject unusable power sequencers")
+Signed-off-by: Graham Mainwaring <graham@mhn.org>
 ---
-Without this, drm_test_pick_cmdline_res_1920_1080_60 and the four
-drm_test_pick_cmdline_named cases warn under CONFIG_PROVE_LOCKING
----
- drivers/gpu/drm/tests/drm_client_modeset_test.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_pps.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/tests/drm_client_modeset_test.c b/drivers/gpu/drm/tests/drm_client_modeset_test.c
-index ec58fe064d86..63fbcc6b9af7 100644
---- a/drivers/gpu/drm/tests/drm_client_modeset_test.c
-+++ b/drivers/gpu/drm/tests/drm_client_modeset_test.c
-@@ -109,10 +109,9 @@ static void drm_test_pick_cmdline_res_1920_1080_60(struct kunit *test)
- 
- 	mutex_lock(&drm->mode_config.mutex);
- 	ret = drm_helper_probe_single_connector_modes(connector, 1920, 1080);
-+	mode = drm_connector_pick_cmdline_mode(connector);
- 	mutex_unlock(&drm->mode_config.mutex);
- 	KUNIT_ASSERT_GT(test, ret, 0);
+diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
+915/display/intel_pps.c
+index cb240b7d4acf..049dd2912e60 100644
+--- a/drivers/gpu/drm/i915/display/intel_pps.c
++++ b/drivers/gpu/drm/i915/display/intel_pps.c
+@@ -372,11 +372,9 @@ static int intel_num_pps(struct intel_display *displ=
+ay)
+ 	return 1;
+ }
+=20
+-static bool intel_pps_is_valid(struct intel_dp *intel_dp)
++static bool intel_pps_is_valid(struct intel_display *display, int pps_id=
+x)
+ {
+-	struct intel_display *display =3D to_intel_display(intel_dp);
 -
--	mode = drm_connector_pick_cmdline_mode(connector);
- 	KUNIT_ASSERT_NOT_NULL(test, mode);
- 
- 	KUNIT_EXPECT_TRUE(test, drm_mode_equal(expected_mode, mode));
-@@ -148,10 +147,9 @@ static void drm_test_pick_cmdline_named(struct kunit *test)
- 
- 	mutex_lock(&drm->mode_config.mutex);
- 	ret = drm_helper_probe_single_connector_modes(connector, 1920, 1080);
-+	mode = drm_connector_pick_cmdline_mode(connector);
- 	mutex_unlock(&drm->mode_config.mutex);
- 	KUNIT_ASSERT_GT(test, ret, 0);
--
--	mode = drm_connector_pick_cmdline_mode(connector);
- 	KUNIT_ASSERT_NOT_NULL(test, mode);
- 
- 	expected_mode = params->func(drm);
-
--- 
-2.56.0
-
+-	if (intel_dp->pps.pps_idx =3D=3D 1 &&
++	if (pps_idx =3D=3D 1 &&
+ 	    INTEL_PCH_TYPE(display) >=3D PCH_ICP &&
+ 	    INTEL_PCH_TYPE(display) <=3D PCH_ADP)
+ 		return intel_de_read(display, SOUTH_CHICKEN1) & ICP_SECOND_PPS_IO_SELE=
+CT;
+@@ -403,13 +401,14 @@ static bool pps_in_use(struct intel_dp *intel_dp, i=
+nt pps_idx)
+ }
+=20
+ static int
+-bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_check check)
++bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_check check, bool val=
+id)
+ {
+ 	struct intel_display *display =3D to_intel_display(intel_dp);
+ 	int pps_idx, pps_num =3D intel_num_pps(display);
+=20
+ 	for (pps_idx =3D 0; pps_idx < pps_num; pps_idx++) {
+-		if (pps_in_use(intel_dp, pps_idx))
++		if (pps_in_use(intel_dp, pps_idx) ||
++		    intel_pps_is_valid(display, pps_idx) !=3D valid)
+ 			continue;
+=20
+ 		if (check(display, pps_idx))
+@@ -444,13 +443,16 @@ pps_initial_setup(struct intel_dp *intel_dp)
+=20
+ 	/* VBT wasn't parsed yet? pick one where the panel is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_pp_on)=
+;
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_pp_on,=
+ true);
+ 	/* didn't find one? pick one where vdd is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_vdd_on=
+);
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_has_vdd_on=
+, true);
+ 	/* didn't find one? pick any */
+ 	if (intel_dp->pps.pps_idx < 0) {
+-		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any);
++		intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any, true)=
+;
++		/* Let the error path clean up BIOS VDD on an unusable PPS. */
++		if (intel_dp->pps.pps_idx < 0)
++			intel_dp->pps.pps_idx =3D bxt_initial_pps_idx(intel_dp, pps_any, fals=
+e);
+ 		if (intel_dp->pps.pps_idx < 0)
+ 			return -EBUSY;
+=20
+@@ -468,7 +470,7 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 	if (pps_in_use(intel_dp, intel_dp->pps.pps_idx))
+ 		return -EBUSY;
+=20
+-	if (!intel_pps_is_valid(intel_dp))
++	if (!intel_pps_is_valid(display, intel_dp->pps.pps_idx))
+ 		return -ENODEV;
+=20
+ 	return 0;
+--=20
+2.56.1
 
