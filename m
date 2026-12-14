@@ -2,82 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A70606A32D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A12606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=b3XX87hA
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=ZmPXJmUo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 628AB10F61E;
-	Mon, 14 Dec 2026 13:33:43 +0000 (UTC)
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com
- [209.85.210.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FF3210F32C
- for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 08:16:56 +0000 (UTC)
-Received: by mail-pf1-f170.google.com with SMTP id
- d2e1a72fcca58-8c70c2ab5a2so1170650b3a.3
- for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 00:16:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707;
- t=1797236216; x=1797841016; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=JRY3jL3P8cLnhnbYzRfiEtYqP9UnJfqv+bgL708VN5c=;
- b=b3XX87hA0dFgTac+wN42Rn4Vyj1jXD+0BzxKHZW1sy1mVMFzlF3eXR58Queg67YnzO
- FRnYfVHfwEfqOiYsg9B6HPBqGjCqD1fn+La0f4LZD4eeGJwN0++p2y/We9JYQDfMDCio
- JMVl1y7j89NAR8mz7pF08qHSBiuA0ZEfUe0V8TilNlkoh7jiQfc+/88RDhPotp2kpkKf
- d6v+aP6p3qmPePAJaHryd8F0iVkgPtVLnCb8Y77LSKze6UPI0lj72TL+vZYquPWA6DFr
- vccsJwozhc5liHCACDPLzM/scq4xZ4OCRqLyhtsj0bGM3DjoJaUikRRvOWlCIWXIiF+k
- BkoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797236216; x=1797841016;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=JRY3jL3P8cLnhnbYzRfiEtYqP9UnJfqv+bgL708VN5c=;
- b=k+RWlXTS3g5PsL5iOuE+lSbVeHb0hL8WP0fTHXJKy0pJvgEozq+mlcQ0nptTARZYOu
- BDyrubDQ98Xq8YJMtGoGr8XWfRWv7M4hiRLk+wQcyGHwwOQOkSN9UBEQuCnue74QvhKU
- DWv9tNkcBUYyefLSo760PojtSXxtAPlaK4/2xd5tpBismu334TmJu6zMC6UhjKe7Xbgc
- WmZ6D+/IbJlVC7nZGNDBNi6p9D3mmn4IQYI2/a35KAoTf3fvbwQuq8z7MHWZw7aI1O6w
- cC/NLQ7a7Qm0Wxklpv5G1oUTNGRsSHsHBadFzYpHOc71e5Cv+nx+KV8idKXhwiBZ+fh/
- EQrQ==
-X-Gm-Message-State: AB4q+uEViMfAYDpIWKi5SoWLv5w9etaQzl9U/kiwyv7b51VWJQBErYy6
- pj7JjejUtZNyJhx4EPpuzb6SunA1LF9xlyk3aeizRvZfasjuE17rlSXOCECtyOWYUAD31aGX5ZC
- 9XWuW5R8=
-X-Gm-Gg: AZFdTZcwF+GqBGE9/Fwz27g/YERdOcP+1fHH0+w1oDrFGKKFr0ZKgeK+pI6dlFhClnc
- XRkvFL6S0BO0vRpH9KIrs1hYzOV5fVTWbCd+nLkohMPDUzJn3pMmBCjZTBfZGnUT1VngoRQFriE
- MlC0+u8RhengFl3QrLZi2LNF98QbxjpQPcsxmgdgy0Rpl3+ysTYQJ1kY467dalnbmjJhHsLoLk1
- M7+7rfu3b4NU6BYka60vGcTWplD7pcMA3kt9fAVsqT9nemVxnOwus4Pq1La11iZAnsOB1ogDBb8
- BwgSVDmLT0ODzt4N0ET3x+ywI2nA6sixo6HsoGoG/4K2wlHzqE9WzY2BLwwfvPElHha2WVF2fSl
- IrIp3QnfTeG9p9doSI6ooJbzjs96TarfGaUN3VZzOjr24DlOqRU/wc+NMzwVtNJTdtrFskXeqFF
- E1YyKl5T8DGJ3+fPtMesUUp2Cx9KHAOxGlh6tp4pXnDZJxJ1in3D0X27oC/qaAHyEP5jKODvAL6
- cSslh/fDO3kH9UqtrO0PHdzw5D57+JvKGuJiv9xPx/ve14PnhlAZi2W4geEky8O+rGxjq9NEztJ
- qw/42w20E2/4ZnM7KcAK9MLsU3qLcTM5p1boe4Yx1Yq+1rA4sYC738QnNnBNrww=
-X-Received: by 2002:a05:6a00:4616:b0:8e2:1ff5:130f with SMTP id
- d2e1a72fcca58-8e9851b382amr4142406b3a.32.1797236215410; 
- Mon, 14 Dec 2026 00:16:55 -0800 (PST)
-Received: from zjn.huaqin.com ([103.117.77.128])
- by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ea4574d6dbsm2956478b3a.55.2026.12.14.00.16.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 00:16:55 -0800 (PST)
-From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 36D4A10F627;
+	Mon, 14 Dec 2026 13:33:47 +0000 (UTC)
+Received: from io.pong.be (io.pong.be [5.161.177.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5BEF510E0D6;
+ Mon, 14 Dec 2026 00:16:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
+ s=key1; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
+ To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=cPH2P+UJjJX2Z74pBaHj7ZuD1Vn2IXkl4Fsi7Innq0c=; b=ZmPXJmUoOo05XVW9HKO4ThbOLf
+ SRIMxexsjGADYPPMWuQPTuQ0utV1jA3PRD1CmVahsmeyfRP2OG+i/GxOT4/+APpdUuMCVBO0c7HjK
+ IqWMeE2hvJGrDgg/pkHHvfOydagVSpitjnYbfdVa4v0gCfaCQwrvRfgLaizawWp0FCR761aziSTlO
+ COPpu5HX+DpC38uyDcClOzn0Mi03iDF8aJ4MPRufY7LN2TGkAEUkAVycJf5WGgyrH+ZUpWTY8k8xs
+ tYV2TarcLVVXbE1EZSrGD0en9yfr+rX7/XavtN/Z1yAqpPVVO+ySOM1hlvRJkleJbdvinryXsqdK2
+ i80KRR4g==;
+Received: (helo=countzero) by io.pong.be with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+ (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
+ id 1xctji-00000004hij-0TDw; Mon, 14 Dec 2026 00:16:14 +0000
+From: Ward Vandewege <ward@jhvc.com>
 To: intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, jani.nikula@linux.intel.com,
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Subject: [PATCH v4 2/2] drm/i915/panel: anchor VRR on the highest vrefresh
- mode of the panel
-Date: Mon, 14 Dec 2026 16:16:31 +0800
-Message-Id: <20261214081631.1543137-3-cengjianeng@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
-References: <20261214081631.1543137-1-cengjianeng@huaqin.corp-partner.google.com>
+Cc: dri-devel@lists.freedesktop.org, daniele.ceraolospurio@intel.com,
+ jonathan.cavitt@intel.com, alan.previn.teres.alexis@intel.com,
+ rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com, Ward Vandewege <ward@jhvc.com>
+Subject: [PATCH] drm/i915/gsc: reload GSC FW after S3 when proxy init failed
+Date: Sun, 13 Dec 2026 19:16:03 -0500
+Message-ID: <20261214001603.9839-1-ward@jhvc.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-detected-kernel: by mail.pong.be: No match
+X-Clacks-Overhead: GNU Terry Pratchett
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:33:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,247 +55,207 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_panel_fixed_mode_vrr() picks the fixed mode whose vrefresh is
-closest to the requested one. When the pipe is newly enabled, or when a
-seamless update has no compatible reference mode, there is no vrr_ref_mode
-to constrain the choice, and the closest-vrefresh pick can land on a fixed
-mode of a different pixel clock family.
+On Meteor Lake, media GT1 requires GSC firmware to be loaded in hardware
+for MC6/RC6 entry. When GSC proxy initialization fails on boot (e.g.,
+missing mei_gsc_proxy, unbound MEI, passthrough, or firmware-disabled
+Intel ME), gsc_work() marks &gsc->fw as INTEL_UC_FIRMWARE_LOAD_FAIL.
 
-For the MRR panels that need this, the panel exposes several fixed modes
-with the same resolution and different refresh rates, and some of them are
-inside the VRR range. VRR can only stretch the vblank to lower the
-effective refresh rate, so starting the pipe on a family that cannot reach
-the requested refresh rate turns every switch into a full modeset, visible
-as a flicker. This also happens after resume, where the pipe is re-enabled
-with a full modeset and the readout state gives no reference mode.
+Unlike lighter GT resets or D3hot, ACPI S3 (deep) powers down the media
+tile and resets GSC hardware (HECI1 FWSTS1 returns to 0). On resume,
+intel_gsc_uc_load_start() currently returns early on
+intel_uc_fw_is_in_error(&gsc->fw) and skips reloading GSC firmware,
+leaving media GT1 pinned at 0% RC6 and preventing CPU package C-states
+deeper than PC2.
 
-Anchor the pipe on the highest refresh rate fixed mode whenever the
-connector is quirked as having a preferred timing that is not the highest
-refresh rate one, and the panel provides at least two fixed modes of the
-same resolution inside the VRR range. The fixed mode is picked from
-connector->panel.fixed_modes rather than the probed modes, so the EDID
-fixup of the same quirk only has to make sure the high refresh rate mode
-exists, and the anchor is decided in one place for both the seamless
-switch and the first full modeset.
+Track proxy initialization failure separately in gsc->proxy.init_failed
+(checking gsc->proxy.component under gsc->proxy.mutex via
+intel_gsc_proxy_component_bound()). When gsc->fw is in error solely due
+to a prior proxy failure and HECI1 FWSTS1 reports that the GSC hardware
+is back in reset, allow intel_gsc_uc_load_start() to reload GSC firmware
+while skipping another 20s proxy bind timeout unless the MEI proxy
+component has bound.
 
-The picked mode is validated with intel_panel_mode_valid(), and must still
-map to itself after that call, so a panel whose fixed mode selection would
-disagree falls back to the previous behaviour. intel_panel_mode_valid() is
-left unchanged, so its target_clock reporting keeps the existing semantics
-for the other callers.
-
-Panels without the quirk, and panels without a VRR range, are unaffected.
-
-Tested on BOE NE140QD0-ML1, BOE NS140WU1-M62, CSOT MNE007DX1-3,
-CSOT MNE007QB5-2 and TMA TM140ADXY03: the 60Hz <-> 120Hz switch stays
-seamless in both directions, including after resume.
-
-Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Fixes: 59d3cfdd7f96 ("drm/i915: Do not attempt to load the GSC multiple times")
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18084
+Signed-off-by: Ward Vandewege <ward@jhvc.com>
 ---
- drivers/gpu/drm/i915/display/intel_panel.c | 151 ++++++++++++++++++++-
- 1 file changed, 148 insertions(+), 3 deletions(-)
+Tested on drm-tip (01d648a3f72a) on a Meteor Lake-P laptop (8086:7d55,
+NovaCustom V56, Dasharo v1.0.1) across two consecutive S3 cycles, restoring
+GT1 RC6 (~100%) and PC8 (~75-79%).
 
-diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm/i915/display/intel_panel.c
-index 81e638d0c7b3..a6f83dac9bc8 100644
---- a/drivers/gpu/drm/i915/display/intel_panel.c
-+++ b/drivers/gpu/drm/i915/display/intel_panel.c
-@@ -72,6 +72,10 @@ static bool is_best_fixed_mode(struct intel_connector *connector,
- 		abs(drm_mode_vrefresh(best_mode) - vrefresh);
+Note: An AI coding assistant was used to assist with source analysis and
+drafting; all drm-tip builds, S3 cycles, and hardware measurements were
+run and verified on physical hardware by the author.
+
+Dependency note: On MTL i915, full post-S3 HuC re-authentication and GT1
+RC6 recovery also depend on two companion i915 patches submitted
+separately ("drm/i915/gsc: re-enable GSCCS idle messaging on reset and
+S3 resume" and "drm/i915/gsc: zero MTL HECI header before emitting
+command").
+
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c    |  5 ++++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h    |  1 +
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c | 11 ++++++++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h |  1 +
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c    | 29 ++++++++++++++++----
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h    |  1 +
+ 6 files changed, 43 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+index d550eb6edfb8..8611b4bfabc4 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c
+@@ -65,6 +65,11 @@ bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc)
+ 	       HECI1_FWSTS1_INIT_COMPLETE;
  }
  
-+const struct drm_display_mode *
-+intel_panel_fixed_mode(struct intel_connector *connector,
-+		       const struct drm_display_mode *mode);
++bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc)
++{
++	return gsc_is_in_reset(gsc_uc_to_gt(gsc)->uncore);
++}
 +
- static bool is_vrr_compatible(const struct drm_display_mode *mode1,
- 			      const struct drm_display_mode *mode2)
+ static inline u32 cpd_entry_offset(const struct intel_gsc_cpd_entry *entry)
  {
-@@ -82,6 +86,118 @@ static bool is_vrr_compatible(const struct drm_display_mode *mode1,
- 			      DRM_MODE_MATCH_3D_FLAGS);
+ 	return entry->offset & INTEL_GSC_CPD_ENTRY_OFFSET_MASK;
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+index bc9dd0de8aaf..fd6125c47285 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.h
+@@ -15,6 +15,7 @@ struct intel_uncore;
+ int intel_gsc_fw_get_binary_info(struct intel_uc_fw *gsc_fw, const void *data, size_t size);
+ int intel_gsc_uc_fw_upload(struct intel_gsc_uc *gsc);
+ bool intel_gsc_uc_fw_init_done(struct intel_gsc_uc *gsc);
++bool intel_gsc_uc_fw_is_in_reset(struct intel_gsc_uc *gsc);
+ bool intel_gsc_uc_fw_proxy_init_done(struct intel_gsc_uc *gsc, bool needs_wakeref);
+ int intel_gsc_uc_fw_proxy_get_status(struct intel_gsc_uc *gsc);
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
+index e7444ebc373e..275614e1769d 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.c
+@@ -254,6 +254,17 @@ static int proxy_query(struct intel_gsc_uc *gsc)
+ 	return ret < 0 ? ret : 0;
  }
  
-+/*
-+ * Some MRR panels provide several fixed modes with the same resolution but
-+ * different refresh rates. If at least two of them are inside the VRR range,
-+ * the refresh rate can be switched without a full modeset by stretching the
-+ * vblank.
-+ */
-+static bool panel_has_mrr_fixed_modes(struct intel_connector *connector)
++bool intel_gsc_proxy_component_bound(struct intel_gsc_uc *gsc)
 +{
-+	const struct drm_display_mode *mode1;
++	bool bound;
 +
-+	list_for_each_entry(mode1, &connector->panel.fixed_modes, head) {
-+		const struct drm_display_mode *mode2 = mode1;
++	mutex_lock(&gsc->proxy.mutex);
++	bound = !!gsc->proxy.component;
++	mutex_unlock(&gsc->proxy.mutex);
 +
-+		list_for_each_entry_continue(mode2, &connector->panel.fixed_modes, head) {
-+			if (mode1->hdisplay != mode2->hdisplay ||
-+			    mode1->vdisplay != mode2->vdisplay)
-+				continue;
++	return bound;
++}
 +
-+			if (intel_vrr_is_in_range(connector, drm_mode_vrefresh(mode1)) &&
-+			    intel_vrr_is_in_range(connector, drm_mode_vrefresh(mode2)))
-+				return true;
+ int intel_gsc_proxy_request_handler(struct intel_gsc_uc *gsc)
+ {
+ 	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
+index fc5aef10bfb4..eb6f5555b7df 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_proxy.h
+@@ -12,6 +12,7 @@ struct intel_gsc_uc;
+ 
+ int intel_gsc_proxy_init(struct intel_gsc_uc *gsc);
+ void intel_gsc_proxy_fini(struct intel_gsc_uc *gsc);
++bool intel_gsc_proxy_component_bound(struct intel_gsc_uc *gsc);
+ int intel_gsc_proxy_request_handler(struct intel_gsc_uc *gsc);
+ void intel_gsc_proxy_irq_handler(struct intel_gsc_uc *gsc, u32 iir);
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+index 3d3191deb0ab..e1c9d4c72591 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+@@ -30,11 +30,14 @@ static void gsc_work(struct work_struct *work)
+ 
+ 	if (actions & GSC_ACTION_FW_LOAD) {
+ 		ret = intel_gsc_uc_fw_upload(gsc);
+-		if (!ret)
+-			/* setup proxy on a new load */
+-			actions |= GSC_ACTION_SW_PROXY;
+-		else if (ret != -EEXIST)
++		if (!ret) {
++			/* setup proxy on a new load unless proxy init previously failed */
++			if (!gsc->proxy.init_failed ||
++			    intel_gsc_proxy_component_bound(gsc))
++				actions |= GSC_ACTION_SW_PROXY;
++		} else if (ret != -EEXIST) {
+ 			goto out_put;
 +		}
+ 
+ 		/*
+ 		 * The HuC auth can be done both before or after the proxy init;
+@@ -53,6 +56,12 @@ static void gsc_work(struct work_struct *work)
+ 		if (intel_uc_uses_huc(&gt->uc) &&
+ 		    intel_huc_is_authenticated(&gt->uc.huc, INTEL_HUC_AUTH_BY_GUC))
+ 			intel_huc_auth(&gt->uc.huc, INTEL_HUC_AUTH_BY_GSC);
++
++		if (!ret && !(actions & GSC_ACTION_SW_PROXY)) {
++			gt_info(gt,
++				"GSC FW reloaded without proxy (previous proxy init failed)\n");
++			intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
++		}
+ 	}
+ 
+ 	if (actions & GSC_ACTION_SW_PROXY) {
+@@ -69,6 +78,7 @@ static void gsc_work(struct work_struct *work)
+ 				 * step has failed so mark GSC as not usable after this
+ 				 */
+ 				gt_err(gt, "GSC proxy handler failed to init\n");
++				gsc->proxy.init_failed = true;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+ 			}
+ 			goto out_put;
+@@ -83,9 +93,11 @@ static void gsc_work(struct work_struct *work)
+ 			 */
+ 			if (intel_gsc_uc_fw_proxy_init_done(gsc, false)) {
+ 				gt_dbg(gt, "GSC Proxy initialized\n");
++				gsc->proxy.init_failed = false;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_RUNNING);
+ 			} else {
+ 				gt_err(gt, "GSC status reports proxy init not complete\n");
++				gsc->proxy.init_failed = true;
+ 				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
+ 			}
+ 		}
+@@ -302,9 +314,16 @@ void intel_gsc_uc_load_start(struct intel_gsc_uc *gsc)
+ {
+ 	struct intel_gt *gt = gsc_uc_to_gt(gsc);
+ 
+-	if (!intel_uc_fw_is_loadable(&gsc->fw) || intel_uc_fw_is_in_error(&gsc->fw))
++	if (!intel_uc_fw_is_loadable(&gsc->fw))
+ 		return;
+ 
++	if (intel_uc_fw_is_in_error(&gsc->fw)) {
++		if (!gsc->proxy.init_failed || !intel_gsc_uc_fw_is_in_reset(gsc))
++			return;
++
++		intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOADABLE);
 +	}
 +
-+	return false;
-+}
-+
-+/*
-+ * Pick the highest refresh rate fixed mode as the VRR anchor. Stretching the
-+ * vblank of the highest refresh rate mode gives the widest range of refresh
-+ * rates that can be reached without a full modeset.
-+ *
-+ * The mode is sanity checked (valid timings, fixed mode still matching after
-+ * the intel_panel_mode_valid() refresh rate remap) so an unusable mode makes
-+ * this fail and the caller falls back to the normal behaviour.
-+ */
-+static const struct drm_display_mode *
-+panel_anchor_fixed_mode(struct intel_connector *connector)
-+{
-+	const struct drm_display_mode *fixed_mode, *best_mode = NULL;
-+	int target_clock = 0;
-+	enum drm_mode_status status;
-+
-+	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
-+		if (!intel_vrr_is_in_range(connector, drm_mode_vrefresh(fixed_mode)))
-+			continue;
-+
-+		if (!best_mode ||
-+		    drm_mode_vrefresh(fixed_mode) > drm_mode_vrefresh(best_mode))
-+			best_mode = fixed_mode;
-+	}
-+
-+	if (!best_mode)
-+		return NULL;
-+
-+	status = intel_panel_mode_valid(connector, best_mode, &target_clock);
-+	if (status != MODE_OK || target_clock != best_mode->clock) {
-+		drm_dbg_kms(connector->base.dev,
-+			    "[CONNECTOR:%d:%s] VRR anchor mode " DRM_MODE_FMT
-+			    " rejected (%d, clock %d)\n",
-+			    connector->base.base.id, connector->base.name,
-+			    DRM_MODE_ARG(best_mode), status, target_clock);
-+		return NULL;
-+	}
-+
-+	return best_mode;
-+}
-+
-+/*
-+ * Pick the fixed mode which drives the panel at the highest vrefresh of the
-+ * family of @mode. Only used without a vrr_ref_mode, to anchor the pixel clock
-+ * family the pipe is started on: VRR can only stretch the vblank down, so every
-+ * lower refresh rate of the family stays reachable from that anchor without a
-+ * full modeset.
-+ *
-+ * Membership of the family is decided with is_vrr_compatible() rather than by
-+ * comparing the resolution, which also matches the fixed modes of a different
-+ * pixel clock family (e.g. alternate EDID timings for the same resolution).
-+ * Stretching the vblank of such a mode cannot reach the refresh rate requested
-+ * for @mode.
-+ *
-+ * Modes the panel fitter would need to scale are not considered: the pipe is
-+ * always driven at the resolution of @mode, so @mode itself still gets picked
-+ * when no unscaled fixed mode of its family can reach its vrefresh.
-+ */
-+static const struct drm_display_mode *
-+intel_panel_fixed_mode_vrr_highest(struct intel_connector *connector,
-+				   const struct drm_display_mode *mode)
-+{
-+	const struct drm_display_mode *fixed_mode, *best_mode = NULL;
-+
-+	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
-+		int fixed_mode_vrefresh = drm_mode_vrefresh(fixed_mode);
-+
-+		if (!intel_vrr_is_in_range(connector, fixed_mode_vrefresh))
-+			continue;
-+
-+		if (!is_vrr_compatible(fixed_mode, mode))
-+			continue;
-+
-+		if (fixed_mode->hdisplay != mode->hdisplay ||
-+		    fixed_mode->vdisplay != mode->vdisplay)
-+			continue;
-+
-+		if (!best_mode ||
-+		    fixed_mode_vrefresh > drm_mode_vrefresh(best_mode))
-+			best_mode = fixed_mode;
-+	}
-+
-+	return best_mode ?: intel_panel_fixed_mode(connector, mode);
-+}
-+
- static const struct drm_display_mode *
- intel_panel_fixed_mode_vrr(struct intel_connector *connector,
- 			   const struct drm_display_mode *mode,
-@@ -97,6 +213,23 @@ intel_panel_fixed_mode_vrr(struct intel_connector *connector,
- 	    !intel_vrr_is_in_range(connector, drm_mode_vrefresh(vrr_ref_mode)))
- 		return NULL;
+ 	if (intel_gsc_uc_fw_init_done(gsc))
+ 		return;
  
-+	/*
-+	 * Without a vrr_ref_mode anchor the pipe at the highest vrefresh mode
-+	 * of the family of the requested mode, so that a later seamless switch
-+	 * to a higher vrefresh does not need a full modeset.
-+	 */
-+	if (!vrr_ref_mode)
-+		return intel_panel_fixed_mode_vrr_highest(connector, mode);
-+
-+	/*
-+	 * A seamless update cannot change the resolution, that would need a
-+	 * full modeset. Modes of another resolution are still compatible when
-+	 * the sync polarity flags differ only, so filter them out explicitly.
-+	 */
-+	if (mode->hdisplay != vrr_ref_mode->hdisplay ||
-+	    mode->vdisplay != vrr_ref_mode->vdisplay)
-+		return NULL;
-+
- 	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
- 		int fixed_mode_vrefresh = drm_mode_vrefresh(fixed_mode);
- 
-@@ -111,8 +244,7 @@ intel_panel_fixed_mode_vrr(struct intel_connector *connector,
- 		if (fixed_mode_vrefresh < vrefresh)
- 			continue;
- 
--		if (vrr_ref_mode &&
--		    !is_vrr_compatible(fixed_mode, vrr_ref_mode))
-+		if (!is_vrr_compatible(fixed_mode, vrr_ref_mode))
- 			continue;
- 
- 		if (is_best_fixed_mode(connector, vrefresh,
-@@ -246,11 +378,24 @@ static int intel_panel_compute_config_vrr(struct intel_atomic_state *state,
- 	const struct drm_display_mode *fixed_mode = NULL;
- 	int vrefresh, fixed_mode_vrefresh;
- 
-+	/*
-+	 * On panels whose EDID preferred timing is not the highest refresh
-+	 * rate one, anchor the pipe on the highest refresh rate fixed mode
-+	 * whenever it is (re)enabled. This keeps the pipe on the same clock
-+	 * family as the seamless switches that follow, including after a
-+	 * suspend/resume cycle which re-enables the pipe with a full modeset.
-+	 */
-+	if (crtc_state->hw.enable &&
-+	    drm_edid_has_quirk(&connector->base,
-+			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-+	    panel_has_mrr_fixed_modes(connector))
-+		fixed_mode = panel_anchor_fixed_mode(connector);
-+
- 	/*
- 	 * Attempt a VRR based refresh rate change if possible
- 	 * when userspace has forbidden a full modeset.
- 	 */
--	if (!state->base.allow_modeset) {
-+	if (!state->base.allow_modeset && !fixed_mode) {
- 		struct intel_crtc *crtc = to_intel_crtc(crtc_state->uapi.crtc);
- 		const struct intel_crtc_state *old_crtc_state =
- 			intel_atomic_get_old_crtc_state(state, crtc);
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+index c8082cf200fc..17bd48114fa2 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
++++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.h
+@@ -50,6 +50,7 @@ struct intel_gsc_uc {
+ 	struct {
+ 		struct i915_gsc_proxy_component *component;
+ 		bool component_added;
++		bool init_failed;
+ 		struct i915_vma *vma;
+ 		void *to_gsc;
+ 		void *to_csme;
 -- 
-2.34.1
+2.47.3
 
