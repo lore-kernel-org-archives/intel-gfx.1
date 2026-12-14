@@ -2,28 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD4E606A327
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DB7606A31F
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:54:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Lb+3NEea
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9E8B010F90D;
-	Mon, 14 Dec 2026 17:42:33 +0000 (UTC)
-Received: from 6630a4f26a2b (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B014C10EC09;
- Mon, 14 Dec 2026 17:42:32 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id B149A10F906;
+	Mon, 14 Dec 2026 17:54:21 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7BB4310EC2E;
+ Mon, 14 Dec 2026 17:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797270856; x=1828806856;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=AJUn1UhOUsmN03dgfSSIQGUcoKuzxNEEjsiaPV0KYQA=;
+ b=Lb+3NEeaeEHuLdWXacGXIYMoUdAIKJMFvLsWqBXSkBC59l6BcbzxXMdl
+ vAXpd5EIhzidpKb5mH7sFfmiVSJQZdk3qSK3SFUXQQMYVoEKEwDc1D2Em
+ xF+Bq5N/haslnJEhSj1rr09iLWrtSUIifMDpM4bTr6OY67jHZejwW7yE+
+ p89TijfO+vmenbsu+TKwtKX1arg4AK3uqF3cHRDuQ0HA0hasqwDaoNy/c
+ IqRJAD0mG0QdLMagrV7hT+dUa7FboObX3DKagiRRNifeIkDMptJb2Ivp/
+ COQ0erWeHPH/yzLjN2sovMGoY4hymVEIn0TtHnoRwZiskN47KgqTcBLq8 w==;
+X-CSE-ConnectionGUID: yhJA6y5XQmiBmSI1uNd0OA==
+X-CSE-MsgGUID: bE4wi2+ISvSxXsKZUTG4uQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6291293"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6291293"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:15 -0800
+X-CSE-ConnectionGUID: 5fK5IZ2aSR6D8cw0NQOlMQ==
+X-CSE-MsgGUID: 2DhBR5n3Ta22jU5BocFmnw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; d="scan'208";a="16521362"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.17])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 09:54:11 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org,
+	jani.nikula@intel.com
+Subject: [PATCH v3 0/6] drm/displayid: cleanups and refactors
+Date: Mon, 14 Dec 2026 19:53:56 +0200
+Message-ID: <cover.1797270804.git.jani.nikula@intel.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/gsc=3A?=
- =?utf-8?q?_zero_MTL_HECI_header_before_emitting_command?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Ward Vandewege" <ward@jhvc.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 17:42:32 -0000
-Message-ID: <179727015271.9332.5591884975810178195@6630a4f26a2b>
-X-Patchwork-Hint: ignore
-References: <20261213234142.9060-1-ward@jhvc.com>
-In-Reply-To: <20261213234142.9060-1-ward@jhvc.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,24 +64,32 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+Add helpers for checking data block ids, and more.
 
-Series: drm/i915/gsc: zero MTL HECI header before emitting command
-URL   : https://patchwork.freedesktop.org/series/181461/
-State : failure
+Jani Nikula (6):
+  drm/displayid: add displayid_block_rev() helper for block revision
+  drm/displayid: convert data block ids to enum displayid_data_block_id
+  drm/displayid: add displayid_is_block() for checking data block ids
+  drm/displayid: add displayid_is_cta_block()
+  drm/edid: use displayid_is_block() and displayid_is_cta_block()
+  drm/edid: use container_of_const() to get at the enclosing displayid
+    struct
 
-== Summary ==
+ drivers/gpu/drm/drm_displayid.c          | 50 +++++++++++++
+ drivers/gpu/drm/drm_displayid_internal.h | 91 ++++++++++++++----------
+ drivers/gpu/drm/drm_edid.c               | 81 +++++++--------------
+ 3 files changed, 130 insertions(+), 92 deletions(-)
 
-Series author address 'ward@jhvc.com' is not on the allowlist, which prevents CI from being automatically triggered.
-If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
-Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195597/ (on built-in)
 
+base-commit: eefbc0befadd75da090b0768b3ae8c2c9f08fc33
+-- 
+2.47.3
 
