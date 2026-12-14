@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DC9606A31D
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 05:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A353B606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 05:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+quym5X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYwUXH2B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E820B10E5A5;
-	Mon, 14 Dec 2026 05:26:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 40B8C10E357;
+	Mon, 14 Dec 2026 05:28:22 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FFD210E2EB;
- Mon, 14 Dec 2026 05:26:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0727810E2EB;
+ Mon, 14 Dec 2026 05:28:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 61F4660F9A;
- Mon, 14 Dec 2026 05:26:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28BC1F00936;
- Mon, 14 Dec 2026 05:26:49 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3B5A460F9A;
+ Mon, 14 Dec 2026 05:28:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89D11F00936;
+ Mon, 14 Dec 2026 05:28:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797226010;
- bh=ogpSMKRiSyDZgfdb96bbnYKg38J5AAnaVnHpcdEU+yM=;
+ s=k20260515; t=1797226094;
+ bh=wfF8CCalGarFvMHwPVK1su2bo8XVofXZfZRcGz4ptco=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=S+quym5XSnoR8oSfC9R/IBKFeMYt7B3/HicYtbzhLAHryb3V3qOrWVQbPurxqtAPF
- rk0f3dDKmGpxXDdhSa6/zLgRYTV8UqIkoigeqyjeSEI2KEt3Lo3gaqfqaJMLrmjq3Q
- jKTaRChb+UacEj6blqM0Qfd+BQjy+wleOLHplODZUu0Fwx0MaAbXOg2/hDUtoc3odZ
- SFl6QnLSUxZYyOnQm/RTC7wj4mquIgJGHTe9GAl0lbdrC+7LIEmqG5dnu+KckhExta
- JFM+8L8wPX7Nfa7SFFyVk2dRWtptMpjvjgfhBQ6FJFQO4ukY2UMm8NyC3Mr1zI6uMY
- TpTARA0VcmkAw==
-Message-ID: <sashiko-outbox-267842@kernel.org>
+ b=KYwUXH2BsHXBYVFn5z663yjGq0kBS6UTcFhXAt/EPibv3/Y9zFqjtCWFunRCZP0ec
+ y/SaM/CpZMqkiNHybq1E9NROilOE/DSgD+vQtFwObGbGBLSzsw0UYuvt8CtOuyH6G1
+ x1gcH6i3zJlCAcfh4NmekUjenusUGo4EODIuqT5HtfpphGzoJcrL7Hn3GCKOgErV/z
+ sbYq4L5CKjw8tUW8orxsAohVd+djQHmD6ci7BLvbI1fQY2AwCMLrmX/aoGUjVe9ZrZ
+ El3SOkMbyoPjxmIzqmxuSmIvj3h+/K2kwSrvJoj29+fywSio8hjIkvfJ7z/GG04p9w
+ KiqEw3fBr6F2Q==
+Message-ID: <sashiko-outbox-267843@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 14/18] drm/i915/pipelock: Allow pipelock on Type-C ports
+Subject: Re: [PATCH v9 17/18] drm/i915/dp: Apply link training fallback to
+ the whole tile group
 To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214050503.1231136-15-suraj.kandpal@intel.com>
+In-Reply-To: <20261214050503.1231136-18-suraj.kandpal@intel.com>
 References: <20261214050503.1231136-1-suraj.kandpal@intel.com>
- <20261214050503.1231136-15-suraj.kandpal@intel.com>
+ <20261214050503.1231136-18-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:26:49 +0000
+Date: Mon, 14 Dec 2026 05:28:14 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,85 +62,107 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/i915/pipelock: TOCTOU on Type-C mode persistently
-  pipelocks mismatched PLLs
+- [Low] drm/i915/dp: verbatim max_link_limits copy in
+  intel_dp_tile_group_fallback()
 --
 
-commit 4067f0629c742caf6a01fa9c779c0e6e84886941
+commit e649d925207a6f75b365ecc08c75e223ebc354af
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/i915/pipelock: Allow pipelock on Type-C ports
+drm/i915/dp: Apply link training fallback to the whole tile group
 
-This commit enables pipelock on Type-C ports by sampling each tile's
-target Type-C mode during atomic check and comparing the corresponding
-port PLL states when forming pipelock groups.
+This commit propagates a failing tile's reduced max link limits to the
+other DP SST tiles in its sync group and queues modeset retries for all
+affected tiles after both pipe enable passes complete.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i=
-915/display/intel_ddi.c
-> index 8fdfea85f5ceb..df983df7f420b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
-> @@ -4608,6 +4608,15 @@ static int intel_ddi_compute_config(struct intel_a=
-tomic_state *state,
->  	if (ret)
->  		return ret;
-> =20
-> +	/*
-> +	 * TODO: The Type-C mode is only checked at atomic check time, so if it
-> +	 * changes before the link is enabled, the tiles could briefly end up
-> +	 * on different PLLs.
-> +	 */
-> +	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->co=
-nnector)))
-> +		pipe_config->pipelock.tbt_alt_mode =3D
-> +			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder));
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/driv=
+ers/gpu/drm/i915/display/intel_dp_link_training.c
+> index 1efc78b329a69..094aeec4328f0 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> @@ -1984,6 +1984,108 @@ int intel_dp_get_link_train_fallback_values(struc=
+t intel_dp *intel_dp,
+>  	return err;
+>  }
+[ ... ]
+> +static void intel_dp_tile_group_fallback(struct intel_atomic_state *stat=
+e,
+> +					 struct intel_dp *intel_dp,
+> +					 const struct intel_crtc_state *crtc_state)
+> +{
+> +	struct intel_display *display =3D to_intel_display(intel_dp);
+> +	struct intel_connector *connector =3D intel_dp->attached_connector;
+> +	struct intel_digital_connector_state *conn_state;
+> +	struct intel_dp_link_config max_link_limits;
+> +	struct intel_connector *iter;
+> +	enum transcoder primary;
+> +	int i;
 > +
->  	if (display->platform.haswell && crtc->pipe =3D=3D PIPE_A &&
->  	    pipe_config->cpu_transcoder =3D=3D TRANSCODER_EDP)
->  		pipe_config->pfit.force_thru =3D
+> +	if (!sync_group_tile(crtc_state))
+> +		return;
+> +
+> +	primary =3D sync_group_primary(crtc_state);
+> +
+> +	/*
+> +	 * TODO: Copying the limits assumes the tiles have the same link caps,
+> +	 * i.e. they are on ports with the same source capabilities. When sync
+> +	 * groups span links with different caps, limit the link configs to the
+> +	 * ones supported by all the tiles at the time of modeset, so that the
+> +	 * fallback is consistent later.
+> +	 */
+> +	intel_dp_link_caps_get_max_limits(intel_dp->link.caps, &max_link_limits=
+);
+> +
+> +	for_each_new_intel_connector_in_state(state, iter, conn_state, i) {
+> +		struct intel_crtc *iter_crtc =3D to_intel_crtc(conn_state->base.crtc);
+> +		const struct intel_crtc_state *iter_crtc_state;
+> +		struct intel_dp *iter_dp;
+> +
+> +		if (iter =3D=3D connector || !iter_crtc)
+> +			continue;
+> +
+> +		iter_crtc_state =3D intel_atomic_get_new_crtc_state(state, iter_crtc);
+> +		if (!iter_crtc_state || !sync_group_tile(iter_crtc_state) ||
+> +		    sync_group_primary(iter_crtc_state) !=3D primary)
+> +			continue;
+> +
+> +		iter_dp =3D intel_attached_dp(iter);
+> +
+> +		if (!intel_dp_link_caps_set_max_limits(iter_dp->link.caps, &max_link_l=
+imits))
+> +			drm_dbg_kms(display->drm,
+> +				    "[CONNECTOR:%d:%s] Can't limit link to match sync group\n",
+> +				    iter->base.base.id, iter->base.name);
+> +	}
+> +}
 
-[Severity: Medium]
-Can a Type-C mode change between atomic check and intel_ddi_pre_pll_enable()
-leave pipelocked tiles persistently running on mismatched PLLs rather than
-only briefly?
+[Severity: Low]
+Can copying max_link_limits verbatim raise a stricter limit from an
+earlier fallback or store an unsupported rate in
+iter_dp->link.caps->max_limits?
 
-CPU0 (modeset)                    CPU1 (HPD / Type-C)
-intel_ddi_compute_config()
-  intel_tc_port_link_in_tbt_alt_mode()
-    reads DP-alt, unlocks tc->lock
-  pipelock group formed
-                                  HPD live status switches to TBT-alt
-intel_ddi_pre_pll_enable()
-  intel_tc_port_get_link()
-    connects PHY in TBT-alt
-  intel_ddi_update_active_dpll()
-    switches tile to TBT PLL
-intel_ddi_enable_transcoder_func()
-  programs GENLOCK_ENABLE         <-- pipelocked across TBT and port PLL
+If both tiles fail across the two enable passes in
+skl_commit_modeset_enables() with different enabled_configs (for example,
+when intel_dp_tunnel_uhbr_lanes_wa_apply() disables UHBR configs on one
+link), the second pass calls intel_dp_link_caps_reset_max_limits().
 
-The same mismatch happens without a concurrent HPD change if tc_phy_connect=
-()
-fails in DP-alt mode and falls back to TC_PORT_TBT_ALT.
+That drops the stricter limit propagated from the first pass and
+overwrites the first tile's max_limits back upwards, so the retry modeset
+picks mismatched link configs and loses sync-group formation.
 
-Unlike what the TODO suggests, link reset will not recover from this:
+Even on a single-tile failure across heterogeneous ports (such as a C20
+PHY synced with a C10 PHY capped at 810000 kHz in mtl_max_source_rate()),
+max_link_limits_valid() does not validate rate against the peer's
+supported rates.
 
-drivers/gpu/drm/i915/display/intel_tc.c:__intel_tc_port_link_needs_reset() {
-    ...
-	ret =3D tc->link_refcount &&
-	      tc->mode =3D=3D TC_PORT_DP_ALT &&
-	      intel_tc_port_needs_reset(tc);
-    ...
-}
+Storing an unsupported rate regresses i915_dp_max_link_rate_show() and
+lets intel_dp_link_params_valid() accept unsupported rates during link
+training autotest.
 
-When a tile connects in TC_PORT_TBT_ALT, __intel_tc_port_link_needs_reset()
-returns false and no link reset runs.  The secondary transcoder stays
-pipelocked to a primary driven by a different PLL until an unrelated modeset
-occurs, risking sync drift or corrupted tiled output.
-
-Checking the acquired Type-C mode against pipelock.tbt_alt_mode in
-intel_ddi_pre_pll_enable() and triggering a modeset retry or breaking
-pipelock on mismatch would avoid keeping incompatible PLLs locked.
+Clamping max_link_limits against each peer's current limits and supported
+rates before calling intel_dp_link_caps_set_max_limits() would avoid both
+issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214050503.1231=
-136-1-suraj.kandpal@intel.com?part=3D14
+136-1-suraj.kandpal@intel.com?part=3D17
