@@ -2,60 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4111606A31F
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 20:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38BF3606A31F
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 23:13:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BX69hCXQ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjqSfgaQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 75FB210EC89;
-	Mon, 14 Dec 2026 20:39:12 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B29710EC89;
- Mon, 14 Dec 2026 20:39:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98F1A10E86F;
+	Mon, 14 Dec 2026 23:13:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2642510E699;
+ Mon, 14 Dec 2026 23:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797280746; x=1828816746;
- h=from:date:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=41kV/bqJ1TTKUqjNlTcBAQA3DG+GfUaT80WOVqELO/A=;
- b=BX69hCXQK/xGcJjsZ4XG+T+sWmpXSMp2v1fezQ7daP/QIRbxf1y43P+H
- hKT1YfvLRmk6qJSVVUxVHPrycu/3GO6rAHyCvahyUS6i3yauJpu5ke9RC
- Jp+DDCiHXd3e6ufDPJjiwLFPpO4lY/Qu6vclmaLfNSCgib/Eitsu5uvpy
- eWwb8DeCinkGX+xL0Hua3rSpZ0dmqrFyVny4i/aXcMFSs5B7vtiqdoXT7
- eWfF7SXFHA24ImPuOVlzKtul59Nv64mtHj1rHhf5JPErHooHU6aQKlN6W
- C5zkPYhs+DidHPTQ0tFMYugbcIQKNrVckjCS1zDsqsPPtQNmiEYsL/XHS Q==;
-X-CSE-ConnectionGUID: GLt+FJLbT8WcdDWZk4/PHQ==
-X-CSE-MsgGUID: NJ1Vom4hRpC/+7u02uQhRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334584"
+ t=1797290024; x=1828826024;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version;
+ bh=4yFt/Ygd6C7SwUdpIvG2aWQ92CewYbZt93Gg4PKU+aQ=;
+ b=XjqSfgaQGQA2N6SOQfrFYj1ik3Jx8g0b/LRioPOtJs+pPBIwLFg1OrGI
+ ImnPmUwdyZZyKVW+fPfAgEDHvz5vvon653FYlaMal5DFuc44ZNTSyB2gX
+ TufvZUaj7K0qERzOiX9RoxxwtBRpn/B6Cz/7wklvxUhpDArbaEvI3DXNC
+ Q5sapOdsTx4jwIwe5OGJmgcDVncUXrT+6ga8w4Dmv5cZ3n1Ag1xeszCct
+ s9RaYqIOg6vOj+EvCaiRkvAy+EQzCMfdIqwfwZz9/BXez1RO9V4x7mHxL
+ hzafzTHirj+h5V2yYoVlwdsumx7KWDiiexC2/nUIX1KQoOz3LISHo71NO A==;
+X-CSE-ConnectionGUID: IHi0bBr0QzyccIeXdybR2g==
+X-CSE-MsgGUID: rci9PqR8Qh2k7CCCIbfgrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6206348"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6334584"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 12:39:05 -0800
-X-CSE-ConnectionGUID: 00qqEevvTNGCjHwYHeNj9Q==
-X-CSE-MsgGUID: CJkt3YAtSjWgyv0mevnmvQ==
+   d="scan'208";a="6206348"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 15:13:44 -0800
+X-CSE-ConnectionGUID: BOMp0WV/Qv+sB7vQjips1w==
+X-CSE-MsgGUID: JijAwPoIRsiVBh5UQjN8Vw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16951552"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="17404448"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.177])
+ ([10.245.244.17])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 12:39:03 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 14 Dec 2026 22:38:59 +0200 (EET)
-To: sashiko-reviews@lists.linux.dev
-cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v3 09/16] PCI: Do not release resources with children in
- pci_release_resource()
-In-Reply-To: <sashiko-outbox-269384@kernel.org>
-Message-ID: <e3592c2f-8d71-4666-d35a-4ea463d43bc5@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
- <20261214193310.1954-10-ilpo.jarvinen@linux.intel.com>
- <sashiko-outbox-269384@kernel.org>
+ 14 Dec 2026 15:13:42 -0800
+From: Jani Nikula <jani.nikula@intel.com>
+To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: ryszard.knop@intel.com, Nathan Chancellor <nathan@kernel.org>, Nicolas
+ Schier <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH 2/3] drm/xe: remove local Makefile header test
+In-Reply-To: <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <cover.1797275828.git.jani.nikula@intel.com>
+ <f25563cff43df76e323651127e347a23e3bc68ac.1797275828.git.jani.nikula@intel.com>
+Date: Tue, 15 Dec 2026 01:13:39 +0200
+Message-ID: <6ad15ed7ea37bfb7225ddd43dfe41b9b9021e0b5@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1128544652-1797280739=:44090"
+Content-Type: text/plain
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,84 +67,18 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Mon, 14 Dec 2026, Jani Nikula <jani.nikula@intel.com> wrote:
+> -uses_generated_oob := $(addprefix $(obj)/, $(xe-y))
+> -$(uses_generated_oob): $(obj)/generated/xe_wa_oob.h $(obj)/generated/xe_device_wa_oob.h
 
---8323328-1128544652-1797280739=:44090
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+D'oh! This was never supposed to be part of the patch.
 
-On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] PCI: missing Fixes trailer for pci_release_resource() bug fix
-> --
->=20
-> commit eb92f8dc53560eb23b7c0b72bd6243a40db8b374
-> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> > PCI: Do not release resources with children in pci_release_resource()
-> >
-> > pci_release_resource() releases the resource using release_resource()
-> > which detaches the resource from the resource tree together with its
-> > descendants. The descendants remain attached to the released resource
-> > and keep their addresses. Once the resource is assigned elsewhere, the
-> > descendants may end up outside of their parent, corrupting the resource
-> > tree.
-> >
-> > None of the callers wants that. pbus_reassign_bridge_resources() only
-> > releases bridge windows that have no children. The BAR resize rollback
-> > releases the children before releasing the resource itself. The BARs
-> > released before BAR resize, however, are released even if they contain
-> > regions requested by a driver, and the resize may then move such a BAR
-> > from underneath those regions.
-> >
-> > Use release_leaf_resource() in pci_release_resource() to return -EBUSY
-> > if the resource has children. Remove a BAR that cannot be released from
-> > the saved resources so that the BAR resize rollback leaves it alone, an=
-d
-> > fail BAR resize if it is the resized BAR.
-> >
-> > pbus_reassign_bridge_resources() checks for children without holding
-> > resource_lock, so a child may still appear before the release. Remove
-> > such a bridge window from the saved resources too so that the rollback
-> > does not release the resources underneath it.
-> >
-> > __assign_resources_sorted() releases the resources it assigned when
-> > rolling back an assignment. Nothing can be assigned underneath them yet=
-,
-> > so the release is not expected to fail. Should it fail anyway, keep the
-> > resource assigned like the resources that do not need to be released.
-> >
-> > As the release can now fail, log both outcomes.
-> >
-> > Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> [Severity: Low]
-> This fixes pci_release_resource() detaching resources with children and
-> the unlocked res->child check in pbus_reassign_bridge_resources(), both
-> introduced in commit 8bb705e3e79d ("PCI: Add pci_resize_resource() for
-> resizing BARs").  Should this include:
->=20
->   Fixes: 8bb705e3e79d ("PCI: Add pci_resize_resource() for resizing BARs"=
-)
-
-I don't know a case with the current code that would trigger this, thus=20
-the tag was not included.
-
-This is more preparation for future when lots of things can happen that do=
-=20
-not today (so this acts as an added sanity check).
-
---=20
- i.
-
---8323328-1128544652-1797280739=:44090--
+-- 
+Jani Nikula, Intel
