@@ -2,44 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF4B606A329
-	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D20B606A31D
+	for <intel-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 10:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R6nguk4p
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EQha3wJe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7155710F480;
-	Mon, 14 Dec 2026 10:26:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E131510F4B3;
- Mon, 14 Dec 2026 10:26:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9AE01436A5;
- Mon, 14 Dec 2026 10:26:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9E41F01563;
- Mon, 14 Dec 2026 10:26:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797243992;
- bh=hYs03nZw/J9q+QkKPG/RXpb3NX7nbvoecp1kbA/ueTc=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=R6nguk4pLYf3ycDaoPaUjHc2X2RsNDUTU9ZnNX9xLUxzXzaxL4ZlH5PwDXBUZMNnb
- zaWDWHnGXGlOud4G/iCSytQnFYKEV0iQHyEPnhqAb3SEqZ0DvlhSWD3TTRKvrFvxjC
- zF1uFlPizlYNLZtzQxq4sIoh82ezbOA47OkXQSHByMmZnFksxKO3PjgxFMxW7ZeVa+
- j/Wq66dFzJAkPvaivtkzZkILJm37pwQWDx+gJZT5/+E3g0c9rwfdEK8tK6kO5k+nq2
- BKgJz5EOwoo/IACx3o9Zk2etiQJELEOOjEVEFvDNBx1LSHy2hNZ3d2Mcr0fGttVyaI
- R0XuX74G60EYw==
-Message-ID: <sashiko-outbox-268301@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 15/16] drm/i915/display: Enable Wa_14027342164 on Xe3p
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261214093829.2227331-16-chaitanya.kumar.borah@intel.com>
-References: <20261214093829.2227331-1-chaitanya.kumar.borah@intel.com>
- <20261214093829.2227331-16-chaitanya.kumar.borah@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13DD510F4B3;
+	Mon, 14 Dec 2026 10:28:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7D0310F4B3
+ for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 10:28:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797244113; x=1828780113;
+ h=from:to:cc:subject:in-reply-to:references:date:
+ message-id:mime-version:content-transfer-encoding;
+ bh=KR/zLbjhOWV+01WE2286CV8vkp3qONAzOx2r0DiPqPg=;
+ b=EQha3wJeDu2yWiq3+Hlx0dA0XoKWbxGZ2syEUq1VEMDYR72NznFS8elx
+ 4h2xBLiqixuDYwlkjwAzfyXJouojTd7kdRNVZVjVuXqlkqjRbndh9yV1E
+ VEGBFK7g6vsSADZWYW3zdwIXRCGjsDPT+VOCVYfXRkjFxT+9pyQi76lv4
+ UdIsiLyYLu14ruZwVhtIaVwZhm6m8oESuPPb/vGRT37i8BaqoVHr6TwX1
+ fy3klsQZwkBn70oCdi6Xbe8381cfjv2vzBlQ3p6PpDmoNPs9gxFSqAzC0
+ OM4HiQCxZHCfVHYgDjWZ0mkaaboeMVCRo90W6wJfiMRZgoreojLRve2u3 w==;
+X-CSE-ConnectionGUID: n7M3D0KtSlWRRtexgKyEjQ==
+X-CSE-MsgGUID: +PZm4OpLS5aqOTqqLAQ+Hw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6278387"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6278387"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 02:28:33 -0800
+X-CSE-ConnectionGUID: OqmRYNP7QMqXHA0Jy44BeA==
+X-CSE-MsgGUID: T1pZ7icrRZOt2avnbny8Gw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16807229"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.198])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 02:28:31 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: =?utf-8?Q?Manuel_J=2E_L=C3=B3pez?= <sabale140621@gmail.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: Uma Shankar <uma.shankar@intel.com>
+Subject: Re: [BUG] drm/i915/aux: Ivy Bridge AUX transfers use the full 10 ms
+ timeout during early boot
+In-Reply-To: <6b844c19-5c1a-44eb-99dc-d4d31d4a4997@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <6b844c19-5c1a-44eb-99dc-d4d31d4a4997@gmail.com>
+Date: Mon, 14 Dec 2026 12:28:28 +0200
+Message-ID: <ec677c459d1fb8523a9724db930d9a89159823ed@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 10:26:31 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,85 +67,26 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/dp: MSA WA mode validation checks only max_bw_config
---
+On Sun, 13 Dec 2026, Manuel J. L=C3=B3pez <sabale140621@gmail.com> wrote:
+> I am reporting a boot-time problem in i915 on Ivy Bridge (8086:0162) with
+> Linux 7.0.14 (Ubuntu 7.0.0-44). Kernel 6.17 does not show it on the same
+> machine.
 
-commit 6cdcf988ca3f2b6ff0dc1b953205321c2c16529f
-Author: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Please file a bug as described at [1].
 
-drm/i915/display: Enable Wa_14027342164 on Xe3p
+Thanks,
+Jani.
 
-This commit adds INTEL_DISPLAY_WA_14027342164 for display version 35 and
-enables the MSA placement Data M/N workaround in intel_dp_msa_wa_needed()
-for non-eDP 8b/10b SST streams.
+[1] https://drm.pages.freedesktop.org/intel-docs/how-to-file-i915-bugs.html
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 6394205699275..1a9a4dec0e95a 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-> @@ -1866,8 +1866,23 @@ int intel_dp_msa_wa_compute_m_n(const struct intel=
-_crtc_state *crtc_state,
->  static bool intel_dp_msa_wa_needed(struct intel_dp *intel_dp, bool is_ms=
-t,
->  				   int link_rate)
->  {
-> -	/* Wa_14027342164: Enabled by a follow-up change. */
-> -	return false;
-> +	struct intel_display *display =3D to_intel_display(intel_dp);
-> +
-> +	if (!intel_display_wa(display, INTEL_DISPLAY_WA_14027342164))
-> +		return false;
-> +
-> +	/*
-> +	 * The WA doesn't account for eDP specifics today: the link
-> +	 * configuration may be fixed, with DSC the compressed bpp isn't
-> +	 * lowered and with MSO the link is split into segments. eDP panels
-> +	 * generally don't support audio, so excluding eDP shouldn't leave any
-> +	 * affected configurations unhandled.
-> +	 */
-> +	if (intel_dp_is_edp(intel_dp))
-> +		return false;
-> +
-> +	/* The WA applies only to 8b/10b SST */
-> +	return !is_mst && !drm_dp_is_uhbr_rate(link_rate);
->  }
-
-[Severity: Medium]
-Can enabling Wa_14027342164 here cause intel_dp_mode_valid_format() to
-falsely prune valid modes with MODE_CLOCK_HIGH?
-
-intel_dp_mode_valid_format() only evaluates the MSA WA against the single
-max_bw_config returned by intel_dp_link_caps_get_max_bw_config().  However,
-__intel_dp_msa_wa_compute_m_n() is not monotonic in link rate and lane
-count: a faster or wider link reduces Data M and the TU allocation.
-
-With a small TU allocation, shifting right crosses two or more TUs, so
-msa_wa_hblank_clks_lost_q16() counts all of H. Blank as lost and forces
-shift-left.  For modes with hdisplay <=3D 512, shift-left always returns
--ERANGE (and wider modes can still fail with new_m > n).
-
-For example, a mode with hdisplay=3D500, htotal=3D752, clock=3D34291 kHz on=
- an
-audio-capable HBR3 x 4 sink fails at every supported bpp at 810000 kHz / 4
-lanes and gets pruned, even though shift-right succeeds at RBR (162000 kHz)
-x 2 lanes with 24 bpp where link config selection would accept it.
-
-The same single-config check also affects
-intel_dp_msa_wa_mode_valid_with_dsc().  Should mode validation check lower
-link rate and lane count configurations when max_bw_config fails the MSA WA?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214093829.2227=
-331-1-chaitanya.kumar.borah@intel.com?part=3D15
+Jani Nikula, Intel
