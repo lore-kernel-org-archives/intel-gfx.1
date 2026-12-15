@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F01F606A31F
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:28:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C55EE606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:30:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ozU9DekU
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Cnr34eH3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1529110FF8B;
-	Tue, 15 Dec 2026 14:28:52 +0000 (UTC)
-Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com
- [203.205.221.231])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACECC10FF84;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4707710FF80;
+	Tue, 15 Dec 2026 14:29:56 +0000 (UTC)
+Received: from out203-205-221-209.mail.qq.com (out203-205-221-209.mail.qq.com
+ [203.205.221.209])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 738A410FF8E;
  Tue, 15 Dec 2026 14:28:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1797344921; bh=fHQFqWp6yFSnPzO++z3Pm25gUQ1SPXblnf4NyAC4uek=;
+ t=1797344919; bh=VvD2K0WZUhBN6koh0LAbvxtOSlHIkaq2HStlCYMCZb8=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ozU9DekU0ZEuiCud/j1bT6bmo+uEYs/5vRPkVvHiVMlXccI3buzE2pCimRiNDDpvM
- rcEX5tCXnZwrNXg5sh+8SW8sDoIwoLni/wP1WJymGqMspxrN2ox0SkY8z6GYYd0puE
- NWFqxWHXtB9s71v74yl5bjfSXLfx+dDE34erua20=
+ b=Cnr34eH3jEH8QgpTe/mICkaBNw4FrOtp2Fbnwxx1LU3mGclRuCkq5vnTp0ZSvtiLA
+ APNmfOqrWO59h352sAWOMOP5oqM6dx/kL9orF4yxPtdX7SghbXBZq3K/WgnG9eJqF6
+ Opc0FvWEFUU90rbzOADRfp76v+Cpp5mRZsDkh92U=
 Received: from ThinkPad-T14 ([180.212.159.248])
  by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
  id 725B1C43; Tue, 15 Dec 2026 22:28:37 +0800
-X-QQ-mid: xmsmtpt1797344919t62p7s9ny
-Message-ID: <tencent_B62715A7639AFC45AC3C23DE397B33595A0A@qq.com>
-X-QQ-XMAILINFO: Od8VqZhFMB3NIWF3x6b137S2ZdlPKIDihjzlyofPQZYNm9uqCxV+Fb8QlVJnt7
- JdYDxGv79a89gtL/rFbOKcym2tEtX8MPkV9rJOjvTx9IvjwOnco6S15F2mVwIM+adL1ImX1QvGo5
- pb92rB4MbyZiUpwFjyIvepcQGd5/4M/xukxAJ+ZI5FC7dzgSwgKetrQMnB4EMpweeTyhCXcx1GxV
- vFQD9iF4tCa+LzZ18P5OZiqTvdBWeiU3EZiDdEkHwC7T+4friP2Uz/MlsG/zEEsnsQzzBQY6vOm+
- me/gQfVzZlfKBRim4ur1yMsiBoNZFuv2mCGrWfHuPKxm81J3bKhlnVoo3q4eCxV1eTitzB4AN2ry
- oR+NFSuHMmDK0KBGxq6cg4xfEEtIhSyIkLBG2TlSIzZ/ETAr0v92XBWthWQ13z4vWty/3oT9klhM
- X8ODMDVnr7TtWwOHeUxmRkMvH5W20uHOS7jYxTQIK/XXJYanKmLeQeSSXJYmty7unOswbgj8ZeKy
- BMZ8QZFJ0BPFVPAP4w8dWPzjLUFsxkyvyTe6lWae37LPWekOALgcNl9W605xvTWdxxnO0nyNZtII
- Nl6fVMuU63KIJcPnUVbp4dIaaZlB3wS5djWF+yvhKOz17vzHPF4+Z/3qsBaB+BsnPa5zw1YjLXFf
- N0L8BiWo7TBZdcthc5P+XiVvEgzHWq8fAhzOUyg+8xIfISHbTn86jtDDuoGv5kKa8NhYHUunQD+v
- gY0KLNPH8rhP39XvOVtPPgOJUIa9yHRIcYsJ3ms1wUZgqlUZquy8TFBGN2kpfPchogU+Py3qAHaS
- 52FF2dyye7SlVgRlwZmhrlu0pBOyEj5OR4hlcozHfolK6bfDAjaAHsWEcc9lGRLRpWM1MWr/3Ms4
- y44cQuAmoIBGqgcJn0t4p+McZx85XzaednLXOn8us2vAhgv5mIGs1iN+TSjoR5CAjU7MmTMhhFEQ
- 7u+FeDdDGSHVClHgoDJGo8ryCDJLi1YI3ktaK5i+d4YfiMv1ayLcd84roridMy20JtRGJTAxnchH
- t+YO8g7/m/YZ4fQfbx
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1797344917tcb5l0azo
+Message-ID: <tencent_C2B97AD3590A2559A4179BA045703F17DE0A@qq.com>
+X-QQ-XMAILINFO: NQGwiM8jnhn4tgwEmKKtbu+5qimDftyYtcnKtF2n/REkVjtkwxZzETQLnHbqIw
+ qAXa8Lqv9q04hKAUIGIRLAOUZIhc4sVIc9gBeQj0TiWNc7il4mBmHgoV5pApYp1NiSFHW3MHVV7H
+ vrVNJ93JrudBkvfTyWPq+JZJfTWSiVzNU52kG58R2IYtBaEG77HjDfEKMVwZY5nWArvPbF2Nc0YQ
+ de8Ee4/uWtIJPRBOCrmyveyHYKwkGtAOtYVelALnDyWFhcEuWAZF40iTtk0z2WzgXVg6IuLzbqa9
+ cN8/8Q3xn3mMYsUiPoC55UTCRYHGC+Fop61k9ZhWFN6R5UuthhsSkPD6tIkNN6dxRHZu/PA3xucK
+ nt6dDtwZyvXPkifwpzqsQ6dYUyKm2RWrtJXCKoTCRD4xxG1zDgLwnPCBL/7eYCUaF727iN2Xitqq
+ +u35v5nOoAyL/isHGJPQeSjSM1askKOdeX0gx6QbTy8JUNGzbHRXDWIc6TN/WoOw3/VznNvsNa1y
+ LuhX1jdgQOqEjXkhANi5Ym4WoH5fAKSow0Ig30tXCa7FVTgA1rkms3dE9z560gKCVOf1jaaMlK1q
+ xvsSpQx1ErhDH4pQQ5pnj3MYzhBqOrkNsEjhIwIGRRcsu0aXkdAbnzp0dlEqTTy+Xj+jaYqA3BhV
+ RRUzfbQxS/cHi4Sqj9O3ZAZb/bzX4zlx9RY5enVU7Oan/ToA+OALs0OneM0rMfzkfLJuVMX/CwAW
+ PdxNyxl3zbAPULlhITa7WMP4HMClilqkJJJG9HeVPW3N4JnI7sSXEDA2rkAU+1mMd6WE66Anb9vS
+ Z3JArP9sczHi6yxqYbHr6mUNSFCdRQqYKCXbIrW4ihP9lT+aO+CAIczQemLb3b78LZlamkgEQfrF
+ 7qySlpVig50o4Ig9VKtwl3MuZgG1wKziUDNVpH+ixUxiyz65M9kWmAXjZNR0Ny9/Pst/G9oaa0Xy
+ VXhm+7YSi5jhrXAnY/CfU2nSsd22Qbe9erWR8Wwu8JyM7+EqQ/wRZf0BoEFh30kJjHgioS678=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
 From: Yitian Shao <fighters390@qq.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-Subject: [PATCH v7 3/5] drm/i915/display: Check gamut metadata DIP support in
- LSPCON HDR detection
-Date: Tue, 15 Dec 2026 22:28:35 +0800
-X-OQ-MSGID: <20261215142837.193378-3-fighters390@qq.com>
+Subject: [PATCH v7 1/5] drm/i915/dp: Drop LSPCON check from
+ intel_dp_has_gamut_metadata_dip()
+Date: Tue, 15 Dec 2026 22:28:33 +0800
+X-OQ-MSGID: <20261215142837.193378-1-fighters390@qq.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <tencent_0D88FBE79A3B406F2ACB87A487F43E93D707@qq.com>
 References: <tencent_0D88FBE79A3B406F2ACB87A487F43E93D707@qq.com>
@@ -68,40 +67,52 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-intel_lspcon_detect_hdr_capability() asks the LSPCON whether it can do HDR,
-but not whether the port can actually transmit the gamut metadata DIP. If
-an LSPCON is hooked up to a port without that capability we would advertise
-HDR support that cannot be delivered.
+intel_dp_has_gamut_metadata_dip() returns false for LSPCON encoders, which
+is not what the function is asking. The gamut metadata DIP exists regardless
+of whether LSPCON is in use; LSPCON just writes it through
+lspcon_write_infoframe().
 
-Refuse to claim HDR support in that case.
+The check only existed to keep intel_dp_add_properties() from attaching
+HDR_OUTPUT_METADATA before intel_lspcon_detect_hdr_capability() has probed
+the hardware. Move that check to intel_dp_add_properties() where the
+attach decision is made.
 
 Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 Signed-off-by: Yitian Shao <fighters390@qq.com>
 ---
- drivers/gpu/drm/i915/display/intel_lspcon.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/i915/display/intel_dp.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_lspcon.c b/drivers/gpu/drm/i915/display/intel_lspcon.c
-index a612245..47c0ded 100644
---- a/drivers/gpu/drm/i915/display/intel_lspcon.c
-+++ b/drivers/gpu/drm/i915/display/intel_lspcon.c
-@@ -137,6 +137,11 @@ bool intel_lspcon_detect_hdr_capability(struct intel_digital_port *dig_port)
- 	u8 hdr_caps;
- 	int ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index bc7d86d..c58523a 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -7205,9 +7205,6 @@ intel_dp_has_gamut_metadata_dip(struct intel_encoder *encoder)
+ 	struct intel_display *display = to_intel_display(encoder);
+ 	enum port port = encoder->port;
  
-+	if (!intel_dp_has_gamut_metadata_dip(&dig_port->base)) {
-+		lspcon->hdr_supported = false;
-+		return false;
-+	}
-+
- 	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, get_hdr_status_reg(lspcon), &hdr_caps);
- 	if (ret < 0) {
- 		drm_dbg_kms(display->drm, "HDR capability detection failed (%pe)\n",
+-	if (intel_bios_encoder_is_lspcon(encoder->devdata))
+-		return false;
+-
+ 	if (DISPLAY_VER(display) >= 11)
+ 		return true;
+ 
+@@ -7248,7 +7245,9 @@ intel_dp_add_properties(struct intel_dp *intel_dp, struct drm_connector *_connec
+ 		intel_attach_dp_colorspace_property(&connector->base);
+ 	}
+ 
+-	if (intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
++	/* LSPCON attaches the property itself in intel_dp_connector_register() */
++	if (!intel_bios_encoder_is_lspcon(dp_to_dig_port(intel_dp)->base.devdata) &&
++	    intel_dp_has_gamut_metadata_dip(&dp_to_dig_port(intel_dp)->base))
+ 		drm_connector_attach_hdr_output_metadata_property(&connector->base);
+ 
+ 	if (HAS_VRR(display))
 -- 
 2.53.0
 
