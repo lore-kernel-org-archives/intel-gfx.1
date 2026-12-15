@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F028606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 11:44:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOqV41Ic
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14425606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 12:17:14 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3091D10E45A;
-	Tue, 15 Dec 2026 11:44:06 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DE13710E45A;
- Tue, 15 Dec 2026 11:43:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id DD5E260E00;
- Tue, 15 Dec 2026 11:43:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791091F00936;
- Tue, 15 Dec 2026 11:43:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797335038;
- bh=Vrw/kZhXYQ/57WOSuHQeg5VnIwc6ROotW+EIKuXapg0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=AOqV41IcRuDZpOtJ/a8JzBQ61uBX18CVhqWo0nfj1s5l6Exs6DQ3xJhB6VIs2CI+C
- J/PT6fJ4Ripq4S7XTqcBWw0eeb0JNb9XaFGh5BXtkWKcMzrOS23F7OZXFOH+J8QMX9
- sMGbDNXK//CpCQRSZcOMI2SnxArnawS5u/E5HaLaU4aYBG8ltH+75glkNawQId9qAz
- 1IK4Iqxc2ocrwDQaH+rr8rPNUdYKDGXrRsNUJfHwTC11Egygytmo/rJbiclPsAqIpJ
- dE4UrAXaSqzaCqYYgE6+m61HQ4WtA/Vwi8SxCyKLjArTsdK+ZUUAHHu+GRtN7wR68X
- GCRaEl1NWypmA==
-Message-ID: <sashiko-outbox-270519@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/xe: Share frontbuffer tracking per BO
-To: "Vinod Govindapillai" <vinod.govindapillai@intel.com>,
- intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
-In-Reply-To: <20261215113255.446291-1-vinod.govindapillai@intel.com>
-References: <20261215113255.446291-1-vinod.govindapillai@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7E6710FE49;
+	Tue, 15 Dec 2026 12:17:13 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A292210E8A4;
+ Tue, 15 Dec 2026 12:17:12 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0773510810582521167=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:43:58 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/xe=3A_Share_frontbuff?=
+ =?utf-8?q?er_tracking_per_BO?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Vinod Govindapillai" <vinod.govindapillai@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 12:17:12 -0000
+Message-ID: <179733703265.741.783656027761697284@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261215113255.446291-1-vinod.govindapillai@intel.com>
+In-Reply-To: <20261215113255.446291-1-vinod.govindapillai@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,147 +34,357 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/xe: IRQ-unsafe frontbuffer_lock in
-  xe_frontbuffer_get()/put()
-- [Low] drm/xe: missing Fixes trailer for cd494efdb843 in commit message
-- [Low] drm/xe: __releases annotation in frontbuffer_release() uses
-  out-of-scope xe
-- [Low] drm/xe: unguarded frontbuffer field and wrong lock name in
-  struct xe_bo
---
+--===============0773510810582521167==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 90cd2ca83795bc0df5da5b15a79abee07e5af308
-Author: Vinod Govindapillai <vinod.govindapillai@intel.com>
+== Series Details ==
 
-> drm/xe: Share frontbuffer tracking per BO
->
-> Multiple framebuffers can reference the same XE buffer object. Track
-> frontbuffer plane bits on the BO rather than separately for each
-> framebuffer, so DIRTYFB notifications reach FBC and PSR correctly.
->
-> Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/8282
-> Suggested-by: Uma Shankar <uma.shankar@intel.com>
-> Signed-off-by: Vinod Govindapillai <vinod.govindapillai@intel.com>
+Series: drm/xe: Share frontbuffer tracking per BO
+URL   : https://patchwork.freedesktop.org/series/181649/
+State : success
 
-[Severity: Low]
-This looks like a bug fix for per-BO frontbuffer tracking.  Should it
-include:
+== Summary ==
 
-  Fixes: cd494efdb843 ("drm/xe/display: Add frontbuffer setter/getter for x=
-e_bo")
+CI Bug Log - changes from CI_DRM_19743 -> Patchwork_181649v1
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> diff --git a/drivers/gpu/drm/xe/display/xe_frontbuffer.c b/drivers/gpu/dr=
-m/xe/display/xe_frontbuffer.c
-> index 113fc017ee948..74cd4b6dd2970 100644
-> --- a/drivers/gpu/drm/xe/display/xe_frontbuffer.c
-> +++ b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
+  **SUCCESS**
 
-[ ... ]
+  No regressions found.
 
-> @@ -40,9 +70,15 @@ static void xe_frontbuffer_ref(struct intel_frontbuffe=
-r *_front)
->  }
-> =20
->  static void frontbuffer_release(struct kref *ref)
-> +	__releases(&xe->frontbuffer_lock)
->  {
->  	struct xe_frontbuffer *front =3D
->  		container_of(ref, typeof(*front), ref);
-> +	struct xe_bo *bo =3D gem_to_xe_bo(front->obj);
-> +	struct xe_device *xe =3D xe_bo_device(bo);
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/index.html
 
-[Severity: Low]
-Does __releases(&xe->frontbuffer_lock) break Clang context-analysis
-builds?
+Participating hosts (39 -> 38)
+------------------------------
 
-xe is a local variable declared inside frontbuffer_release(), so it is
-not in scope when Clang evaluates the release_capability attribute on
-the function declaration under CONFIG_WARN_CONTEXT_ANALYSIS.
+  Additional (1): bat-atsm-1 
+  Missing    (2): bat-dg2-13 bat-adls-6 
 
-[ ... ]
+Known issues
+------------
 
-> @@ -55,8 +91,10 @@ static void xe_frontbuffer_put(struct intel_frontbuffe=
-r *_front)
->  {
->  	struct xe_frontbuffer *front =3D
->  		container_of(_front, typeof(*front), base);
-> +	struct xe_bo *bo =3D gem_to_xe_bo(front->obj);
-> +	struct xe_device *xe =3D xe_bo_device(bo);
-> =20
-> -	kref_put(&front->ref, frontbuffer_release);
-> +	kref_put_lock(&front->ref, frontbuffer_release, &xe->frontbuffer_lock);
->  }
+  Here are the changes found in Patchwork_181649v1 that come from known issues:
 
-[Severity: High]
-Can xe->frontbuffer_lock deadlock when xe_frontbuffer_put() is called
-from a dma_fence callback in hardirq context?
+### IGT changes ###
 
-xe_frontbuffer_get() and xe_frontbuffer_put() both acquire
-xe->frontbuffer_lock with IRQs enabled via spin_lock() and
-kref_put_lock().  However, intel_user_framebuffer_dirty() registers
-intel_user_framebuffer_fence_wake() as a dma_fence callback, which runs
-in hardirq context when hw_fence_irq_run_cb() signals the fence:
+#### Issues hit ####
 
-xe_frontbuffer_get()
-  spin_lock(&xe->frontbuffer_lock)
-  <hardirq>
-    hw_fence_irq_run_cb()
-      ...
-        intel_user_framebuffer_fence_wake()
-          intel_frontbuffer_queue_flush()
-            xe_frontbuffer_put()
-              kref_put_lock(..., &xe->frontbuffer_lock)  <-- spins forever
+  * igt@fbdev@info:
+    - bat-atsm-1:         NOTRUN -> [SKIP][1] ([i915#1849] / [i915#2582])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@fbdev@info.html
 
-In intel_frontbuffer_queue_flush(), if flush_work is already scheduled
-it drops its reference via xe_frontbuffer_put().  If the framebuffers
-were destroyed and flush_work finishes on another CPU first, that put
-drops the last reference and takes xe->frontbuffer_lock in hardirq
-context, deadlocking on the same CPU and triggering a lockdep hardirq
-inversion warning.
+  * igt@fbdev@read:
+    - bat-atsm-1:         NOTRUN -> [SKIP][2] ([i915#2582]) +3 other tests skip
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@fbdev@read.html
 
-Using spin_lock_irqsave() and refcount_dec_and_lock_irqsave() for
-xe->frontbuffer_lock, or deferring the release out of the dma_fence
-callback, would avoid the deadlock.
+  * igt@gem_mmap@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][3] ([i915#4083])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_mmap@basic.html
 
-> diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_=
-types.h
-> index beae25d3ad4be..46ffeeb184508 100644
-> --- a/drivers/gpu/drm/xe/xe_bo_types.h
-> +++ b/drivers/gpu/drm/xe/xe_bo_types.h
+  * igt@gem_render_tiled_blits@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][4] ([i915#4079])
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_render_tiled_blits@basic.html
 
-[ ... ]
+  * igt@gem_tiled_fence_blits@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][5] ([i915#4077]) +2 other tests skip
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_tiled_fence_blits@basic.html
 
-> @@ -39,6 +40,8 @@ struct xe_exec_queue;
->  struct xe_bo {
->  	/** @ttm: TTM base buffer object */
->  	struct ttm_buffer_object ttm;
-> +	/** @frontbuffer: Shared display frontbuffer, protected by xe_frontbuff=
-er_lock */
-> +	struct xe_frontbuffer *frontbuffer;
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][6] ([i915#15657])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_tiled_pread_basic@basic.html
 
-[Severity: Low]
-Should frontbuffer be guarded by #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)?
+  * igt@i915_module_load@reload:
+    - bat-apl-1:          [PASS][7] -> [DMESG-WARN][8] ([i915#13735] / [i915#180]) +3 other tests dmesg-warn
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_module_load@reload.html
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@i915_module_load@reload.html
 
-frontbuffer_lock in struct xe_device and display/xe_frontbuffer.o are
-both conditional on CONFIG_DRM_XE_DISPLAY, so this leaves an unused
-pointer in every struct xe_bo when display support is disabled.
+  * igt@i915_pm_rps@basic-api:
+    - bat-atsm-1:         NOTRUN -> [SKIP][9] ([i915#6621])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@i915_pm_rps@basic-api.html
 
-Also, the kernel-doc comment names xe_frontbuffer_lock, whereas the lock
-added in struct xe_device is frontbuffer_lock.
+  * igt@i915_selftest@live@late_gt_pm:
+    - fi-cfl-8109u:       [PASS][10] -> [DMESG-WARN][11] ([i915#13735]) +80 other tests dmesg-warn
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215113255.4462=
-91-1-vinod.govindapillai@intel.com?part=3D1
+  * igt@i915_selftest@live@sanitycheck:
+    - bat-apl-1:          [PASS][12] -> [DMESG-WARN][13] ([i915#13735]) +77 other tests dmesg-warn
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_addfb_basic@size-max:
+    - bat-atsm-1:         NOTRUN -> [SKIP][14] ([i915#6077]) +37 other tests skip
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_addfb_basic@size-max.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][15] ([i915#6078]) +21 other tests skip
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-atsm-1:         NOTRUN -> [SKIP][16] ([i915#6093]) +4 other tests skip
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pipe_crc_basic@read-crc:
+    - fi-cfl-8109u:       [PASS][17] -> [DMESG-WARN][18] ([i915#13735] / [i915#15673]) +49 other tests dmesg-warn
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+
+  * igt@kms_pipe_crc_basic@read-crc-frame-sequence:
+    - bat-atsm-1:         NOTRUN -> [SKIP][19] ([i915#1836]) +6 other tests skip
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - bat-apl-1:          [PASS][20] -> [DMESG-WARN][21] ([i915#13735] / [i915#180] / [i915#18010]) +45 other tests dmesg-warn
+   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  * igt@kms_prop_blob@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][22] ([i915#7357])
+   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_prop_blob@basic.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-atsm-1:         NOTRUN -> [SKIP][23] ([i915#6094])
+   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-flip:
+    - bat-atsm-1:         NOTRUN -> [SKIP][24] ([i915#17448] / [i915#6078])
+   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-fence-flip.html
+
+  * igt@prime_vgem@basic-gtt:
+    - bat-atsm-1:         NOTRUN -> [SKIP][25] ([i915#17448] / [i915#4077]) +1 other test skip
+   [25]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-gtt.html
+
+  * igt@prime_vgem@basic-write:
+    - bat-atsm-1:         NOTRUN -> [SKIP][26] ([i915#17448]) +2 other tests skip
+   [26]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-write.html
+
+  
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15657]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#18010]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010
+  [i915#1836]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836
+  [i915#1849]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849
+  [i915#2582]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582
+  [i915#4077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077
+  [i915#4079]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079
+  [i915#4083]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4083
+  [i915#6077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077
+  [i915#6078]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078
+  [i915#6093]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6093
+  [i915#6094]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6094
+  [i915#6621]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621
+  [i915#7357]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7357
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19743 -> Patchwork_181649v1
+
+  CI-20190529: 20190529
+  CI_DRM_19743: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9243: 9243
+  Patchwork_181649v1: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/index.html
+
+--===============0773510810582521167==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Share frontbuffer tracking per BO</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181649/">https://patchwork.freedesktop.org/series/181649/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19743 -&gt; Patchwork_181649v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/index.html</p>
+<h2>Participating hosts (39 -&gt; 38)</h2>
+<p>Additional (1): bat-atsm-1 <br />
+  Missing    (2): bat-dg2-13 bat-adls-6 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181649v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@fbdev@info:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849">i915#1849</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@read:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@fbdev@read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_mmap@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_mmap@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4083">i915#4083</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_tiled_blits@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_render_tiled_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079">i915#4079</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_fence_blits@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_tiled_fence_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077">i915#4077</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657">i915#15657</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_module_load@reload:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_module_load@reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@i915_module_load@reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +3 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rps@basic-api:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@i915_pm_rps@basic-api.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621">i915#6621</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@late_gt_pm:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +80 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +77 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@size-max:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_addfb_basic@size-max.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077">i915#6077</a>) +37 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078">i915#6078</a>) +21 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6093">i915#6093</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) +49 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc-frame-sequence:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836">i915#1836</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010">i915#18010</a>) +45 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_prop_blob@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_prop_blob@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7357">i915#7357</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6094">i915#6094</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-flip:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-fence-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078">i915#6078</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-gtt:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077">i915#4077</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-write:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181649v1/bat-atsm-1/igt@prime_vgem@basic-write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a>) +2 other tests skip</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19743 -&gt; Patchwork_181649v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19743: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9243: 9243<br />
+  Patchwork_181649v1: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============0773510810582521167==--
