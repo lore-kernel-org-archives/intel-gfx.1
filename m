@@ -2,28 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A26606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 19:06:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BD606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 19:23:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di/2OemS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0ACC1121F6;
-	Tue, 15 Dec 2026 19:06:25 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66764112219;
- Tue, 15 Dec 2026 19:06:24 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============3088025809168466622=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6696C112224;
+	Tue, 15 Dec 2026 19:23:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 16A5810EC8C;
+ Tue, 15 Dec 2026 19:23:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 75DED41899;
+ Tue, 15 Dec 2026 19:23:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0025A1F00936;
+ Tue, 15 Dec 2026 19:23:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797362582;
+ bh=WDuOPG/AOGZozZU66/phrUA45KZLlPHojs4dO/Ttbhg=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=Di/2OemSJ44QUvEB0/p209jE0Inn5yz6SAFjtrTwoJprDoCOXRCeysGphzfSjTK93
+ Zeq+hzC5MvDPTKfHHgm6tVaLXDxuV0lg6cEVMWNhffX0T3seTZ/Lx11d19rSvLW+I6
+ BptxRE4rKlpjPr8k1OuoBvg8bByLTelSSAvZo6st6TJyKE0jxCAJeBHgZFaLe3uC2P
+ Jmov+tGF6jLOwjRBqcQT2gYvZqzmjLZ91vNQzjcDB0jAPrjiMPCUGDAtDGTdM59hRh
+ bDdxHAeeyvLf6g9ZnDYHc6aVu+9XyacDp8tfnVsNo3NRul2Mgry83OrpF4/Qd5L4eX
+ 0EuSiB04ynlwg==
+Message-ID: <sashiko-outbox-271325@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] drm/i915: remove local Makefile header test
+To: "Jani Nikula" <jani.nikula@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Cc: ryszard.knop@intel.com, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, linux-kbuild@vger.kernel.org
+In-Reply-To: <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+References: <cover.1797275828.git.jani.nikula@intel.com>
+ <0903e1b366f154d2c96bc1c4d1a7d44d3e0435cd.1797275828.git.jani.nikula@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Attach_HDR?=
- =?utf-8?q?=5FOUTPUT=5FMETADATA_on_eDP_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Yitian Shao" <fighters390@qq.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 15 Dec 2026 19:06:24 -0000
-Message-ID: <179736158441.4228.10205188279222369778@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <tencent_0D88FBE79A3B406F2ACB87A487F43E93D707@qq.com>
-In-Reply-To: <tencent_0D88FBE79A3B406F2ACB87A487F43E93D707@qq.com>
+Date: Tue, 15 Dec 2026 19:23:01 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,113 +52,75 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3088025809168466622==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/i915: headercheck drops kernel-doc -Werror under
+  CONFIG_DRM_I915_WERROR
+--
 
-== Series Details ==
+commit 692567a1590e8d0a82746e819194cb59aa7150b1
+Author: Jani Nikula <jani.nikula@intel.com>
 
-Series: drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP (rev2)
-URL   : https://patchwork.freedesktop.org/series/181674/
-State : success
+drm/i915: remove local Makefile header test
 
-== Summary ==
+This commit removes the local Makefile header test rule and its .gitignore
+entry from i915 in favor of the generic kbuild headercheck target.
 
-CI Bug Log - changes from CI_DRM_19746 -> Patchwork_181674v2
-====================================================
+> diff --git a/drivers/gpu/drm/i915/Makefile b/drivers/gpu/drm/i915/Makefile
+> index ba7eecfffdca1..5e84c27c711b9 100644
+> --- a/drivers/gpu/drm/i915/Makefile
+> +++ b/drivers/gpu/drm/i915/Makefile
+> @@ -444,20 +444,3 @@ obj-$(CONFIG_DRM_I915_GVT_KVMGT) +=3D gvt/
+>  ifdef CONFIG_DRM_I915_WERROR
+>      cmd_checkdoc =3D PYTHONDONTWRITEBYTECODE=3D1 $(PYTHON3) $(KERNELDOC)=
+ -none -Werror $<
+>  endif
+> -
+> -# header test
+> -
+> -# exclude some broken headers from the test coverage
+> -no-header-test :=3D \
+> -	display/intel_vbt_defs.h
+> -
+> -always-$(CONFIG_DRM_I915_WERROR) +=3D \
+> -	$(patsubst %.h,%.hdrtest, $(filter-out $(no-header-test), \
+> -		$(shell cd $(src) && find * -name '*.h')))
+> -
+> -quiet_cmd_hdrtest =3D HDRTEST $(patsubst %.hdrtest,%.h,$@)
+> -      cmd_hdrtest =3D $(CC) $(filter-out $(CFLAGS_GCOV), $(c_flags)) -S =
+-o /dev/null -x c /dev/null -include $<; \
+> -		$(KERNELDOC) -none -Werror $<; touch $@
+> -
+> -$(obj)/%.hdrtest: $(src)/%.h FORCE
+> -	$(call if_changed_dep,hdrtest)
 
-Summary
--------
+[Severity: Low]
+Does removing cmd_hdrtest drop kernel-doc -Werror enforcement on i915 heade=
+rs
+under CONFIG_DRM_I915_WERROR=3Dy?
 
-  **SUCCESS**
+In scripts/Makefile.build, cmd_header_check only passes -Werror to kernel-d=
+oc
+when W=3De, CONFIG_WERROR=3Dy, or KDOCFLAGS sets it, ignoring cmd_checkdoc.
+Since DRM_I915_WERROR depends on !COMPILE_TEST while WERROR defaults to
+COMPILE_TEST, CONFIG_WERROR=3Dn is the default with CONFIG_DRM_I915_WERROR=
+=3Dy.
 
-  No regressions found.
+Without -Werror, kernel-doc exits 0 on markup warnings, so the command in t=
+he
+commit message succeeds, creates the .header-check stamp, and skips those
+headers on later runs.  Adding -Werror to KDOCFLAGS under
+CONFIG_DRM_I915_WERROR would preserve the old behavior.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181674v2/index.html
-
-Participating hosts (40 -> 39)
-------------------------------
-
-  Missing    (1): bat-dg2-13 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19746 -> Patchwork_181674v2
-
-  CI-20190529: 20190529
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9245: 9245
-  Patchwork_181674v2: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181674v2/index.html
-
---===============3088025809168466622==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181674/">https://patchwork.freedesktop.org/series/181674/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181674v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181674v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19746 -&gt; Patchwork_181674v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181674v2/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19746 -&gt; Patchwork_181674v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9245: 9245<br />
-  Patchwork_181674v2: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============3088025809168466622==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797275828.gi=
+t.jani.nikula@intel.com?part=3D1
