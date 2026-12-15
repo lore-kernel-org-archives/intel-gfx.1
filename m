@@ -2,66 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF89606A32F
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C69606A327
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuFL5SCj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zmp4VYy9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A48DF10ED54;
-	Tue, 15 Dec 2026 16:01:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AE06112094;
- Tue, 15 Dec 2026 16:01:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A22DD1120A3;
+	Tue, 15 Dec 2026 16:04:23 +0000 (UTC)
+Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com
+ [209.85.217.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C99551120AB
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:04:17 +0000 (UTC)
+Received: by mail-vs1-f49.google.com with SMTP id
+ ada2fe7eead31-7d2dc1ac787so258033137.2
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 08:04:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797350505; x=1828886505;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=w4c7lk9z9VM4B30tEkM94fQhE7ImbTT8Ddwd7UfVZ7E=;
- b=AuFL5SCj2IciVzVf8jfGzreVmQAWbWXMjXOAfipoe7QiH3Qc4/RPANHJ
- pTjMJnNVI6cFMn7jhIFuehvhyGFAG0mZV1l/7Gb8GQFBrkuhYb0tFtfE0
- 2nLNt2eaHbTV8g7a+/WIyibdym2BIhcS2DpMZclOj9Ah12a1w96te2CeL
- 6HvGCCxAejdKS/yc4dXhQZ80+a95jYGD8lUwf92p+TomCjbrxSSY2vy2H
- /NKM2eEAeoUt6iEZltjL4BlofOqjzag1i++n83/b5nLV9WMYRQOKXA8gK
- 760Ui+cF12F3vIaIIBpBHSP4fFD6pi3bTQoQSnqxwatOMhzXPR93MFM+f w==;
-X-CSE-ConnectionGUID: F8FMJSa1TAuGgDFvlz5dmg==
-X-CSE-MsgGUID: 9nBCNF8LSUu71UuRCY5Fdw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6487131"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6487131"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 08:01:40 -0800
-X-CSE-ConnectionGUID: H9eTJLrTQmavVlr/rxskjQ==
-X-CSE-MsgGUID: VoX1thc6RROlca6Q0FmCow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17162722"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.164])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 08:01:26 -0800
-Date: Tue, 15 Dec 2026 18:01:22 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: andre@nadox.se
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
- eDP PLL differs
-Message-ID: <ayFkUqImPsDgcfkU@intel.com>
-References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+ d=gmail.com; s=20260707; t=1797350657; x=1797955457; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=pa6GuK5Zyd83kjTEgCsOmNvISFlreBAn02r62xYsZUI=;
+ b=Zmp4VYy9+yH/kXJSIqNPt5XjgGGery/Vjz4RdFJbGCELtH5f3+CbCkd8JFX6tlC1+j
+ 7GjaFYkxB+cA+qhIkCPkz870vhnWHzGCcSPeZaRs9LYAKwQ5vTH0dCXncmywAQryvkpT
+ r47V0iv1G5Px09/Ww506FwIFHrMmJeFUdbvKnqg5JlMgW1sx/cNc0kNiD5iNW51LSUpY
+ F9CmhQk5SSmLndLO/REEXUDhsCpByH25fDpbQlQw+B+e7bYvlL5h/mBdmHBOz+IZV7FE
+ 5/M9yABGF4akYSq9R2J8KZgisBb9yWuL5U1dZ596hRURCka1GUpD5Ik/K8JWraI4e1dN
+ BX1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797350657; x=1797955457;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=pa6GuK5Zyd83kjTEgCsOmNvISFlreBAn02r62xYsZUI=;
+ b=WH09SkT1JD4FASGBuEd0w1KD2NdvBsVCsZ9+R7U8tUSR46FuT1lOrLm/8zvfyFLemD
+ 64LDiHmuk7iyNshHQWpnwYbrW9BXqLBnYgzUj8kRzxr0zqUu/qBgN8QjJ4gYzb4eqtIg
+ VqfJN7eWFKyTbx95/29EvXLUG2mXTdgFKQYFhxBwdzn8Y5nC24uUapvYkAT+VV4d2Eem
+ xF4qihl3+zwYRtLGJdwkMMjqAnC8zPJMD5v6F2wCvGNgx3hT2wM2Acy6h17+zOz2/AEO
+ xKPegTm3Yn9VSFLYX6gshmGdw9s+9pxUzKzgzVuj7CP9flQ2y6zCRkq2WMzGSz4DPnRx
+ q4Jg==
+X-Gm-Message-State: AB4q+uHX4X8PrNNnmoLRNU9cADjyE3/iFk/ZbxCkJgCUyEGBu8ey6lpQ
+ ZrX4y2/1m+k7zBfWto5M1zvQnTEHvdw6tcQrxtorzAQ+OFeRfd1ncPRVD8gLOpsErHw=
+X-Gm-Gg: AZFdTZfRWTONQdMq1+MLFqNNrFSKfcY2Yc98cR05jXmy1mAjgM80WTe8UflFAHYC3Lc
+ 4FmfPsyvdw+3Cx81xiuVrj/v4z3W90gW2v5Fzxe6rOGSGbVOPk7QjlScx836VL78DanNgJBAKRG
+ d4lMFlKs2UVy/FIzUqc754vnaWUfIhy3NFZ4M6wBb7XM3hdBGxKbT0qcza8v+LkrcjfwVOXnk3Q
+ sJoL484seEm3QIIFwl3hNpKTCY18v/3HwevxC8iLgM1BIxe6uVYXzgHuUIVAcjQZGRpVsbpoejB
+ /b3c+vgLcsk3OGkl83XMTw+9H3NSHMPJIzJ7axzuF7xqY/Q7Z/ow4nEX0fcTrQb/XZkN7iseiSS
+ 6x6L7vWdAZ67d7urBQVGwBx7uUbD6YZL8eUr3K+SJe1vg5zkyxXfz393hJYOE4Q7ZOtHuv3QqeN
+ /iM4i4ktTIH/aOTlST0yvvzEE7y0xxvOf+np/dAnc4hEHE7iyw/7hQbfPZzfG/K3/un/8FKYrY8
+ 6l8m9u5rwdKKxHASlqKbCXa1LjevRVfUiNSeimHv7aaXDGQVPOxHzyfDvI4FTt8tfTPQNMdcLhf
+ lZRZiMy9Bdm4lzJQIMB+c9RoOYa4pumGeT0VO84GCy887W6nOFckaBEuJu1vdkf4rgSkG/N5UZw
+ QmnCdspNQUTB1i/M31TkZEzD+04K/rjbnUKbvgcZuYA2OlX2kQVT8heQFN8jGjJgHCJmrDwPfZT
+ kLwqtNJ/E=
+X-Received: by 2002:a05:6102:f8b:b0:7db:2e75:9da2 with SMTP id
+ ada2fe7eead31-7dbbf339967mr984811137.26.1797350656703; 
+ Tue, 15 Dec 2026 08:04:16 -0800 (PST)
+Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
+ [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-924269d64fdsm13617466d6.12.2026.12.15.08.04.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 08:04:16 -0800 (PST)
+From: Alexandre Bury <alexandre.bury@gmail.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI,
+ SPD and vendor infoframe changes
+Date: Tue, 15 Dec 2026 11:04:13 -0500
+Message-ID: <20261215160414.1777848-1-alexandre.bury@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215152539.1736889-2-alexandre.bury@gmail.com>
+References: <20261215012727.785000-1-alexandre.bury@gmail.com>
+ <20261215012727.785000-3-alexandre.bury@gmail.com>
+ <sashiko-outbox-269989@kernel.org>
+ <20261215152539.1736889-2-alexandre.bury@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,286 +90,24 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 12:09:55PM +0100, André Jerleke via B4 Relay wrote:
-> From: André Jerleke <andre@nadox.se>
-> 
-> On gen9, the GOP may enable the spread spectrum clock (SSC) on the DPLL
-> of the eDP panel. It then scales the M/N values up by 0.25% to make up
-> for the lower average link clock. i915 never enables SSC with these
-> PLLs, so dpll_hw_state and dp_m_n don't match, and the first commit
-> needs a full modeset. The panel turns off and on again, even though it
-> already gets the right mode.
-> 
-> On my ThinkPad X1 Carbon Gen 6 (Kaby Lake-R) that takes about a second:
-> 
->   ctrl1:  0x13 (GOP), 0x3 (i915)
->   link_m: 477905 (GOP), 476713 (i915), 476713 * 1.0025 = 477905
-> 
-> If that's the only difference, keep the PLL and the M/N values from the
-> GOP.
-
-We're not going to add these kind of fastset hacks back. They are
-basically unmaintainable. The correct solution would be to actually
-implement proper SSC support.
-
-> 
-> If the same commit needs a full modeset anyway because of a CDCLK
-> change, release the DPLL, so that the panel gets a new one without SSC
-> like before.
-> 
-> A later modeset that doesn't compute a new state for the pipe, for
-> example if a dock gets plugged in, enables the PLL with SSC again. Set
-> DP_SPREAD_AMP_0_5 in the panel in that case.
-> 
-> Tested on that laptop with 7.3.8: boot with and without a dock with two
-> MST displays, plugging the dock in and out, closing the lid, and
-> suspend. There were no state mismatches. I don't have any other gen9
-> hardware to test with.
-> 
-> I worked this out together with an AI assistant, Claude Code. It was
-> used for debugging, for reading the logs, and for writing the patch and
-> this text. I made the decisions, reviewed the code myself, and tested it
-> on my laptop.
-> 
-> Signed-off-by: André Jerleke <andre@nadox.se>
-> ---
->  drivers/gpu/drm/i915/display/intel_display.c       | 78 +++++++++++++++++++++-
->  .../gpu/drm/i915/display/intel_dp_link_training.c  | 19 +++++-
->  .../gpu/drm/i915/display/intel_dp_link_training.h  |  3 +-
->  drivers/gpu/drm/i915/display/intel_dp_mst.c        |  2 +-
->  4 files changed, 95 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-> index 19caae633..e24df22a8 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -5060,6 +5060,64 @@ intel_compare_link_m_n(const struct intel_link_m_n *m_n,
->  		m_n->link_n == m2_n2->link_n;
->  }
->  
-> +/*
-> + * The GOP may enable the spread spectrum clock on eDP, and then scales M/N up
-> + * to make up for the lower average link clock (0.5% downspread, so 0.25% on
-> + * average). We never enable SSC with these PLLs. If that is the only
-> + * difference, the panel already gets the dotclock we want and there's no need
-> + * to turn it off and on again.
-> + */
-> +static bool skl_edp_ssc_matches(const struct intel_crtc_state *old_crtc_state,
-> +				const struct intel_crtc_state *new_crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(new_crtc_state);
-> +	const struct skl_dpll_hw_state *old_pll = &old_crtc_state->dpll_hw_state.skl;
-> +	const struct skl_dpll_hw_state *new_pll = &new_crtc_state->dpll_hw_state.skl;
-> +	const struct intel_link_m_n *old_m_n = &old_crtc_state->dp_m_n;
-> +	const struct intel_link_m_n *new_m_n = &new_crtc_state->dp_m_n;
-> +	u32 link_m, data_m;
-> +
-> +	if (DISPLAY_VER(display) != 9 || display->platform.broxton)
-> +		return false;
-> +
-> +	if (!old_crtc_state->hw.active || !new_crtc_state->hw.active ||
-> +	    !intel_crtc_has_type(old_crtc_state, INTEL_OUTPUT_EDP) ||
-> +	    !intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_EDP))
-> +		return false;
-> +
-> +	if (old_pll->ctrl1 != (new_pll->ctrl1 | DPLL_CTRL1_SSC(0)) ||
-> +	    new_pll->ctrl1 & (DPLL_CTRL1_SSC(0) | DPLL_CTRL1_HDMI_MODE(0)))
-> +		return false;
-> +
-> +	if (old_m_n->tu != new_m_n->tu ||
-> +	    old_m_n->data_n != new_m_n->data_n ||
-> +	    old_m_n->link_n != new_m_n->link_n)
-> +		return false;
-> +
-> +	/* + 0.25% */
-> +	link_m = new_m_n->link_m + new_m_n->link_m / 400;
-> +	data_m = new_m_n->data_m + new_m_n->data_m / 400;
-> +
-> +	/* allow for rounding differences */
-> +	return abs_diff(old_m_n->link_m, link_m) <= 16 &&
-> +		abs_diff(old_m_n->data_m, data_m) <= 256;
-> +}
-> +
-> +/* Keep the parts of the state that were ignored because of skl_edp_ssc_matches() */
-> +static void skl_edp_ssc_copy_state(const struct intel_crtc_state *old_crtc_state,
-> +				   struct intel_crtc_state *new_crtc_state)
-> +{
-> +	new_crtc_state->dpll_hw_state = old_crtc_state->dpll_hw_state;
-> +	new_crtc_state->dp_m_n = old_crtc_state->dp_m_n;
-> +	new_crtc_state->hw.pipe_mode.crtc_clock =
-> +		old_crtc_state->hw.pipe_mode.crtc_clock;
-> +	new_crtc_state->hw.adjusted_mode.crtc_clock =
-> +		old_crtc_state->hw.adjusted_mode.crtc_clock;
-> +
-> +	/* derived from crtc_clock, but the panel fitter may have changed */
-> +	intel_crtc_compute_pixel_rate(new_crtc_state);
-> +}
-> +
->  static bool
->  intel_compare_infoframe(const union hdmi_infoframe *a,
->  			const union hdmi_infoframe *b)
-> @@ -5253,6 +5311,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
->  	struct drm_printer p;
->  	u32 exclude_infoframes = 0;
-> +	bool keep_ssc = fastset && skl_edp_ssc_matches(current_config, pipe_config);
->  	bool ret = true;
->  
->  	if (fastset)
-> @@ -5484,7 +5543,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  	PIPE_CONF_CHECK_I(min_hblank);
->  
->  	if (HAS_DOUBLE_BUFFERED_M_N(display)) {
-> -		if (!fastset || !pipe_config->update_m_n)
-> +		if (!keep_ssc && (!fastset || !pipe_config->update_m_n))
->  			PIPE_CONF_CHECK_M_N(dp_m_n);
->  	} else {
->  		PIPE_CONF_CHECK_M_N(dp_m_n);
-> @@ -5584,7 +5643,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  		PIPE_CONF_CHECK_P(intel_dpll);
->  
->  	/* FIXME convert everything over the dpll_mgr */
-> -	if (display->dpll.mgr || HAS_GMCH(display))
-> +	if (!keep_ssc && (display->dpll.mgr || HAS_GMCH(display)))
->  		PIPE_CONF_CHECK_PLL(dpll_hw_state);
->  
->  	PIPE_CONF_CHECK_X(dsi_pll.ctrl);
-> @@ -5593,7 +5652,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  	if (display->platform.g4x || DISPLAY_VER(display) >= 5)
->  		PIPE_CONF_CHECK_I(pipe_bpp);
->  
-> -	if (!fastset || !pipe_config->update_m_n) {
-> +	if (!keep_ssc && (!fastset || !pipe_config->update_m_n)) {
->  		PIPE_CONF_CHECK_I(hw.pipe_mode.crtc_clock);
->  		PIPE_CONF_CHECK_I(hw.adjusted_mode.crtc_clock);
->  	}
-> @@ -5836,6 +5895,15 @@ int intel_modeset_all_pipes_late(struct intel_atomic_state *state,
->  
->  		intel_crtc_flag_modeset(crtc_state);
->  
-> +		/*
-> +		 * The DPLL was kept because no modeset was needed so far.
-> +		 * Now there's no point in keeping SSC anymore, so release it
-> +		 * to get one that matches the new state.
-> +		 */
-> +		if (skl_edp_ssc_matches(intel_atomic_get_old_crtc_state(state, crtc),
-> +					crtc_state))
-> +			intel_dpll_release(state, crtc);
-> +
->  		crtc_state->update_planes |= crtc_state->active_planes;
->  		crtc_state->async_flip_planes = 0;
->  		crtc_state->do_async_flip = false;
-> @@ -6789,6 +6857,10 @@ int intel_atomic_check(struct drm_device *dev,
->  		    !intel_crtc_needs_fastset(new_crtc_state))
->  			continue;
->  
-> +		if (intel_crtc_needs_fastset(new_crtc_state) &&
-> +		    skl_edp_ssc_matches(old_crtc_state, new_crtc_state))
-> +			skl_edp_ssc_copy_state(old_crtc_state, new_crtc_state);
-> +
->  		intel_crtc_state_dump(new_crtc_state, state,
->  				      intel_crtc_needs_modeset(new_crtc_state) ?
->  				      "modeset" : "fastset");
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 1efc78b32..6446e58d1 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -32,6 +32,7 @@
->  #include "intel_display.h"
->  #include "intel_display_core.h"
->  #include "intel_display_jiffies.h"
-> +#include "intel_display_regs.h"
->  #include "intel_display_types.h"
->  #include "intel_display_utils.h"
->  #include "intel_dp.h"
-> @@ -1117,12 +1118,14 @@ static bool intel_dp_link_max_vswing_reached(struct intel_dp *intel_dp,
->  
->  void intel_dp_link_training_set_mode(struct intel_dp *intel_dp, int link_rate,
->  				     bool is_vrr,
-> -				     bool pr_with_as_sdp_enable)
-> +				     bool pr_with_as_sdp_enable,
-> +				     bool ssc)
->  {
->  	u8 link_config[2];
->  
->  	link_config[0] = is_vrr ? DP_MSA_TIMING_PAR_IGNORE_EN : 0;
->  	link_config[0] |= pr_with_as_sdp_enable ? DP_FIXED_VTOTAL_AS_SDP_EN_IN_PR_ACTIVE : 0;
-> +	link_config[0] |= ssc ? DP_SPREAD_AMP_0_5 : 0;
->  	link_config[1] = drm_dp_is_uhbr_rate(link_rate) ?
->  			 DP_SET_ANSI_128B132B : DP_SET_ANSI_8B10B;
->  	drm_dp_dpcd_write_data(&intel_dp->aux, DP_DOWNSPREAD_CTRL, link_config, 2);
-> @@ -1137,6 +1140,17 @@ intel_dp_pr_with_as_sdp_enabled(struct intel_dp *intel_dp,
->  		 intel_hdmi_infoframe_enable(DP_SDP_ADAPTIVE_SYNC));
->  }
->  
-> +/* We never enable SSC with these PLLs, but may have kept it from the GOP */
-> +static bool skl_edp_has_ssc(struct intel_dp *intel_dp,
-> +			    const struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(intel_dp);
-> +
-> +	return DISPLAY_VER(display) == 9 && !display->platform.broxton &&
-> +		intel_dp_is_edp(intel_dp) &&
-> +		crtc_state->dpll_hw_state.skl.ctrl1 & DPLL_CTRL1_SSC(0);
-> +}
-> +
->  static void intel_dp_update_downspread_ctrl(struct intel_dp *intel_dp,
->  					    const struct intel_crtc_state *crtc_state)
->  {
-> @@ -1156,7 +1170,8 @@ static void intel_dp_update_downspread_ctrl(struct intel_dp *intel_dp,
->  	intel_dp_link_training_set_mode(intel_dp,
->  					crtc_state->port_clock,
->  					crtc_state->vrr.in_range,
-> -					intel_dp_pr_with_as_sdp_enabled(intel_dp, crtc_state));
-> +					intel_dp_pr_with_as_sdp_enabled(intel_dp, crtc_state),
-> +					skl_edp_has_ssc(intel_dp, crtc_state));
->  }
->  
->  void intel_dp_link_training_set_bw(struct intel_dp *intel_dp,
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.h b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-> index 2930239f3..efe29a844 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
-> @@ -21,7 +21,8 @@ bool intel_dp_lttpr_transparent_mode_enabled(struct intel_dp *intel_dp);
->  
->  void intel_dp_link_training_set_mode(struct intel_dp *intel_dp,
->  				     int link_rate, bool is_vrr,
-> -				     bool pr_with_as_sdp_enable);
-> +				     bool pr_with_as_sdp_enable,
-> +				     bool ssc);
->  void intel_dp_link_training_set_bw(struct intel_dp *intel_dp,
->  				   int link_bw, int rate_select, int lane_count,
->  				   bool enhanced_framing, bool post_lt_adj_req);
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-> index 0d9f0b653..f3645a538 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
-> @@ -2236,7 +2236,7 @@ void intel_dp_mst_prepare_probe(struct intel_dp *intel_dp)
->  
->  	intel_dp_compute_rate(intel_dp, link_rate, &link_bw, &rate_select);
->  
-> -	intel_dp_link_training_set_mode(intel_dp, link_rate, false, false);
-> +	intel_dp_link_training_set_mode(intel_dp, link_rate, false, false, false);
->  	intel_dp_link_training_set_bw(intel_dp, link_bw, rate_select, lane_count,
->  				      drm_dp_enhanced_frame_cap(intel_dp->dpcd), false);
->  
-> 
-> ---
-> base-commit: 9d7671a1aa63e3b9832013016faf2d3c1d3093a4
-> change-id: 20261214-i915-edp-ssc-6164788b1af1
-> 
-> Best regards,
-> --  
-> André Jerleke <andre@nadox.se>
-> 
-
--- 
-Ville Syrjälä
-Intel
+I managed to test one of the platforms that take the mmio lock: a=0D
+Jasper Lake mini PC (display 11) with an HDMI monitor at 1920x1080,=0D
+under i915. Same test as above, average and longest update without and=0D
+with the rewrites (1000 commits each):=0D
+- idle: 13.1 and 26.4 us without, 28.9 and 47.6 us with.=0D
+- all CPUs busy: 9.1 and 14.4 us without, 18.4 and 29.0 us with.=0D
+- CONFIG_PROVE_LOCKING (budget 250 us), idle: 30.8 and 62.8 us=0D
+  without, 77.4 and 100.8 us with.=0D
+- CONFIG_PROVE_LOCKING, all CPUs busy: 25.2 and 36.0 us without, 71.3=0D
+  and 75.5 us with.=0D
+=0D
+So GCP and the four infoframes take 9 to 16 us there, and about 46 us=0D
+with lockdep. No run went over the budget, and the longest update stayed=0D
+under half of it.=0D
