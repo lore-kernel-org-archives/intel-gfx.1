@@ -2,79 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C587606A329
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 15:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F32606A321
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 15:25:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7noMMLG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuyqZihd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 209D9112037;
-	Tue, 15 Dec 2026 15:25:49 +0000 (UTC)
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com
- [209.85.219.42])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF9A6112039
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:42 +0000 (UTC)
-Received: by mail-qv1-f42.google.com with SMTP id
- 6a1803df08f44-923e8a3a857so7882116d6.3
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25F76112039;
+	Tue, 15 Dec 2026 15:25:51 +0000 (UTC)
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com
+ [209.85.222.172])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E150F11204C
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 15:25:44 +0000 (UTC)
+Received: by mail-qk1-f172.google.com with SMTP id
+ af79cd13be357-94c649bfee7so70774585a.0
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 07:25:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797348342; x=1797953142; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797348344; x=1797953144; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mcjXwgfW8OcseI8fNQDoAc/t09K0Tnzgrz3w2n7AZKw=;
- b=w7noMMLGz197ALrAVG1WiyjRXR4WYV7LuHR3393eSLFIACDqeFORoPaDft74oMd09l
- por65K3qkr2rsPFVaGGUSDJAkBfAZZmJZJeMuTD2ncpa8eGWH+iycXo+6U6qynNYg3Bt
- c0BVIVtylZfrXXnWe6DISwQY+XAPGPF7vkMQF7E4p905vjw+2AWCiuec58lIZmyx81Q5
- oGISRjdX/DupEP45PtrhUsXPX/idZUipmEP3BstNSbl5prLJW3hKhLfxNF/Yb8UIWtmB
- u6kGboCurIoIzN12gN06fPxOzxaCs7nF/vjYSlAl4WQobpGbF5V+1CUqo1OwWh0fNWgT
- eZnA==
+ bh=gfC4LT9fsLp225wE60OMbVY8Qf3+OFIe4bjWdn3W51c=;
+ b=SuyqZihdPOucpM0UZzcW2bVvgovFkefS9wSmm3SGTv1CpY/DVnqCGRffoV4Ol4KgJ7
+ xzfpGtWb6lYxr9WcMFH2Ws1R2hkZlRCgjVwf+YVmCQ/XqruNWvDDQMQoAgiNcIqG3S6A
+ kxl+3wBU4ZRAIph48d2nsD5N6AwYsjRnNOFyUI8TpUFIKUtT/TvyqsYVoLXUIBHOqEdM
+ UWlrdPVvF4igwr+ggWPyrulgzl4GiGKVOOR1iIMPD0WU1cfJnfFoszHtXxrcgaF7d/PG
+ +0UuQhvK51DKbvRaX1fb6nVmM3KX09UTSrEG1oZp6O5DsKXQ1TfiFV6ZCzBaFPTI0gIl
+ 7EGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797348342; x=1797953142;
+ d=1e100.net; s=20260707; t=1797348344; x=1797953144;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mcjXwgfW8OcseI8fNQDoAc/t09K0Tnzgrz3w2n7AZKw=;
- b=WfJ9DjzAT911HGSH2U7UB47GxRXK4llmuLAr3Jw/KRYp6c3gh5JQQtB0v2QIqLdwSY
- NL22HwrqejOOOQjIELPZ10YtEe9uesC0T/Mvhrak37xEjOng8Z0pczn/pKOUoDWgK/5A
- bljUkVzX7BO7RoXp6SwuJGTLRs9EbGT8UtZnBaCi2tyIDsY28vCE0REF5yJoP6b7f4AJ
- p9sRBuDq4TXYnKT+BrIzyZcPJ6aM5dLcjeDk/TV0CgiYMxnV665Sa1zVwQtL80liwdVK
- MfTy0Wle6RNTHRU5flUp4/gOMHWDP1UvrNA9bDO1dbuvtmVBBhldGhjLC3icmvqZLnsS
- k5dQ==
-X-Gm-Message-State: AB4q+uFBFuM6XcXVnOK6QqW7elLt+4Fc7K2YiurO2KYsoPdIB5UA4Ue2
- UEtyISgkEzLodizWDo6AEklX1XE9vIXswGcEZjvtJvik3nE927gA5644RIaVhB4XFL8=
-X-Gm-Gg: AZFdTZfNt9lx8mI5vVdFE1Y/jcShiUHHAkY0bCLq4VYSHbdQzEmAAtoXl75khUHpGOZ
- o5udiL8A9nnlabhxA0Ufy+NTs4vHAs+UdUY5Rd5CMVM7YSmjUkQ/bpbp6MSKkbJBM/lMlDVysSk
- FyPbj2qp+P/qeTLuEDoicMPHIjaZKi7Yl27E54qBH6WKZdWnRhRF+4d5kNp/6qnhk/Dum5aBrOu
- 56LQqdtpHNOyNm2ZOmdXZoKYsA2gIOYVffKIBJSd2e1tBCrTdKBkJBM/n5U4giL6MkJtztfJCYV
- udg136ZCgd2T/ai2bR16Cc+9rdkot/6C0ZAoCygm5f6H/U3+v+YPrcG4MjBEPS/CgKLJwHJVaob
- /GMAPMvNCqJROc5J6G6CEJ4nU+UUruwiypk1zFIcKjMrjn9KbGZl8wNdC8uzh1MnwMjy5rf99HT
- Tv/8oVyeJmiIE3SUJ2HygA1mlR8k9CBuVgVMx78x976KwSHzzP3O7/L+ud6/m10+FQ+6buYq7ZS
- TUoKLa0PCsuMt6w7PKOljEp1tiZ8l9sV1LRELApiXDt81CMJHtwEGvWgVybURDdXjdMoZ+7tl/E
- 2NbZnTEjfwZlOIpIkCGvFlISyaoBpVg9lzemkmvc4Xnt+lbxECkiyQ+F75SMdO2Fx07KZAQ/yMn
- 3VezCbMjCzhZzBmBOHWHDtuHyDaviQqREyWMSUgATlBGCgeqYaAZIB56q1QeAinwN5K2Qauxj32
- p3yIkt9IU=
-X-Received: by 2002:a05:620a:4142:b0:949:7774:9824 with SMTP id
- af79cd13be357-94b0018f709mr1783589785a.9.1797348341578; 
- Tue, 15 Dec 2026 07:25:41 -0800 (PST)
+ bh=gfC4LT9fsLp225wE60OMbVY8Qf3+OFIe4bjWdn3W51c=;
+ b=a7O/Ik5b0Al1XGK7E+tqvR8Ta7+X9sZrJjGYaibife9FPUAFrwQQP6XI3XQJPe7M0r
+ W9v4C5rw2YOHa5UWU0m3EFXiF1HqWS1l0yQN4mj8rxTJKXxFsJNg8fAKmNN530oA9ZY+
+ LQ1u9uasW9FpKRyX+wUbIvm4rIw4mMpxRfxbvDakkNtNK+IlAYJhNE+G520+0s4NIjmm
+ +BAlnNa6EXzNJkGCCOlJrwM/iuIULD560OS5cH2lT8pF0TKFf8zNRxtrs8wWYm3weJfy
+ A1DdLO75/29AiuTzWG3TaM5n3S0HI5U49y+4+hAZKJrPeZ+7x+dSbO3Lp253ubrQlGi2
+ kAhA==
+X-Gm-Message-State: AB4q+uHf2rxf2IVdutJVVFtNKVn7FMS74pCB4GMXQQPifPr78w+9yJAL
+ ejFqesg+O7sUQK07oDo8EOb7/88z+YHUo549iMyfSW6jjuM56r23waNtsJ/h5xIu9NY=
+X-Gm-Gg: AZFdTZdLyqQg327KFn/tvGshZN6/oKtVCV8OOXiitb9QC1hNIGk2edc+DL3vyTyxzQj
+ RD0EEkqUiMPjcbIVPbWKfH47BFZGn4z6XIpcM8RPRxyv1QhVuR8rCh1I1E2J5UArzlemOO/AKjW
+ ag7cwxgR5/vw6qoHtl65AkxTKVtOL557eb83H/l33OykQ/1pHtWoSecYhBduVz3+3V4iZKAhq6S
+ Dchjdmc7fqLDFiXxSugEmPAOebJ+YlLuf5KpXjISEB34VfsbHgC8EM7dwI55haQJ/m5/ONqVLW6
+ 3nhrJJcXXbAF63K2ImGhN7GhyQwgM7t6YNAxKE3PE+jz9YmQiJ3hF2RdX5mWXxFbo7oNNEyCXEL
+ l7YBQrx8LXuXgt8TS+JVONyTv60gfXkfvnC/mWApyTA+X28sl2Nwgpxca/cTzX/DQ0Gyei3kY6b
+ v4Oix5bZ8e/dafH/EE5YoJvl1egdF1XuIz1K6tqOQ4aAaDf1x9y57Xe/tpFHBxLdT2ZYgMldQHr
+ QveNSrzjgj/dr3WNbOewdXSNePQTvP+GkdC9YL+i8JYrY5o2wKMN4b6GnkKZS2nE2i3JBabNfui
+ jhqOrLnv1eCL8KzAqeigG6s2PjZNW/Omfas50+0aksARhHLWXTRLN99Qcm3RWSM9HFEZl0axdek
+ KwFWgWltd5vd+J2MgiFRycTV+6wxp1Ah0H0m7uiySMhq/cbXDDc4I6Nimr0ofHg==
+X-Received: by 2002:a05:620a:4096:b0:94c:94f1:8448 with SMTP id
+ af79cd13be357-94c94f19757mr1284624385a.19.1797348343779; 
+ Tue, 15 Dec 2026 07:25:43 -0800 (PST)
 Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
  [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.40
+ af79cd13be357-94cb2efa402sm138746785a.19.2026.12.15.07.25.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 07:25:41 -0800 (PST)
+ Tue, 15 Dec 2026 07:25:43 -0800 (PST)
 From: Alexandre Bury <alexandre.bury@gmail.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org,
 	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 1/3] drm/i915/hdmi: Write the fastset infoframes under
- vblank evasion
-Date: Tue, 15 Dec 2026 10:25:37 -0500
-Message-ID: <20261215152539.1736889-1-alexandre.bury@gmail.com>
+Subject: Re: [PATCH 3/3] drm/i915/hdmi: Allow fastset for GCP changes at 8 bpc
+Date: Tue, 15 Dec 2026 10:25:39 -0500
+Message-ID: <20261215152539.1736889-3-alexandre.bury@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-269991@kernel.org>
+In-Reply-To: <sashiko-outbox-269990@kernel.org>
 References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-2-alexandre.bury@gmail.com>
- <sashiko-outbox-269991@kernel.org>
+ <20261215012727.785000-4-alexandre.bury@gmail.com>
+ <sashiko-outbox-269990@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -96,46 +94,33 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Does vblank evasion actually keep non-double-buffered HDMI DIP writes
-> synchronized with the double-buffered pipe registers?
+> Is toggling VIDEO_DIP_ENABLE_GCP_HSW on a live transcoder in
+> hsw_update_gcp() actually supported at 8 bpc across all HAS_DDI platforms?
 
-Not entirely, where the DIP data isn't double buffered. The pipe
-registers latch at the start of vblank, and the DIPs go out a line or
-two after vsync. A commit whose critical section starts between the two
-misses the latch, but its infoframe writes still make this frame's
-DIPs, so the new infoframe goes out one frame before the rest of the
-commit. With the mode that I tested (1024x600 at 60 Hz: vblank at line
-600, vsync at 603, 26.7 us per line), that is a commit that reaches the
-evasion between lines ~596 and ~604: those that arrive in the evasion
-window (596-599) normally resume at line 600. Before this patch the HDR
-infoframe was written before the evasion, so it could go out early in
-more cases, and more than one frame early.
+I haven't found anything that says so. The VIDEO_DIP_CTL bit 16 text is
+the same in the SKL, KBL, ICL, DG1, TGL and ACM PRMs: "GCP is only
+supported with HDMI when the bits per color is not equal to 8. GCP must
+be enabled prior to enabling TRANS_DDI_FUNC_CTL for HDMI with bits per
+color not equal to 8 and disabled after disabling TRANS_DDI_FUNC_CTL".
+The BDW PRM limits it to "HDMI 12 BPC mode", and I couldn't find the HSW
+one. So the ordering rule doesn't cover 8 bpc, but neither does the
+support statement, even though i915 already enables GCP at 8 bpc, with
+empty data, on every DDI HDMI modeset. 8fc0aa6eaa56 also reads bit 16
+more broadly ("The only requirement by BSpec for setting the HDMI
+infoframes is on DDI platforms to do that before enabling the HDMI
+transcoder function"), and hsw_set_infoframes() checks that at any
+depth. The HDR infoframe and the DP SDPs are already rewritten on a live
+transcoder, though.
 
-I don't know if this happens on the machine that I tested (Alder Lake-N,
-display 13). The ACM PRM, also display 13, marks the DIP data registers
-and the VIDEO_DIP_CTL enable bits as double buffered (Vol 2c), and says
-"HDR (GMP) metadata, VSC and AVI are double buffered. Most recent update
-at DB point will be used by HW" (Vol 12). Vol 12 gives the delayed
-vblank as the double-buffer update point, so if that applies to the
-DIPs, they latch with the rest of the commit. In the TGL and DG1 PRMs,
-the DIP data registers are plain R/W.
+The ACM PRM (also display 13) marks bit 16 and the GCP data as double
+buffered, so if they latch at the delayed vblank like the other
+double-buffered registers, they change with the rest of the fastset.
+I've only tested the live change on Alder Lake-N.
 
-For the older platforms, the TGL PRM (Vol 12) gives a sequence for
-"MMIO programming of dynamic DIPs" that starts with "Wait to be outside
-the VBlank region". Should a fastset that writes DIPs on those platforms
-also avoid the vblank?
-
-On a torn infoframe: the same section says "Partial DIPs are never sent
-out while the port is enabled. Disabling the DIP at the same time it is
-being transferred will result in the DIP being completed before the
-function is disabled", and that a DIP enabled when it would have been
-sent goes out on the following frame. It doesn't say whether rewriting
-the data during the transfer is safe, so I can only say that the driver
-disables the DIP before writing it. Where the data is double buffered,
-the hardware takes the data at the update point, so it shouldn't tear.
-
-> Should this include:
->   Fixes: 82ab75c4520c ("drm/i915/display: Allow fastset for change in HDR infoframe")
-
-I left it out, since the patch narrows the window but doesn't close it.
-I can add it if you prefer.
+Not sending GCP at 8 bpc would also work on my machine, where the
+firmware leaves it off. It would change what every DDI HDMI output
+sends at 8 bpc, and with firmware that does send GCP at 8 bpc the first
+commit would stay a full modeset. I can do that instead, limit the live
+change to DISPLAY_VER >= 13, or drop patch 3. Patches 1 and 2 don't
+depend on it, but without it the boot commit on my machine stays a full
+modeset.
