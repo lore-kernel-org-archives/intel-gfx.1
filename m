@@ -2,44 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C3D606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 11:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8D4606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 11:33:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7byQWCT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fMcX5mI/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2D0BC10FDB9;
-	Tue, 15 Dec 2026 11:31:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5679D10FDB9;
- Tue, 15 Dec 2026 11:31:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C51E540480;
- Tue, 15 Dec 2026 11:31:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB1F1F01566;
- Tue, 15 Dec 2026 11:31:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797334295;
- bh=iXjrYVEfRA87KH7g56mN6Q9jCp8v3lvjFSfyWcowcho=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=N7byQWCTqALgcL0pRsSPqridt9oOpLBjpve/U9ucPS5WwYJtltQc6xKa6kzX/S/Gx
- K0Dvtk0o/nnJTHowpzFPyNWG4y0U2YN9wh3ybTHc2ga7CgVGZauXZ1orhZCRUCHiOK
- lTeOYfOD9uyOteoE9jYTPXtrWTXM21TiaqJ+c+y5qKvqPFKP6js2QB0MHCeFbg5425
- fI20hw1LYqEU8CG7yaf7Py+HjSktbWoml9l/d2H3isvfOZ/UhnxqvdBDBgS9T6/KB2
- AkJrogdADQqglQ64mkgYmfmG4pq8W2r/0uYr11pRkK27572Bv2lTjxX3jIsGCU0ep8
- MHy5Xpi+Kp17w==
-Message-ID: <sashiko-outbox-270491@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
- changes
-To: =?utf-8?b?QW5kcsOpIEplcmxla2U=?= <andre@nadox.se>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org
-In-Reply-To: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1743E10E34F;
+	Tue, 15 Dec 2026 11:33:17 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A4C1E10E34F;
+ Tue, 15 Dec 2026 11:33:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797334390; x=1828870390;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=OOXHlMzZld827+8ThdQSHcuXFxTuIlEE5h0Ooo730h4=;
+ b=fMcX5mI/qRQYcVaSp4ukmrmr4NbjTQWf50ucbSY+sEs6M6327k7mMxEw
+ 0KBWuQrceRd4WTGzuiGqpdbmKoLQSMfnihDkUJLZginn/SueIByRdHDhl
+ G/khBW2/dOJ0HZPjOlDsbCYsrNuQGbLZVpoCbUmt6lJ7x2PszkrG9cXSV
+ NDQesFeFTgQrMlxpptIGKD28S/LyNOm6TcZvQEC5HjtI9noysc4ht0UBQ
+ w7LBb34nkSe3Gz2SjpDgwC1De00hV0vim7YnUICZxcPf0nMOdAMjaR/PC
+ toms9SpeMBLF7fABLJsKIgpabsi4BwgMJ8horOIwdP38j6Eo6GLqlGx+L Q==;
+X-CSE-ConnectionGUID: 6m2PIJagRHqTOiLfgkrf7A==
+X-CSE-MsgGUID: dUlgPolvRJiELTzx2WCOog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6285506"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6285506"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 03:33:09 -0800
+X-CSE-ConnectionGUID: GHWUoaI3Q0Wniv4cJ4gxDA==
+X-CSE-MsgGUID: aXFtgeYJQp2drfQyS4/S1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17156005"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO
+ vgovind2-mobl4.intel.com) ([10.245.244.96])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 03:33:08 -0800
+From: Vinod Govindapillai <vinod.govindapillai@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: vinod.govindapillai@intel.com, uma.shankar@intel.com, antony.chen@intel.com
+Subject: [PATCH] drm/xe: Share frontbuffer tracking per BO
+Date: Tue, 15 Dec 2026 13:30:42 +0200
+Message-ID: <20261215113255.446291-1-vinod.govindapillai@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 11:31:35 +0000
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,123 +64,176 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/atomic-helper: max bpc without ALLOW_MODESET triggers
-  WARN on i915
-- [Low] drm/atomic-helper: commit message inaccurately claims amdgpu
-  skips modeset
-- [Low] drm/tests: mode_changed masks HDMI helper output_bpc test
-  coverage
---
+Multiple framebuffers can reference the same XE buffer object. Track
+frontbuffer plane bits on the BO rather than separately for each
+framebuffer, so DIRTYFB notifications reach FBC and PSR correctly.
 
-commit 505b7ce63a0865ea4d35551b7ab78940460396f2
-Author: Andr=C3=A9 Jerleke <andre@nadox.se>
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/8282
+Suggested-by: Uma Shankar <uma.shankar@intel.com>
+Signed-off-by: Vinod Govindapillai <vinod.govindapillai@intel.com>
+---
+ drivers/gpu/drm/xe/display/xe_display.c     |  2 +
+ drivers/gpu/drm/xe/display/xe_frontbuffer.c | 44 +++++++++++++++++++--
+ drivers/gpu/drm/xe/xe_bo_types.h            |  3 ++
+ drivers/gpu/drm/xe/xe_device_types.h        |  4 ++
+ 4 files changed, 50 insertions(+), 3 deletions(-)
 
-drm/atomic-helper: Don't force a modeset if "max bpc" changes
+diff --git a/drivers/gpu/drm/xe/display/xe_display.c b/drivers/gpu/drm/xe/display/xe_display.c
+index 9f452a1317f8b..01218d7faed02 100644
+--- a/drivers/gpu/drm/xe/display/xe_display.c
++++ b/drivers/gpu/drm/xe/display/xe_display.c
+@@ -503,6 +503,8 @@ int xe_display_probe(struct xe_device *xe)
+ 	if (!xe->info.probe_display)
+ 		goto no_display;
+ 
++	spin_lock_init(&xe->frontbuffer_lock);
++
+ 	display = intel_display_device_probe(pdev, &parent);
+ 	if (IS_ERR(display))
+ 		return PTR_ERR(display);
+diff --git a/drivers/gpu/drm/xe/display/xe_frontbuffer.c b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
+index 113fc017ee948..74cd4b6dd2970 100644
+--- a/drivers/gpu/drm/xe/display/xe_frontbuffer.c
++++ b/drivers/gpu/drm/xe/display/xe_frontbuffer.c
+@@ -1,10 +1,13 @@
+ // SPDX-License-Identifier: MIT
+ /* Copyright © 2026 Intel Corporation */
+ 
++#include <linux/spinlock.h>
++
+ #include <drm/drm_gem.h>
+ #include <drm/intel/display_parent_interface.h>
+ 
+ #include "intel_frontbuffer.h"
++#include "xe_bo.h"
+ #include "xe_frontbuffer.h"
+ 
+ struct xe_frontbuffer {
+@@ -15,7 +18,18 @@ struct xe_frontbuffer {
+ 
+ static struct intel_frontbuffer *xe_frontbuffer_get(struct drm_gem_object *obj)
+ {
+-	struct xe_frontbuffer *front;
++	struct xe_bo *bo = gem_to_xe_bo(obj);
++	struct xe_device *xe = xe_bo_device(bo);
++	struct xe_frontbuffer *front, *cur;
++
++	spin_lock(&xe->frontbuffer_lock);
++	cur = bo->frontbuffer;
++	if (cur)
++		kref_get(&cur->ref);
++	spin_unlock(&xe->frontbuffer_lock);
++
++	if (cur)
++		return &cur->base;
+ 
+ 	front = kmalloc_obj(*front);
+ 	if (!front)
+@@ -28,7 +42,23 @@ static struct intel_frontbuffer *xe_frontbuffer_get(struct drm_gem_object *obj)
+ 	drm_gem_object_get(obj);
+ 	front->obj = obj;
+ 
+-	return &front->base;
++	spin_lock(&xe->frontbuffer_lock);
++	cur = bo->frontbuffer;
++	if (cur) {
++		kref_get(&cur->ref);
++	} else {
++		cur = front;
++		bo->frontbuffer = cur;
++	}
++	spin_unlock(&xe->frontbuffer_lock);
++
++	if (cur != front) {
++		intel_frontbuffer_fini(&front->base);
++		drm_gem_object_put(front->obj);
++		kfree(front);
++	}
++
++	return &cur->base;
+ }
+ 
+ static void xe_frontbuffer_ref(struct intel_frontbuffer *_front)
+@@ -40,9 +70,15 @@ static void xe_frontbuffer_ref(struct intel_frontbuffer *_front)
+ }
+ 
+ static void frontbuffer_release(struct kref *ref)
++	__releases(&xe->frontbuffer_lock)
+ {
+ 	struct xe_frontbuffer *front =
+ 		container_of(ref, typeof(*front), ref);
++	struct xe_bo *bo = gem_to_xe_bo(front->obj);
++	struct xe_device *xe = xe_bo_device(bo);
++
++	bo->frontbuffer = NULL;
++	spin_unlock(&xe->frontbuffer_lock);
+ 
+ 	intel_frontbuffer_fini(&front->base);
+ 
+@@ -55,8 +91,10 @@ static void xe_frontbuffer_put(struct intel_frontbuffer *_front)
+ {
+ 	struct xe_frontbuffer *front =
+ 		container_of(_front, typeof(*front), base);
++	struct xe_bo *bo = gem_to_xe_bo(front->obj);
++	struct xe_device *xe = xe_bo_device(bo);
+ 
+-	kref_put(&front->ref, frontbuffer_release);
++	kref_put_lock(&front->ref, frontbuffer_release, &xe->frontbuffer_lock);
+ }
+ 
+ static void xe_frontbuffer_flush_for_display(struct intel_frontbuffer *front)
+diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+index beae25d3ad4be..46ffeeb184508 100644
+--- a/drivers/gpu/drm/xe/xe_bo_types.h
++++ b/drivers/gpu/drm/xe/xe_bo_types.h
+@@ -21,6 +21,7 @@ struct xe_device;
+ struct xe_mem_pool_node;
+ struct xe_vm;
+ struct xe_exec_queue;
++struct xe_frontbuffer;
+ 
+ #define XE_BO_MAX_PLACEMENTS	3
+ 
+@@ -39,6 +40,8 @@ struct xe_exec_queue;
+ struct xe_bo {
+ 	/** @ttm: TTM base buffer object */
+ 	struct ttm_buffer_object ttm;
++	/** @frontbuffer: Shared display frontbuffer, protected by xe_frontbuffer_lock */
++	struct xe_frontbuffer *frontbuffer;
+ 	/** @backup_obj: The backup object when pinned and suspended (vram only) */
+ 	struct xe_bo *backup_obj;
+ 	/** @parent_obj: Ref to parent bo if this a backup_obj */
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index b1674a9e6c8c2..f45e3d3cba70e 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -7,6 +7,7 @@
+ #define _XE_DEVICE_TYPES_H_
+ 
+ #include <linux/pci.h>
++#include <linux/spinlock_types.h>
+ #include <linux/workqueue.h>
+ 
+ #include <drm/drm_device.h>
+@@ -99,6 +100,9 @@ struct xe_device {
+ #if IS_ENABLED(CONFIG_DRM_XE_DISPLAY)
+ 	/** @display: display device data, must be placed after drm device member */
+ 	struct intel_display *display;
++
++	/** @frontbuffer_lock: Protects BO frontbuffer lookup and lifetime. */
++	spinlock_t frontbuffer_lock;
+ #endif
+ 
+ 	/** @devcoredump: device coredump */
+-- 
+2.43.0
 
-This commit sets mode_changed instead of connectors_changed in
-drm_atomic_helper_check_modeset() when a connector's max_requested_bpc
-changes, and updates the HDMI output bpc KUnit test to expect
-connectors_changed to remain false.
-
-> If "max bpc" changes, connectors_changed gets set, and that always
-> causes a full modeset. i915 and amdgpu compare the old and the new state
-> and skip modesets that aren't needed, but they only clear mode_changed,
-> so it doesn't help in this case.
-
-[Severity: Low]
-Is the commit message accurate about amdgpu skipping unneeded modesets
-here?
-
-In amdgpu_dm_atomic_check(), dm_update_crtc_state() runs in two passes:
-first with enable =3D false, then with enable =3D true.  During the
-enable =3D false pass, drm_atomic_crtc_needs_modeset() is true due to
-mode_changed, so dc_state_remove_stream() removes the old stream and sets
-dm_new_crtc_state->stream =3D NULL.
-
-In the enable =3D true pass, the check that clears
-new_crtc_state->mode_changed requires dm_new_crtc_state->stream to be
-non-NULL, so mode_changed is never cleared and amdgpu still performs a
-full modeset.
-
-> diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_at=
-omic_helper.c
-> index ccfe3840d5052..c88cc578825fd 100644
-> --- a/drivers/gpu/drm/drm_atomic_helper.c
-> +++ b/drivers/gpu/drm/drm_atomic_helper.c
-
-[ ... ]
-
-> @@ -735,9 +736,13 @@ drm_atomic_helper_check_modeset(struct drm_device *d=
-ev,
->  			    new_connector_state->link_status)
->  				new_crtc_state->connectors_changed =3D true;
-> =20
-> +			/*
-> +			 * Not connectors_changed, so that drivers can avoid the
-> +			 * modeset if the output bpc stays the same.
-> +			 */
->  			if (old_connector_state->max_requested_bpc !=3D
->  			    new_connector_state->max_requested_bpc)
-> -				new_crtc_state->connectors_changed =3D true;
-> +				new_crtc_state->mode_changed =3D true;
-
-[Severity: Medium]
-Can changing max_requested_bpc without DRM_MODE_ATOMIC_ALLOW_MODESET now
-trigger the WARN(!state->allow_modeset, ...) in drm_atomic_check_only() on
-i915?
-
-On a multi-CRTC DP MST setup where max bpc changes without altering the
-effective pipe_bpp, drm_atomic_helper_check_modeset() sets mode_changed on
-the requested CRTC before calling connector->helper_private->atomic_check().
-mst_connector_atomic_topology_check() sees intel_connector_needs_modeset()
-is true and adds the active sibling MST CRTC to the state with
-uapi.mode_changed =3D true.
-
-Because pipe_bpp is unchanged, intel_crtc_check_fastset() then clears
-uapi.mode_changed on both CRTCs.  With connectors_changed now false,
-drm_atomic_crtc_needs_modeset() becomes false for all CRTCs, so
-drm_atomic_check_only() no longer returns -EINVAL on !state->allow_modeset
-and instead hits WARN(!state->allow_modeset, "adding CRTC not allowed
-without modesets: ...") while pulling the unrelated sibling CRTC into the
-non-modeset commit.
-
-> diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers=
-/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> index acfa0932a6dcb..c35c469d296ee 100644
-> --- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> +++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-> @@ -1064,6 +1064,7 @@ static void drm_test_check_output_bpc_crtc_mode_cha=
-nged(struct kunit *test)
->  	crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
->  	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
->  	KUNIT_EXPECT_TRUE(test, crtc_state->mode_changed);
-> +	KUNIT_EXPECT_FALSE(test, crtc_state->connectors_changed);
-
-[Severity: Low]
-Does setting mode_changed in drm_atomic_helper_check_modeset() mask what
-drm_test_check_output_bpc_crtc_mode_changed() is meant to test?
-
-Before this change, updating max_requested_bpc only set connectors_changed,
-so KUNIT_EXPECT_TRUE(test, crtc_state->mode_changed) verified that
-drm_atomic_helper_connector_hdmi_check() detected the hdmi.output_bpc
-mismatch and set mode_changed.
-
-Now mode_changed is already set before
-connector->helper_private->atomic_check() runs, so breaking or removing the
-output_bpc check in drm_atomic_helper_connector_hdmi_check() would still
-pass this test.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-drm-max-bp=
-c-v1-1-e2c4d070045e@nadox.se?part=3D1
