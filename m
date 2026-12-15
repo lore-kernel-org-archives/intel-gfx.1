@@ -2,146 +2,158 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E291606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D375C606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ppAIPtTy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KSFqYP0m
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbYB3rsV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B2D1A10FF52;
-	Tue, 15 Dec 2026 14:01:12 +0000 (UTC)
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61D5B10E631
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 05:38:08 +0000 (UTC)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3GexZ726346
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 05:38:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-type:date:from:in-reply-to:message-id:mime-version
- :references:subject:to; s=qcppdkim1; bh=c8WyI2d/2EMP7fPGyGySpiwY
- jJmyJCBWpuWWKwVhvhU=; b=ppAIPtTydQarIucoY3UuB67xAdww9efC6fXCeJ8J
- d8o2kOUQLG5ul98x2n3F4r5caefDrPy0RcSMq6TLzrr+vhk2ztXhbOdgkaF/wbCp
- A0vp2rmJ9t43dVVz43Y8DWJwb0HVNgjgvMGCsu4Qo5tgMQk3qzvdCEY9zcJvivx/
- JZTN3iysBQhLe5sgAMPLF/jIMEMvc86ywoSOwsIS4tAQI5heoTcO25kmfbgG/aqh
- quhxfCSPIuIBMq8IUg30+59ERaec/W7iJFk094WJiVP+653XdyaKFSX1MKu1r0Sk
- kJVueT1KpySQkqGL+8d2oG6en5S9HQCINJihYnDpCHrTaQ==
-Received: from mail-ua1-f71.google.com (mail-ua1-f71.google.com
- [209.85.222.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuhrxud-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 05:38:07 +0000 (GMT)
-Received: by mail-ua1-f71.google.com with SMTP id
- a1e0cc1a2514c-99089f9591aso78277241.0
- for <intel-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 21:38:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797313086; cv=none;
- d=google.com; s=arc-20260327;
- b=KAy+ye4yg7YLy2p6wsJ8mXAUdwioAJsaFsznqYjW+bN+rufhcpCUx7aJXusmbTRp/+
- Q0WiN3WuEk0ymWNx//EDXtYkPXSgT2yG9xwVM9TbPbOoHTIOylC7nFmnHCBfdaTRysaK
- uZSB0g3N7B5r7/p2orqiJCaTNYDGFA6kcT1NIJhP09VKXLaHxrmOGLiBkcJII6+Ju7z3
- Wjqzyx2YhFsaSYrVXf0T5YykJtHD1QCVFBL1sRofh9ohBBN8tw0vyk8V/55iyFs706dw
- QtvJk9TI8SNpbhF7X2AI2FofEOhgQxS7qzSwzawxSqDmUB/KpUrtT3jWGz8/TLVmwC7r
- B22A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=c8WyI2d/2EMP7fPGyGySpiwYjJmyJCBWpuWWKwVhvhU=;
- fh=/Quwa7CiRLh67ehRg2Ig1NQXSbCYoWpHUXQahjfORRk=;
- b=PlFhXbfqNMHjrpkVUTii4XVL3tRVkkRnjufMAjf2n/ZIjD5yfQopnP58UzuHJ1vx12
- b8PxARgN8PerQWxYM2N+oulBrT5x79WPu9G77i4wx5xWzUeTALhL5t43gVeGynwZy9JU
- 0rKMtNGXcp4qeqGv7OeR52ejFHakcpZOb5lrKo/jOhOSzHf7Yv+jJ3ey5+YcSzf1wBWh
- JiBJrHG0FYBdp4Z868KBqTwSRNK1M/u61rAn0Oq70S0baiaD9KbRL7Ck4U+LjvwgfKlw
- ExTqzqAplkh5mZvsMjRzqyMui2qoK1XZ309xhHZxrOncz2EuWpkq6Tnp3ESCWpQ+qP6F
- agcA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797313086; x=1797917886;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=c8WyI2d/2EMP7fPGyGySpiwYjJmyJCBWpuWWKwVhvhU=;
- b=KSFqYP0mINuYVNHU/iOOVApzz2Xqa7W/IU9MGdQnz2emkRa3Q156xNAembjEFB3zwf
- no/iGFKCQ5aBUvSPlWg40jslfEUjrr4VWThwBMQgy5RswkrAdJi2KjmspT79LQOdigpn
- rEM9ANZZ3kFLKnT2krfdfV7QFjcoLgSBV+eSyP5+WBfwxJ4gs+RvMm93i3mEfmZyRZIO
- stmK70ZudGtkRQETcoftj0z/wLWBK5+lE3QW4OZl7q84pCiT9Wfzo1pB1nMIAMFvjQTl
- e5XjvT0RyJMHQHC8ADQpdIXgGzvXWnRYh82BPdifZGAq6ewrILtlZmRN/2wLEmJXYcTf
- 7jVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797313086; x=1797917886;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=c8WyI2d/2EMP7fPGyGySpiwYjJmyJCBWpuWWKwVhvhU=;
- b=UXRW7xZLSP4QLo7WruaaCinfg7HnlTGj9XbUWkKnRBpBB3b69h3Q7RWgNEd2VFkefk
- GutEGgUSrC9pNxG7a45BP7bUkorzIYlo7N2gEZyly8H38gTgM4OMSsdE/wsVGc8FhmWJ
- 94ZKv10ZLc6daYoSnJzRTAZF4Fqx5RX5ivYDCfeM97ZLGf/kxIDOypKZQz/laWQS4G+8
- 9KKfd2Fl1VNxyK79mVhI0u5ddSCiuaMji5cngu7Zay14wZsLdgh24BnW/iEoCzmYjWF2
- jqDiNGTteeNQ2M7c9Ad6KoG/utly/f8hHZ9zGkzwxrpCUmuJW9zw/B7OYKhAI4QS903R
- eUdw==
-X-Forwarded-Encrypted: i=1;
- AL+hErFmsiDoIZwNB6wHHcslHN51Hf8uEt13HG+t/MeuEGlAMiTb1xZz4HlVDI14SLc7rstkV3462CpuFAQ=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFAgClyTRMW1xVjyDTYnmbfyDLrRg4hHomyEFDZuDlB+ngSRg45
- OKWvaQwBbtZjBsoKdXdSW3TXgswwcJ5laqyjT+LHpxjsn7f+GgRsPv8sy12Sq61i6QbN1E9eqVP
- 1TDotLAkLvtF7pGkZgruE481ngcRr1vLSj6uhglJTv7WWFgCQv764nXDJs/yVA9pVhvZTzNN+uH
- m0nXHkE/aaC5bTn+p6OaEfIrbFbAoa1fcaxnSxhbSNNk7UbQ==
-X-Gm-Gg: AZFdTZfz3zJRkwHa5fJAEy/nFOipwFHE9wuxCX0hcz/tHojwiEHFlGf/MUjK1DH4M+I
- aEu70DpWfOzB5/0sO/Qr9/akoYwr3aF7PsE9GsUooMFoShkDaCPtLqhDqdblO2+v5khySev+AIT
- StLRHkGGc2sWWAOxTPLbdMxb2zeVbfykdN0cTSMhhtXAhpVEQutnbsQvTI
-X-Received: by 2002:a05:6102:290e:b0:7c1:5862:a97c with SMTP id
- ada2fe7eead31-7dbbf55172amr258855137.37.1797313086561; 
- Mon, 14 Dec 2026 21:38:06 -0800 (PST)
-X-Received: by 2002:a05:6102:290e:b0:7c1:5862:a97c with SMTP id
- ada2fe7eead31-7dbbf55172amr258840137.37.1797313086066; Mon, 14 Dec 2026
- 21:38:06 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 701B310EBBE;
+	Tue, 15 Dec 2026 14:04:19 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E659C10EBBE;
+ Tue, 15 Dec 2026 14:04:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797343454; x=1828879454;
+ h=message-id:date:subject:to:references:from:in-reply-to:
+ content-transfer-encoding:mime-version;
+ bh=CNJ9IOhBS2uEBT+hSOvwRnAHL7ZMJPn86fi6Ox3XQt8=;
+ b=gbYB3rsVwUneERbg8v8t8q0G5X8fWG1RLLcGX9lCZJPxTBmaFEFmkmE6
+ pFSN07lmr3SJbE/7AfYGP6WaaZqmg3KUPiMiERCoYTUo4xdRlmAW7ilFn
+ tQQKfkMncUZIIXFi7B8kagDShyXzBq7TRx6gCl0bCQrupNaYOmN5DZPWC
+ oEhlYnvvw+MZUTiaHFnFdFyv8fb56dnPrROv3MK/iOR0ldY3apjew0G5s
+ 5LOKmtkiaM8Z4eONUN+tuPnju4z1OzXG/2zYWVf0djGzofJbuSaj/BUpZ
+ 8ApTMRUQLnWEkIdffl3NH33Z3R9OlJAj5yNENHwBR9FhKSnw68F0oNVvq Q==;
+X-CSE-ConnectionGUID: 5wF/zYjIT9+nXAy1bxQBNw==
+X-CSE-MsgGUID: ALggsSH5ToigTmIPotN56w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="657021"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="657021"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 06:04:14 -0800
+X-CSE-ConnectionGUID: 9GmkNfnhQRiy6vxaYoazug==
+X-CSE-MsgGUID: up6WBSI0Tz+gwW4jv5cT8w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="18755127"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+ by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 06:04:14 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 06:04:13 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 06:04:13 -0800
+Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.28) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 06:04:13 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BLinYAAb4Rjc3LNuNwYxb+Tut5NE3C/9BiNQBakrY2+p2jUk6z6AsYKI2+bHozUQnND+vlIw9dw3Qb5e8fnIDApARKjpU8ER/TAc+/3UUUYIntBo21CKmsAAU1MtV/CbyA6u13OTOByk4g1hknsDLPMRtMFvIol8/bBq5Q+uPl97msrpbJgvfQZHS3SrFBp/mbghVg/15KyTco9wOCSm/Ir79/iFMpi1oI0MtiOCCV1znbArl2rSJMneq2RzfBIGrEFSrOAMklmCCjRy1T/+3z3KxbNRLsmU+foPYWzo3duZGnwCUaoqNKwFJkFF4fUe8Oa1v3LACTLwfQfeLdu0Cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/DaS4n/N29VBMs5Z38bSMTjeluT87CiSAo5qkqtqR9A=;
+ b=PoTfdss5L8gn+G3zF8mtC1uE7zaDD8sHg1lEjdGGgFt6rBIW97mY7pGzdAfwGyEk6HhvjCCF0Z/tJd6+DnLvLukGTCYKm8DVHLOhvBygdKzM1acIzAKKaHpn76DkJkNUG4DT2kTXWocAUm+ZMuF5iASQviD7sVvtYpTD4NwW3LKmu+g8k+q7Mua/IyoBMhKH6FC3lrm+bwO9jPXh6HnRwY6DeVROhK2g68/FRh8Rd5F8V3Wt0ojvmmLDGDq/qf16ACtTIasaRcwiST4JSvcobfNEyF9SJW5Sl8BztfBBFXWJ6aSq7mtuWcZf1P8p5G1O9NLW/0N2LTfgt9CTvGIjFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21) by DM3PPFE9989E69E.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f5a) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 14:04:09 +0000
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 14:04:09 +0000
+Message-ID: <317df489-3678-42b0-a8e8-b98f1502f217@intel.com>
+Date: Tue, 15 Dec 2026 19:34:02 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/18] drm/i915/display: Sync tiled displays with
+ pipelock
+To: Suraj Kandpal <suraj.kandpal@intel.com>,
+ <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
+References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+Content-Language: en-US
+From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
+In-Reply-To: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0212.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1ab::9) To LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20260602112842.252279-1-tzimmermann@suse.de>
- <1712a4ee-fc93-481f-bdf8-524cbc089509@suse.de>
- <PH3PPFAB42632359023939A8C7E4976CF94E0102@PH3PPFAB4263235.namprd11.prod.outlook.com>
-In-Reply-To: <PH3PPFAB42632359023939A8C7E4976CF94E0102@PH3PPFAB4263235.namprd11.prod.outlook.com>
-From: Rajat Gupta <rajat.gupta@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 23:37:57 -0600
-X-Gm-Features: Aa3M54p6tB7neHude489NlJCqbBjGaIehDwqGLemI4WswP5acv7qD0G5H9fKxGo
-Message-ID: <CAPzeRDZH-cv+QV4dF9fDadBYuogAApFYwnFnjaKRab3AAfAzEg@mail.gmail.com>
-Subject: Re: [PATCH] drm/dumb-buffer: Drop buffer-size limits for now
-To: "Saarinen, Jani" <jani.saarinen@intel.com>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>, jani.nikula@linux.intel.com,
- Simona Vetter <simona@ffwll.ch>, airlied@gmail.com, mripard@kernel.org,
- maarten.lankhorst@linux.intel.com, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="0000000000000ba2ec0662a59087"
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX46ClMqgsryZe
- 9eD2N26ufacHKfFj9Oyuip6GtCXb2D+Qfipbnn5qgWeuWWa25pd3iwLaAlsH2p0WMxJFYIKwrns
- VdhVvXxnWfwBehCadGaPV6YAZ7JbonPNpVPembyWiVw7ykDFjX1NvCKaUaX0EVDQe6hawf+pxy2
- nfonBNJzecxrSwUtT5DTtnYFTLgbGsAO/U7pkGbjytmiO2q1Pw7Cx63TqlQL6SJ0yev/Hkqr6ay
- C8+Ae1dK4mC1XTyonqN32D/0iThgSzvT0pql285uZSoeLDOUkR4vUBIFSchW9M3F5fEYJoWR2Cw
- KYmocf9HfntkMdj9ITEA/gdvN5cgitl44ncNQGQMC6z7PUUeEMVnAEZgJaZVABhaoZ92VXGk8OC
- BDqlajStvCZynkla8EoV3e/+UJ9fOX7PDBDYXiLAIU/YyZLZtHx5WKTHnp7S3iPYx9IfEplaFGn
- wZIzhMbXOjjhs6qwHPg==
-X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b20d23f cx=c_pps
- a=KB4UBwrhAZV1kjiGHFQexw==:117 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=QyXUC8HyAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8
- a=e5mUnYsNAAAA:8 a=dKDePCda4tGPJaQkPisA:9 a=QEXdDO2ut3YA:10
- a=sNNqUJEcvlrkj4uSoYwA:9 a=XFneWW0OLoiXteQt:21 a=lqcHg5cX4UMA:10
- a=o1xkdb1NAhiiM49bd1HK:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-ORIG-GUID: NCoShCeTV2cmWWFXZRLLH_Xi5jipVeUv
-X-Proofpoint-GUID: NCoShCeTV2cmWWFXZRLLH_Xi5jipVeUv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX5FfVWj2oHcg1
- 0GJbvxEHO7S1uLWzYiLXdyEoCXmTguxHfeOZ6MWYFCrmsgzZ85kpuOqZ2fRKzu8cXxODA4bxosd
- /jIAT4c/nCGS0REIZful3uDp8SZlAvs=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1011 malwarescore=0 spamscore=0 adultscore=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150022
-X-Mailman-Approved-At: Tue, 15 Dec 2026 14:01:07 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|DM3PPFE9989E69E:EE_
+X-MS-Office365-Filtering-Correlation-Id: b631a2f3-dfbe-4988-4261-08df5ab44a1c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261009221227099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: pZ5m1zKUsLaPhTC1BD9QymurFQPr3+qDxI3MEdZtCKkLyBZRhVx7nVpz03xL9JBgaiRg0QoEsnk8PNCOMyGHlBuYO1TGcSeKfX5CRqCL5vDgsja1J1ZAYNS9SZAiT/F5OEbzxEl5pEktcKkrCkWS127hcIXavxojJkmaRuBLMYX+1aYLXZ59QEwpAAzSmNJfPHLRzY/NPckFbcWNGt/IiXyHGf75QuV5oNCrlRulJQwMWBYF105QdvIz/tLzUMaoooozHzB/QjbOw5gHiVlRPw9EQ8KgpNIfllJ72CUn/oZ/8lHtyrKlhI+iRrVAxVAy+I9N9f4SvCwojQYaRR0unxyQDfBHlHPeLGlgM7PozS2dgZsyh+aA0Cgbd6TrHmkkHOlnpJcorSJcXGgSmAs60yf+Ax1KIdoYwG31P068h9hfjamzP6LtHxveBHwXMe5hq54J7jX/S6reVaQBmz852udAxpghpvISVaCV38RpMAPXqNLyYgAcDd1ecp9vcjXc3H/pE4JKp5ZnOcuAlLMzzN78Xpuafwxasi/zylwtwRvQPTsPhcJ7sD7tMzZlKbDvohun/raOdVkdxTASnTzkmWnusp4RsomSiV7peu4I9N8NOBPpBkHHAtBpvfrxZI93h8zUPcvLcEJ8d5OyLBdsPm7W6cZVYXq8C3jxDT4x38Y=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZFI4ZGI4WE9KeHRBQW5yUTNvYUNCL21qOVA1c3JMVE5scUtOQVlINGczZVU5?=
+ =?utf-8?B?SllqWDVKLzlHenNaVkRSeVNqZlhEY0RVSkZzRW1oNmkzY0l0bngxYVhpRmhM?=
+ =?utf-8?B?bnFEU3RjdjBxL3dhd3VFMXBlM3BTV08waTlwT1NmZisvWS9Kb0pUTVhYWVpu?=
+ =?utf-8?B?Tk8rdzlDM0FRZTdjaHk1U2hMWmpseHNyVGJOODAvMmxYVlY0b1lLMzR6M2Fi?=
+ =?utf-8?B?UmlMNmQ5eDZSRE56WUFHOWlxSGVEOCtvc0dhZ0FucjlRRU1MSlZNNDQ4cjBl?=
+ =?utf-8?B?NkVaM25pbE9sZW1sVDVPeTdkRzlhVUxlUy9CZ1FlR2tHeDVqSHFOQ3g0OWZ5?=
+ =?utf-8?B?d2p4QjQ4M1Y0Q3g1dTBzYldGRWh6cjZzak1UZ3plWFd5WTlPZkNsc0hWbWE5?=
+ =?utf-8?B?VDZnTWJMcEUvN0E5eXRqUXoyT01lVjlZeTl0Uld2OVUrbTBqeThWK3VKNVg5?=
+ =?utf-8?B?eXJuZTR4Q2pVRTZtaE9xaFVZcmhTMkVoZy9hTkNLcnRxc29ScGRZMy9jVjZH?=
+ =?utf-8?B?dTcvQWxxazJWTC9XcXlJZkQ3RFpEYzgxdjRvc2Y4QWFJNE9oQmxzdkRsQXM5?=
+ =?utf-8?B?ekdkQjJxOFBvcWljTXdJYzRNbjFrUUpFblB0THJNZ2ZJb1J1V1o1endOT0tm?=
+ =?utf-8?B?Yzd4RjRiZFdGZzdqMkN2OUp4TFNmbzVGUUNOUWprblZ5eFRTbVR4czhYMlZI?=
+ =?utf-8?B?Z05MYnNHUVpXSHkxblc4UE9LWGF1M2x4T29ONGZsOGhFdk94VjRlWHNQRWlw?=
+ =?utf-8?B?dW91ajR0VXJLTFlnclJ4c0dOY05DOG5wbnRnOGNWTnpyT0hDSkJNaDhadmdP?=
+ =?utf-8?B?T0VKTHZrTVoranpSODI4bHRRNm5kTHhWb1hSU01mVWlIZStNNHhkSHQxMHVK?=
+ =?utf-8?B?ellNNlpmQ2dhaEQ4MVBrWUxMY0pMN0RCaW03RjZlUTNRSEhrQzg1QmM1QWw2?=
+ =?utf-8?B?UGpjc0toREVXOGphcTU1UzZDOGRBY0x2bjVPZllaK1VXRUh5MW8zaXhORjdJ?=
+ =?utf-8?B?YjVDUEZlemZUSDgyUGpUU0k5QjlSWVk1Q251K1lzU1UvU0crckpZTGI4VEhD?=
+ =?utf-8?B?Vlg5YnljcVdJbzhYeDFGbWRONjZDb1c3RG80eDFZOXNld1B4QTZhTXEySkdE?=
+ =?utf-8?B?a0hFNFZTeDlxdGwydDF1SWlyQXFVKzJMNXRvRDJDUVZ3L3BCNkdPc2pJUFl3?=
+ =?utf-8?B?bnRGTGxJek15TVRhdkFFYkdvYmczbS9CaHhNQTBYVjdrVjg1RVdpSnB3dkdU?=
+ =?utf-8?B?VTU3Tk9uY0xuSGMyS0orcWFRUDJTTnJKekdEWE1nWGhVR2RqVm9YMTN3Q1Iz?=
+ =?utf-8?B?MGltQUNqbDdYQWk3WHV2cDhRSFp1RWREbm12WUVNMlcrQVgzNS90ckdhK0JM?=
+ =?utf-8?B?QitYbTVDelhnaUw1VHMvSVNXb0RjNDhhTTVwTlA5MWFuUGpQM1MrUWRmSzNp?=
+ =?utf-8?B?eWhJVFVmSkxPTy95MDlPTzAvVDhTSmhFcVB1eVp5SktTa0lzck96bzZTV3Fw?=
+ =?utf-8?B?NFB0bDArb0RTOUdTVEhpbTRKMEZxSnEwL2JzU1g2M0kwWm1ldmdYTWxZcjk5?=
+ =?utf-8?B?UnR0dVpPbGE1YkZIaXJlTFhsOEFOeElkWXV1ZGtPeXJGQUZtTy9aTnE2d05q?=
+ =?utf-8?B?eEJZSGwwaHNVT2xLdWdMM2RXNSsxWk5pcG5zVGtyOWNjWEN3bWFDVE1hdExW?=
+ =?utf-8?B?VEtMdkZYWG96RkhaOEpSSzZmUVZOQ0lLUFVlYVZBWS9oSnR0dG55WG1qVUZV?=
+ =?utf-8?B?V2VFTityUkd0OTY3WCt6ZGI3TGt1b2p4cTdJbzhYODEzYUVrdUxaYXBHVk84?=
+ =?utf-8?B?V0hqV1RWNHdFamswRDVweC9ydmhidmJSQitJMjc1ZXVCb01QTlkvOGxyODNm?=
+ =?utf-8?B?aThKaFFwL1lnSFphZHlGNU15TkRqUy9FWDA4bE9WYkVQK2FEMGtoRnBxMldi?=
+ =?utf-8?B?S3VHbEtzZEZERzhKUUEyRFAyWTRwWnorbVNaUHN6YkgveCtGamNIQmVYamRj?=
+ =?utf-8?B?d0RMelJPaGxaVUZFNzBTOC8rOXpXMktDNlk3QWtmaEU1YjJrRWZtWW4vc3V1?=
+ =?utf-8?B?NktIRU1ORnlyUG1mcUkwSWFQaGtQY2swUDgwUEVvMW12RW5sZzBDNENrQUdz?=
+ =?utf-8?B?OXZ2cHFRZjFQRnUvMWh2TWx5VHVKTkVHbnRSMk93VUc5VDEvdHJCdURVYTQ3?=
+ =?utf-8?B?SjVrK25jNjV6NDB6VVZNRWRHYlNRcnQ0Yk5leEVKVGRCOXBUbm9ZOThTUUYz?=
+ =?utf-8?B?Wk1YdGhUcm10cmdrQmhyL1VHNEd6WDVSN3VlMnpiSFl5TEFMdGdDYW5MMWRZ?=
+ =?utf-8?B?MFRxNWk0UThkN2wvazM3T09FT2VGOTBOSFVWT00zUkJIdHVLU3pFUjJDSlRZ?=
+ =?utf-8?Q?A2a0MEgzNOZwSIwU=3D?=
+X-Exchange-RoutingPolicyChecked: fYya/HW/3v3EsUdvwHdKgPDUxuVoyBaKiCjjVW5rxSJa+bDJ86K3DhiekSG8QsNXxPwl/Okw1SmA7HHBUmKK4UQhqg0S3LswiNUuwwdx79fxGsAqANHWWnZxQtUazWaTRXQn/rmYDVRfOrm1Jrz4H4VKIAXKD7tO4gN3xycoa0d6bo/vZhCpOm/mBXmlPrRkOMHz9fqjIMjEVvVSURRUbQ+Pz0GA3WvIKM6Sf+ASf92C0atYcPe1SFqOm64bNE3VGwiFnthZhHPlr1AJ+iCqLaO1vqzs1xO+WnhkFtCdrzUHRnLvyPEbnFXgC5tTo7YgTApNe+ZMPFoSw8H4hkQN8g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b631a2f3-dfbe-4988-4261-08df5ab44a1c
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:04:09.4725 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: clbPbKWtA7l7oXDU5a1jve6liFZzjG6cIV/dWikAKiMRhTLrb4PuZu/bgvTYB1kN7nlYBZd9FSVUBIVAIiaQ4UkCC4rbfi6/LcJzdQs3gw8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFE9989E69E
+X-OriginatorOrg: intel.com
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -153,92 +165,103 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000000ba2ec0662a59087
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hello!
-
-Was there a CVE number assigned to this fix?
-
-Thanks,
-Rajat
-
-On Thu, Jun 4, 2026, 6:42=E2=80=AFAM Saarinen, Jani <jani.saarinen@intel.co=
-m> wrote:
-
-> Hi,
-> > -----Original Message-----
-> > From: Thomas Zimmermann <tzimmermann@suse.de>
-> > Sent: Thursday, 4 June 2026 9.06
-> > To: rajat.gupta@oss.qualcomm.com; jani.nikula@linux.intel.com; Saarinen=
-,
-> > Jani <jani.saarinen@intel.com>; simona@ffwll.ch; airlied@gmail.com;
-> > mripard@kernel.org; maarten.lankhorst@linux.intel.com
-> > Cc: dri-devel@lists.freedesktop.org; intel-gfx@lists.freedesktop.org;
-> intel-
-> > xe@lists.freedesktop.org
-> > Subject: Re: [PATCH] drm/dumb-buffer: Drop buffer-size limits for now
-> >
-> > Merged into drm-misc-fixes
+On 12/15/2026 8:53 AM, Suraj Kandpal wrote:
+> Port sync is deprecated from Xe3p onwards and replaced by pipelock, so
+> the tiles of a DP tiled display currently run unsynchronized on NVL.
+> This series syncs them with pipelock instead.
 >
-> Thanks.
+> The port sync topology is reused, renamed to primary/secondary. With
+> pipelock the secondary is set up as a local genlock secondary of the
+> primary in TRANS_DDI_FUNC_CTL2, the primary is enabled before its
+> secondaries, and the DP link is no longer held in idle. The tiles need
+> the same PLL, timings and SDPs, SSC, PSR and CMRR are kept off on them,
+> and the guardband is raised to the largest one in the group. A link
+> training fallback on one tile is applied to all of them, so they stay
+> in sync.
 >
-> Br,
-> Jani
+> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+
+Hi Suraj,
+
+The series looks good to me. Just a couple of last things:
+
+- Patch 09: fix Xe3 -> Xe3p in the DOC, which I think got missed from the
+   last version.
+
+- Patch 10: the comment above the HAS_PORT_SYNC() check is stale since
+   7b308d9d496d ("drm/i915/display: Allow port sync on PTL"), perhaps update
+   it to say port sync is defeatured from Xe3p onwards.
+
+- Patch 13: a minor modification of the branch device check, as suggested
+   by Sashiko, to use the downstream port type instead of the HDMI sink 
+check.
+
+
+Otherwise LGTM.
+
+For the series:
+Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+
+
 >
-
---0000000000000ba2ec0662a59087
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Hello!<div dir=3D"auto"><br></div><div dir=3D"auto">Was t=
-here a CVE number assigned to this fix?</div><div dir=3D"auto"><br></div><d=
-iv dir=3D"auto">Thanks,</div><div dir=3D"auto">Rajat</div></div><br><div cl=
-ass=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_a=
-ttr">On Thu, Jun 4, 2026, 6:42=E2=80=AFAM Saarinen, Jani &lt;<a href=3D"mai=
-lto:jani.saarinen@intel.com">jani.saarinen@intel.com</a>&gt; wrote:<br></di=
-v><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
-1px #ccc solid;padding-left:1ex">Hi, <br>
-&gt; -----Original Message-----<br>
-&gt; From: Thomas Zimmermann &lt;<a href=3D"mailto:tzimmermann@suse.de" tar=
-get=3D"_blank" rel=3D"noreferrer">tzimmermann@suse.de</a>&gt;<br>
-&gt; Sent: Thursday, 4 June 2026 9.06<br>
-&gt; To: <a href=3D"mailto:rajat.gupta@oss.qualcomm.com" target=3D"_blank" =
-rel=3D"noreferrer">rajat.gupta@oss.qualcomm.com</a>; <a href=3D"mailto:jani=
-.nikula@linux.intel.com" target=3D"_blank" rel=3D"noreferrer">jani.nikula@l=
-inux.intel.com</a>; Saarinen,<br>
-&gt; Jani &lt;<a href=3D"mailto:jani.saarinen@intel.com" target=3D"_blank" =
-rel=3D"noreferrer">jani.saarinen@intel.com</a>&gt;; <a href=3D"mailto:simon=
-a@ffwll.ch" target=3D"_blank" rel=3D"noreferrer">simona@ffwll.ch</a>; <a hr=
-ef=3D"mailto:airlied@gmail.com" target=3D"_blank" rel=3D"noreferrer">airlie=
-d@gmail.com</a>;<br>
-&gt; <a href=3D"mailto:mripard@kernel.org" target=3D"_blank" rel=3D"norefer=
-rer">mripard@kernel.org</a>; <a href=3D"mailto:maarten.lankhorst@linux.inte=
-l.com" target=3D"_blank" rel=3D"noreferrer">maarten.lankhorst@linux.intel.c=
-om</a><br>
-&gt; Cc: <a href=3D"mailto:dri-devel@lists.freedesktop.org" target=3D"_blan=
-k" rel=3D"noreferrer">dri-devel@lists.freedesktop.org</a>; <a href=3D"mailt=
-o:intel-gfx@lists.freedesktop.org" target=3D"_blank" rel=3D"noreferrer">int=
-el-gfx@lists.freedesktop.org</a>; intel-<br>
-&gt; <a href=3D"mailto:xe@lists.freedesktop.org" target=3D"_blank" rel=3D"n=
-oreferrer">xe@lists.freedesktop.org</a><br>
-&gt; Subject: Re: [PATCH] drm/dumb-buffer: Drop buffer-size limits for now<=
-br>
-&gt; <br>
-&gt; Merged into drm-misc-fixes<br>
-<br>
-Thanks. <br>
-<br>
-Br,<br>
-Jani<br>
-</blockquote></div>
-
---0000000000000ba2ec0662a59087--
+> Suraj Kandpal (18):
+>    drm/i915/display: Rename port sync master/slave to primary/secondary
+>    drm/i915/display: Add HAS_PIPELOCK()
+>    drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
+>    drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
+>    drm/i915/ddi: Don't hold the DP link in idle with pipelock
+>    drm/i915/display: Enable the pipelock primary before its secondaries
+>    drm/i915/display: Read out and verify pipelock state
+>    drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
+>    drm/i915/pipelock: Document pipelock
+>    drm/i915/display: Add HAS_PORT_SYNC()
+>    drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
+>    drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked
+>      CRTCs
+>    drm/i915/pipelock: Compute pipelock groups for DP tiled displays
+>    drm/i915/pipelock: Allow pipelock on Type-C ports
+>    drm/i915/vrr: Split out setting the guardband
+>    drm/i915/pipelock: Equalize the guardband across a pipelock group
+>    drm/i915/dp: Apply link training fallback to the whole tile group
+>    drm/i915/display: Show transcoder sync state in i915_display_info
+>
+>   Documentation/gpu/intel-display/index.rst     |   1 +
+>   Documentation/gpu/intel-display/pipelock.rst  |   8 +
+>   drivers/gpu/drm/i915/Makefile                 |   1 +
+>   drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
+>   drivers/gpu/drm/i915/display/intel_crtc.c     |   2 +-
+>   .../drm/i915/display/intel_crtc_state_dump.c  |  12 +-
+>   drivers/gpu/drm/i915/display/intel_ddi.c      | 168 +++++++++----
+>   drivers/gpu/drm/i915/display/intel_display.c  |  60 +++--
+>   drivers/gpu/drm/i915/display/intel_display.h  |   5 +-
+>   .../drm/i915/display/intel_display_debugfs.c  |  22 ++
+>   .../drm/i915/display/intel_display_device.h   |   2 +
+>   .../gpu/drm/i915/display/intel_display_regs.h |   6 +
+>   .../drm/i915/display/intel_display_types.h    |  18 +-
+>   drivers/gpu/drm/i915/display/intel_dp.c       |   6 +-
+>   .../drm/i915/display/intel_dp_link_training.c | 112 ++++++++-
+>   .../drm/i915/display/intel_dp_link_training.h |   1 +
+>   drivers/gpu/drm/i915/display/intel_lt_phy.c   |   5 +
+>   .../drm/i915/display/intel_modeset_setup.c    |  57 ++---
+>   drivers/gpu/drm/i915/display/intel_pipelock.c | 224 ++++++++++++++++++
+>   drivers/gpu/drm/i915/display/intel_pipelock.h |  25 ++
+>   drivers/gpu/drm/i915/display/intel_psr.c      |  11 +
+>   drivers/gpu/drm/i915/display/intel_tc.c       |  23 ++
+>   drivers/gpu/drm/i915/display/intel_tc.h       |   1 +
+>   drivers/gpu/drm/i915/display/intel_vrr.c      |  42 +++-
+>   drivers/gpu/drm/i915/display/intel_vrr.h      |   1 +
+>   drivers/gpu/drm/xe/Makefile                   |   1 +
+>   26 files changed, 686 insertions(+), 130 deletions(-)
+>   create mode 100644 Documentation/gpu/intel-display/pipelock.rst
+>   create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
+>   create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
+>
