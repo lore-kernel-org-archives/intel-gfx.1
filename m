@@ -2,89 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D2D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239C3606A32D
 	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:01:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDOdThtj
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EyOm0z4O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9229210FF42;
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB18B10FF4E;
 	Tue, 15 Dec 2026 14:01:08 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 02EF110FDAC;
- Tue, 15 Dec 2026 11:09:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 10BD961608;
- Tue, 15 Dec 2026 11:09:55 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797332994;
- b=J6TUg6TRbMMki38YR/or2xxuOkOSbLW64sgPxyV2AQeiGooJy0e4Bzoq3oZNwf4ZLyO9
- S+GVojuVGX9gG1UZqQWfSziKmTs49eEjJ7VBr79gFtB4OfYHVxShNc1gJTZCKcjEbOjZ2
- osB92IykLx69N4DaftUNHuLRk2tOmIsNgMEUJDb+UAelFNgetMwrah4ZlDfnVJX7c1JC/
- fyC6G7EXOn8bouaM2oFPkYKr94jnIEWnIdkz4bT47DQ8GnWbSOLyLx5OSzqmCnvZkEKZX
- +GTS+GGncjJ6kTDn4Gte9ILvYngi7GF130PgxmicvnkPVzcyhqzMARhS9Oj92f8c/sw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797332994;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=+lTXSPTxktZJbuRRd0lq+7rdosZb3QRj/+Z2eRBssq8=;
- b=JGiEqI1KEd452gIaMC6drtx0S/6KX/pzjsT1A4vFV+7qF3YTB3Sc+Ik0wAiBB3KYd7+3
- NTtQAv6uHYuDQSJWk6mUm263XsJ03E7bYCimbaMXLJGDc+mkG7Q+z1BEkCZgCqrcW5S+3
- 6+zThOLqNkxhmbI8/jP2WaJKJGviVuPunvudq7dFeGPHWwOmZPWUm+PoVjDDGUKmgKzcS
- hn3NneYT3Ybf+O1bwYPqP9yPSaWnjiHnOo0+Amfcn5D5UQSFq/tpxyhZruiiGCFCfaoyN
- bTjV1TzwjdDEYzkWpfKBDbQ3CQsnB8twpTN6Q4iQC/XOyE+wnEPwdQgkON8awqJT+XQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 1C2F71F00936;
- Tue, 15 Dec 2026 11:09:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797332994;
- bh=+lTXSPTxktZJbuRRd0lq+7rdosZb3QRj/+Z2eRBssq8=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=SDOdThtjV7gx+aDeRQwofnWDpMqaBNirXB5uHT61bdbSJNzr59sdiyRYzIoUKLiAx
- F+lwmeS/9FmlozzTszOwLQORZazDhSvenjbwMJqIIOxkCcmNcZeevimyvE15G8Om00
- tg7au6GAk79GdNpgqNga8hmvReVOSVyFIs8XZPMBjPVpd6bpmKoh5aMkQClRoEPMP/
- 2WsjBQULvKIQJ4U8+0E9FxGoeX/lPkGXcjhpDn+LnyBpA2EsDFmHeC+TVis/C+4fCP
- yZWq4kwdr8IjJyx5oyvhDgLCj+SLUGhJCVcXdkpto6/p/VL12mmI1BEIElcJO1pbX1
- B+5+UkMazgIcQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 68AA9540B3;
- Tue, 15 Dec 2026 11:09:53 +0000 (UTC)
-From: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?=
- <devnull+andre.nadox.se@kernel.org>
-Date: Tue, 15 Dec 2026 12:09:50 +0100
-Subject: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc" changes
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com
+ [209.85.221.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D41010FD1D
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 09:56:22 +0000 (UTC)
+Received: by mail-wr1-f49.google.com with SMTP id
+ ffacd0b85a97d-4deb7e5518aso391158f8f.2
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 01:56:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797328580; x=1797933380;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+ b=EyOm0z4OCWDm+w3QJn5RVHGIgXtYqH5dbUm9iZaq47yMvVnUjxjlE6P5pRDitM8CyG
+ zzkN0C78s04F2FnI06NrxhdD4WK8PcQSHn9sGE7rJ1Yj8aeg27BGa/0fD+UgUlrxgK+W
+ TXS2IZxhoDs1QRZrV1VKoR3b7WvNK2wXUgyGFEt6JVjEi+CCJh5c7noJ6+6QUA+UCeKo
+ kjUZWC+B5l9y0UVP8BR8K5867MswbmjKa/lx+6GQnCQkn6bpw65NyB4Qjo2akHz5Wn4g
+ jrp+cFyQAols2Zhb2RZKofMIRBc0X2o7YtFq4yV/28Or7sKKRagenrka6UuTkMfujuro
+ urbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797328580; x=1797933380;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+ b=tcwvAgHqnowO30WVr99q70JBnJ12IM4ZLp/3Ya/o4GhBX/Pk4UriqxVozCyhkccUOf
+ FEN8036cMSpZoBlaYoKH7qFzRBQegA5BON71r0anOzaJONM5ojBCi5Gwn41ecsK6xPAx
+ 5hCAxAjyhzUYWjqo9r9HruoJheiBOUruJSqbpCHJh1+tEub7zACcOInRHt2gBr3a3Smc
+ fsOBi5gPn6aQ1ZEG42U+k0ZXN4RI/qngLrgV+vc7g3JJTvsGJ6QEepBNnBy0zSNVh3Qz
+ DmMPJdfX3Ihq4jiBo4teDo/0pAovFmkobBXHlCImn1LnA8Zpmo4vOnDxHDRBHSXsGw/h
+ 7tGQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEulUZHkOkdhFM9d5y9BZTrh0pXmdGaBbWZ61dY24VSiXy1oml951lyC0fisRjzQfIdMkyRmFVCcoM=@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+wAaRxkq6u66xb65583nCgFWLvtvBlv/a0lPv0TF6gJ8/k5GQK
+ 3rW79Q8AMnE9m7WtxucSyX3wU6UmDmJ7f8km0qZwFyXS9bfa5fX3VlWG6/YQZnyEQFc=
+X-Gm-Gg: AZFdTZfe56nJ6hWOS6BbPHThmzfc//EJYSkogm2m6pS55sfLH8eH6sVFkbyTzjsLCRR
+ EYM0p996MFtzK42hDAXTL8Z4/FdSpmI/UXhx7JVj2J45hAN4LgBuyLudM+r/dQj5t4JDcd1NcO5
+ MUWsYI09e3Zir+RvPx7FLHh3uRkxCpynHXKiRLEOW0sM/KIVftVbucsHSGPhEczi7YxYOG0HQyX
+ E950kpy6VOcBbW0J2GTEjOiV/Gas9HskBE+JDPFUA/7WfUNAlveBfMizitYSrezY2AcLdVRc8sd
+ P8Thqd7pc+/VEUPTFCDhW/kEe0RlD2YfVS4I3sKdLH+K5ZOlXJhHFLPTOBhz4sRMkaWGDv4hojN
+ waxy25bsgvL8bIsq5/4nxlju1oTIriclTOvFPfO6rpbTZ9gWH3FeGSJADnNlaJN722D4xwy3HQf
+ VrIZaiXssVmng6vNJhkR+aV8o18xjdS0x5ruPgorQj6Ezlfqy053eTaJdwXGjDJlV6XzJfbwuQF
+ 30Hq/XMYO0AzvegKUOUphWfVqcC6z2rEhvGg7p+Xy8CnfDLIr5BEoskxU/G+yRj908G458b/oFm
+ ge0SzzflKq7fB62hbnE7898XkR+fOhi9dC4iiv0g+nMyt0H5Ncayif0OxbSDcRA40XwHWq62Pdv
+ uwkrCllzyK1UtimZAwrC10zMbprwXAL4K5P1Gqg==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id
+ 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188; 
+ Tue, 15 Dec 2026 01:56:20 -0800 (PST)
+Received: from localhost
+ (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de.
+ [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 01:56:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:56:17 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, 
+ Mario Limonciello <mario.limonciello@amd.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+ "Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>,
+ Wentao Liang <vulab@iscas.ac.cn>, Zhigang Luo <Zhigang.Luo@amd.com>,
+ Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Marcus Folkesson <marcus.folkesson@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ David Lechner <david@lechnology.com>,
+ Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
+ Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Dave Airlie <airlied@redhat.com>, 
+ Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
+ Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Jocelyn Falempe <jfalempe@redhat.com>, 
+ Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
+ Xinwei Kong <kong.kongxinwei@hisilicon.com>,
+ Sasha Finkelstein <k@chaosmail.tech>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>,
+ asahi@lists.linux.dev, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+ imx@lists.linux.dev, 
+ linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org,
+ linux-samsung-soc@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ imagination@lists.freedesktop.org, linux-mips@vger.kernel.org,
+ lima@lists.freedesktop.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
+References: <cover.1795002467.git.ukleinek@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3ZSiXN3cxArdpIJkXTPjJAuzFAMD0+TkJCWgjoKi1LTMCrBp0bE
- QfnFpUlZqcgnICKXaWgBZWLxTbwAAAA==
-X-Change-ID: 20261214-drm-max-bpc-63b86d005ccb
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797332992; l=4070;
- i=andre@nadox.se; s=20261214; h=from:subject:message-id;
- bh=nK5dlp6wBaUAI4/uJW6ZmxzXiNWG+m70xeYjMShfcLM=;
- b=tCQoSZxlCTRoxyRw/5tybPq6+W+XZIrI6WtRIjnRHb/OBLrkHapg3mohWvMRJYuqD4D1ifhyJ
- 44/0gVJna1SAZmb+74ovEVeStry+vfq+Dv0zUY30kyjYfOly86dwaQG
-X-Developer-Key: i=andre@nadox.se; a=ed25519;
- pk=zdBmHvbvz6IHNfuYxvu6VS/9FTpJ+Am188Habh4YLsQ=
-X-Endpoint-Received: by B4 Relay for andre@nadox.se/20261214 with auth_id=1879
-X-Original-From: =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
+Content-Disposition: inline
+In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
 X-Mailman-Approved-At: Tue, 15 Dec 2026 14:01:07 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,103 +137,100 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: andre@nadox.se
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: André Jerleke <andre@nadox.se>
 
-If "max bpc" changes, connectors_changed gets set, and that always
-causes a full modeset. i915 and amdgpu compare the old and the new state
-and skip modesets that aren't needed, but they only clear mode_changed,
-so it doesn't help in this case.
+--6wmesjc76ke5t6xp
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+MIME-Version: 1.0
 
-KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
-of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
-the output stays the same. Still, the panel turns off for about a
-second, right before the login screen shows up.
+Hello,
 
-Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
-already does if the output bpc changes. Drivers that don't check if the
-modeset is needed still do one, and i915 still does one if the bpc
-really changes.
+On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
+> the motivation for this series is the wish to replace .driver_data in
+> various *_device_id structs by an anonymous union. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for the idea behind that and the added benefit.
+>=20
+> This bases on top of yesterday's next. (Note:
+> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> is also needed for my quest, but this is orthogonal to this series.)
+>=20
+> I didn't split the patches per driver or maintainer team, and I hope I
+> don't need to because that is quite some effort for very little gain.
+> I'm happy to provide a stable branch for the unsplit series if desired.
+> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
+> many changes that were introduced after that point that need adaption
+> here.
+>=20
+> All but the last patch is necessary to progress with the quest pointed
+> out above. If you consider the last patch churn, that's fine for me,
+> just drop it then.
+>=20
+> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
+> trigger mail server limits. Even only keeping maintainers and lists was t=
+oo
+> much.
 
-Tested on that laptop with 7.3.8, together with my i915 patch for
-another modeset that happens when the driver loads. The panel doesn't
-turn off anymore when KWin starts, and the time from the start of KWin
-until the login screen is ready went down from 2.1-2.3 seconds to about
-1 second. Changing "max bpc" from 10 to 8 doesn't turn off the panel
-anymore, but changing it to 6 and back still does. The drm KUnit tests
-pass, and the new check in them fails without this change.
+I got mostly positive feedback for this series, only some concerns about
+patch #9 that I don't care about much (the patch, not the concerns) and
+which also isn't needed for my quest described above. What is the
+maintainer opinion here? Should these go in all together? Or should I
+prod the respective submaintainer given that the patches #1 - #8 have no
+interdependencies? Would you prefer a pull-request?
 
-I don't have any amdgpu hardware. I only checked in the code that it
-compares the color depth before it skips a modeset.
+The series isn't applicable to next-20261214, due to commit
+86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
+The conflict is simple to resolve:
 
-I worked this out together with an AI assistant, Claude Code. It was
-used for debugging, for reading the logs, and for writing the patch and
-this text. I made the decisions, reviewed the code myself, and tested it
-on my laptop.
+diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index 0854c4cf7ebd,bdbe1fe9c879..000000000000
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
+  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
+},
+  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
+h_a_desc },
+  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
+ +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
+  	{ }
+  };
+  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
 
-Signed-off-by: André Jerleke <andre@nadox.se>
----
- drivers/gpu/drm/drm_atomic_helper.c                | 9 +++++++--
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Should I resend?
 
-diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index ccfe3840d..c88cc5788 100644
---- a/drivers/gpu/drm/drm_atomic_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -627,7 +627,8 @@ static int drm_atomic_check_valid_clones(struct drm_atomic_commit *state,
-  *    instead.
-  * 7. &drm_crtc_helper_funcs.mode_fixup is called last, to fix up the mode with CRTC constraints.
-  *
-- * &drm_crtc_state.mode_changed is set when the input mode is changed.
-+ * &drm_crtc_state.mode_changed is set when the input mode or the "max bpc"
-+ * property of a connector is changed.
-  * &drm_crtc_state.connectors_changed is set when a connector is added or
-  * removed from the CRTC.  &drm_crtc_state.active_changed is set when
-  * &drm_crtc_state.active changes, which is used for DPMS.
-@@ -735,9 +736,13 @@ drm_atomic_helper_check_modeset(struct drm_device *dev,
- 			    new_connector_state->link_status)
- 				new_crtc_state->connectors_changed = true;
- 
-+			/*
-+			 * Not connectors_changed, so that drivers can avoid the
-+			 * modeset if the output bpc stays the same.
-+			 */
- 			if (old_connector_state->max_requested_bpc !=
- 			    new_connector_state->max_requested_bpc)
--				new_crtc_state->connectors_changed = true;
-+				new_crtc_state->mode_changed = true;
- 
- 			if (old_connector_state->color_format !=
- 			    new_connector_state->color_format)
-diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-index acfa0932a..c35c469d2 100644
---- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-+++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
-@@ -1064,6 +1064,7 @@ static void drm_test_check_output_bpc_crtc_mode_changed(struct kunit *test)
- 	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
- 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
- 	KUNIT_EXPECT_TRUE(test, crtc_state->mode_changed);
-+	KUNIT_EXPECT_FALSE(test, crtc_state->connectors_changed);
- 
- 	drm_modeset_drop_locks(&ctx);
- 	drm_modeset_acquire_fini(&ctx);
+Best regards
+Uwe
 
----
-base-commit: 76b6d7efd758d08a06cd942306c89077dbd46928
-change-id: 20261214-drm-max-bpc-63b86d005ccb
+--6wmesjc76ke5t6xp
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Best regards,
---  
-André Jerleke <andre@nadox.se>
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
+/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
+89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
+n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
+NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
+m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
+Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
+=0HY4
+-----END PGP SIGNATURE-----
 
+--6wmesjc76ke5t6xp--
