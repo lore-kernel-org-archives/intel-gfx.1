@@ -2,28 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A62606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 18:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DCF606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 18:32:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=G0j6zwTJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0061C1121AA;
-	Tue, 15 Dec 2026 18:09:51 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 527701121AA;
- Tue, 15 Dec 2026 18:09:50 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============9073951557703884858=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1BABD10E2A2;
+	Tue, 15 Dec 2026 18:32:09 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D140310E2A2;
+ Tue, 15 Dec 2026 18:32:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797359524; x=1828895524;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=xEjM5zJidBzdPFqNpaSYVonTbbeNy+ombaiAVoJedoc=;
+ b=G0j6zwTJRc4+myMYZojVseFvxyO2EiN8lRLZTxf7Sd3MlJYBfooYvXO7
+ DiZQib35tF/k8Kkbj9sQS1CJJoyMKqX4xsMUmrFdQJXrRcQe9k3QAfe/C
+ vz83yMRAIBVRmM4aGwqJC/LHS50hQ+YKFyeO7TzVuUgYXNoHmhxEmEgEc
+ ED3tFHf0z6kzj38RfgBoFfpG0JupT+n8NcU5fnM50fJtb7vpwCD+Ik6/d
+ OLcZNFA/0c+y5AhUjRBLTkeJ9ExzyT6iNbaXhqQ87KvqiYKjYd/KxsCsV
+ 5iSdSQFecTgPtLA/T6UjULZK0S43/L3rhVGuSDwWAEeON7FjTRbs0Tvae Q==;
+X-CSE-ConnectionGUID: daz4ecrpRu2KFiFkr5CIrg==
+X-CSE-MsgGUID: TABVlbmOTPKF8XolClKYaA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6446534"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6446534"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 10:31:52 -0800
+X-CSE-ConnectionGUID: kiDcPgqBTUiiVP7URxHlCA==
+X-CSE-MsgGUID: N7H49V4zQxScVRFdVS49iQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16986483"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+ by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 10:31:49 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+ (envelope-from <lkp@intel.com>) id 1xdXJS-00000000Jd9-2vmA;
+ Tue, 15 Dec 2026 18:31:46 +0000
+Date: Wed, 16 Dec 2026 02:30:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
+ matthew.auld@intel.com, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ amd-gfx@lists.freedesktop.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+ christian.koenig@amd.com, alexander.deucher@amd.com,
+ Pierre-eric.Pelloux-prayer@amd.com,
+ Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Subject: Re: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially
+ clear blocks
+Message-ID: <20261216022027.kjLvyt1o-lkp@intel.com>
+References: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915=3A_Add_a_cursor_?=
- =?utf-8?q?color_pipeline?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Chaitanya Kumar Borah" <chaitanya.kumar.borah@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 15 Dec 2026 18:09:50 -0000
-Message-ID: <179735819032.3890.14641054421727294928@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
-In-Reply-To: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214095933.791794-1-Arunpravin.PaneerSelvam@amd.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,113 +70,57 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============9073951557703884858==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Arunpravin,
 
-== Series Details ==
+kernel test robot noticed the following build errors:
 
-Series: drm/i915: Add a cursor color pipeline
-URL   : https://patchwork.freedesktop.org/series/181678/
-State : success
+[auto build test ERROR on a7adef83e9f82291b13f1fa9b6effbb06c2d925d]
 
-== Summary ==
+url:    https://github.com/intel-lab-lkp/linux/commits/Arunpravin-Paneer-Selvam/drm-amdgpu-clear-only-the-dirty-ranges-of-partially-clear-blocks/20261214-152933
+base:   a7adef83e9f82291b13f1fa9b6effbb06c2d925d
+patch link:    https://lore.kernel.org/r/20261214095933.791794-1-Arunpravin.PaneerSelvam%40amd.com
+patch subject: [PATCH v2 1/2] gpu/buddy: track the dirty ranges of partially clear blocks
+config: arm64-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216022027.kjLvyt1o-lkp@intel.com/reproduce)
 
-CI Bug Log - changes from CI_DRM_19746 -> Patchwork_181678v1
-====================================================
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216022027.kjLvyt1o-lkp@intel.com/
 
-Summary
--------
+All errors (new ones prefixed by >>):
 
-  **SUCCESS**
+>> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
+   --> rust/kernel/gpu/buddy.rs:522:34
+   |
+   522 |                 __bindgen_anon_1.link
+   |                                  ^^^^ unknown field
+   |
+   ::: rust/kernel/interop/list.rs:332:35
+   |
+   332 |             |p| &raw const (*p).$($field).+;
+   |                                   ------ due to this macro variable
+   |
+   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
+--
+>> error[E0609]: no field `link` on type `gpu_buddy_block__bindgen_ty_1`
+   --> rust/kernel/interop/list.rs:335:66
+   |
+   335 |         const OFFSET: usize = ::core::mem::offset_of!($c_type, $($field).+);
+   |                                                                  ^^^^^^
+   |
+   = note: available fields are: `__bindgen_anon_1`, `dirty_extents`
 
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181678v1/index.html
-
-Participating hosts (40 -> 38)
-------------------------------
-
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-
-Changes
--------
-
-  No changes found
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19746 -> Patchwork_181678v1
-
-  CI-20190529: 20190529
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9245: 9245
-  Patchwork_181678v1: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181678v1/index.html
-
---===============9073951557703884858==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915: Add a cursor color pipeline</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181678/">https://patchwork.freedesktop.org/series/181678/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181678v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181678v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19746 -&gt; Patchwork_181678v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181678v1/index.html</p>
-<h2>Participating hosts (40 -&gt; 38)</h2>
-<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Changes</h2>
-<p>No changes found</p>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19746 -&gt; Patchwork_181678v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19746: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9245: 9245<br />
-  Patchwork_181678v1: 36501da5bce428233429f709d91f50cff1ff2a0e @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============9073951557703884858==--
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
