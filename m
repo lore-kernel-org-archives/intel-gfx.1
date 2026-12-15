@@ -2,51 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E81606A322
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 03:23:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB069606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 03:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I39aLD5k
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RN5Cf7sR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3202810E838;
-	Tue, 15 Dec 2026 03:23:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30E8310E7F8;
+	Tue, 15 Dec 2026 03:23:39 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0FF6510E74F;
- Tue, 15 Dec 2026 03:23:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3461D10E7F8;
+ Tue, 15 Dec 2026 03:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797305009; x=1828841009;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=SLigo4Hwm9cqhJMtw/jWJHARnOJq6GUFXBWUgXdcGlE=;
- b=I39aLD5kCNDqCDDhqdDj3bIMGj5Y9S2zTzADgeWe7qs2eVeGThUFwSAV
- jBeNeSiQzow18cHcucND2aHvNHXlw3nrXCzzJKc/I6kTiCpnRUxyIWFUi
- teBK9v09DIVfx4QghIKJqGIvhrvFyDurGBxSS6rD+vhQu1XVm+xbNU1w5
- yMFCCp0+L2ylrlRPqMg9DQ5htDEbvrXOcwJN1zUuRlowGIp+/7pHaKn+j
- pRJHohr/7xAxHgdIe0P0XPYYaIbIKCBg4qlHupK+0iw/GYjlu900VA+kW
- cfxwLx22pLGRPg0/H5El6mlAtwsQ191rWvzd4C85nnbJx1djTdRCFo2Aq Q==;
-X-CSE-ConnectionGUID: NHJamSbpR0OpVSGvze8emg==
-X-CSE-MsgGUID: wj/WmYGjTI2V6dFiPGeiNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6372355"
+ t=1797305014; x=1828841014;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=oMERB6l+zRdt5i8dyGLU6UX4bESmkjFE5NCKZfEfdkQ=;
+ b=RN5Cf7sRvWwq/ndA5CEh1oGyRBIwGT6c6570RQ+PO4KnixkYhaj2r436
+ DkzY7HrvcS4Sb0IANqXuLz+wmu43xhWZtyZ2P2e64gB1Rw7FkCUEMfq1t
+ n8MuJWzIBuvibt4ZKTkmjgGFkS+3i2s7MoPC+d2zlrvmYFvl8b0CFPFD6
+ 4lXrdxXMjCdOLzydT1pJQPiAQoJEna/bW8Kei1VhOxZ01NPqxUVwiKUQT
+ 1MOSVw0g3l/teQxqxNsrMds8Epli+D8T7zglbnUwMdxXE4ZzNrP/hrfFG
+ vOjLMlcXIBAIAh7MeLl3M+KjITjd1JdQhY0wFSVsqEGJlU+kw4dFesw9x Q==;
+X-CSE-ConnectionGUID: +FaLJrztQrSzZOw6xWQANQ==
+X-CSE-MsgGUID: BbOEG0MRS0agrC39YOAAQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6372359"
 X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="6372355"
+   d="scan'208";a="6372359"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 19:23:28 -0800
-X-CSE-ConnectionGUID: 3dM3kkVVTCaXWj25KeNGUA==
-X-CSE-MsgGUID: NKGceqPESheeTNJWT2uT7Q==
+ 14 Dec 2026 19:23:33 -0800
+X-CSE-ConnectionGUID: 1KO9lsCCShGAbQDtbrpTRA==
+X-CSE-MsgGUID: 8IRQQ2SOQn282Sufw9E+QA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; d="scan'208";a="16935762"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; d="scan'208";a="16935776"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 19:23:26 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 19:23:31 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v10 00/18] drm/i915/display: Sync tiled displays with pipelock
-Date: Tue, 15 Dec 2026 08:53:03 +0530
-Message-Id: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+Subject: [PATCH v10 03/18] drm/i915/display: Add pipelock bits to
+ TRANS_DDI_FUNC_CTL2
+Date: Tue, 15 Dec 2026 08:53:06 +0530
+Message-Id: <20261215032321.1614255-4-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -64,78 +67,41 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Port sync is deprecated from Xe3p onwards and replaced by pipelock, so
-the tiles of a DP tiled display currently run unsynchronized on NVL.
-This series syncs them with pipelock instead.
+Add the genlock enable, genlock mode, per-frame sync and timing
+generator start delay fields used to set up a pipelock secondary.
+The primary select field is shared with port sync.
 
-The port sync topology is reused, renamed to primary/secondary. With
-pipelock the secondary is set up as a local genlock secondary of the
-primary in TRANS_DDI_FUNC_CTL2, the primary is enabled before its
-secondaries, and the DP link is no longer held in idle. The tiles need
-the same PLL, timings and SDPs, SSC, PSR and CMRR are kept off on them,
-and the guardband is raised to the largest one in the group. A link
-training fallback on one tile is applied to all of them, so they stay
-in sync.
-
+Bspec: 73521, 69965
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+---
+v1 -> v2:
+- Annotate the new bits with xe3+ (Jani)
 
-Suraj Kandpal (18):
-  drm/i915/display: Rename port sync master/slave to primary/secondary
-  drm/i915/display: Add HAS_PIPELOCK()
-  drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
-  drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
-  drm/i915/ddi: Don't hold the DP link in idle with pipelock
-  drm/i915/display: Enable the pipelock primary before its secondaries
-  drm/i915/display: Read out and verify pipelock state
-  drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
-  drm/i915/pipelock: Document pipelock
-  drm/i915/display: Add HAS_PORT_SYNC()
-  drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
-  drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked
-    CRTCs
-  drm/i915/pipelock: Compute pipelock groups for DP tiled displays
-  drm/i915/pipelock: Allow pipelock on Type-C ports
-  drm/i915/vrr: Split out setting the guardband
-  drm/i915/pipelock: Equalize the guardband across a pipelock group
-  drm/i915/dp: Apply link training fallback to the whole tile group
-  drm/i915/display: Show transcoder sync state in i915_display_info
+ drivers/gpu/drm/i915/display/intel_display_regs.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
- Documentation/gpu/intel-display/index.rst     |   1 +
- Documentation/gpu/intel-display/pipelock.rst  |   8 +
- drivers/gpu/drm/i915/Makefile                 |   1 +
- drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
- drivers/gpu/drm/i915/display/intel_crtc.c     |   2 +-
- .../drm/i915/display/intel_crtc_state_dump.c  |  12 +-
- drivers/gpu/drm/i915/display/intel_ddi.c      | 168 +++++++++----
- drivers/gpu/drm/i915/display/intel_display.c  |  60 +++--
- drivers/gpu/drm/i915/display/intel_display.h  |   5 +-
- .../drm/i915/display/intel_display_debugfs.c  |  22 ++
- .../drm/i915/display/intel_display_device.h   |   2 +
- .../gpu/drm/i915/display/intel_display_regs.h |   6 +
- .../drm/i915/display/intel_display_types.h    |  18 +-
- drivers/gpu/drm/i915/display/intel_dp.c       |   6 +-
- .../drm/i915/display/intel_dp_link_training.c | 112 ++++++++-
- .../drm/i915/display/intel_dp_link_training.h |   1 +
- drivers/gpu/drm/i915/display/intel_lt_phy.c   |   5 +
- .../drm/i915/display/intel_modeset_setup.c    |  57 ++---
- drivers/gpu/drm/i915/display/intel_pipelock.c | 224 ++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_pipelock.h |  25 ++
- drivers/gpu/drm/i915/display/intel_psr.c      |  11 +
- drivers/gpu/drm/i915/display/intel_tc.c       |  23 ++
- drivers/gpu/drm/i915/display/intel_tc.h       |   1 +
- drivers/gpu/drm/i915/display/intel_vrr.c      |  42 +++-
- drivers/gpu/drm/i915/display/intel_vrr.h      |   1 +
- drivers/gpu/drm/xe/Makefile                   |   1 +
- 26 files changed, 686 insertions(+), 130 deletions(-)
- create mode 100644 Documentation/gpu/intel-display/pipelock.rst
- create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
- create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
-
+diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
+index f213bdffcc8d..679ec7bb595a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
+@@ -2558,6 +2558,12 @@ enum skl_power_gate {
+ #define _TRANS_DDI_FUNC_CTL2_DSI0	0x6b404
+ #define _TRANS_DDI_FUNC_CTL2_DSI1	0x6bc04
+ #define TRANS_DDI_FUNC_CTL2(dev_priv, tran)	_MMIO_TRANS2(dev_priv, tran, _TRANS_DDI_FUNC_CTL2_A)
++#define  GENLOCK_ENABLE				REG_BIT(31) /* xe3+ */
++#define  GENLOCK_MODE_MASK			REG_GENMASK(30, 29) /* xe3+ */
++#define  GENLOCK_MODE_LOCAL_SECONDARY		REG_FIELD_PREP(GENLOCK_MODE_MASK, 0) /* xe3+ */
++#define  PIPELOCK_PER_FRAME_SYNC		REG_BIT(28) /* xe3+ */
++#define  TG_START_DELAY_MASK			REG_GENMASK(27, 16) /* xe3+ */
++#define  TG_START_DELAY(x)			REG_FIELD_PREP(TG_START_DELAY_MASK, (x)) /* xe3+ */
+ #define  PORT_SYNC_MODE_ENABLE			REG_BIT(4)
+ #define  CMTG_SECONDARY_MODE			REG_BIT(3)
+ #define  PORT_SYNC_MODE_MASTER_SELECT_MASK	REG_GENMASK(2, 0)
 -- 
 2.34.1
 
