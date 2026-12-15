@@ -2,82 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADD6606A327
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A010F606A32C
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASNqCwRd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHnWUfxL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E86801120B1;
-	Tue, 15 Dec 2026 16:04:28 +0000 (UTC)
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com
- [209.85.219.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3181C1120AE
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:04:19 +0000 (UTC)
-Received: by mail-qv1-f48.google.com with SMTP id
- 6a1803df08f44-921cf98f9e4so4670056d6.3
- for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 08:04:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3F4510ED4D;
+	Tue, 15 Dec 2026 16:30:29 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AAE581120D4;
+ Tue, 15 Dec 2026 16:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797350658; x=1797955458; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=U42S2kVHV6+oMAUixSdcwVKeyDsNh93WUVIn6AYR1fs=;
- b=ASNqCwRd1M8qs8u454XDfyxd70U724NZUQKjKcomArODaBeQj1aHuORUwBQ6KhiiTi
- Ri5vFpUZvy5qGGMD/9tX/DcSKp55uCaK9I+znMwqlyU+G2RcB3Re9hdn0WKNf37btAIu
- Na56pdR/QitVPZExKRbHwsFDlTqes1x7Sv7dcmbfH3E8vLmiVQuPWVhRMq21z3L0pSZZ
- ZrdKPL0svF7ojV2AdF7SdbjsOhQ/a/TL/ItWJvnzouOcG706YwYEq47Xsarj9Iw6B5bu
- NNmB5ai8wuh1XlMyrGdx7RGFnMTVDs/uw/PoLPN1mhZR/BimNXeZFaaFgX4QNZy7nAkB
- h24g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797350658; x=1797955458;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=U42S2kVHV6+oMAUixSdcwVKeyDsNh93WUVIn6AYR1fs=;
- b=gLPB8SVEnWOTc4qXi5Br8wsceHOdfqx/MgVYkHUwPOv3+o6mHd4Ho3eAU++omXOes9
- rHWwRxQv9YM2cysqiI3v5lleQBRx3NEhtrexo2EQX5lbDiw5zCZNYXMBLirknDBABPiz
- nqiZuuZUlJBwMgnC7aF1CiQKyrasB6KhDHs2wWUbL3VXFn12lPM+KewRf1vyYePG8xdK
- PwuVjpqPLEGEyfsAJN9ezV26b8yT7BJRfcd7d47UZWFf5DyP/UIY1wZzQcdCh0gE3sUb
- jERQqYwAbcmO/Q5D/mochyxarXj7fI2CcZg8b6ZrYXPFKlNvGOEs9lo2XKfWTdkLl0D1
- jHJw==
-X-Gm-Message-State: AB4q+uEs39g/Eaxc7dX7bZ2eHypqFJ/zEY4P4RyqIkq2zKVxrjcDIARi
- RY8meCayBUqmStGOg0Z9Jt9ygotgaIjOD7lHINkm6nK5zQnzcUjIKa1iqYxlFRYOHBg=
-X-Gm-Gg: AZFdTZcjcaaL91SRN4yKGN+LSIqmJ0k4EZ0v96FfsS0phYdPDIkDwblPzI6jOpSZsQz
- wFbrNuLQM/bPqEodEpbLKqZ7XCV3ZGoz6HSRFgDk/ZtMB2OYKplhgi388fYDHcRp3Z26UON3khx
- M/lp1lrZEkD27gbAwtDSj9w4Y/xrXP3l/ZVly1ccz1sj5yHxkZcB5eVBEtH/mzrMiBcJZB+IHLy
- wx1688kIhFl8Z3xNIp3t33ExgLrmMGTOgMxzSblDxdT6pQZnO2W7xTf44NPnSEbN5uCO+p418Oe
- 3eXf0MndUnUYEDMdLcjSvW0+DXaP5HAYrEUhNIL90AIVkRR04Xrr3V5BfS2MOzdVnDgx0VHUtaN
- fPRK+h2MwRWLdMImxjaHexTwyUei8xVFVOFuDGeYxNuK0zWduJ2vIFfoQmsleGVO4dp8QOUPKA6
- ERKVVD6kw06ltthWRt49VC5TbatKrEkxaZ3EE3j4rO/LNUHAHWNIUzxrcykH0XYYWk6UBTy50gM
- LwpXMnLf482Fh2CRvlW8ma81GxUmrFylz5HZGQJoEMvt9YNySFpgyNydRS2E70CbwSRKeiiPMC2
- FZbFrJcdcBrJ+q0mt2Bq+oV5CcJZgxqVh5GAneMZ0r9t39PAFJvzg6WelMRui0tMxIovWI2nMWx
- 8Fg5TVnU1Ycj3Fb4qAq8RNY1giqBvq8HgRrPuO7FDDWzbUR6BTxMmkVhuhqrjkqInTPU6iuD7+t
- W/Vqse4ipj
-X-Received: by 2002:a05:6214:3d89:b0:921:2f46:6c7b with SMTP id
- 6a1803df08f44-923fc077628mr182781746d6.26.1797350657843; 
- Tue, 15 Dec 2026 08:04:17 -0800 (PST)
-Received: from freyja.local (dynamic-acs-24-101-237-33.zoominternet.net.
- [24.101.237.33]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-924269d64fdsm13617466d6.12.2026.12.15.08.04.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 08:04:17 -0800 (PST)
-From: Alexandre Bury <alexandre.bury@gmail.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 3/3] drm/i915/hdmi: Allow fastset for GCP changes at 8 bpc
-Date: Tue, 15 Dec 2026 11:04:14 -0500
-Message-ID: <20261215160414.1777848-2-alexandre.bury@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215152539.1736889-3-alexandre.bury@gmail.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797352224; x=1828888224;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=DBqtunTYrn2MFMV2yyX+knsKNhhsEh78bHsczRYh2Bw=;
+ b=CHnWUfxLpR4j5nmGU0PZ5lRdzFljBKQ/G+edYUM3RtSrNNwEnW1A1cLT
+ zd50P33p4TW/yZ/UZyqnI6725U1cbSkOjAwrsKd9y++3nkmJXJHJbplj0
+ 5voJlsDB1Y32G6oyFqBgjGjGbbRH9lgC+jATHM1ULrX0d0CepWcFJdhNP
+ QaEUWGMZZkWBEuZ9KPXJcv+Ti5JD5YLo97N9hPty2En7hXXqAEQpvDkB9
+ lMikE1ZDVFwj6xqE5dFUUsYwlSLnHYsG6WOySZqFt5ZzPN2XMXl9HkFTT
+ bIeJsLJvszQIRwS19jxfnyB6oDXJ3qxS+pi0iQWWFWoR1e/14opDsG/Ig w==;
+X-CSE-ConnectionGUID: 0CirfFmoTMuQBSHThw1erA==
+X-CSE-MsgGUID: RFb2YkbOSeGwkw9mvhQ2mQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6273601"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6273601"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 08:30:23 -0800
+X-CSE-ConnectionGUID: jLNxTDsSQ2Oi42pKYXqYUg==
+X-CSE-MsgGUID: 3Hnfs4TPRw21I2Bx4fdVIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16981037"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.164])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 08:30:20 -0800
+Date: Tue, 15 Dec 2026 18:30:15 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Alexandre Bury <alexandre.bury@gmail.com>
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
+ uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ jani.nikula@linux.intel.com, chaitanya.kumar.borah@intel.com,
+ ankit.k.nautiyal@intel.com
+Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI, SPD and vendor
+ infoframe changes
+Message-ID: <ayFrF5p8OV8gA8cB@intel.com>
 References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-4-alexandre.bury@gmail.com>
- <sashiko-outbox-269990@kernel.org>
- <20261215152539.1736889-3-alexandre.bury@gmail.com>
+ <20261215012727.785000-3-alexandre.bury@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215012727.785000-3-alexandre.bury@gmail.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,26 +74,267 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-I've now also tested the live GCP change on an older platform: a Jasper
-Lake mini PC (display 11) with an HDMI monitor at 1920x1080 and 8 bpc.
-Its firmware lights the monitor on pipe B with only the AVI infoframe
-enabled. I booted with no fbdev client (drm_client_lib.active=none) and
-no compositor, so that the first commit after boot was a property change
-on that pipe, without DRM_MODE_ATOMIC_ALLOW_MODESET.
+On Mon, Dec 14, 2026 at 08:27:26PM -0500, Alexandre Bury wrote:
+> On HDMI, any change in the AVI, SPD or vendor infoframe forces a full
+> modeset, which blanks some sinks for seconds. Two common cases:
 
-With the series, that commit was a fastset: it enabled GCP and SPD and
-rewrote AVI on the running transcoder (infoframes enabled 0x10 to 0x31),
-with no state checker mismatch, and the next property commit was a
-fastset too. Without the series, the same commit fails, on
-infoframes.enable, avi and spd.
+The video DIPs may not be double buffered, and the transmission
+line (and/or double buffer update point if the DIP is double
+buffered) may be different for each DIP. Live updates of the
+DIPs might therefore result in corrupted infoframes being sent
+out.
 
-That first commit also has to turn HDMI audio off: with audio on, it
-raises the minimum CDCLK from 74.25 to 192 MHz, and a CDCLK change needs
-a full modeset on that platform, with or without this series.
+To make this sort of stuff actually safe we'd need to figure out
+the double buffer behavior and transmission line of each DIP, and
+then come up with a way to make sure the update is atomic.
+Unfortunately that stuff isn't really documented for older hardware
+so this would potentially require some amount of reverse
+engineering.
+
+> 
+> - Setting the "content type" connector property, which only changes the
+>   content type and IT content fields of the AVI infoframe, as gamescope
+>   does when it starts.
+> - The first commit after boot, if the firmware sends other infoframes
+>   than i915 computes: e.g. AVI only, or an AVI infoframe that differs
+>   in scan mode, active aspect or RGB quantization range. i915 also sends
+>   the vendor infoframe to sinks whose EDID has an HF-VSDB or HF-SCDB, or sets
+>   HDMI_Video_present, even for VIC 0 without 3D.
+> 
+> The transcoder can send new infoframes without a modeset, so program
+> the change instead. On DDI platforms, let a fastset turn these
+> infoframes on or off and change their data, and write those that
+> changed in intel_hdmi_fastset_infoframes(), which now runs in the vblank
+> evasion critical section. Writing one turns its DIP off while the data
+> is loaded, as hsw_write_infoframe() always does ("Data should be loaded
+> before enabling the transmission through the DIP type enable bit",
+> VIDEO_DIP_DATA), so the sink may miss one transmission of it. The
+> post-commit state checker still compares all the infoframes with the
+> hardware.
+> 
+> Rewrite the HDR (DRM) infoframe the same way, only if its data changed,
+> so that a fastset that changes no infoframe doesn't touch the DIPs. Its
+> enable bit still can't change on a fastset.
+> 
+> This also makes fastsets of the "aspect ratio", "Colorspace" and
+> "Broadcast RGB" connector properties, as
+> intel_digital_connector_atomic_check() already intends. A new AVI
+> quantization range or colorimetry is then written in the same critical
+> section as the CSC change.
+> 
+> Only HDMI outputs are affected: DP and LSPCON outputs don't have the
+> INTEL_OUTPUT_HDMI type. Platforms without DDI keep requiring a full
+> modeset, as intel_hdmi_fastset_infoframes() only handles the DIP
+> registers of DDI platforms.
+> 
+> Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18095
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Alexandre Bury <alexandre.bury@gmail.com>
+> ---
+>  drivers/gpu/drm/i915/display/intel_display.c |  20 +++-
+>  drivers/gpu/drm/i915/display/intel_hdmi.c    | 104 +++++++++++++++----
+>  drivers/gpu/drm/i915/display/intel_hdmi.h    |   1 +
+>  3 files changed, 99 insertions(+), 26 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+> index 008c593aa..c6b35c1e6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5253,6 +5253,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
+>  	struct drm_printer p;
+>  	u32 exclude_infoframes = 0;
+> +	u32 fastset_infoframes = 0;
+>  	bool ret = true;
+>  
+>  	if (fastset)
+> @@ -5607,11 +5608,22 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  	if (current_config->vrr.enable || pipe_config->vrr.enable)
+>  		exclude_infoframes |= intel_hdmi_infoframe_enable(DP_SDP_ADAPTIVE_SYNC);
+>  
+> -	PIPE_CONF_CHECK_X_WITH_MASK(infoframes.enable, ~exclude_infoframes);
+> +	/* rewritten on the live transcoder by intel_hdmi_fastset_infoframes() */
+> +	if (fastset)
+> +		fastset_infoframes = intel_hdmi_fastset_infoframes_mask(pipe_config);
+> +
+> +	PIPE_CONF_CHECK_X_WITH_MASK(infoframes.enable,
+> +				    ~(exclude_infoframes | fastset_infoframes));
+>  	PIPE_CONF_CHECK_X(infoframes.gcp);
+> -	PIPE_CONF_CHECK_INFOFRAME(avi);
+> -	PIPE_CONF_CHECK_INFOFRAME(spd);
+> -	PIPE_CONF_CHECK_INFOFRAME(hdmi);
+> +	if (!(fastset_infoframes &
+> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_AVI)))
+> +		PIPE_CONF_CHECK_INFOFRAME(avi);
+> +	if (!(fastset_infoframes &
+> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_SPD)))
+> +		PIPE_CONF_CHECK_INFOFRAME(spd);
+> +	if (!(fastset_infoframes &
+> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_VENDOR)))
+> +		PIPE_CONF_CHECK_INFOFRAME(hdmi);
+>  	if (!fastset) {
+>  		PIPE_CONF_CHECK_INFOFRAME(drm);
+>  		PIPE_CONF_CHECK_DP_AS_SDP(as_sdp);
+> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
+> index f98d574a9..0d60e36e6 100644
+> --- a/drivers/gpu/drm/i915/display/intel_hdmi.c
+> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
+> @@ -1237,28 +1237,82 @@ static void vlv_set_infoframes(struct intel_encoder *encoder,
+>  			      &crtc_state->infoframes.hdmi);
+>  }
+>  
+> +/**
+> + * intel_hdmi_fastset_infoframes_mask - infoframes that a fastset can change
+> + * @crtc_state: the new CRTC state
+> + *
+> + * Returns: the infoframes.enable bits of the infoframes that
+> + * intel_hdmi_fastset_infoframes() can turn on or off and rewrite on the live
+> + * transcoder, so that a change in them doesn't need a full modeset. The data
+> + * of the HDR (DRM) infoframe can change on any fastset, but not its enable bit.
+> + */
+> +u32 intel_hdmi_fastset_infoframes_mask(const struct intel_crtc_state *crtc_state)
+> +{
+> +	struct intel_display *display = to_intel_display(crtc_state);
+> +
+> +	if (!HAS_DDI(display) ||
+> +	    !intel_crtc_has_type(crtc_state, INTEL_OUTPUT_HDMI))
+> +		return 0;
+> +
+> +	return intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_AVI) |
+> +		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_SPD) |
+> +		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_VENDOR);
+> +}
+> +
+> +static bool infoframe_is_enabled(const struct intel_crtc_state *crtc_state,
+> +				 unsigned int type)
+> +{
+> +	return crtc_state->infoframes.enable & intel_hdmi_infoframe_enable(type);
+> +}
+> +
+> +static void hsw_update_infoframe(struct intel_encoder *encoder,
+> +				 const struct intel_crtc_state *old_crtc_state,
+> +				 const struct intel_crtc_state *new_crtc_state,
+> +				 enum hdmi_infoframe_type type,
+> +				 const union hdmi_infoframe *old_frame,
+> +				 const union hdmi_infoframe *new_frame)
+> +{
+> +	struct intel_display *display = to_intel_display(encoder);
+> +	bool was_enabled = infoframe_is_enabled(old_crtc_state, type);
+> +	bool is_enabled = infoframe_is_enabled(new_crtc_state, type);
+> +	intel_reg_t reg;
+> +
+> +	if (was_enabled == is_enabled &&
+> +	    (!is_enabled || memcmp(old_frame, new_frame, sizeof(*new_frame)) == 0))
+> +		return;
+> +
+> +	if (!is_enabled) {
+> +		reg = HSW_TVIDEO_DIP_CTL(display, new_crtc_state->cpu_transcoder);
+> +		intel_de_rmw(display, reg, hsw_infoframe_enable(type), 0);
+> +		intel_de_posting_read(display, reg);
+> +		return;
+> +	}
+> +
+> +	/* turns the infoframe off while it writes the data, then back on */
+> +	intel_write_infoframe(encoder, new_crtc_state, type, new_frame);
+> +}
+> +
+>  static void hsw_fastset_infoframes(struct intel_encoder *encoder,
+> +				   const struct intel_crtc_state *old_crtc_state,
+>  				   const struct intel_crtc_state *crtc_state,
+>  				   const struct drm_connector_state *conn_state)
+>  {
+> -	struct intel_display *display = to_intel_display(encoder);
+> -	intel_reg_t reg = HSW_TVIDEO_DIP_CTL(display,
+> -					    crtc_state->cpu_transcoder);
+> -	u32 val = intel_de_read(display, reg);
+> -
+> -	if ((crtc_state->infoframes.enable &
+> -		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_DRM)) == 0 &&
+> -			(val & VIDEO_DIP_ENABLE_DRM_GLK) == 0)
+> -		return;
+> -
+> -	val &= ~(VIDEO_DIP_ENABLE_DRM_GLK);
+> -
+> -	intel_de_write(display, reg, val);
+> -	intel_de_posting_read(display, reg);
+> -
+> -	intel_write_infoframe(encoder, crtc_state,
+> -			      HDMI_INFOFRAME_TYPE_DRM,
+> -			      &crtc_state->infoframes.drm);
+> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
+> +			     HDMI_INFOFRAME_TYPE_AVI,
+> +			     &old_crtc_state->infoframes.avi,
+> +			     &crtc_state->infoframes.avi);
+> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
+> +			     HDMI_INFOFRAME_TYPE_SPD,
+> +			     &old_crtc_state->infoframes.spd,
+> +			     &crtc_state->infoframes.spd);
+> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
+> +			     HDMI_INFOFRAME_TYPE_VENDOR,
+> +			     &old_crtc_state->infoframes.hdmi,
+> +			     &crtc_state->infoframes.hdmi);
+> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
+> +			     HDMI_INFOFRAME_TYPE_DRM,
+> +			     &old_crtc_state->infoframes.drm,
+> +			     &crtc_state->infoframes.drm);
+>  }
+>  
+>  /**
+> @@ -1266,14 +1320,20 @@ static void hsw_fastset_infoframes(struct intel_encoder *encoder,
+>   * @state: the atomic state of the fastset
+>   * @crtc: the CRTC
+>   *
+> - * Rewrites the HDR (DRM) infoframe of the HDMI output of @crtc. Called in the
+> - * vblank evasion critical section, so that no vblank falls between the
+> - * infoframe writes and the pipe register writes of the fastset.
+> + * Turns on or off and rewrites the AVI, SPD and vendor infoframes that the
+> + * fastset changes, and rewrites the HDR (DRM) infoframe if its data changed, of
+> + * the HDMI output of @crtc. intel_pipe_config_compare() only lets a fastset
+> + * turn on or off those in intel_hdmi_fastset_infoframes_mask(), and change
+> + * their data and that of the HDR infoframe. Called in the vblank evasion
+> + * critical section, so that no vblank falls between the infoframe writes and
+> + * the pipe register writes of the fastset.
+>   */
+>  void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
+>  				   struct intel_crtc *crtc)
+>  {
+>  	struct intel_display *display = to_intel_display(state);
+> +	const struct intel_crtc_state *old_crtc_state =
+> +		intel_atomic_get_old_crtc_state(state, crtc);
+>  	const struct intel_crtc_state *crtc_state =
+>  		intel_atomic_get_new_crtc_state(state, crtc);
+>  	const struct drm_connector_state *conn_state;
+> @@ -1289,7 +1349,7 @@ void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
+>  			continue;
+>  
+>  		hsw_fastset_infoframes(to_intel_encoder(conn_state->best_encoder),
+> -				       crtc_state, conn_state);
+> +				       old_crtc_state, crtc_state, conn_state);
+>  	}
+>  }
+>  
+> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.h b/drivers/gpu/drm/i915/display/intel_hdmi.h
+> index f94a1fcf0..0b1dd852b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_hdmi.h
+> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.h
+> @@ -45,6 +45,7 @@ u32 intel_hdmi_infoframes_enabled(struct intel_encoder *encoder,
+>  u32 intel_hdmi_infoframe_enable(unsigned int type);
+>  void intel_hdmi_read_gcp_infoframe(struct intel_encoder *encoder,
+>  				   struct intel_crtc_state *crtc_state);
+> +u32 intel_hdmi_fastset_infoframes_mask(const struct intel_crtc_state *crtc_state);
+>  void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
+>  				   struct intel_crtc *crtc);
+>  void intel_read_infoframe(struct intel_encoder *encoder,
+> -- 
+> 2.56.1
+
+-- 
+Ville Syrjälä
+Intel
