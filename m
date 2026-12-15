@@ -2,49 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7248D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB77D606A31F
 	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aV2Y/fQl
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UWR/O6js
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CF3B110FFD5;
-	Tue, 15 Dec 2026 14:59:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 20ADC10FFEA;
+	Tue, 15 Dec 2026 14:59:13 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A9A010FFDD;
- Tue, 15 Dec 2026 14:59:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D947710FFDA;
+ Tue, 15 Dec 2026 14:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797346746; x=1828882746;
+ t=1797346745; x=1828882745;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=TeijuB/8O8tnj0J4U4KOLApOycaVoz7cNDNLbtGIVQg=;
- b=aV2Y/fQl4sXKDTm0dv+BZ6odzVlxad9UPbHhbRrpqnyBZ9QkNRMP07/O
- guyYO9PrWgSfBX+ThjMNYELa16sizF589kN16J8LJhTiLWa3d7/hH2JCT
- iJIPKARpg4OxOA76BUN67QtmLyTGuibK5V/nF/X5bxUuKFe1gq7MsMjKt
- 7BTBRHZmJOfw6a6HfZm0aPeZjUh5O4cNd3gFbrQ+EDYxpIIVO1/WDgrVB
- o/EhMF5z+ulTzx8pCovMWUeHUOzh0hU0wDj5hTGmBXcFh1loYJ65YN7LK
- j2WD4IFP+OuYbcOmPFSfHccTC5T95QbZb3367rJfXSNfG8LR54Q2yXcAo Q==;
-X-CSE-ConnectionGUID: 2RpTTuvLSTeV6fzos+FIGg==
-X-CSE-MsgGUID: M7IV+GQmQIyx7sqA9liqAA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6283188"
+ bh=eYd8HNMf6ZFzvTeP2BcoaKDnK51De4WyM3TfYvdyKoo=;
+ b=UWR/O6jsori6wqFVE1NDSdnmDE/Z8oCj3yD/MQa2RBOP3au73f/lr3aV
+ dJPQgKsyqb+CEKF3/7/fvxwWsxB6KuUt0lNBS50oQcpdmuj0t6R61uqZk
+ yZTOnmI0Eohg2P3YgNvwkphqDgZoTMOWlChLMQj2kFfscqfhgQNlBxID0
+ 8PKUX1CQoZRGg1zvpgn+XOsuAiuVQQlXLJEnQXhg0HWJBgaraWQvq66QI
+ 1h2SKVHbkuBxVHRiXFyjjtBkCkWS4pS3eXb2BR6k2SBaR7pUzi3Am6CwD
+ Op/5gbazXmB4uQkZd7QIc+Qd28VKN0ZTn3dzJNOc4hsI3IkNeNPr4U/k3 w==;
+X-CSE-ConnectionGUID: 3T8M6ywxTlaUCVlF1nVQTw==
+X-CSE-MsgGUID: WZoBbkLzSOCssUYpTrGtHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6283182"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6283188"
+   d="scan'208";a="6283182"
 Received: from fmviesa009.fm.intel.com ([10.60.135.149])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 06:59:05 -0800
-X-CSE-ConnectionGUID: GQnFk/osSBS6SYQ5Y8fUdw==
-X-CSE-MsgGUID: 1KvhF8GAT0iNZevYGlndEA==
+ 15 Dec 2026 06:59:03 -0800
+X-CSE-ConnectionGUID: hAAYgbYiRki12eA/Bzudog==
+X-CSE-MsgGUID: Lk68x0bBShehh/rqvDP6tA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17282156"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17282145"
 Received: from dut-2a59.iind.intel.com ([10.190.239.113])
- by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 06:59:04 -0800
+ by fmviesa009.fm.intel.com with ESMTP; 15 Dec 2026 06:59:02 -0800
 From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Subject: [PATCH v1 09/11] drm/i915/cursor: Program the cursor tone mapping
-Date: Tue, 15 Dec 2026 20:05:56 +0530
-Message-ID: <20261215143558.3437547-10-chaitanya.kumar.borah@intel.com>
+Subject: [PATCH v1 08/11] drm/i915/color: Add the cursor multiplier colorop
+ block
+Date: Tue, 15 Dec 2026 20:05:55 +0530
+Message-ID: <20261215143558.3437547-9-chaitanya.kumar.borah@intel.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
 References: <20261215143558.3437547-1-chaitanya.kumar.borah@intel.com>
@@ -65,62 +66,92 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Program the cursor tone mapper from the DRM_COLOROP_MULTIPLIER colorop
-state. The hardware factor is a U0.10 fraction, so the S31.32
-multiplier is truncated to it by dropping the 22 least significant
-bits. The register is double buffered and armed by the CURBASE write.
-Write it together with the CSC coefficients. A bypassed multiplier
-disables the tone mapper.
+The cursor tone mapper scales the pixel colors by a 10 bit fraction, so
+it can only attenuate. Add a block id for a DRM_COLOROP_MULTIPLIER
+colorop with the range limited to [0, 1.0), and keep the value together
+with its enable state in the plane hw state.
 
 Bspec: 50369
 Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_color.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/gpu/drm/i915/display/intel_color_pipeline.c | 8 ++++++++
+ drivers/gpu/drm/i915/display/intel_display_limits.h | 1 +
+ drivers/gpu/drm/i915/display/intel_display_types.h  | 2 ++
+ drivers/gpu/drm/i915/display/intel_plane.c          | 5 +++++
+ 4 files changed, 16 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_color.c b/drivers/gpu/drm/i915/display/intel_color.c
-index 97ec07ae6d89..54bd4309d64f 100644
---- a/drivers/gpu/drm/i915/display/intel_color.c
-+++ b/drivers/gpu/drm/i915/display/intel_color.c
-@@ -4000,6 +4000,25 @@ intel_color_load_cursor_csc_matrix(struct intel_dsb *dsb,
- 			   coeffs[8] << 16);
- }
+diff --git a/drivers/gpu/drm/i915/display/intel_color_pipeline.c b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
+index a705cd8f57c1..adfe8536ab18 100644
+--- a/drivers/gpu/drm/i915/display/intel_color_pipeline.c
++++ b/drivers/gpu/drm/i915/display/intel_color_pipeline.c
+@@ -15,6 +15,8 @@
+ #define MAX_COLOROP 5
+ #define PLANE_DEGAMMA_SIZE 128
+ #define PLANE_GAMMA_SIZE 32
++/* The cursor multiplier is a fraction in [0, 1.0), U0.32 in S31.32 */
++#define CURSOR_TM_MULTIPLIER_MAX U32_MAX
  
-+static void
-+intel_color_load_cursor_tone_map(struct intel_dsb *dsb,
-+				 const struct intel_plane_state *plane_state)
-+{
-+	struct intel_display *display = to_intel_display(plane_state);
-+	enum pipe pipe = to_intel_plane(plane_state->uapi.plane)->pipe;
-+	u32 val = 0;
-+
-+	if (DISPLAY_VER(display) < 12)
-+		return;
-+
-+	/* The factor is U0.10, the multiplier is in [0, 1.0) in S31.32 */
-+	if (plane_state->hw.tm_enable)
-+		val = CUR_TONE_MAP_ENABLE |
-+			CUR_TONE_MAP_FACTOR(plane_state->hw.tm_multiplier >> 22);
-+
-+	intel_de_write_dsb(display, dsb, CUR_COLOR_CTL(display, pipe), val);
-+}
-+
- static void
- xelpd_program_plane_pre_csc_lut(struct intel_dsb *dsb,
- 				const struct intel_plane_state *plane_state)
-@@ -4407,6 +4426,8 @@ void intel_color_cursor_program_pipeline(struct intel_dsb *dsb,
- {
- 	if (plane_state->hw.ctm)
- 		intel_color_load_cursor_csc_matrix(dsb, plane_state);
-+
-+	intel_color_load_cursor_tone_map(dsb, plane_state);
- }
+ static const struct drm_colorop_funcs intel_colorop_funcs = {
+ 	.destroy = intel_colorop_destroy,
+@@ -91,6 +93,12 @@ struct intel_colorop *intel_color_pipeline_plane_add_colorop(struct drm_plane *p
+ 						     &intel_colorop_funcs,
+ 						     DRM_COLOROP_FLAG_ALLOW_BYPASS);
+ 		break;
++	case INTEL_PLANE_CB_TM_MULTIPLIER:
++		ret = drm_plane_colorop_mult_range_init(dev, &colorop->base, plane,
++							&intel_colorop_funcs,
++							0, CURSOR_TM_MULTIPLIER_MAX,
++							DRM_COLOROP_FLAG_ALLOW_BYPASS);
++		break;
+ 	case INTEL_PLANE_CB_3DLUT:
+ 		ret = drm_plane_colorop_3dlut_init(dev, &colorop->base, plane,
+ 						   &intel_colorop_funcs, LUT_3D_SIZE,
+diff --git a/drivers/gpu/drm/i915/display/intel_display_limits.h b/drivers/gpu/drm/i915/display/intel_display_limits.h
+index 914ffd4fb846..75ffa5da895e 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_limits.h
++++ b/drivers/gpu/drm/i915/display/intel_display_limits.h
+@@ -170,6 +170,7 @@ enum intel_color_block {
+ 	INTEL_PLANE_CB_PRE_CSC_LUT,
+ 	INTEL_PLANE_CB_CSC,
+ 	INTEL_PLANE_CB_CSC_3X3,
++	INTEL_PLANE_CB_TM_MULTIPLIER,
+ 	INTEL_PLANE_CB_CSC_FF,
+ 	INTEL_PLANE_CB_POST_CSC_LUT,
+ 	INTEL_PLANE_CB_3DLUT,
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index debda32cb156..77af5be31111 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -677,6 +677,8 @@ struct intel_plane_state {
+ 		enum drm_scaling_filter scaling_filter;
+ 		struct drm_property_blob *ctm, *degamma_lut, *gamma_lut, *lut_3d;
+ 		bool csc_ff_enable;
++		bool tm_enable;
++		u64 tm_multiplier;
+ 	} hw;
  
- void intel_color_crtc_init(struct intel_crtc *crtc)
+ 	struct i915_vma *ggtt_vma;
+diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+index e260404b01a5..62c96daac094 100644
+--- a/drivers/gpu/drm/i915/display/intel_plane.c
++++ b/drivers/gpu/drm/i915/display/intel_plane.c
+@@ -542,6 +542,11 @@ intel_plane_color_copy_uapi_to_hw_state(struct intel_atomic_state *state,
+ 				fixedmatrix_colorop_to_encoding(fm_type);
+ 			plane_state->hw.color_range =
+ 				fixedmatrix_colorop_to_range(fm_type);
++		} else if (intel_colorop->id == INTEL_PLANE_CB_TM_MULTIPLIER) {
++			plane_state->hw.tm_enable =
++				!new_colorop_state->bypass;
++			plane_state->hw.tm_multiplier =
++				new_colorop_state->multiplier;
+ 		} else {
+ 			blob = new_colorop_state->bypass ?
+ 				NULL : new_colorop_state->data;
 -- 
 2.50.1
 
