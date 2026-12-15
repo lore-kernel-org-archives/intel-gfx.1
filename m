@@ -2,58 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082A6606A327
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3630606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:59:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBEUmsY5
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PBjPAtWA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 95B7010E39E;
-	Wed, 16 Dec 2026 00:37:39 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 609C010E39E;
- Wed, 16 Dec 2026 00:37:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A7D310E2F9;
+	Wed, 16 Dec 2026 00:59:32 +0000 (UTC)
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com
+ [209.85.160.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 869D110EDBC
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 20:21:07 +0000 (UTC)
+Received: by mail-oa1-f44.google.com with SMTP id
+ 586e51a60fabf-486f013db83so459176fac.0
+ for <intel-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 12:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797381453; x=1828917453;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=pjrKS13+L14XfJam3n2oUm4OF/M/W96PtpRKxeul93Q=;
- b=aBEUmsY51RkhLfweqWLxiX+qZQqTIFy9I+SkSIfvpRCMtrNDyMXZgNPh
- m+XaVEfi5EiL+4rCeYwwYoULh1P4lY2hCOhjJej6mlXHc706m+uJ0xDRf
- SQcGei5Otk7UeJJ28aNM9nf0CJioXSGGUVVc6hBhl2gzsGyUoWyoiSHW4
- EnYq9TkK3aeANa6cCozUounGipsx/dX1Hs8ENEy6vQs5KBRrQbAiUWKo8
- BzLhcUmgcYQcWhCI4MYuMp4mwncmBG/zLJCQcoD05kfHFphKQHPArFTui
- Vzh4nQ651h4tdseRKOPrvVSTEf1TNTqAJLTZu1dkTL+DGl7vbJ2f2V7xC Q==;
-X-CSE-ConnectionGUID: 7/C70OYkTuq4d3KqdYCqhg==
-X-CSE-MsgGUID: OGDVV2SzQXK/AP/NyEXHsw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6459585"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6459585"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:37:32 -0800
-X-CSE-ConnectionGUID: ld0DLBBOQsWdDuDxhIqWbA==
-X-CSE-MsgGUID: VqW7LvzyRJ+uybkzGg6pzw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="17010186"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.187])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:37:31 -0800
-From: Ville Syrjala <ville.syrjala@linux.intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org,
- =?UTF-8?q?Andr=C3=A9=20Jerleke=20-=20NaDox?= <andre@nadox.se>
-Subject: [PATCH] drm/i915: Track SSC in crtc_state
-Date: Wed, 16 Dec 2026 02:37:27 +0200
-Message-ID: <20261216003727.5603-1-ville.syrjala@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
+ d=gmail.com; s=20260707; t=1797366067; x=1797970867; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=uWmxVJMYLNoeyR3bSKyfHkFdASge/gEFM69ZhGFEWLI=;
+ b=PBjPAtWAGdk6jdnln9tZGKMjqX6NdGI2jU8jFIwKlN3tpkZW6DP2Dry7jFo1UQwSGb
+ /FlvlmxEEfCrxF0UPRIVe194gFSEaPlYWGsRwW8qBVMR4rwnaDY+s+BsYEfCLwqgc3aG
+ Jay04tqb3pSYWTj1SRuBSXF/LHjBtrCXvjTs4D2guJTd6VGg1H8SIfd7JG14YpVCnsUB
+ 1AqdSEOYEPiiBL+wEHS+XKf8cmpATNglD1NIv3cz5HysJRLVWHnS9HWHQW6KFOJ6qcYT
+ BG4nn81dAKUqJ0N5GoS7vNlybACQ0cY06zOjN8WlkUmxY/I8Ga/m1ROVBfV9unwbxzBy
+ Airg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797366067; x=1797970867;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uWmxVJMYLNoeyR3bSKyfHkFdASge/gEFM69ZhGFEWLI=;
+ b=sp/bBX6WP4504Vi5YKhBn7LRvzh3jF0FQAncllVHgsQeGYUzYQ336grWKWmIXGHhAr
+ wiRYyp07fvBfG8itXsYcbttyrx2qpzi7pe/I8iIAU862BbodINcYbnjDGRdD3SlK9zFQ
+ fqAgigGr1aqtswtXtRKK1t/P/pvtrXX0XXDuHyAjYy2KNzRdP0DaaezbU5d6FMcRp1b0
+ oEHdsfa8m4eAyS0+y4rU1ZxrRl/McFE4mOhK7SukYDvzzEl1epQJYLl/i5Deqh+LSgYo
+ nptxUk5kqXpfh8f6SdyA25HPGfF/y7/Dn1FYdBRyQnnmwjuzYNmkTuYL5IXKpG5QLVzs
+ ejgg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF9OCyXyS9Pp4LNZ0+t9B4YTnoI3Oih0ejX8XbOQwhCf/HlaHJxaj1y9qkZJwIQ9wrdCB5QNIaAXtU=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE2gwpcABAIe+bCKh8EMiMH6CXF6dDZ4hkTO+dCQCxHnU+0Dcjp
+ k05kfFcfZeWF5+0v71bESkBYmqEQGE6+cF9sno6fbYMZSeRiqi6IeEaa7MWxIYxH
+X-Gm-Gg: AZFdTZdVpnRBMPyDdV0nZH+aw4YPDo9r5AKLzcfKwVFfn3/IkbuE88+nQTMooCsIV5j
+ mCtCKyPPlJ8ldwmkJ0wk0HdwE1DvlejLVlZ2/4uz+O8mDnmL+l1OHl5qtrnSeGA4oIc9f+3FXOR
+ sFs4Ab/xQtylDHPpOdNub8fWebcG8ooJV0wNOw7qlUqOoS5udg5FqOsp/8Dl5ZZT74r8+2ptshg
+ XyG2zpw3nfGpanmaU3AXJQ39GNb540wN7ZkIViTqmKVwlOTLJEa9/AcwtZ1ncyvunzu3r6CRdIA
+ HuTOiVeLDKS+PsDcyoCNeOc6r+15HR6kzXPrUdsTX3k+D24bKM/3HYrutw3vmSSZ8+VYAJ78l09
+ p8duESn9AKJ9MgNULbSiFIN4I/ljQIOf89HyQ90m4wbnBZz75q5HLH3gtl6+PaYf7RG0Anz47Op
+ 3m9k3+MiEBaBrbsWqaVN9JAV1yQ/bJhww9c35GRXkDOnrrhjZlrNOzCYEIE5oTw6MYWmzEE9Pxs
+ 89xhoV9spkmpna3mUHPP/OJEPExz2nHO6+n9MgoL0img2esE7lsrnExJbqa/u3/QK4vgAPpJ77L
+ q+KQSOdpGf8GDIjdhxDMTuqeSO+vqAuHXzWRjV6FyAJcHw/XRUvqzuJBbgwrDwMT/diUcP9IvRd
+ t3v4=
+X-Received: by 2002:a05:687c:4291:10b0:448:908d:27e0 with SMTP id
+ 586e51a60fabf-5090c5f6244mr230057fac.4.1797366066632; 
+ Tue, 15 Dec 2026 12:21:06 -0800 (PST)
+Received: from [192.168.1.149] (174-20-121-108.mpls.qwest.net.
+ [174.20.121.108]) by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-506baa1810asm2381637fac.5.2026.12.15.12.21.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 15 Dec 2026 12:21:06 -0800 (PST)
+Message-ID: <11a4bfa8-5895-42f4-9a20-1e408d6cc0bc@gmail.com>
+Date: Tue, 15 Dec 2026 14:21:04 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
+ override bit on SKL/derivatives
+To: Ville Syrjala <ville.syrjala@linux.intel.com>,
+ intel-gfx@lists.freedesktop.org
+Cc: stable@vger.kernel.org, =?UTF-8?Q?Mateusz_Jo=C5=84czyk?=
+ <mat.jonczyk@o2.pl>, "Barry K. Nathan" <barryn@pobox.com>,
+ Holger Raschke <hraschke@freenet.de>
+References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+ <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Language: es-ES
+From: Tim Schoenheider <timrs2998@gmail.com>
+In-Reply-To: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Mailman-Approved-At: Wed, 16 Dec 2026 00:59:31 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,279 +94,30 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ville Syrjälä <ville.syrjala@linux.intel.com>
+v2 also fixes the warning on a Google Pixelbook Go (Amber Lake-Y,
+8086:591c) with MrChromebox coreboot 2609.3, the machine the commit in
+Fixes: was written for [1].
 
-Track whether we are supposed to use SSC or not in the crtc state.
-This cover the current LVDS use cases, and should serve as a
-reasonable starting point for extending SSC support to other
-output types.
+On stable 7.3.8 (Fedora 7.3.8-300.fc45) the WARN fires on every S3
+resume here, 9 of 9 today. With i915.ko rebuilt from the same source
+plus this patch and loaded in place of the distro module: 6 resumes,
+no WARN, one "DPLL0 override bit not set" debug line per resume, no
+i915 errors in the log. Back on the unpatched module the WARN returns.
 
-Smoke tested on PNV with LVDS+SSC.
+So it is not only vendor firmware that resumes without the override
+bit; coreboot does too.
 
-Cc: André Jerleke - NaDox <andre@nadox.se>
-Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
----
- .../drm/i915/display/intel_crtc_state_dump.c  |  7 +-
- drivers/gpu/drm/i915/display/intel_display.c  |  1 +
- .../drm/i915/display/intel_display_types.h    |  3 +
- drivers/gpu/drm/i915/display/intel_dpll.c     | 96 +++++++++----------
- drivers/gpu/drm/i915/display/intel_lvds.c     |  2 +
- 5 files changed, 56 insertions(+), 53 deletions(-)
+The module build and the suspend loop were scripted with an AI coding
+assistant (Claude Code).
 
-diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-index 6e46ec67ca8b..21a695cff17f 100644
---- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-+++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
-@@ -337,9 +337,10 @@ void intel_crtc_state_dump(const struct intel_crtc_state *pipe_config,
- 	drm_printf(&p, "pipe mode: " DRM_MODE_FMT "\n",
- 		   DRM_MODE_ARG(&pipe_config->hw.pipe_mode));
- 	intel_dump_crtc_timings(&p, &pipe_config->hw.pipe_mode);
--	drm_printf(&p, "port clock: %d, pixel rate %d, min cdclk %d, min voltage level %d\n",
--		   pipe_config->port_clock, pipe_config->pixel_rate,
--		   pipe_config->min_cdclk, pipe_config->min_voltage_level);
-+	drm_printf(&p, "port clock: %d, ssc: %s, pixel rate %d, min cdclk %d, min voltage level %d\n",
-+		   pipe_config->port_clock, str_yes_no(pipe_config->ssc),
-+		   pipe_config->pixel_rate, pipe_config->min_cdclk,
-+		   pipe_config->min_voltage_level);
- 
- 	drm_printf(&p, "linetime: %d, ips linetime: %d\n",
- 		   pipe_config->linetime, pipe_config->ips_linetime);
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index 19caae633d29..91dd9d3c9f35 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -5598,6 +5598,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
- 		PIPE_CONF_CHECK_I(hw.adjusted_mode.crtc_clock);
- 	}
- 	PIPE_CONF_CHECK_I(port_clock);
-+	PIPE_CONF_CHECK_BOOL(ssc);
- 
- 	PIPE_CONF_CHECK_I(min_voltage_level);
- 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index 514ca067e139..de1fd7e142bd 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -1151,6 +1151,9 @@ struct intel_crtc_state {
- 	 * work correctly, we need to track this at runtime.*/
- 	bool sdvo_tv_clock;
- 
-+	/* Use spread spectrum clock (SSC)? */
-+	bool ssc;
-+
- 	/*
- 	 * crtc bandwidth limit, don't increase pipe bpp or clock if not really
- 	 * required. This is set in the 2nd loop of calling encoder's
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll.c b/drivers/gpu/drm/i915/display/intel_dpll.c
-index 20fd091cb9db..5bb2acabda20 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll.c
-+++ b/drivers/gpu/drm/i915/display/intel_dpll.c
-@@ -20,7 +20,6 @@
- #include "intel_lt_phy.h"
- #include "intel_lvds.h"
- #include "intel_lvds_regs.h"
--#include "intel_panel.h"
- #include "intel_pps.h"
- #include "vlv_dpio_phy_regs.h"
- #include "vlv_sideband.h"
-@@ -431,6 +430,9 @@ void i9xx_crtc_clock_get(struct intel_crtc_state *crtc_state)
- 	int port_clock;
- 	int refclk = i9xx_pll_refclk(crtc_state);
- 
-+	if ((dpll & PLL_REF_INPUT_MASK) == PLLB_REF_INPUT_SPREADSPECTRUMIN)
-+		crtc_state->ssc = true;
-+
- 	if ((dpll & DISPLAY_RATE_SELECT_FPA1) == 0)
- 		fp = hw_state->fp0;
- 	else
-@@ -1059,8 +1061,7 @@ static u32 i9xx_dpll(const struct intel_crtc_state *crtc_state,
- 
- 	if (crtc_state->sdvo_tv_clock)
- 		dpll |= PLL_REF_INPUT_TVCLKINBC;
--	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
--		 intel_panel_use_ssc(display))
-+	else if (crtc_state->ssc)
- 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
- 	else
- 		dpll |= PLL_REF_INPUT_DREFCLK;
-@@ -1127,8 +1128,7 @@ static u32 i8xx_dpll(const struct intel_crtc_state *crtc_state,
- 	    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO))
- 		dpll |= DPLL_DVO_2X_MODE;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
--	    intel_panel_use_ssc(display))
-+	if (crtc_state->ssc)
- 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
- 	else
- 		dpll |= PLL_REF_INPUT_DREFCLK;
-@@ -1198,7 +1198,7 @@ static int ilk_fb_cb_factor(const struct intel_crtc_state *crtc_state)
- 	struct intel_display *display = to_intel_display(crtc_state);
- 
- 	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
--	    ((intel_panel_use_ssc(display) && display->vbt.lvds_ssc_freq == 100000) ||
-+	    ((crtc_state->ssc && display->vbt.lvds_ssc_freq == 100000) ||
- 	     (HAS_PCH_IBX(display) && intel_is_dual_link_lvds(display))))
- 		return 25;
- 
-@@ -1287,8 +1287,7 @@ static u32 ilk_dpll(const struct intel_crtc_state *crtc_state,
- 	}
- 	WARN_ON(reduced_clock->p2 != clock->p2);
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
--	    intel_panel_use_ssc(display))
-+	if (crtc_state->ssc)
- 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
- 	else
- 		dpll |= PLL_REF_INPUT_DREFCLK;
-@@ -1323,14 +1322,14 @@ static int ilk_crtc_compute_clock(struct intel_atomic_state *state,
- 	if (!crtc_state->has_pch_encoder)
- 		return 0;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
--		if (intel_panel_use_ssc(display)) {
--			drm_dbg_kms(display->drm,
--				    "using SSC reference clock of %d kHz\n",
--				    display->vbt.lvds_ssc_freq);
--			refclk = display->vbt.lvds_ssc_freq;
--		}
-+	if (crtc_state->ssc) {
-+		refclk = display->vbt.lvds_ssc_freq;
- 
-+		drm_dbg_kms(display->drm,
-+			    "using SSC reference clock of %d kHz\n", refclk);
-+	}
-+
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
- 		if (intel_is_dual_link_lvds(display)) {
- 			if (refclk == 100000)
- 				limit = &ilk_limits_dual_lvds_100m;
-@@ -1494,14 +1493,14 @@ static int g4x_crtc_compute_clock(struct intel_atomic_state *state,
- 	const struct intel_limit *limit;
- 	int refclk = 96000;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
--		if (intel_panel_use_ssc(display)) {
--			refclk = display->vbt.lvds_ssc_freq;
--			drm_dbg_kms(display->drm,
--				    "using SSC reference clock of %d kHz\n",
--				    refclk);
--		}
-+	if (crtc_state->ssc) {
-+		refclk = display->vbt.lvds_ssc_freq;
-+
-+		drm_dbg_kms(display->drm,
-+			    "using SSC reference clock of %d kHz\n", refclk);
-+	}
- 
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
- 		if (intel_is_dual_link_lvds(display))
- 			limit = &intel_limits_g4x_dual_channel_lvds;
- 		else
-@@ -1543,18 +1542,17 @@ static int pnv_crtc_compute_clock(struct intel_atomic_state *state,
- 	const struct intel_limit *limit;
- 	int refclk = 96000;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
--		if (intel_panel_use_ssc(display)) {
--			refclk = display->vbt.lvds_ssc_freq;
--			drm_dbg_kms(display->drm,
--				    "using SSC reference clock of %d kHz\n",
--				    refclk);
--		}
-+	if (crtc_state->ssc) {
-+		refclk = display->vbt.lvds_ssc_freq;
- 
-+		drm_dbg_kms(display->drm,
-+			    "using SSC reference clock of %d kHz\n", refclk);
-+	}
-+
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
- 		limit = &pnv_limits_lvds;
--	} else {
-+	else
- 		limit = &pnv_limits_sdvo;
--	}
- 
- 	if (!crtc_state->clock_set &&
- 	    !pnv_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
-@@ -1581,18 +1579,17 @@ static int i9xx_crtc_compute_clock(struct intel_atomic_state *state,
- 	const struct intel_limit *limit;
- 	int refclk = 96000;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
--		if (intel_panel_use_ssc(display)) {
--			refclk = display->vbt.lvds_ssc_freq;
--			drm_dbg_kms(display->drm,
--				    "using SSC reference clock of %d kHz\n",
--				    refclk);
--		}
-+	if (crtc_state->ssc) {
-+		refclk = display->vbt.lvds_ssc_freq;
- 
-+		drm_dbg_kms(display->drm,
-+			    "using SSC reference clock of %d kHz\n", refclk);
-+	}
-+
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
- 		limit = &intel_limits_i9xx_lvds;
--	} else {
-+	else
- 		limit = &intel_limits_i9xx_sdvo;
--	}
- 
- 	if (!crtc_state->clock_set &&
- 	    !i9xx_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
-@@ -1621,20 +1618,19 @@ static int i8xx_crtc_compute_clock(struct intel_atomic_state *state,
- 	const struct intel_limit *limit;
- 	int refclk = 48000;
- 
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
--		if (intel_panel_use_ssc(display)) {
--			refclk = display->vbt.lvds_ssc_freq;
--			drm_dbg_kms(display->drm,
--				    "using SSC reference clock of %d kHz\n",
--				    refclk);
--		}
-+	if (crtc_state->ssc) {
-+		refclk = display->vbt.lvds_ssc_freq;
-+
-+		drm_dbg_kms(display->drm,
-+			    "using SSC reference clock of %d kHz\n", refclk);
-+	}
- 
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
- 		limit = &intel_limits_i8xx_lvds;
--	} else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO)) {
-+	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO))
- 		limit = &intel_limits_i8xx_dvo;
--	} else {
-+	else
- 		limit = &intel_limits_i8xx_dac;
--	}
- 
- 	if (!crtc_state->clock_set &&
- 	    !i9xx_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
-diff --git a/drivers/gpu/drm/i915/display/intel_lvds.c b/drivers/gpu/drm/i915/display/intel_lvds.c
-index 872753478cf2..d2b6f9b7e19e 100644
---- a/drivers/gpu/drm/i915/display/intel_lvds.c
-+++ b/drivers/gpu/drm/i915/display/intel_lvds.c
-@@ -438,6 +438,8 @@ static int intel_lvds_compute_config(struct intel_atomic_state *state,
- 			return -EINVAL;
- 	}
- 
-+	crtc_state->ssc = intel_panel_use_ssc(display);
-+
- 	if (lvds_encoder->a3_power == LVDS_A3_POWER_UP)
- 		lvds_bpp = 8*3;
- 	else
--- 
-2.56.1
+[1] https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16595
 
+Tested-by: Tim Helgeson <timrs2998@gmail.com>
