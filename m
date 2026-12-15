@@ -2,158 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D375C606A31D
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844BD606A31D
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gbYB3rsV
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xFlNtwZA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 701B310EBBE;
-	Tue, 15 Dec 2026 14:04:19 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E659C10EBBE;
- Tue, 15 Dec 2026 14:04:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797343454; x=1828879454;
- h=message-id:date:subject:to:references:from:in-reply-to:
- content-transfer-encoding:mime-version;
- bh=CNJ9IOhBS2uEBT+hSOvwRnAHL7ZMJPn86fi6Ox3XQt8=;
- b=gbYB3rsVwUneERbg8v8t8q0G5X8fWG1RLLcGX9lCZJPxTBmaFEFmkmE6
- pFSN07lmr3SJbE/7AfYGP6WaaZqmg3KUPiMiERCoYTUo4xdRlmAW7ilFn
- tQQKfkMncUZIIXFi7B8kagDShyXzBq7TRx6gCl0bCQrupNaYOmN5DZPWC
- oEhlYnvvw+MZUTiaHFnFdFyv8fb56dnPrROv3MK/iOR0ldY3apjew0G5s
- 5LOKmtkiaM8Z4eONUN+tuPnju4z1OzXG/2zYWVf0djGzofJbuSaj/BUpZ
- 8ApTMRUQLnWEkIdffl3NH33Z3R9OlJAj5yNENHwBR9FhKSnw68F0oNVvq Q==;
-X-CSE-ConnectionGUID: 5wF/zYjIT9+nXAy1bxQBNw==
-X-CSE-MsgGUID: ALggsSH5ToigTmIPotN56w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="657021"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="657021"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 06:04:14 -0800
-X-CSE-ConnectionGUID: 9GmkNfnhQRiy6vxaYoazug==
-X-CSE-MsgGUID: up6WBSI0Tz+gwW4jv5cT8w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="18755127"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
- by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 06:04:14 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 06:04:13 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 06:04:13 -0800
-Received: from BN8PR05CU002.outbound.protection.outlook.com (52.101.57.28) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 06:04:13 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BLinYAAb4Rjc3LNuNwYxb+Tut5NE3C/9BiNQBakrY2+p2jUk6z6AsYKI2+bHozUQnND+vlIw9dw3Qb5e8fnIDApARKjpU8ER/TAc+/3UUUYIntBo21CKmsAAU1MtV/CbyA6u13OTOByk4g1hknsDLPMRtMFvIol8/bBq5Q+uPl97msrpbJgvfQZHS3SrFBp/mbghVg/15KyTco9wOCSm/Ir79/iFMpi1oI0MtiOCCV1znbArl2rSJMneq2RzfBIGrEFSrOAMklmCCjRy1T/+3z3KxbNRLsmU+foPYWzo3duZGnwCUaoqNKwFJkFF4fUe8Oa1v3LACTLwfQfeLdu0Cg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/DaS4n/N29VBMs5Z38bSMTjeluT87CiSAo5qkqtqR9A=;
- b=PoTfdss5L8gn+G3zF8mtC1uE7zaDD8sHg1lEjdGGgFt6rBIW97mY7pGzdAfwGyEk6HhvjCCF0Z/tJd6+DnLvLukGTCYKm8DVHLOhvBygdKzM1acIzAKKaHpn76DkJkNUG4DT2kTXWocAUm+ZMuF5iASQviD7sVvtYpTD4NwW3LKmu+g8k+q7Mua/IyoBMhKH6FC3lrm+bwO9jPXh6HnRwY6DeVROhK2g68/FRh8Rd5F8V3Wt0ojvmmLDGDq/qf16ACtTIasaRcwiST4JSvcobfNEyF9SJW5Sl8BztfBBFXWJ6aSq7mtuWcZf1P8p5G1O9NLW/0N2LTfgt9CTvGIjFg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21) by DM3PPFE9989E69E.namprd11.prod.outlook.com
- (2603:10b6:f:fc00::f5a) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
- 2026 14:04:09 +0000
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 14:04:09 +0000
-Message-ID: <317df489-3678-42b0-a8e8-b98f1502f217@intel.com>
-Date: Tue, 15 Dec 2026 19:34:02 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/18] drm/i915/display: Sync tiled displays with
- pipelock
-To: Suraj Kandpal <suraj.kandpal@intel.com>,
- <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
-References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
-Content-Language: en-US
-From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <20261215032321.1614255-1-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0212.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1ab::9) To LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13F1610EBAA;
+	Tue, 15 Dec 2026 14:28:00 +0000 (UTC)
+Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com
+ [203.205.221.173])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7AC6010FF7D;
+ Tue, 15 Dec 2026 14:27:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1797344870; bh=DO7nHJpGmNkXjHxOcCULZPggMzuPYkpwhVUxGZ7wuUQ=;
+ h=From:To:Cc:Subject:Date;
+ b=xFlNtwZANSkggPaqjE9wMVsQwBG8f98osQdHyAPRfMFhTpGHXVnrJdogzgmcVGWa2
+ ZMGE+j21edUpk0UcN6+Y0JuA+p7aeE6rqE8DbNoCbsRTApiwFhqMPHJIWhro48kM4c
+ G2QXVO2pJeIIshS3B4CDAZNY/6hf6uAIPPfXRDhU=
+Received: from ThinkPad-T14 ([180.212.159.248])
+ by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+ id 6F107243; Tue, 15 Dec 2026 22:27:49 +0800
+X-QQ-mid: xmsmtpt1797344869tvoc8zc0n
+Message-ID: <tencent_0D88FBE79A3B406F2ACB87A487F43E93D707@qq.com>
+X-QQ-XMAILINFO: Od8VqZhFMB3NGBQJ2LCjnqEWAChBtnmNyUOn0SayifTJf7PjaDSRC19VuTRxQ/
+ vAan4Dto/s4ssPpjKoUMgJP08BV5Q0TA+8V4agcni1Tb4i2JHpUV56jjBzuPyr7SGDX8HswCVSOL
+ bgCBDHLP2JrYR/fm50AQBYO9yemw23EzU/BxzzoJFtrfdQNaKLBQ3pAeyKffnsONPXDJVkv/HRAb
+ EYGhAVmgIpyk4Eoxt22MTtfnK1oMr6Os8h1w3erXZviN3ehKJwkTpT4AbGvmpL2vXTbJCH/u0ol4
+ 5tP5Mdl8hsO9ahaAM3Y6Ay3lLLo3tr6tWaVknUQu0zkmLBPw3Z+E73RQfdcUkPg4dn++ehn0Yd5l
+ lBeicEVDV9zT3g0tg8bMmvkoH+jViMEMg9jDilxyLMJyI2qrg1+n8UMlwCfePS0EOdf6yOKBm2Cc
+ JqicbjTAzXfK+RsITFVnJM3jpJV/+7SzoDaOMnYC+NW+QBdtlDQ1Lhm/TUkYdHiZFbqPGTazM+dY
+ UdwIp5VWo6LO1qD49eZM+LzY4EeThadK9JA1AHlhZmlnUbhv+ykwMM5xpjBx0X2iR1VRs3SL0Oyf
+ NNECJif6GIKraacjGMt4TYKt6hxW6ezIvekuSVsIw9RSBUFInr17HhnrPSUbbCRkHYABNISS1+U3
+ 2vtwV19vK9s+U1uDVUG3XGzDF0ExvyNnYP4iCuvbhWoT2bsBb7Wj7ShqZOuq8WJIS5hU7Tl1Z6Zk
+ QYw2b1zCkau4UrTnxX2KOaLmj9dB7HDSrDAe4/t9gVjHhGJH8egksSZHn4ENJGyM67CyUCD/+tfP
+ 338Zw17cPSmA7XW6eSMVk21YRiZGpFxvO38MmNgAC2WJdprLWaHXMAplCYJmGmvar6kjpxYizd4Q
+ Wnv3lCkPIFGQV3iaSPSX4sixR50kMX2ivY32IGeOH5k9tr+GlwnR3TOxaAcaUxNTacicBTPpcxY0
+ I5CUtAPTGiFMyLiupNDwFFFRchkosV4dAfdpBRlL7v0hJttc+yKxiRpISHg1rX3/G7Q7pIkp8QD+
+ gz/HmA8g==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Yitian Shao <fighters390@qq.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Subject: [PATCH v7 0/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP
+Date: Tue, 15 Dec 2026 22:27:48 +0800
+X-OQ-MSGID: <20261215142748.193004-1-fighters390@qq.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|DM3PPFE9989E69E:EE_
-X-MS-Office365-Filtering-Correlation-Id: b631a2f3-dfbe-4988-4261-08df5ab44a1c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261009221227099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: pZ5m1zKUsLaPhTC1BD9QymurFQPr3+qDxI3MEdZtCKkLyBZRhVx7nVpz03xL9JBgaiRg0QoEsnk8PNCOMyGHlBuYO1TGcSeKfX5CRqCL5vDgsja1J1ZAYNS9SZAiT/F5OEbzxEl5pEktcKkrCkWS127hcIXavxojJkmaRuBLMYX+1aYLXZ59QEwpAAzSmNJfPHLRzY/NPckFbcWNGt/IiXyHGf75QuV5oNCrlRulJQwMWBYF105QdvIz/tLzUMaoooozHzB/QjbOw5gHiVlRPw9EQ8KgpNIfllJ72CUn/oZ/8lHtyrKlhI+iRrVAxVAy+I9N9f4SvCwojQYaRR0unxyQDfBHlHPeLGlgM7PozS2dgZsyh+aA0Cgbd6TrHmkkHOlnpJcorSJcXGgSmAs60yf+Ax1KIdoYwG31P068h9hfjamzP6LtHxveBHwXMe5hq54J7jX/S6reVaQBmz852udAxpghpvISVaCV38RpMAPXqNLyYgAcDd1ecp9vcjXc3H/pE4JKp5ZnOcuAlLMzzN78Xpuafwxasi/zylwtwRvQPTsPhcJ7sD7tMzZlKbDvohun/raOdVkdxTASnTzkmWnusp4RsomSiV7peu4I9N8NOBPpBkHHAtBpvfrxZI93h8zUPcvLcEJ8d5OyLBdsPm7W6cZVYXq8C3jxDT4x38Y=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR11MB148960.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZFI4ZGI4WE9KeHRBQW5yUTNvYUNCL21qOVA1c3JMVE5scUtOQVlINGczZVU5?=
- =?utf-8?B?SllqWDVKLzlHenNaVkRSeVNqZlhEY0RVSkZzRW1oNmkzY0l0bngxYVhpRmhM?=
- =?utf-8?B?bnFEU3RjdjBxL3dhd3VFMXBlM3BTV08waTlwT1NmZisvWS9Kb0pUTVhYWVpu?=
- =?utf-8?B?Tk8rdzlDM0FRZTdjaHk1U2hMWmpseHNyVGJOODAvMmxYVlY0b1lLMzR6M2Fi?=
- =?utf-8?B?UmlMNmQ5eDZSRE56WUFHOWlxSGVEOCtvc0dhZ0FucjlRRU1MSlZNNDQ4cjBl?=
- =?utf-8?B?NkVaM25pbE9sZW1sVDVPeTdkRzlhVUxlUy9CZ1FlR2tHeDVqSHFOQ3g0OWZ5?=
- =?utf-8?B?d2p4QjQ4M1Y0Q3g1dTBzYldGRWh6cjZzak1UZ3plWFd5WTlPZkNsc0hWbWE5?=
- =?utf-8?B?VDZnTWJMcEUvN0E5eXRqUXoyT01lVjlZeTl0Uld2OVUrbTBqeThWK3VKNVg5?=
- =?utf-8?B?eXJuZTR4Q2pVRTZtaE9xaFVZcmhTMkVoZy9hTkNLcnRxc29ScGRZMy9jVjZH?=
- =?utf-8?B?dTcvQWxxazJWTC9XcXlJZkQ3RFpEYzgxdjRvc2Y4QWFJNE9oQmxzdkRsQXM5?=
- =?utf-8?B?ekdkQjJxOFBvcWljTXdJYzRNbjFrUUpFblB0THJNZ2ZJb1J1V1o1endOT0tm?=
- =?utf-8?B?Yzd4RjRiZFdGZzdqMkN2OUp4TFNmbzVGUUNOUWprblZ5eFRTbVR4czhYMlZI?=
- =?utf-8?B?Z05MYnNHUVpXSHkxblc4UE9LWGF1M2x4T29ONGZsOGhFdk94VjRlWHNQRWlw?=
- =?utf-8?B?dW91ajR0VXJLTFlnclJ4c0dOY05DOG5wbnRnOGNWTnpyT0hDSkJNaDhadmdP?=
- =?utf-8?B?T0VKTHZrTVoranpSODI4bHRRNm5kTHhWb1hSU01mVWlIZStNNHhkSHQxMHVK?=
- =?utf-8?B?ellNNlpmQ2dhaEQ4MVBrWUxMY0pMN0RCaW03RjZlUTNRSEhrQzg1QmM1QWw2?=
- =?utf-8?B?UGpjc0toREVXOGphcTU1UzZDOGRBY0x2bjVPZllaK1VXRUh5MW8zaXhORjdJ?=
- =?utf-8?B?YjVDUEZlemZUSDgyUGpUU0k5QjlSWVk1Q251K1lzU1UvU0crckpZTGI4VEhD?=
- =?utf-8?B?Vlg5YnljcVdJbzhYeDFGbWRONjZDb1c3RG80eDFZOXNld1B4QTZhTXEySkdE?=
- =?utf-8?B?a0hFNFZTeDlxdGwydDF1SWlyQXFVKzJMNXRvRDJDUVZ3L3BCNkdPc2pJUFl3?=
- =?utf-8?B?bnRGTGxJek15TVRhdkFFYkdvYmczbS9CaHhNQTBYVjdrVjg1RVdpSnB3dkdU?=
- =?utf-8?B?VTU3Tk9uY0xuSGMyS0orcWFRUDJTTnJKekdEWE1nWGhVR2RqVm9YMTN3Q1Iz?=
- =?utf-8?B?MGltQUNqbDdYQWk3WHV2cDhRSFp1RWREbm12WUVNMlcrQVgzNS90ckdhK0JM?=
- =?utf-8?B?QitYbTVDelhnaUw1VHMvSVNXb0RjNDhhTTVwTlA5MWFuUGpQM1MrUWRmSzNp?=
- =?utf-8?B?eWhJVFVmSkxPTy95MDlPTzAvVDhTSmhFcVB1eVp5SktTa0lzck96bzZTV3Fw?=
- =?utf-8?B?NFB0bDArb0RTOUdTVEhpbTRKMEZxSnEwL2JzU1g2M0kwWm1ldmdYTWxZcjk5?=
- =?utf-8?B?UnR0dVpPbGE1YkZIaXJlTFhsOEFOeElkWXV1ZGtPeXJGQUZtTy9aTnE2d05q?=
- =?utf-8?B?eEJZSGwwaHNVT2xLdWdMM2RXNSsxWk5pcG5zVGtyOWNjWEN3bWFDVE1hdExW?=
- =?utf-8?B?VEtMdkZYWG96RkhaOEpSSzZmUVZOQ0lLUFVlYVZBWS9oSnR0dG55WG1qVUZV?=
- =?utf-8?B?V2VFTityUkd0OTY3WCt6ZGI3TGt1b2p4cTdJbzhYODEzYUVrdUxaYXBHVk84?=
- =?utf-8?B?V0hqV1RWNHdFamswRDVweC9ydmhidmJSQitJMjc1ZXVCb01QTlkvOGxyODNm?=
- =?utf-8?B?aThKaFFwL1lnSFphZHlGNU15TkRqUy9FWDA4bE9WYkVQK2FEMGtoRnBxMldi?=
- =?utf-8?B?S3VHbEtzZEZERzhKUUEyRFAyWTRwWnorbVNaUHN6YkgveCtGamNIQmVYamRj?=
- =?utf-8?B?d0RMelJPaGxaVUZFNzBTOC8rOXpXMktDNlk3QWtmaEU1YjJrRWZtWW4vc3V1?=
- =?utf-8?B?NktIRU1ORnlyUG1mcUkwSWFQaGtQY2swUDgwUEVvMW12RW5sZzBDNENrQUdz?=
- =?utf-8?B?OXZ2cHFRZjFQRnUvMWh2TWx5VHVKTkVHbnRSMk93VUc5VDEvdHJCdURVYTQ3?=
- =?utf-8?B?SjVrK25jNjV6NDB6VVZNRWRHYlNRcnQ0Yk5leEVKVGRCOXBUbm9ZOThTUUYz?=
- =?utf-8?B?Wk1YdGhUcm10cmdrQmhyL1VHNEd6WDVSN3VlMnpiSFl5TEFMdGdDYW5MMWRZ?=
- =?utf-8?B?MFRxNWk0UThkN2wvazM3T09FT2VGOTBOSFVWT00zUkJIdHVLU3pFUjJDSlRZ?=
- =?utf-8?Q?A2a0MEgzNOZwSIwU=3D?=
-X-Exchange-RoutingPolicyChecked: fYya/HW/3v3EsUdvwHdKgPDUxuVoyBaKiCjjVW5rxSJa+bDJ86K3DhiekSG8QsNXxPwl/Okw1SmA7HHBUmKK4UQhqg0S3LswiNUuwwdx79fxGsAqANHWWnZxQtUazWaTRXQn/rmYDVRfOrm1Jrz4H4VKIAXKD7tO4gN3xycoa0d6bo/vZhCpOm/mBXmlPrRkOMHz9fqjIMjEVvVSURRUbQ+Pz0GA3WvIKM6Sf+ASf92C0atYcPe1SFqOm64bNE3VGwiFnthZhHPlr1AJ+iCqLaO1vqzs1xO+WnhkFtCdrzUHRnLvyPEbnFXgC5tTo7YgTApNe+ZMPFoSw8H4hkQN8g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b631a2f3-dfbe-4988-4261-08df5ab44a1c
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:04:09.4725 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: clbPbKWtA7l7oXDU5a1jve6liFZzjG6cIV/dWikAKiMRhTLrb4PuZu/bgvTYB1kN7nlYBZd9FSVUBIVAIiaQ4UkCC4rbfi6/LcJzdQs3gw8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPFE9989E69E
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -165,103 +62,104 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series makes HDR work on pre-ICL eDP panels that decode the metadata
+through the Intel AUX HDR interface instead of a gamut metadata DIP.
 
-On 12/15/2026 8:53 AM, Suraj Kandpal wrote:
-> Port sync is deprecated from Xe3p onwards and replaced by pipelock, so
-> the tiles of a DP tiled display currently run unsynchronized on NVL.
-> This series syncs them with pipelock instead.
->
-> The port sync topology is reused, renamed to primary/secondary. With
-> pipelock the secondary is set up as a local genlock secondary of the
-> primary in TRANS_DDI_FUNC_CTL2, the primary is enabled before its
-> secondaries, and the DP link is no longer held in idle. The tiles need
-> the same PLL, timings and SDPs, SSC, PSR and CMRR are kept off on them,
-> and the guardband is raised to the largest one in the group. A link
-> training fallback on one tile is applied to all of them, so they stay
-> in sync.
->
-> Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Patch 1 removes the LSPCON check from intel_dp_has_gamut_metadata_dip(),
+which made the helper answer the wrong question.
 
-Hi Suraj,
+Patch 2 attaches HDR_OUTPUT_METADATA on eDP when the panel's TCON advertises
+PQ decoding, and skips the infoframe when no DIP is available.
 
-The series looks good to me. Just a couple of last things:
+Patch 3 refuses HDR support on an LSPCON whose port cannot transmit the
+gamut metadata DIP.
 
-- Patch 09: fix Xe3 -> Xe3p in the DOC, which I think got missed from the
-   last version.
+Patch 4 writes the content luminance unconditionally.
 
-- Patch 10: the comment above the HAS_PORT_SYNC() check is stale since
-   7b308d9d496d ("drm/i915/display: Allow port sync on PTL"), perhaps update
-   it to say port sync is defeatured from Xe3p onwards.
+Patch 5 makes a metadata change force a full modeset on connectors that use
+the AUX HDR interface, instead of relying on mode_changed, which
+intel_crtc_check_fastset() clears again for a metadata-only change. This is
+the fastset issue Ville described: the AUX HDR interface also sets up the PQ
+decode and the segmented backlight, so the TCON has to be reprogrammed even
+when nothing else in the mode changes.
 
-- Patch 13: a minor modification of the branch device check, as suggested
-   by Sashiko, to use the downstream port type instead of the HDMI sink 
-check.
+v7:
+ - Fix the threading: the patches now reply to this cover letter. The
+   previous version was sent through a mail provider that rewrites the
+   Message-ID header, so the In-Reply-To of the patches pointed at an ID
+   that did not exist as delivered. The patches are now sent in a second
+   pass with an explicit --in-reply-to pointing at the delivered cover
+   letter.
+ - Patch 2: require the backlight to be present in
+   intel_dp_aux_is_hdr_backlight(), so the HDR metadata property is not
+   attached when intel_backlight_enable() would bail out and leave the TCON
+   unprogrammed. Reported by Sashiko. The Reviewed-by is kept since this
+   only adds a guard; Ville, please drop it if you would rather re-check.
+ - Patch 4: add the Fixes tag for b0944c983d27. Suggested by Sashiko.
+ - Patch 5: add the Fixes tag for 82ab75c4520c. Suggested by Sashiko.
 
+v6:
+ - Rebased onto current drm-intel-next. Fi.CI could not apply v5: patch 2
+   still expected the old include block in intel_dp.c, and patch 3 the
+   drm_dp_dpcd_read() based intel_lspcon_detect_hdr_capability(). Only the
+   context changed, the patches themselves are identical to v5.
 
-Otherwise LGTM.
+v5:
+ - Add patch 5, following Ville's suggestion to flag connectors_changed
+   instead of mode_changed for connectors using the AUX HDR interface.
+ - Patch 4 carries the Tested-by from Daniel Green.
 
-For the series:
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+v4:
+ - Reword the patch 1 commit message: the gamut metadata DIP exists
+   regardless of LSPCON; lspcon_write_infoframe() uses the same DIP.
+ - Patch 4 drops the luminance check instead of inverting it, since
+   INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX already selects which value the
+   TCON uses.
+ - Added the Reviewed-by tags.
 
+v3:
+ - Drop the LSPCON check from intel_dp_has_gamut_metadata_dip() and move it
+   to intel_dp_add_properties().
+ - Fold the checks into intel_dp_hdr_metadata_supported().
+ - Add the LSPCON DIP check as a separate patch.
 
->
-> Suraj Kandpal (18):
->    drm/i915/display: Rename port sync master/slave to primary/secondary
->    drm/i915/display: Add HAS_PIPELOCK()
->    drm/i915/display: Add pipelock bits to TRANS_DDI_FUNC_CTL2
->    drm/i915/ddi: Program pipelock in TRANS_DDI_FUNC_CTL2
->    drm/i915/ddi: Don't hold the DP link in idle with pipelock
->    drm/i915/display: Enable the pipelock primary before its secondaries
->    drm/i915/display: Read out and verify pipelock state
->    drm/i915/pipelock: Keep SSC and CMRR off on pipelock tiles
->    drm/i915/pipelock: Document pipelock
->    drm/i915/display: Add HAS_PORT_SYNC()
->    drm/i915/ddi: Rename the port sync transcoders to transcoder_mask
->    drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked
->      CRTCs
->    drm/i915/pipelock: Compute pipelock groups for DP tiled displays
->    drm/i915/pipelock: Allow pipelock on Type-C ports
->    drm/i915/vrr: Split out setting the guardband
->    drm/i915/pipelock: Equalize the guardband across a pipelock group
->    drm/i915/dp: Apply link training fallback to the whole tile group
->    drm/i915/display: Show transcoder sync state in i915_display_info
->
->   Documentation/gpu/intel-display/index.rst     |   1 +
->   Documentation/gpu/intel-display/pipelock.rst  |   8 +
->   drivers/gpu/drm/i915/Makefile                 |   1 +
->   drivers/gpu/drm/i915/display/intel_alpm.c     |   2 +
->   drivers/gpu/drm/i915/display/intel_crtc.c     |   2 +-
->   .../drm/i915/display/intel_crtc_state_dump.c  |  12 +-
->   drivers/gpu/drm/i915/display/intel_ddi.c      | 168 +++++++++----
->   drivers/gpu/drm/i915/display/intel_display.c  |  60 +++--
->   drivers/gpu/drm/i915/display/intel_display.h  |   5 +-
->   .../drm/i915/display/intel_display_debugfs.c  |  22 ++
->   .../drm/i915/display/intel_display_device.h   |   2 +
->   .../gpu/drm/i915/display/intel_display_regs.h |   6 +
->   .../drm/i915/display/intel_display_types.h    |  18 +-
->   drivers/gpu/drm/i915/display/intel_dp.c       |   6 +-
->   .../drm/i915/display/intel_dp_link_training.c | 112 ++++++++-
->   .../drm/i915/display/intel_dp_link_training.h |   1 +
->   drivers/gpu/drm/i915/display/intel_lt_phy.c   |   5 +
->   .../drm/i915/display/intel_modeset_setup.c    |  57 ++---
->   drivers/gpu/drm/i915/display/intel_pipelock.c | 224 ++++++++++++++++++
->   drivers/gpu/drm/i915/display/intel_pipelock.h |  25 ++
->   drivers/gpu/drm/i915/display/intel_psr.c      |  11 +
->   drivers/gpu/drm/i915/display/intel_tc.c       |  23 ++
->   drivers/gpu/drm/i915/display/intel_tc.h       |   1 +
->   drivers/gpu/drm/i915/display/intel_vrr.c      |  42 +++-
->   drivers/gpu/drm/i915/display/intel_vrr.h      |   1 +
->   drivers/gpu/drm/xe/Makefile                   |   1 +
->   26 files changed, 686 insertions(+), 130 deletions(-)
->   create mode 100644 Documentation/gpu/intel-display/pipelock.rst
->   create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.c
->   create mode 100644 drivers/gpu/drm/i915/display/intel_pipelock.h
->
+v2:
+ - Do not skip the infoframe on LSPCON.
+ - Only attach the property when the Intel AUX HDR backlight interface is in
+   use, to avoid reading the untagged union.
+
+Testing: CometLake-U (Gen9.5) laptop with a 3840x2160 10bpc eDP panel that
+advertises BT2020 + ST2084. With patches 1-4 applied the connector exposes
+HDR_OUTPUT_METADATA, GNOME 50 offers the HDR switch, the DP Colorspace
+property switches to BT2020_RGB with eotf PQ, and a 4K HDR10 HEVC file plays
+with VA-API while the output stays in BT2020/PQ. The TCON HDR backlight
+interface was already in use before the change. v6 passed i915.CI.BAT and
+i915.CI.Full. Patch 5 is compile-tested only; I have not re-run the runtime
+test for the patches 2 and 5 changes in v7.
+
+Yitian Shao (5):
+  drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+  drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+  drm/i915/display: Check gamut metadata DIP support in LSPCON HDR
+    detection
+  drm/i915/dp: Always write the HDR content luminance
+  drm/i915/display: Force a full modeset on HDR metadata change
+
+ drivers/gpu/drm/i915/display/intel_atomic.c   | 18 +++++++++--
+ drivers/gpu/drm/i915/display/intel_dp.c       | 32 ++++++++++++++++---
+ .../drm/i915/display/intel_dp_aux_backlight.c |  9 ++++--
+ .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
+ drivers/gpu/drm/i915/display/intel_lspcon.c   |  5 +++
+ 5 files changed, 58 insertions(+), 9 deletions(-)
+
+-- 
+2.53.0
+
