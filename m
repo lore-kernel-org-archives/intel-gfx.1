@@ -2,64 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E0F606A33E
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF89606A32F
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BxyyEg4M
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AuFL5SCj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5E2EC11208D;
-	Tue, 15 Dec 2026 16:01:31 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3C94511208F;
- Tue, 15 Dec 2026 15:51:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A48DF10ED54;
+	Tue, 15 Dec 2026 16:01:50 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4AE06112094;
+ Tue, 15 Dec 2026 16:01:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797349862; x=1828885862;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=CvEsjX5/kLp5cKVFD3clwCXYZ0X8tBcaz5r07fliMxY=;
- b=BxyyEg4MtJ3EBkwRO7xMC7kaawVLaLyD1kGDuvl7aWuOEtfBDL0YAiVP
- wccAPiNPXhX4byF/mBq4KrTQXmsWtWRucjXE22kQgO0/Kp3MnieQM6DEu
- XzZpMbeRj289mwTu5TahLI0cZbSMygBsEzzRyiGBthcoCwhTZo8KQODLN
- Ez/DKkUtqx3/l9brbH+ij0GwzRZs+nj4bwjA7BqkFKuBnqXurFSJSzE2/
- GMVUEZRJhWhzitysc+k79JwWCl1DCUMTFFccfltS84fejM/8nclFDr08i
- fl9Si0jg196K841PX4MUI1STucSU3mKkxJ2NGW69vpvp/e0frskv3Zn+I g==;
-X-CSE-ConnectionGUID: CGmnTl+dS7C1K/xTuOBHeQ==
-X-CSE-MsgGUID: lOcXGW8QQ5qmb07tbji/uA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6410882"
+ t=1797350505; x=1828886505;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=w4c7lk9z9VM4B30tEkM94fQhE7ImbTT8Ddwd7UfVZ7E=;
+ b=AuFL5SCj2IciVzVf8jfGzreVmQAWbWXMjXOAfipoe7QiH3Qc4/RPANHJ
+ pTjMJnNVI6cFMn7jhIFuehvhyGFAG0mZV1l/7Gb8GQFBrkuhYb0tFtfE0
+ 2nLNt2eaHbTV8g7a+/WIyibdym2BIhcS2DpMZclOj9Ah12a1w96te2CeL
+ 6HvGCCxAejdKS/yc4dXhQZ80+a95jYGD8lUwf92p+TomCjbrxSSY2vy2H
+ /NKM2eEAeoUt6iEZltjL4BlofOqjzag1i++n83/b5nLV9WMYRQOKXA8gK
+ 760Ui+cF12F3vIaIIBpBHSP4fFD6pi3bTQoQSnqxwatOMhzXPR93MFM+f w==;
+X-CSE-ConnectionGUID: F8FMJSa1TAuGgDFvlz5dmg==
+X-CSE-MsgGUID: 9nBCNF8LSUu71UuRCY5Fdw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6487131"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6410882"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:51:02 -0800
-X-CSE-ConnectionGUID: HAY4V8YDSj+DglK1sKvkeQ==
-X-CSE-MsgGUID: y94CxlOxR2qgG9dYhqIv/w==
+   d="scan'208";a="6487131"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+ by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 08:01:40 -0800
+X-CSE-ConnectionGUID: H9eTJLrTQmavVlr/rxskjQ==
+X-CSE-MsgGUID: VoX1thc6RROlca6Q0FmCow==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16818672"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.110])
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="17162722"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
+ ([10.245.244.164])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 07:50:59 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: bitey <s.mavlenkov@mail.ru>, intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Patrik Jakobsson <pjakobsson@suse.de>, bitey
- <s.mavlenkov@mail.ru>
-Subject: Re: [PATCH v5] drm/i915/display: Add quirk for unreliable link
- status on CH7511
-In-Reply-To: <20261031182948.5605-1-s.mavlenkov@mail.ru>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261031174518.10004-1-s.mavlenkov@mail.ru>
- <20261031182948.5605-1-s.mavlenkov@mail.ru>
-Date: Tue, 15 Dec 2026 17:50:56 +0200
-Message-ID: <39a667c00770958ca2ddd7ef1b3d94a081f430d8@intel.com>
+ 15 Dec 2026 08:01:26 -0800
+Date: Tue, 15 Dec 2026 18:01:22 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: andre@nadox.se
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
+ eDP PLL differs
+Message-ID: <ayFkUqImPsDgcfkU@intel.com>
+References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -78,160 +80,279 @@ X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 31 Oct 2026, bitey <s.mavlenkov@mail.ru> wrote:
-> When disabling pattern training after successful link training the
-> CH7511 bridge incorrectly clears the DPCD link status bits: not only
-> INTERLANE_ALIGN_DONE, but also the per-lane CR_DONE, CHANNEL_EQ_DONE
-> and SYMBOL_LOCKED bits. This is interpreted as a link failure when
-> rechecking the link status and triggers an endless loop of retraining
-> sequences.
->
-> Add a quirk to skip the link status check for sinks with unreliable
-> link status reporting. The quirk is matched on the Chrontel IEEE OUI
-> (F0:02:2B) and the device ID "CH7511" on any platform.
->
-> While at it, clear the DPCD quirks mask before scanning the quirk
-> table, so that quirks of a previously connected sink do not stick to
-> a new sink plugged into the same connector on re-detection.
->
-> Tested on Ivy Bridge (HD Graphics 2500, device 0152) with a CH7511
-> DP-to-HDMI adapter on kernels 7.1-rc1, drm-tip and 7.3.
->
-> Fixes: 3b3be899fc81 ("drm/i915/dp: Recheck link state after modeset")
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15744
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15994
-> Co-developed-by: Patrik Jakobsson <pjakobsson@suse.de>
-> Signed-off-by: Patrik Jakobsson <pjakobsson@suse.de>
-> Signed-off-by: bitey <s.mavlenkov@mail.ru>
+On Tue, Dec 15, 2026 at 12:09:55PM +0100, André Jerleke via B4 Relay wrote:
+> From: André Jerleke <andre@nadox.se>
+> 
+> On gen9, the GOP may enable the spread spectrum clock (SSC) on the DPLL
+> of the eDP panel. It then scales the M/N values up by 0.25% to make up
+> for the lower average link clock. i915 never enables SSC with these
+> PLLs, so dpll_hw_state and dp_m_n don't match, and the first commit
+> needs a full modeset. The panel turns off and on again, even though it
+> already gets the right mode.
+> 
+> On my ThinkPad X1 Carbon Gen 6 (Kaby Lake-R) that takes about a second:
+> 
+>   ctrl1:  0x13 (GOP), 0x3 (i915)
+>   link_m: 477905 (GOP), 476713 (i915), 476713 * 1.0025 = 477905
+> 
+> If that's the only difference, keep the PLL and the M/N values from the
+> GOP.
+
+We're not going to add these kind of fastset hacks back. They are
+basically unmaintainable. The correct solution would be to actually
+implement proper SSC support.
+
+> 
+> If the same commit needs a full modeset anyway because of a CDCLK
+> change, release the DPLL, so that the panel gets a new one without SSC
+> like before.
+> 
+> A later modeset that doesn't compute a new state for the pipe, for
+> example if a dock gets plugged in, enables the PLL with SSC again. Set
+> DP_SPREAD_AMP_0_5 in the panel in that case.
+> 
+> Tested on that laptop with 7.3.8: boot with and without a dock with two
+> MST displays, plugging the dock in and out, closing the lid, and
+> suspend. There were no state mismatches. I don't have any other gen9
+> hardware to test with.
+> 
+> I worked this out together with an AI assistant, Claude Code. It was
+> used for debugging, for reading the logs, and for writing the patch and
+> this text. I made the decisions, reviewed the code myself, and tested it
+> on my laptop.
+> 
+> Signed-off-by: André Jerleke <andre@nadox.se>
 > ---
-> Changes in v5:
-> - Rename the quirk to QUIRK_DP_LINK_STATUS_UNRELIABLE and drop the
->   commit subject mention of the interlane align bit, since the quirk
->   now covers the whole link status (Sashiko)
-> - Skip the link status check entirely for quirked sinks instead of
->   synthesizing link status bits (Sashiko)
-> - Clear intel_dp->quirks.mask before scanning the quirk table to
->   prevent stale quirks from a previously connected sink and repeated
->   quirk messages on connector re-detection (Sashiko)
-> - Use drm_info_once() for the quirk message (Sashiko)
->
-> Changes in v4:
-> - Also force the per-lane status bits (CR_DONE / CHANNEL_EQ_DONE /
->   SYMBOL_LOCKED). On Ivy Bridge the CH7511 zeroes the entire lane
->   status registers after training (ln0_1 = ln2_3 = 0x00), so forcing
->   only the INTERLANE_ALIGN_DONE bit is not enough to stop the retrain
->   loop.
-> - Rebased on top of v7.3
->
-> Changes in v3:
-> - Match on all devices with a CH7511, instead of only VLV
-> - Rebased on top of drm-tip
-> - Additional "Closes" tag
-> ---
->  .../drm/i915/display/intel_dp_link_training.c | 12 ++++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.c   | 23 +++++++++++++++++++
->  drivers/gpu/drm/i915/display/intel_quirks.h   |  1 +
->  3 files changed, 36 insertions(+)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> index 9a692f4..0fdc5a4 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
-> @@ -43,6 +43,7 @@
->  #include "intel_hotplug.h"
->  #include "intel_modeset_lock.h"
->  #include "intel_panel.h"
-> +#include "intel_quirks.h"
->  #include "intel_psr.h"
->  
->  /**
-> @@ -2515,6 +2516,17 @@ intel_dp_needs_link_retrain(struct intel_dp *intel_dp)
->  	if (link_recovery_autoretrain_pending(link_training))
->  		return true;
->  
-> +	/*
-> +	 * The Chrontel CH7511 DP-to-LVDS bridge does not maintain the DPCD
-> +	 * link status fields after the training pattern is disabled: the
-> +	 * interlane alignment and per-lane status bits all read back as zero
-> +	 * even though the link is up. Skip the link status check for such
-> +	 * sinks, otherwise the bogus status triggers an endless retrain
-> +	 * loop.
-> +	 */
-> +	if (intel_has_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE))
-> +		return false;
-> +
->  	/* Retrain if link not ok */
->  	return !intel_dp_link_ok(intel_dp, link_status) &&
->  		!intel_psr_link_ok(intel_dp);
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
-> index 7d7db77..27141ad 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.c
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-> @@ -94,6 +94,14 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
->  	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
+>  drivers/gpu/drm/i915/display/intel_display.c       | 78 +++++++++++++++++++++-
+>  .../gpu/drm/i915/display/intel_dp_link_training.c  | 19 +++++-
+>  .../gpu/drm/i915/display/intel_dp_link_training.h  |  3 +-
+>  drivers/gpu/drm/i915/display/intel_dp_mst.c        |  2 +-
+>  4 files changed, 95 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+> index 19caae633..e24df22a8 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5060,6 +5060,64 @@ intel_compare_link_m_n(const struct intel_link_m_n *m_n,
+>  		m_n->link_n == m2_n2->link_n;
 >  }
 >  
-> +static void quirk_dp_link_status_unreliable(struct intel_dp *intel_dp)
+> +/*
+> + * The GOP may enable the spread spectrum clock on eDP, and then scales M/N up
+> + * to make up for the lower average link clock (0.5% downspread, so 0.25% on
+> + * average). We never enable SSC with these PLLs. If that is the only
+> + * difference, the panel already gets the dotclock we want and there's no need
+> + * to turn it off and on again.
+> + */
+> +static bool skl_edp_ssc_matches(const struct intel_crtc_state *old_crtc_state,
+> +				const struct intel_crtc_state *new_crtc_state)
+> +{
+> +	struct intel_display *display = to_intel_display(new_crtc_state);
+> +	const struct skl_dpll_hw_state *old_pll = &old_crtc_state->dpll_hw_state.skl;
+> +	const struct skl_dpll_hw_state *new_pll = &new_crtc_state->dpll_hw_state.skl;
+> +	const struct intel_link_m_n *old_m_n = &old_crtc_state->dp_m_n;
+> +	const struct intel_link_m_n *new_m_n = &new_crtc_state->dp_m_n;
+> +	u32 link_m, data_m;
+> +
+> +	if (DISPLAY_VER(display) != 9 || display->platform.broxton)
+> +		return false;
+> +
+> +	if (!old_crtc_state->hw.active || !new_crtc_state->hw.active ||
+> +	    !intel_crtc_has_type(old_crtc_state, INTEL_OUTPUT_EDP) ||
+> +	    !intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_EDP))
+> +		return false;
+> +
+> +	if (old_pll->ctrl1 != (new_pll->ctrl1 | DPLL_CTRL1_SSC(0)) ||
+> +	    new_pll->ctrl1 & (DPLL_CTRL1_SSC(0) | DPLL_CTRL1_HDMI_MODE(0)))
+> +		return false;
+> +
+> +	if (old_m_n->tu != new_m_n->tu ||
+> +	    old_m_n->data_n != new_m_n->data_n ||
+> +	    old_m_n->link_n != new_m_n->link_n)
+> +		return false;
+> +
+> +	/* + 0.25% */
+> +	link_m = new_m_n->link_m + new_m_n->link_m / 400;
+> +	data_m = new_m_n->data_m + new_m_n->data_m / 400;
+> +
+> +	/* allow for rounding differences */
+> +	return abs_diff(old_m_n->link_m, link_m) <= 16 &&
+> +		abs_diff(old_m_n->data_m, data_m) <= 256;
+> +}
+> +
+> +/* Keep the parts of the state that were ignored because of skl_edp_ssc_matches() */
+> +static void skl_edp_ssc_copy_state(const struct intel_crtc_state *old_crtc_state,
+> +				   struct intel_crtc_state *new_crtc_state)
+> +{
+> +	new_crtc_state->dpll_hw_state = old_crtc_state->dpll_hw_state;
+> +	new_crtc_state->dp_m_n = old_crtc_state->dp_m_n;
+> +	new_crtc_state->hw.pipe_mode.crtc_clock =
+> +		old_crtc_state->hw.pipe_mode.crtc_clock;
+> +	new_crtc_state->hw.adjusted_mode.crtc_clock =
+> +		old_crtc_state->hw.adjusted_mode.crtc_clock;
+> +
+> +	/* derived from crtc_clock, but the panel fitter may have changed */
+> +	intel_crtc_compute_pixel_rate(new_crtc_state);
+> +}
+> +
+>  static bool
+>  intel_compare_infoframe(const union hdmi_infoframe *a,
+>  			const union hdmi_infoframe *b)
+> @@ -5253,6 +5311,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
+>  	struct drm_printer p;
+>  	u32 exclude_infoframes = 0;
+> +	bool keep_ssc = fastset && skl_edp_ssc_matches(current_config, pipe_config);
+>  	bool ret = true;
+>  
+>  	if (fastset)
+> @@ -5484,7 +5543,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  	PIPE_CONF_CHECK_I(min_hblank);
+>  
+>  	if (HAS_DOUBLE_BUFFERED_M_N(display)) {
+> -		if (!fastset || !pipe_config->update_m_n)
+> +		if (!keep_ssc && (!fastset || !pipe_config->update_m_n))
+>  			PIPE_CONF_CHECK_M_N(dp_m_n);
+>  	} else {
+>  		PIPE_CONF_CHECK_M_N(dp_m_n);
+> @@ -5584,7 +5643,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  		PIPE_CONF_CHECK_P(intel_dpll);
+>  
+>  	/* FIXME convert everything over the dpll_mgr */
+> -	if (display->dpll.mgr || HAS_GMCH(display))
+> +	if (!keep_ssc && (display->dpll.mgr || HAS_GMCH(display)))
+>  		PIPE_CONF_CHECK_PLL(dpll_hw_state);
+>  
+>  	PIPE_CONF_CHECK_X(dsi_pll.ctrl);
+> @@ -5593,7 +5652,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+>  	if (display->platform.g4x || DISPLAY_VER(display) >= 5)
+>  		PIPE_CONF_CHECK_I(pipe_bpp);
+>  
+> -	if (!fastset || !pipe_config->update_m_n) {
+> +	if (!keep_ssc && (!fastset || !pipe_config->update_m_n)) {
+>  		PIPE_CONF_CHECK_I(hw.pipe_mode.crtc_clock);
+>  		PIPE_CONF_CHECK_I(hw.adjusted_mode.crtc_clock);
+>  	}
+> @@ -5836,6 +5895,15 @@ int intel_modeset_all_pipes_late(struct intel_atomic_state *state,
+>  
+>  		intel_crtc_flag_modeset(crtc_state);
+>  
+> +		/*
+> +		 * The DPLL was kept because no modeset was needed so far.
+> +		 * Now there's no point in keeping SSC anymore, so release it
+> +		 * to get one that matches the new state.
+> +		 */
+> +		if (skl_edp_ssc_matches(intel_atomic_get_old_crtc_state(state, crtc),
+> +					crtc_state))
+> +			intel_dpll_release(state, crtc);
+> +
+>  		crtc_state->update_planes |= crtc_state->active_planes;
+>  		crtc_state->async_flip_planes = 0;
+>  		crtc_state->do_async_flip = false;
+> @@ -6789,6 +6857,10 @@ int intel_atomic_check(struct drm_device *dev,
+>  		    !intel_crtc_needs_fastset(new_crtc_state))
+>  			continue;
+>  
+> +		if (intel_crtc_needs_fastset(new_crtc_state) &&
+> +		    skl_edp_ssc_matches(old_crtc_state, new_crtc_state))
+> +			skl_edp_ssc_copy_state(old_crtc_state, new_crtc_state);
+> +
+>  		intel_crtc_state_dump(new_crtc_state, state,
+>  				      intel_crtc_needs_modeset(new_crtc_state) ?
+>  				      "modeset" : "fastset");
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> index 1efc78b32..6446e58d1 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+> @@ -32,6 +32,7 @@
+>  #include "intel_display.h"
+>  #include "intel_display_core.h"
+>  #include "intel_display_jiffies.h"
+> +#include "intel_display_regs.h"
+>  #include "intel_display_types.h"
+>  #include "intel_display_utils.h"
+>  #include "intel_dp.h"
+> @@ -1117,12 +1118,14 @@ static bool intel_dp_link_max_vswing_reached(struct intel_dp *intel_dp,
+>  
+>  void intel_dp_link_training_set_mode(struct intel_dp *intel_dp, int link_rate,
+>  				     bool is_vrr,
+> -				     bool pr_with_as_sdp_enable)
+> +				     bool pr_with_as_sdp_enable,
+> +				     bool ssc)
+>  {
+>  	u8 link_config[2];
+>  
+>  	link_config[0] = is_vrr ? DP_MSA_TIMING_PAR_IGNORE_EN : 0;
+>  	link_config[0] |= pr_with_as_sdp_enable ? DP_FIXED_VTOTAL_AS_SDP_EN_IN_PR_ACTIVE : 0;
+> +	link_config[0] |= ssc ? DP_SPREAD_AMP_0_5 : 0;
+>  	link_config[1] = drm_dp_is_uhbr_rate(link_rate) ?
+>  			 DP_SET_ANSI_128B132B : DP_SET_ANSI_8B10B;
+>  	drm_dp_dpcd_write_data(&intel_dp->aux, DP_DOWNSPREAD_CTRL, link_config, 2);
+> @@ -1137,6 +1140,17 @@ intel_dp_pr_with_as_sdp_enabled(struct intel_dp *intel_dp,
+>  		 intel_hdmi_infoframe_enable(DP_SDP_ADAPTIVE_SYNC));
+>  }
+>  
+> +/* We never enable SSC with these PLLs, but may have kept it from the GOP */
+> +static bool skl_edp_has_ssc(struct intel_dp *intel_dp,
+> +			    const struct intel_crtc_state *crtc_state)
 > +{
 > +	struct intel_display *display = to_intel_display(intel_dp);
 > +
-> +	intel_set_dpcd_quirk(intel_dp, QUIRK_DP_LINK_STATUS_UNRELIABLE);
-> +	drm_info_once(display->drm, "Applying DP link status unreliable quirk (Chrontel CH7511)\n");
+> +	return DISPLAY_VER(display) == 9 && !display->platform.broxton &&
+> +		intel_dp_is_edp(intel_dp) &&
+> +		crtc_state->dpll_hw_state.skl.ctrl1 & DPLL_CTRL1_SSC(0);
 > +}
 > +
->  static void quirk_disable_psr2(struct intel_display *display)
+>  static void intel_dp_update_downspread_ctrl(struct intel_dp *intel_dp,
+>  					    const struct intel_crtc_state *crtc_state)
 >  {
->  	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
-> @@ -289,6 +297,15 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
->  		.sink_oui = SINK_OUI(0x00, 0x22, 0xb9),
->  		.hook = quirk_disable_edp_panel_replay,
->  	},
-> +	/* Chrontel CH7511 DP-to-LVDS bridge */
-> +	{
-> +		.device = DEVICE_ID_ANY,
-> +		.subsystem_vendor = PCI_ANY_ID,
-> +		.subsystem_device = PCI_ANY_ID,
-> +		.sink_oui = SINK_OUI(0x2b, 0x02, 0xf0),
-> +		.sink_device_id = SINK_DEVICE_ID('C', 'H', '7', '5', '1', '1'),
-> +		.hook = quirk_dp_link_status_unreliable,
-> +	},
->  };
+> @@ -1156,7 +1170,8 @@ static void intel_dp_update_downspread_ctrl(struct intel_dp *intel_dp,
+>  	intel_dp_link_training_set_mode(intel_dp,
+>  					crtc_state->port_clock,
+>  					crtc_state->vrr.in_range,
+> -					intel_dp_pr_with_as_sdp_enabled(intel_dp, crtc_state));
+> +					intel_dp_pr_with_as_sdp_enabled(intel_dp, crtc_state),
+> +					skl_edp_has_ssc(intel_dp, crtc_state));
+>  }
 >  
->  void intel_init_quirks(struct intel_display *display)
-> @@ -320,6 +337,12 @@ void intel_init_dpcd_quirks(struct intel_dp *intel_dp,
->  	struct pci_dev *d = to_pci_dev(display->drm->dev);
->  	int i;
+>  void intel_dp_link_training_set_bw(struct intel_dp *intel_dp,
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.h b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
+> index 2930239f3..efe29a844 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_link_training.h
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.h
+> @@ -21,7 +21,8 @@ bool intel_dp_lttpr_transparent_mode_enabled(struct intel_dp *intel_dp);
 >  
-> +	/*
-> +	 * Reset the mask so that quirks from a previously connected sink
-> +	 * do not stick to a new sink plugged into the same connector.
-> +	 */
-> +	intel_dp->quirks.mask = 0;
-> +
-
-Please send this hunk as a separate, standalone patch, with an
-appropriate commit message, and the comment above removed. The purpose
-is obvious. It was only lack of the reset that was not obvious, but you
-can't fix that with a comment. ;)
-
-BR,
-Jani.
-
->  	for (i = 0; i < ARRAY_SIZE(intel_dpcd_quirks); i++) {
->  		const struct intel_dpcd_quirk *q = &intel_dpcd_quirks[i];
+>  void intel_dp_link_training_set_mode(struct intel_dp *intel_dp,
+>  				     int link_rate, bool is_vrr,
+> -				     bool pr_with_as_sdp_enable);
+> +				     bool pr_with_as_sdp_enable,
+> +				     bool ssc);
+>  void intel_dp_link_training_set_bw(struct intel_dp *intel_dp,
+>  				   int link_bw, int rate_select, int lane_count,
+>  				   bool enhanced_framing, bool post_lt_adj_req);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> index 0d9f0b653..f3645a538 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> @@ -2236,7 +2236,7 @@ void intel_dp_mst_prepare_probe(struct intel_dp *intel_dp)
 >  
-> diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
-> index 970a4fe..483aa1f 100644
-> --- a/drivers/gpu/drm/i915/display/intel_quirks.h
-> +++ b/drivers/gpu/drm/i915/display/intel_quirks.h
-> @@ -23,6 +23,7 @@ enum intel_quirk_id {
->  	QUIRK_EDP_LIMIT_RATE_HBR2,
->  	QUIRK_DISABLE_EDP_PANEL_REPLAY,
->  	QUIRK_DISABLE_PSR2,
-> +	QUIRK_DP_LINK_STATUS_UNRELIABLE,
->  };
+>  	intel_dp_compute_rate(intel_dp, link_rate, &link_bw, &rate_select);
 >  
->  void intel_init_quirks(struct intel_display *display);
+> -	intel_dp_link_training_set_mode(intel_dp, link_rate, false, false);
+> +	intel_dp_link_training_set_mode(intel_dp, link_rate, false, false, false);
+>  	intel_dp_link_training_set_bw(intel_dp, link_bw, rate_select, lane_count,
+>  				      drm_dp_enhanced_frame_cap(intel_dp->dpcd), false);
+>  
+> 
+> ---
+> base-commit: 9d7671a1aa63e3b9832013016faf2d3c1d3093a4
+> change-id: 20261214-i915-edp-ssc-6164788b1af1
+> 
+> Best regards,
+> --  
+> André Jerleke <andre@nadox.se>
+> 
 
 -- 
-Jani Nikula, Intel
+Ville Syrjälä
+Intel
