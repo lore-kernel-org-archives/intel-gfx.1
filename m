@@ -2,67 +2,29 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A010F606A32C
-	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:30:35 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHnWUfxL
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C84606A327
+	for <intel-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:30:46 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3F4510ED4D;
-	Tue, 15 Dec 2026 16:30:29 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAE581120D4;
- Tue, 15 Dec 2026 16:30:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797352224; x=1828888224;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=DBqtunTYrn2MFMV2yyX+knsKNhhsEh78bHsczRYh2Bw=;
- b=CHnWUfxLpR4j5nmGU0PZ5lRdzFljBKQ/G+edYUM3RtSrNNwEnW1A1cLT
- zd50P33p4TW/yZ/UZyqnI6725U1cbSkOjAwrsKd9y++3nkmJXJHJbplj0
- 5voJlsDB1Y32G6oyFqBgjGjGbbRH9lgC+jATHM1ULrX0d0CepWcFJdhNP
- QaEUWGMZZkWBEuZ9KPXJcv+Ti5JD5YLo97N9hPty2En7hXXqAEQpvDkB9
- lMikE1ZDVFwj6xqE5dFUUsYwlSLnHYsG6WOySZqFt5ZzPN2XMXl9HkFTT
- bIeJsLJvszQIRwS19jxfnyB6oDXJ3qxS+pi0iQWWFWoR1e/14opDsG/Ig w==;
-X-CSE-ConnectionGUID: 0CirfFmoTMuQBSHThw1erA==
-X-CSE-MsgGUID: RFb2YkbOSeGwkw9mvhQ2mQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6273601"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6273601"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 08:30:23 -0800
-X-CSE-ConnectionGUID: jLNxTDsSQ2Oi42pKYXqYUg==
-X-CSE-MsgGUID: 3Hnfs4TPRw21I2Bx4fdVIw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; d="scan'208";a="16981037"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost)
- ([10.245.244.164])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 08:30:20 -0800
-Date: Tue, 15 Dec 2026 18:30:15 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Alexandre Bury <alexandre.bury@gmail.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, rodrigo.vivi@intel.com,
- uma.shankar@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
- jani.nikula@linux.intel.com, chaitanya.kumar.borah@intel.com,
- ankit.k.nautiyal@intel.com
-Subject: Re: [PATCH 2/3] drm/i915/hdmi: Allow fastset for AVI, SPD and vendor
- infoframe changes
-Message-ID: <ayFrF5p8OV8gA8cB@intel.com>
-References: <20261215012727.785000-1-alexandre.bury@gmail.com>
- <20261215012727.785000-3-alexandre.bury@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1AC18112057;
+	Tue, 15 Dec 2026 16:30:46 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 556FC11207C;
+ Tue, 15 Dec 2026 16:30:44 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8411515934370001137=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215012727.785000-3-alexandre.bury@gmail.com>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915=3A_Avoid_a_modes?=
+ =?utf-8?q?et_at_boot_if_only_the_SSC_of_the_eDP_PLL_differs?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?=
+ <devnull+andre.nadox.se@kernel.org>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Tue, 15 Dec 2026 16:30:44 -0000
+Message-ID: <179735224434.2566.1157191175844396767@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
+In-Reply-To: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,268 +35,460 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 08:27:26PM -0500, Alexandre Bury wrote:
-> On HDMI, any change in the AVI, SPD or vendor infoframe forces a full
-> modeset, which blanks some sinks for seconds. Two common cases:
+--===============8411515934370001137==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-The video DIPs may not be double buffered, and the transmission
-line (and/or double buffer update point if the DIP is double
-buffered) may be different for each DIP. Live updates of the
-DIPs might therefore result in corrupted infoframes being sent
-out.
+== Series Details ==
 
-To make this sort of stuff actually safe we'd need to figure out
-the double buffer behavior and transmission line of each DIP, and
-then come up with a way to make sure the update is atomic.
-Unfortunately that stuff isn't really documented for older hardware
-so this would potentially require some amount of reverse
-engineering.
+Series: drm/i915: Avoid a modeset at boot if only the SSC of the eDP PLL differs
+URL   : https://patchwork.freedesktop.org/series/181669/
+State : success
 
-> 
-> - Setting the "content type" connector property, which only changes the
->   content type and IT content fields of the AVI infoframe, as gamescope
->   does when it starts.
-> - The first commit after boot, if the firmware sends other infoframes
->   than i915 computes: e.g. AVI only, or an AVI infoframe that differs
->   in scan mode, active aspect or RGB quantization range. i915 also sends
->   the vendor infoframe to sinks whose EDID has an HF-VSDB or HF-SCDB, or sets
->   HDMI_Video_present, even for VIC 0 without 3D.
-> 
-> The transcoder can send new infoframes without a modeset, so program
-> the change instead. On DDI platforms, let a fastset turn these
-> infoframes on or off and change their data, and write those that
-> changed in intel_hdmi_fastset_infoframes(), which now runs in the vblank
-> evasion critical section. Writing one turns its DIP off while the data
-> is loaded, as hsw_write_infoframe() always does ("Data should be loaded
-> before enabling the transmission through the DIP type enable bit",
-> VIDEO_DIP_DATA), so the sink may miss one transmission of it. The
-> post-commit state checker still compares all the infoframes with the
-> hardware.
-> 
-> Rewrite the HDR (DRM) infoframe the same way, only if its data changed,
-> so that a fastset that changes no infoframe doesn't touch the DIPs. Its
-> enable bit still can't change on a fastset.
-> 
-> This also makes fastsets of the "aspect ratio", "Colorspace" and
-> "Broadcast RGB" connector properties, as
-> intel_digital_connector_atomic_check() already intends. A new AVI
-> quantization range or colorimetry is then written in the same critical
-> section as the CSC change.
-> 
-> Only HDMI outputs are affected: DP and LSPCON outputs don't have the
-> INTEL_OUTPUT_HDMI type. Platforms without DDI keep requiring a full
-> modeset, as intel_hdmi_fastset_infoframes() only handles the DIP
-> registers of DDI platforms.
-> 
-> Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18095
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Alexandre Bury <alexandre.bury@gmail.com>
-> ---
->  drivers/gpu/drm/i915/display/intel_display.c |  20 +++-
->  drivers/gpu/drm/i915/display/intel_hdmi.c    | 104 +++++++++++++++----
->  drivers/gpu/drm/i915/display/intel_hdmi.h    |   1 +
->  3 files changed, 99 insertions(+), 26 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-> index 008c593aa..c6b35c1e6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
-> @@ -5253,6 +5253,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
->  	struct drm_printer p;
->  	u32 exclude_infoframes = 0;
-> +	u32 fastset_infoframes = 0;
->  	bool ret = true;
->  
->  	if (fastset)
-> @@ -5607,11 +5608,22 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
->  	if (current_config->vrr.enable || pipe_config->vrr.enable)
->  		exclude_infoframes |= intel_hdmi_infoframe_enable(DP_SDP_ADAPTIVE_SYNC);
->  
-> -	PIPE_CONF_CHECK_X_WITH_MASK(infoframes.enable, ~exclude_infoframes);
-> +	/* rewritten on the live transcoder by intel_hdmi_fastset_infoframes() */
-> +	if (fastset)
-> +		fastset_infoframes = intel_hdmi_fastset_infoframes_mask(pipe_config);
-> +
-> +	PIPE_CONF_CHECK_X_WITH_MASK(infoframes.enable,
-> +				    ~(exclude_infoframes | fastset_infoframes));
->  	PIPE_CONF_CHECK_X(infoframes.gcp);
-> -	PIPE_CONF_CHECK_INFOFRAME(avi);
-> -	PIPE_CONF_CHECK_INFOFRAME(spd);
-> -	PIPE_CONF_CHECK_INFOFRAME(hdmi);
-> +	if (!(fastset_infoframes &
-> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_AVI)))
-> +		PIPE_CONF_CHECK_INFOFRAME(avi);
-> +	if (!(fastset_infoframes &
-> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_SPD)))
-> +		PIPE_CONF_CHECK_INFOFRAME(spd);
-> +	if (!(fastset_infoframes &
-> +	      intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_VENDOR)))
-> +		PIPE_CONF_CHECK_INFOFRAME(hdmi);
->  	if (!fastset) {
->  		PIPE_CONF_CHECK_INFOFRAME(drm);
->  		PIPE_CONF_CHECK_DP_AS_SDP(as_sdp);
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.c b/drivers/gpu/drm/i915/display/intel_hdmi.c
-> index f98d574a9..0d60e36e6 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-> @@ -1237,28 +1237,82 @@ static void vlv_set_infoframes(struct intel_encoder *encoder,
->  			      &crtc_state->infoframes.hdmi);
->  }
->  
-> +/**
-> + * intel_hdmi_fastset_infoframes_mask - infoframes that a fastset can change
-> + * @crtc_state: the new CRTC state
-> + *
-> + * Returns: the infoframes.enable bits of the infoframes that
-> + * intel_hdmi_fastset_infoframes() can turn on or off and rewrite on the live
-> + * transcoder, so that a change in them doesn't need a full modeset. The data
-> + * of the HDR (DRM) infoframe can change on any fastset, but not its enable bit.
-> + */
-> +u32 intel_hdmi_fastset_infoframes_mask(const struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(crtc_state);
-> +
-> +	if (!HAS_DDI(display) ||
-> +	    !intel_crtc_has_type(crtc_state, INTEL_OUTPUT_HDMI))
-> +		return 0;
-> +
-> +	return intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_AVI) |
-> +		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_SPD) |
-> +		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_VENDOR);
-> +}
-> +
-> +static bool infoframe_is_enabled(const struct intel_crtc_state *crtc_state,
-> +				 unsigned int type)
-> +{
-> +	return crtc_state->infoframes.enable & intel_hdmi_infoframe_enable(type);
-> +}
-> +
-> +static void hsw_update_infoframe(struct intel_encoder *encoder,
-> +				 const struct intel_crtc_state *old_crtc_state,
-> +				 const struct intel_crtc_state *new_crtc_state,
-> +				 enum hdmi_infoframe_type type,
-> +				 const union hdmi_infoframe *old_frame,
-> +				 const union hdmi_infoframe *new_frame)
-> +{
-> +	struct intel_display *display = to_intel_display(encoder);
-> +	bool was_enabled = infoframe_is_enabled(old_crtc_state, type);
-> +	bool is_enabled = infoframe_is_enabled(new_crtc_state, type);
-> +	intel_reg_t reg;
-> +
-> +	if (was_enabled == is_enabled &&
-> +	    (!is_enabled || memcmp(old_frame, new_frame, sizeof(*new_frame)) == 0))
-> +		return;
-> +
-> +	if (!is_enabled) {
-> +		reg = HSW_TVIDEO_DIP_CTL(display, new_crtc_state->cpu_transcoder);
-> +		intel_de_rmw(display, reg, hsw_infoframe_enable(type), 0);
-> +		intel_de_posting_read(display, reg);
-> +		return;
-> +	}
-> +
-> +	/* turns the infoframe off while it writes the data, then back on */
-> +	intel_write_infoframe(encoder, new_crtc_state, type, new_frame);
-> +}
-> +
->  static void hsw_fastset_infoframes(struct intel_encoder *encoder,
-> +				   const struct intel_crtc_state *old_crtc_state,
->  				   const struct intel_crtc_state *crtc_state,
->  				   const struct drm_connector_state *conn_state)
->  {
-> -	struct intel_display *display = to_intel_display(encoder);
-> -	intel_reg_t reg = HSW_TVIDEO_DIP_CTL(display,
-> -					    crtc_state->cpu_transcoder);
-> -	u32 val = intel_de_read(display, reg);
-> -
-> -	if ((crtc_state->infoframes.enable &
-> -		intel_hdmi_infoframe_enable(HDMI_INFOFRAME_TYPE_DRM)) == 0 &&
-> -			(val & VIDEO_DIP_ENABLE_DRM_GLK) == 0)
-> -		return;
-> -
-> -	val &= ~(VIDEO_DIP_ENABLE_DRM_GLK);
-> -
-> -	intel_de_write(display, reg, val);
-> -	intel_de_posting_read(display, reg);
-> -
-> -	intel_write_infoframe(encoder, crtc_state,
-> -			      HDMI_INFOFRAME_TYPE_DRM,
-> -			      &crtc_state->infoframes.drm);
-> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
-> +			     HDMI_INFOFRAME_TYPE_AVI,
-> +			     &old_crtc_state->infoframes.avi,
-> +			     &crtc_state->infoframes.avi);
-> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
-> +			     HDMI_INFOFRAME_TYPE_SPD,
-> +			     &old_crtc_state->infoframes.spd,
-> +			     &crtc_state->infoframes.spd);
-> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
-> +			     HDMI_INFOFRAME_TYPE_VENDOR,
-> +			     &old_crtc_state->infoframes.hdmi,
-> +			     &crtc_state->infoframes.hdmi);
-> +	hsw_update_infoframe(encoder, old_crtc_state, crtc_state,
-> +			     HDMI_INFOFRAME_TYPE_DRM,
-> +			     &old_crtc_state->infoframes.drm,
-> +			     &crtc_state->infoframes.drm);
->  }
->  
->  /**
-> @@ -1266,14 +1320,20 @@ static void hsw_fastset_infoframes(struct intel_encoder *encoder,
->   * @state: the atomic state of the fastset
->   * @crtc: the CRTC
->   *
-> - * Rewrites the HDR (DRM) infoframe of the HDMI output of @crtc. Called in the
-> - * vblank evasion critical section, so that no vblank falls between the
-> - * infoframe writes and the pipe register writes of the fastset.
-> + * Turns on or off and rewrites the AVI, SPD and vendor infoframes that the
-> + * fastset changes, and rewrites the HDR (DRM) infoframe if its data changed, of
-> + * the HDMI output of @crtc. intel_pipe_config_compare() only lets a fastset
-> + * turn on or off those in intel_hdmi_fastset_infoframes_mask(), and change
-> + * their data and that of the HDR infoframe. Called in the vblank evasion
-> + * critical section, so that no vblank falls between the infoframe writes and
-> + * the pipe register writes of the fastset.
->   */
->  void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
->  				   struct intel_crtc *crtc)
->  {
->  	struct intel_display *display = to_intel_display(state);
-> +	const struct intel_crtc_state *old_crtc_state =
-> +		intel_atomic_get_old_crtc_state(state, crtc);
->  	const struct intel_crtc_state *crtc_state =
->  		intel_atomic_get_new_crtc_state(state, crtc);
->  	const struct drm_connector_state *conn_state;
-> @@ -1289,7 +1349,7 @@ void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
->  			continue;
->  
->  		hsw_fastset_infoframes(to_intel_encoder(conn_state->best_encoder),
-> -				       crtc_state, conn_state);
-> +				       old_crtc_state, crtc_state, conn_state);
->  	}
->  }
->  
-> diff --git a/drivers/gpu/drm/i915/display/intel_hdmi.h b/drivers/gpu/drm/i915/display/intel_hdmi.h
-> index f94a1fcf0..0b1dd852b 100644
-> --- a/drivers/gpu/drm/i915/display/intel_hdmi.h
-> +++ b/drivers/gpu/drm/i915/display/intel_hdmi.h
-> @@ -45,6 +45,7 @@ u32 intel_hdmi_infoframes_enabled(struct intel_encoder *encoder,
->  u32 intel_hdmi_infoframe_enable(unsigned int type);
->  void intel_hdmi_read_gcp_infoframe(struct intel_encoder *encoder,
->  				   struct intel_crtc_state *crtc_state);
-> +u32 intel_hdmi_fastset_infoframes_mask(const struct intel_crtc_state *crtc_state);
->  void intel_hdmi_fastset_infoframes(struct intel_atomic_state *state,
->  				   struct intel_crtc *crtc);
->  void intel_read_infoframe(struct intel_encoder *encoder,
-> -- 
-> 2.56.1
+== Summary ==
 
--- 
-Ville Syrjälä
-Intel
+CI Bug Log - changes from CI_DRM_19743 -> Patchwork_181669v1
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/index.html
+
+Participating hosts (39 -> 38)
+------------------------------
+
+  Additional (1): bat-atsm-1 
+  Missing    (2): bat-dg2-13 bat-adls-6 
+
+New tests
+---------
+
+  New tests have been introduced between CI_DRM_19743 and Patchwork_181669v1:
+
+### New IGT tests (7) ###
+
+  * igt@gem_busy@busy@all-engines:
+    - Statuses : 38 pass(s)
+    - Exec time: [0.03, 0.34] s
+
+  * igt@gem_lmem_swapping@basic@lmem0:
+    - Statuses : 5 pass(s)
+    - Exec time: [17.23, 39.89] s
+
+  * igt@gem_lmem_swapping@parallel-random-engines@lmem0:
+    - Statuses : 5 pass(s)
+    - Exec time: [29.36, 39.32] s
+
+  * igt@gem_lmem_swapping@random-engines@lmem0:
+    - Statuses : 5 pass(s)
+    - Exec time: [0.83, 2.11] s
+
+  * igt@gem_lmem_swapping@verify-random@lmem0:
+    - Statuses : 5 pass(s)
+    - Exec time: [6.78, 12.77] s
+
+  * igt@gem_wait@busy@all-engines:
+    - Statuses : 38 pass(s)
+    - Exec time: [0.53, 1.86] s
+
+  * igt@gem_wait@wait@all-engines:
+    - Statuses : 38 pass(s)
+    - Exec time: [1.04, 1.75] s
+
+  
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_181669v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@fbdev@info:
+    - bat-atsm-1:         NOTRUN -> [SKIP][1] ([i915#1849] / [i915#2582])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@fbdev@info.html
+
+  * igt@fbdev@read:
+    - bat-atsm-1:         NOTRUN -> [SKIP][2] ([i915#2582]) +3 other tests skip
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@fbdev@read.html
+
+  * igt@gem_mmap@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][3] ([i915#4083])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_mmap@basic.html
+
+  * igt@gem_render_tiled_blits@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][4] ([i915#4079])
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_render_tiled_blits@basic.html
+
+  * igt@gem_tiled_fence_blits@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][5] ([i915#4077]) +2 other tests skip
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_tiled_fence_blits@basic.html
+
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][6] ([i915#15657])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_tiled_pread_basic@basic.html
+
+  * igt@i915_module_load@reload:
+    - bat-apl-1:          [PASS][7] -> [DMESG-WARN][8] ([i915#13735] / [i915#180]) +3 other tests dmesg-warn
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_module_load@reload.html
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@i915_module_load@reload.html
+
+  * igt@i915_pm_rps@basic-api:
+    - bat-atsm-1:         NOTRUN -> [SKIP][9] ([i915#6621])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@i915_pm_rps@basic-api.html
+
+  * igt@i915_selftest@live:
+    - bat-rplp-1:         [PASS][10] -> [DMESG-WARN][11] ([i915#17908]) +1 other test dmesg-warn
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-rplp-1/igt@i915_selftest@live.html
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-rplp-1/igt@i915_selftest@live.html
+
+  * igt@i915_selftest@live@late_gt_pm:
+    - fi-cfl-8109u:       [PASS][12] -> [DMESG-WARN][13] ([i915#13735]) +80 other tests dmesg-warn
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
+
+  * igt@i915_selftest@live@sanitycheck:
+    - bat-apl-1:          [PASS][14] -> [DMESG-WARN][15] ([i915#13735]) +77 other tests dmesg-warn
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_addfb_basic@size-max:
+    - bat-atsm-1:         NOTRUN -> [SKIP][16] ([i915#6077]) +37 other tests skip
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_addfb_basic@size-max.html
+
+  * igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][17] ([i915#6078]) +21 other tests skip
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-atsm-1:         NOTRUN -> [SKIP][18] ([i915#6093]) +4 other tests skip
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pipe_crc_basic@read-crc:
+    - fi-cfl-8109u:       [PASS][19] -> [DMESG-WARN][20] ([i915#13735] / [i915#15673]) +49 other tests dmesg-warn
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
+
+  * igt@kms_pipe_crc_basic@read-crc-frame-sequence:
+    - bat-atsm-1:         NOTRUN -> [SKIP][21] ([i915#1836]) +6 other tests skip
+   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - bat-apl-1:          [PASS][22] -> [DMESG-WARN][23] ([i915#13735] / [i915#180] / [i915#18010]) +45 other tests dmesg-warn
+   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  * igt@kms_prop_blob@basic:
+    - bat-atsm-1:         NOTRUN -> [SKIP][24] ([i915#7357])
+   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_prop_blob@basic.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-atsm-1:         NOTRUN -> [SKIP][25] ([i915#6094])
+   [25]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-flip:
+    - bat-atsm-1:         NOTRUN -> [SKIP][26] ([i915#17448] / [i915#6078])
+   [26]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-fence-flip.html
+
+  * igt@prime_vgem@basic-gtt:
+    - bat-atsm-1:         NOTRUN -> [SKIP][27] ([i915#17448] / [i915#4077]) +1 other test skip
+   [27]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-gtt.html
+
+  * igt@prime_vgem@basic-write:
+    - bat-atsm-1:         NOTRUN -> [SKIP][28] ([i915#17448]) +2 other tests skip
+   [28]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-write.html
+
+  
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15657]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#17908]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17908
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#18010]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010
+  [i915#1836]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836
+  [i915#1849]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849
+  [i915#2582]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582
+  [i915#4077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077
+  [i915#4079]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079
+  [i915#4083]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4083
+  [i915#6077]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077
+  [i915#6078]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078
+  [i915#6093]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6093
+  [i915#6094]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6094
+  [i915#6621]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621
+  [i915#7357]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7357
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19743 -> Patchwork_181669v1
+
+  CI-20190529: 20190529
+  CI_DRM_19743: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9243: 9243
+  Patchwork_181669v1: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/index.html
+
+--===============8411515934370001137==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915: Avoid a modeset at boot if only the SSC of the eDP PLL differs</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181669/">https://patchwork.freedesktop.org/series/181669/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19743 -&gt; Patchwork_181669v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/index.html</p>
+<h2>Participating hosts (39 -&gt; 38)</h2>
+<p>Additional (1): bat-atsm-1 <br />
+  Missing    (2): bat-dg2-13 bat-adls-6 </p>
+<h2>New tests</h2>
+<p>New tests have been introduced between CI_DRM_19743 and Patchwork_181669v1:</p>
+<h3>New IGT tests (7)</h3>
+<ul>
+<li>
+<p>igt@gem_busy@busy@all-engines:</p>
+<ul>
+<li>Statuses : 38 pass(s)</li>
+<li>Exec time: [0.03, 0.34] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@basic@lmem0:</p>
+<ul>
+<li>Statuses : 5 pass(s)</li>
+<li>Exec time: [17.23, 39.89] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines@lmem0:</p>
+<ul>
+<li>Statuses : 5 pass(s)</li>
+<li>Exec time: [29.36, 39.32] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@random-engines@lmem0:</p>
+<ul>
+<li>Statuses : 5 pass(s)</li>
+<li>Exec time: [0.83, 2.11] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@verify-random@lmem0:</p>
+<ul>
+<li>Statuses : 5 pass(s)</li>
+<li>Exec time: [6.78, 12.77] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_wait@busy@all-engines:</p>
+<ul>
+<li>Statuses : 38 pass(s)</li>
+<li>Exec time: [0.53, 1.86] s</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_wait@wait@all-engines:</p>
+<ul>
+<li>Statuses : 38 pass(s)</li>
+<li>Exec time: [1.04, 1.75] s</li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181669v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@fbdev@info:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849">i915#1849</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@read:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@fbdev@read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/2582">i915#2582</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_mmap@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_mmap@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4083">i915#4083</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_render_tiled_blits@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_render_tiled_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4079">i915#4079</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_fence_blits@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_tiled_fence_blits@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077">i915#4077</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15657">i915#15657</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_module_load@reload:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_module_load@reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@i915_module_load@reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +3 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_pm_rps@basic-api:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@i915_pm_rps@basic-api.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6621">i915#6621</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live:</p>
+<ul>
+<li>bat-rplp-1:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-rplp-1/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-rplp-1/igt@i915_selftest@live.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17908">i915#17908</a>) +1 other test dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@late_gt_pm:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +80 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +77 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@size-max:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_addfb_basic@size-max.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6077">i915#6077</a>) +37 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-flip-after-cursor-atomic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_cursor_legacy@basic-flip-after-cursor-atomic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078">i915#6078</a>) +21 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6093">i915#6093</a>) +4 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc:</p>
+<ul>
+<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) +49 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc-frame-sequence:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1836">i915#1836</a>) +6 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19743/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010">i915#18010</a>) +45 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_prop_blob@basic:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_prop_blob@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7357">i915#7357</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6094">i915#6094</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-flip:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-fence-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/6078">i915#6078</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-gtt:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4077">i915#4077</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-write:</p>
+<ul>
+<li>bat-atsm-1:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181669v1/bat-atsm-1/igt@prime_vgem@basic-write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a>) +2 other tests skip</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19743 -&gt; Patchwork_181669v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19743: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9243: 9243<br />
+  Patchwork_181669v1: 2adb902e67553993bad547b974bdb8c868554055 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============8411515934370001137==--
