@@ -2,16 +2,16 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8130D606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 22:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC67606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 22:40:15 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 10F4B10EF47;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0CF5E10EF3D;
 	Wed, 16 Dec 2026 22:40:14 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3211C10EF2F;
- Wed, 16 Dec 2026 22:40:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8525F10EE3B;
+ Wed, 16 Dec 2026 22:40:12 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============6276634004708383022=="
+ boundary="===============8644731952835976509=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/gsc=3A_zero_MTL_?=
@@ -19,8 +19,8 @@ Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/gsc=3A_zero
 From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Ward Vandewege" <ward@jhvc.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 16 Dec 2026 22:40:11 -0000
-Message-ID: <179746081120.15776.4227144045522815710@4e37c511c3a2>
+Date: Wed, 16 Dec 2026 22:40:12 -0000
+Message-ID: <179746081253.15775.15283154875786476901@4e37c511c3a2>
 X-Patchwork-Hint: ignore
 References: <20261213234142.9060-1-ward@jhvc.com>
 In-Reply-To: <20261213234142.9060-1-ward@jhvc.com>
@@ -42,7 +42,7 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============6276634004708383022==
+--===============8644731952835976509==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -246,7 +246,7 @@ Build changes
 
 For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181461v2/index.html
 
---===============6276634004708383022==
+--===============8644731952835976509==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -456,4 +456,4 @@ Content-Transfer-Encoding: 7bit
 </body>
 </html>
 
---===============6276634004708383022==--
+--===============8644731952835976509==--
