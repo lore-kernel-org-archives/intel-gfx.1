@@ -2,66 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52C6606A31F
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082A6606A327
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WAKMi7IN
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aBEUmsY5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4132110E35B;
-	Wed, 16 Dec 2026 00:03:09 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6FA0510E35B;
- Wed, 16 Dec 2026 00:03:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 95B7010E39E;
+	Wed, 16 Dec 2026 00:37:39 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 609C010E39E;
+ Wed, 16 Dec 2026 00:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797379383; x=1828915383;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:content-transfer-encoding:in-reply-to;
- bh=nADsbeKDBGeUUs+kvKSrn10HY5Nzdz8JbtHFWRi29jg=;
- b=WAKMi7INBkBbX25JwTqJOuJjjeZfAdZVds6yNmw3c2Pm0g9waukH/XLE
- 8pi70NcQJCedKHLi80+nVI3/R9lx471p0DoJeNG7n9ChUnivRSAJ6EqOx
- Rsv8AR4/VjJl219c9qer8puv4t4DKytP97B+fk1Njs4iJUtIj9E2A++AH
- uOM/t3btm3U+wg15tdzAODaT1OFwbDfIf8oTNNyDvU8i4M9/OkKidDWhJ
- 2U900iGw2xoZsSNrK76Rnqn7YfXWVL9MYNMbuA6lX1KI9PnMtwxjjRBZB
- eQYlIUGIw0fQ4kb4p+djvMSSwcH9gQda7GWmhNvi7s9FsT3wNjtY8gFkP g==;
-X-CSE-ConnectionGUID: 3biAQKQdSgW7vWYb6VL59w==
-X-CSE-MsgGUID: cPZA+1w3QSWDtG7uyTdW1w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6424889"
+ t=1797381453; x=1828917453;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=pjrKS13+L14XfJam3n2oUm4OF/M/W96PtpRKxeul93Q=;
+ b=aBEUmsY51RkhLfweqWLxiX+qZQqTIFy9I+SkSIfvpRCMtrNDyMXZgNPh
+ m+XaVEfi5EiL+4rCeYwwYoULh1P4lY2hCOhjJej6mlXHc706m+uJ0xDRf
+ SQcGei5Otk7UeJJ28aNM9nf0CJioXSGGUVVc6hBhl2gzsGyUoWyoiSHW4
+ EnYq9TkK3aeANa6cCozUounGipsx/dX1Hs8ENEy6vQs5KBRrQbAiUWKo8
+ BzLhcUmgcYQcWhCI4MYuMp4mwncmBG/zLJCQcoD05kfHFphKQHPArFTui
+ Vzh4nQ651h4tdseRKOPrvVSTEf1TNTqAJLTZu1dkTL+DGl7vbJ2f2V7xC Q==;
+X-CSE-ConnectionGUID: 7/C70OYkTuq4d3KqdYCqhg==
+X-CSE-MsgGUID: OGDVV2SzQXK/AP/NyEXHsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6459585"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6424889"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
- by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:03:02 -0800
-X-CSE-ConnectionGUID: 691YrbTdQ1iwst8INoHDlQ==
-X-CSE-MsgGUID: 51feQ7IWR72Ra0Je8KpAFA==
+   d="scan'208";a="6459585"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 15 Dec 2026 16:37:32 -0800
+X-CSE-ConnectionGUID: ld0DLBBOQsWdDuDxhIqWbA==
+X-CSE-MsgGUID: VqW7LvzyRJ+uybkzGg6pzw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="16963258"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; d="scan'208";a="17010186"
 Received: from mkosciow-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.244.187])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 16:02:59 -0800
-Date: Wed, 16 Dec 2026 02:02:55 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
- changes
-Message-ID: <ayHVL1xZ4MGd1wvF@intel.com>
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
- <ayFwANyYfKsZjL6X@houat>
+ 15 Dec 2026 16:37:31 -0800
+From: Ville Syrjala <ville.syrjala@linux.intel.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org,
+ =?UTF-8?q?Andr=C3=A9=20Jerleke=20-=20NaDox?= <andre@nadox.se>
+Subject: [PATCH] drm/i915: Track SSC in crtc_state
+Date: Wed, 16 Dec 2026 02:37:27 +0200
+Message-ID: <20261216003727.5603-1-ville.syrjala@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayFwANyYfKsZjL6X@houat>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,67 +65,279 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 05:54:15PM +0100, Maxime Ripard wrote:
-> On Tue, Dec 15, 2026 at 12:09:50PM +0100, AndrÈ Jerleke via B4 Relay wrote:
-> > From: AndrÈ Jerleke <andre@nadox.se>
-> > 
-> > If "max bpc" changes, connectors_changed gets set, and that always
-> > causes a full modeset. i915 and amdgpu compare the old and the new state
-> > and skip modesets that aren't needed, but they only clear mode_changed,
-> > so it doesn't help in this case.
-> 
-> Then it might be what we need to fix.
+From: Ville Syrj√§l√§ <ville.syrjala@linux.intel.com>
 
-connectors_changed really was added just to differentiate routing
-changes from other updates. The naming wasn't great though which
-probably has lead to people misusing it for other things as well.
+Track whether we are supposed to use SSC or not in the crtc state.
+This cover the current LVDS use cases, and should serve as a
+reasonable starting point for extending SSC support to other
+output types.
 
-The idea was that connectors_changed only gets flagged for things that
-really need a full modeset, while mode_changed (another bad name given
-how it gets used these days) gets flagged for things that nominally
-require a full modeset, but the driver may be able to optimize away.
+Smoke tested on PNV with LVDS+SSC.
 
-Having two flags that basically do the same thing doesn't make much
-real sense. So I'm thinking the cleanest thing would be to rename
-connectors_changed to routing_changed and only set it for routing
-changes in the core/helpers. Or if people want to keep some kind of
-"some state changed on the connectors" flag for whatever reason
-then just add a separate routing_changed flag.
+Cc: Andr√© Jerleke - NaDox <andre@nadox.se>
+Signed-off-by: Ville Syrj√§l√§ <ville.syrjala@linux.intel.com>
+---
+ .../drm/i915/display/intel_crtc_state_dump.c  |  7 +-
+ drivers/gpu/drm/i915/display/intel_display.c  |  1 +
+ .../drm/i915/display/intel_display_types.h    |  3 +
+ drivers/gpu/drm/i915/display/intel_dpll.c     | 96 +++++++++----------
+ drivers/gpu/drm/i915/display/intel_lvds.c     |  2 +
+ 5 files changed, 56 insertions(+), 53 deletions(-)
 
-Also I don't think drm_atomic_helper_check_modeset() should even
-be checking these properties itself, but rather it should leave
-them to the connector's .atomic_check() to figure out (just
-like we do for all other properties).
-
-link_status perhaps should stay in drm_atomic_helper_check_modeset()
-since the way to fix a bad link is to do a full modeset, so all
-drivers will need to handle it in the same way.
-
-> 
-> > KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
-> > of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
-> > the output stays the same. Still, the panel turns off for about a
-> > second, right before the login screen shows up.
-> > 
-> > Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
-> > already does if the output bpc changes.
-> 
-> That's not the same thing though. max_bpc is the upper limit userspace
-> sets. output_bpc is the actual value used.
-> 
-> As far as I'm concerned, the connector did change but the mode didn't
-> necessarily. So it's not really where it should be fixed imo, if it even
-> needs to be fixed.
-> 
-> Maxime
-
+diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+index 6e46ec67ca8b..21a695cff17f 100644
+--- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
++++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+@@ -337,9 +337,10 @@ void intel_crtc_state_dump(const struct intel_crtc_state *pipe_config,
+ 	drm_printf(&p, "pipe mode: " DRM_MODE_FMT "\n",
+ 		   DRM_MODE_ARG(&pipe_config->hw.pipe_mode));
+ 	intel_dump_crtc_timings(&p, &pipe_config->hw.pipe_mode);
+-	drm_printf(&p, "port clock: %d, pixel rate %d, min cdclk %d, min voltage level %d\n",
+-		   pipe_config->port_clock, pipe_config->pixel_rate,
+-		   pipe_config->min_cdclk, pipe_config->min_voltage_level);
++	drm_printf(&p, "port clock: %d, ssc: %s, pixel rate %d, min cdclk %d, min voltage level %d\n",
++		   pipe_config->port_clock, str_yes_no(pipe_config->ssc),
++		   pipe_config->pixel_rate, pipe_config->min_cdclk,
++		   pipe_config->min_voltage_level);
+ 
+ 	drm_printf(&p, "linetime: %d, ips linetime: %d\n",
+ 		   pipe_config->linetime, pipe_config->ips_linetime);
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 19caae633d29..91dd9d3c9f35 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -5598,6 +5598,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ 		PIPE_CONF_CHECK_I(hw.adjusted_mode.crtc_clock);
+ 	}
+ 	PIPE_CONF_CHECK_I(port_clock);
++	PIPE_CONF_CHECK_BOOL(ssc);
+ 
+ 	PIPE_CONF_CHECK_I(min_voltage_level);
+ 
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 514ca067e139..de1fd7e142bd 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1151,6 +1151,9 @@ struct intel_crtc_state {
+ 	 * work correctly, we need to track this at runtime.*/
+ 	bool sdvo_tv_clock;
+ 
++	/* Use spread spectrum clock (SSC)? */
++	bool ssc;
++
+ 	/*
+ 	 * crtc bandwidth limit, don't increase pipe bpp or clock if not really
+ 	 * required. This is set in the 2nd loop of calling encoder's
+diff --git a/drivers/gpu/drm/i915/display/intel_dpll.c b/drivers/gpu/drm/i915/display/intel_dpll.c
+index 20fd091cb9db..5bb2acabda20 100644
+--- a/drivers/gpu/drm/i915/display/intel_dpll.c
++++ b/drivers/gpu/drm/i915/display/intel_dpll.c
+@@ -20,7 +20,6 @@
+ #include "intel_lt_phy.h"
+ #include "intel_lvds.h"
+ #include "intel_lvds_regs.h"
+-#include "intel_panel.h"
+ #include "intel_pps.h"
+ #include "vlv_dpio_phy_regs.h"
+ #include "vlv_sideband.h"
+@@ -431,6 +430,9 @@ void i9xx_crtc_clock_get(struct intel_crtc_state *crtc_state)
+ 	int port_clock;
+ 	int refclk = i9xx_pll_refclk(crtc_state);
+ 
++	if ((dpll & PLL_REF_INPUT_MASK) == PLLB_REF_INPUT_SPREADSPECTRUMIN)
++		crtc_state->ssc = true;
++
+ 	if ((dpll & DISPLAY_RATE_SELECT_FPA1) == 0)
+ 		fp = hw_state->fp0;
+ 	else
+@@ -1059,8 +1061,7 @@ static u32 i9xx_dpll(const struct intel_crtc_state *crtc_state,
+ 
+ 	if (crtc_state->sdvo_tv_clock)
+ 		dpll |= PLL_REF_INPUT_TVCLKINBC;
+-	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
+-		 intel_panel_use_ssc(display))
++	else if (crtc_state->ssc)
+ 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
+ 	else
+ 		dpll |= PLL_REF_INPUT_DREFCLK;
+@@ -1127,8 +1128,7 @@ static u32 i8xx_dpll(const struct intel_crtc_state *crtc_state,
+ 	    intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO))
+ 		dpll |= DPLL_DVO_2X_MODE;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
+-	    intel_panel_use_ssc(display))
++	if (crtc_state->ssc)
+ 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
+ 	else
+ 		dpll |= PLL_REF_INPUT_DREFCLK;
+@@ -1198,7 +1198,7 @@ static int ilk_fb_cb_factor(const struct intel_crtc_state *crtc_state)
+ 	struct intel_display *display = to_intel_display(crtc_state);
+ 
+ 	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
+-	    ((intel_panel_use_ssc(display) && display->vbt.lvds_ssc_freq == 100000) ||
++	    ((crtc_state->ssc && display->vbt.lvds_ssc_freq == 100000) ||
+ 	     (HAS_PCH_IBX(display) && intel_is_dual_link_lvds(display))))
+ 		return 25;
+ 
+@@ -1287,8 +1287,7 @@ static u32 ilk_dpll(const struct intel_crtc_state *crtc_state,
+ 	}
+ 	WARN_ON(reduced_clock->p2 != clock->p2);
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS) &&
+-	    intel_panel_use_ssc(display))
++	if (crtc_state->ssc)
+ 		dpll |= PLLB_REF_INPUT_SPREADSPECTRUMIN;
+ 	else
+ 		dpll |= PLL_REF_INPUT_DREFCLK;
+@@ -1323,14 +1322,14 @@ static int ilk_crtc_compute_clock(struct intel_atomic_state *state,
+ 	if (!crtc_state->has_pch_encoder)
+ 		return 0;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+-		if (intel_panel_use_ssc(display)) {
+-			drm_dbg_kms(display->drm,
+-				    "using SSC reference clock of %d kHz\n",
+-				    display->vbt.lvds_ssc_freq);
+-			refclk = display->vbt.lvds_ssc_freq;
+-		}
++	if (crtc_state->ssc) {
++		refclk = display->vbt.lvds_ssc_freq;
+ 
++		drm_dbg_kms(display->drm,
++			    "using SSC reference clock of %d kHz\n", refclk);
++	}
++
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+ 		if (intel_is_dual_link_lvds(display)) {
+ 			if (refclk == 100000)
+ 				limit = &ilk_limits_dual_lvds_100m;
+@@ -1494,14 +1493,14 @@ static int g4x_crtc_compute_clock(struct intel_atomic_state *state,
+ 	const struct intel_limit *limit;
+ 	int refclk = 96000;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+-		if (intel_panel_use_ssc(display)) {
+-			refclk = display->vbt.lvds_ssc_freq;
+-			drm_dbg_kms(display->drm,
+-				    "using SSC reference clock of %d kHz\n",
+-				    refclk);
+-		}
++	if (crtc_state->ssc) {
++		refclk = display->vbt.lvds_ssc_freq;
++
++		drm_dbg_kms(display->drm,
++			    "using SSC reference clock of %d kHz\n", refclk);
++	}
+ 
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+ 		if (intel_is_dual_link_lvds(display))
+ 			limit = &intel_limits_g4x_dual_channel_lvds;
+ 		else
+@@ -1543,18 +1542,17 @@ static int pnv_crtc_compute_clock(struct intel_atomic_state *state,
+ 	const struct intel_limit *limit;
+ 	int refclk = 96000;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+-		if (intel_panel_use_ssc(display)) {
+-			refclk = display->vbt.lvds_ssc_freq;
+-			drm_dbg_kms(display->drm,
+-				    "using SSC reference clock of %d kHz\n",
+-				    refclk);
+-		}
++	if (crtc_state->ssc) {
++		refclk = display->vbt.lvds_ssc_freq;
+ 
++		drm_dbg_kms(display->drm,
++			    "using SSC reference clock of %d kHz\n", refclk);
++	}
++
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
+ 		limit = &pnv_limits_lvds;
+-	} else {
++	else
+ 		limit = &pnv_limits_sdvo;
+-	}
+ 
+ 	if (!crtc_state->clock_set &&
+ 	    !pnv_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
+@@ -1581,18 +1579,17 @@ static int i9xx_crtc_compute_clock(struct intel_atomic_state *state,
+ 	const struct intel_limit *limit;
+ 	int refclk = 96000;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+-		if (intel_panel_use_ssc(display)) {
+-			refclk = display->vbt.lvds_ssc_freq;
+-			drm_dbg_kms(display->drm,
+-				    "using SSC reference clock of %d kHz\n",
+-				    refclk);
+-		}
++	if (crtc_state->ssc) {
++		refclk = display->vbt.lvds_ssc_freq;
+ 
++		drm_dbg_kms(display->drm,
++			    "using SSC reference clock of %d kHz\n", refclk);
++	}
++
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
+ 		limit = &intel_limits_i9xx_lvds;
+-	} else {
++	else
+ 		limit = &intel_limits_i9xx_sdvo;
+-	}
+ 
+ 	if (!crtc_state->clock_set &&
+ 	    !i9xx_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
+@@ -1621,20 +1618,19 @@ static int i8xx_crtc_compute_clock(struct intel_atomic_state *state,
+ 	const struct intel_limit *limit;
+ 	int refclk = 48000;
+ 
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS)) {
+-		if (intel_panel_use_ssc(display)) {
+-			refclk = display->vbt.lvds_ssc_freq;
+-			drm_dbg_kms(display->drm,
+-				    "using SSC reference clock of %d kHz\n",
+-				    refclk);
+-		}
++	if (crtc_state->ssc) {
++		refclk = display->vbt.lvds_ssc_freq;
++
++		drm_dbg_kms(display->drm,
++			    "using SSC reference clock of %d kHz\n", refclk);
++	}
+ 
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_LVDS))
+ 		limit = &intel_limits_i8xx_lvds;
+-	} else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO)) {
++	else if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DVO))
+ 		limit = &intel_limits_i8xx_dvo;
+-	} else {
++	else
+ 		limit = &intel_limits_i8xx_dac;
+-	}
+ 
+ 	if (!crtc_state->clock_set &&
+ 	    !i9xx_find_best_dpll(limit, crtc_state, crtc_state->port_clock,
+diff --git a/drivers/gpu/drm/i915/display/intel_lvds.c b/drivers/gpu/drm/i915/display/intel_lvds.c
+index 872753478cf2..d2b6f9b7e19e 100644
+--- a/drivers/gpu/drm/i915/display/intel_lvds.c
++++ b/drivers/gpu/drm/i915/display/intel_lvds.c
+@@ -438,6 +438,8 @@ static int intel_lvds_compute_config(struct intel_atomic_state *state,
+ 			return -EINVAL;
+ 	}
+ 
++	crtc_state->ssc = intel_panel_use_ssc(display);
++
+ 	if (lvds_encoder->a3_power == LVDS_A3_POWER_UP)
+ 		lvds_bpp = 8*3;
+ 	else
 -- 
-Ville Syrj‰l‰
-Intel
+2.56.1
+
