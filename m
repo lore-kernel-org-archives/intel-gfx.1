@@ -2,49 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E28606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678E5606A324
 	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 04:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdI17xM4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1arNhJ9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F171410E0E6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F188C10EC68;
 	Wed, 16 Dec 2026 04:59:11 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F82E10E533
- for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 04:59:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44E0410E0E6
+ for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 04:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797397147; x=1828933147;
+ t=1797397145; x=1828933145;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=5xUCn4KLSy9VDZrCAyJzQ8hbXYn/qvw89UvmK5aq6oU=;
- b=bdI17xM45+BvxIk4pYOGMqPMGKP1239BKdOQHZNO7+5RYXEt7wbNgRjI
- Q9atbSWcZOLr9udU44HPaHjQ6ibI+QptD8ktHCeYtF4dT8dnh5RTd5qEn
- FyOeSfIFkq5+LqGHQ6u/sKBvqazHcpmQOdFuey1Up1e1pi0EngkMggKvx
- DK3VGw48TdogKUw2Mv2+fmufQuqeJDh+I3EpxF5aTiwuXtXCKX5EDXyT9
- 0wJy8f6Mi0PaA8ekaAOXD3lMYxhXf0aiorK8Xd0eI+c3FLAnLj64zF/p9
- P4hv6+YrxuNSTb5nPtBJp82hzC104FOxKaPbSEU9ieteGlHlyaUpfFUEX g==;
-X-CSE-ConnectionGUID: 26OJWoplS923vog0igskIA==
-X-CSE-MsgGUID: GeDVM9VQQEOHzwkM6B1arg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6418798"
+ bh=3iZJdoH8UU05gmFljzi2i2rAQRtq2pZT8dNJl7aLsTw=;
+ b=A1arNhJ9eWULdMxSyV99HHH12IwTcjXsAlY6BchHAI9F0Kc6FS3yVc8v
+ gtKCZk2MxnOPyABWKpU7bwgyJMQpU8pV4O+WA7VFj6cCuEd00MSKGLUTy
+ 1t/uQmGhHZAcZxlgzUE4abUV0iKPk0BmhJ/MkUbUQJ8Pb0YMHLU2LZvgl
+ ljtIOXpG6Z8vvh5DBzEvgA2XjkbHhasbGsjqQlbi2phf0YUxl4hn3Bf4D
+ kf1ajfvbh21NUe6UGRDkkXls5v+105B4EnbMcxTw64FO/Dn6JMSCc7Mnc
+ 02Vy8rCjOq+7YN6gII0Mbb9uPrVUOf86gQTbEAKLCSgaj5HXV4ZtBGPQN A==;
+X-CSE-ConnectionGUID: DqtoiaPMSiCN0lkUH93LrA==
+X-CSE-MsgGUID: lnmT/9EeQxuK2X2GtQiI0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6418796"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6418798"
+   d="scan'208";a="6418796"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 20:59:03 -0800
-X-CSE-ConnectionGUID: tX8/RfDGSVmgXveyqIoRKQ==
-X-CSE-MsgGUID: FNBGWlM8T1WbG5Ah/kawiA==
+ 15 Dec 2026 20:59:02 -0800
+X-CSE-ConnectionGUID: k/vNdrq4Tl+Q51+PuwrLRg==
+X-CSE-MsgGUID: c12Xq26iST2OvcsbwDLCMQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17140289"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17140280"
 Received: from mgolanimitul-x299-ud4-pro.iind.intel.com ([10.190.239.114])
- by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 20:59:02 -0800
+ by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 20:59:01 -0800
 From: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com
-Subject: [PATCH v1 6/6] drm/i915/vrr: Allow VRR with joiner on platforms
- always using VRR TG
-Date: Wed, 16 Dec 2026 10:20:10 +0530
-Message-ID: <20261216045010.2314075-7-mitulkumar.ajitkumar.golani@intel.com>
+Subject: [PATCH v1 5/6] drm/i915/vrr: Don't enable DC balance with joiner
+Date: Wed, 16 Dec 2026 10:20:09 +0530
+Message-ID: <20261216045010.2314075-6-mitulkumar.ajitkumar.golani@intel.com>
 X-Mailer: git-send-email 2.48.1
 In-Reply-To: <20261216045010.2314075-1-mitulkumar.ajitkumar.golani@intel.com>
 References: <20261216045010.2314075-1-mitulkumar.ajitkumar.golani@intel.com>
@@ -69,50 +68,39 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VRR with the joiner was restricted to fixed refresh rate because the
-transcoder level programming was not correctly sequenced against the
-pipe level programming of the joined pipes. That is now handled:
-- the transcoder VRR/LRR programming is done only from the joiner
-  primary,
-- the VRR push is sent only from the joiner primary,
-- VRR with joiner uses MMIO commits, where the joiner primary is
-  updated after all the secondaries,
-- DC balance is kept disabled with the joiner.
+VRR DC balance is driven by the PIPEDMC, which is per pipe, and its
+programming and the DSB commit handling around it are only done for the
+pipe whose state is being committed. None of that is coordinated across
+the pipes of a joined set.
 
-On platforms that always use the VRR timing generator, the timing
-generator is enabled once per joined set from the encoder enable hook,
-and the commit time work is limited to the vmin/vmax/flipline update
-and the push. Allow VRR and LRR with the joiner on those platforms.
-Other platforms keep using only fixed refresh rate with the joiner.
+intel_vrr_dc_balance_possible() only checks for PIPE A/B, so a joiner
+configuration whose primary is PIPE A/B would get DC balance enabled
+once VRR is allowed with the joiner.
+
+Explicitly keep DC balance disabled with the joiner.
+
+No functional change yet as VRR is not enabled with the joiner.
 
 Signed-off-by: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_vrr.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/i915/display/intel_vrr.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index d7ca4d6e65e80..6e50e7bbc4ea0 100644
+index b828d99697c0a..d7ca4d6e65e80 100644
 --- a/drivers/gpu/drm/i915/display/intel_vrr.c
 +++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -499,14 +499,11 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 		intel_vrr_is_in_range(connector, drm_mode_vrefresh(adjusted_mode));
+@@ -449,6 +449,10 @@ intel_vrr_dc_balance_compute_config(struct intel_crtc_state *crtc_state)
+ 	    !crtc_state->vrr.enable || !display->params.enable_dc_balance)
+ 		return;
  
- 	/*
--	 * Allow fixed refresh rate with VRR Timing Generator.
--	 * For now set the vrr.in_range to 0, to allow fixed_rr but skip actual
--	 * VRR and LRR.
--	 * #TODO For actual VRR with joiner, we need to figure out how to
--	 * correctly sequence transcoder level stuff vs. pipe level stuff
--	 * in the commit.
-+	 * Allow VRR with joiner only where the VRR timing generator is always
-+	 * enabled. Elsewhere allow just fixed refresh rate with the VRR timing
-+	 * generator, skipping actual VRR and LRR.
- 	 */
--	if (crtc_state->joiner_pipes)
-+	if (crtc_state->joiner_pipes && !intel_vrr_always_use_vrr_tg(display))
- 		crtc_state->vrr.in_range = false;
- 
- 	vmin = intel_vrr_compute_vmin(crtc_state);
++	/* DC balance is driven by the per-pipe PIPEDMC, not wired up for joiner */
++	if (crtc_state->joiner_pipes)
++		return;
++
+ 	crtc_state->vrr.dc_balance.vmax = crtc_state->vrr.vmax;
+ 	crtc_state->vrr.dc_balance.vmin = crtc_state->vrr.vmin;
+ 	crtc_state->vrr.dc_balance.max_increase =
 -- 
 2.48.1
 
