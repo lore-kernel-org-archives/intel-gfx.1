@@ -2,54 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678E5606A324
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 04:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E703606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 05:12:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A1arNhJ9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Up90owqg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F188C10EC68;
-	Wed, 16 Dec 2026 04:59:11 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44E0410E0E6
- for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 04:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797397145; x=1828933145;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=3iZJdoH8UU05gmFljzi2i2rAQRtq2pZT8dNJl7aLsTw=;
- b=A1arNhJ9eWULdMxSyV99HHH12IwTcjXsAlY6BchHAI9F0Kc6FS3yVc8v
- gtKCZk2MxnOPyABWKpU7bwgyJMQpU8pV4O+WA7VFj6cCuEd00MSKGLUTy
- 1t/uQmGhHZAcZxlgzUE4abUV0iKPk0BmhJ/MkUbUQJ8Pb0YMHLU2LZvgl
- ljtIOXpG6Z8vvh5DBzEvgA2XjkbHhasbGsjqQlbi2phf0YUxl4hn3Bf4D
- kf1ajfvbh21NUe6UGRDkkXls5v+105B4EnbMcxTw64FO/Dn6JMSCc7Mnc
- 02Vy8rCjOq+7YN6gII0Mbb9uPrVUOf86gQTbEAKLCSgaj5HXV4ZtBGPQN A==;
-X-CSE-ConnectionGUID: DqtoiaPMSiCN0lkUH93LrA==
-X-CSE-MsgGUID: lnmT/9EeQxuK2X2GtQiI0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6418796"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6418796"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 15 Dec 2026 20:59:02 -0800
-X-CSE-ConnectionGUID: k/vNdrq4Tl+Q51+PuwrLRg==
-X-CSE-MsgGUID: c12Xq26iST2OvcsbwDLCMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17140280"
-Received: from mgolanimitul-x299-ud4-pro.iind.intel.com ([10.190.239.114])
- by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 20:59:01 -0800
-From: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com
-Subject: [PATCH v1 5/6] drm/i915/vrr: Don't enable DC balance with joiner
-Date: Wed, 16 Dec 2026 10:20:09 +0530
-Message-ID: <20261216045010.2314075-6-mitulkumar.ajitkumar.golani@intel.com>
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261216045010.2314075-1-mitulkumar.ajitkumar.golani@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C404110E2A7;
+	Wed, 16 Dec 2026 05:12:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E816410E0C5
+ for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 05:12:34 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1BD34611A5;
+ Wed, 16 Dec 2026 05:12:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6FCB1F00936;
+ Wed, 16 Dec 2026 05:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797397953;
+ bh=9wqYcEuNLTaOnTdZ9QL3JYh8xssvQ3XPvNWuALCm4N8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Up90owqgCHY8Ql3ie1DGz/UH1yN7Hk6H0CELMnTlebRSjk8Eav6eKMhvGO4mX1k2i
+ rhvgqTnvR0Rlk3jEhceN6yX+9CbM5pYy0KSrnBQ8bXR746LFyTNp3daAYMqCWZZcvT
+ J/2j0fUFFEYiOfN76n60gRBadsP8vhz2hak+OtitL0j0RPi08dqcKLapBeRpcaSevx
+ ue5fRLNka5hGkQpq8rhNiiwCOvIiwAJuhKneIDkB8W/ietR8/gke0LiQ6aqG8+0x69
+ oiCUvd/oSv7KgpgS+iI5z8PPeTZiQJlqvwCB+eqc79cSSWklRQFZRFxtsj4zfDxWGk
+ +ZQBaj6Rr5Q1Q==
+Message-ID: <sashiko-outbox-272141@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 4/6] drm/i915/vrr: Send VRR push only from the joiner
+ primary
+To: "Mitul Golani" <mitulkumar.ajitkumar.golani@intel.com>,
+ intel-gfx@lists.freedesktop.org
+In-Reply-To: <20261216045010.2314075-5-mitulkumar.ajitkumar.golani@intel.com>
 References: <20261216045010.2314075-1-mitulkumar.ajitkumar.golani@intel.com>
+ <20261216045010.2314075-5-mitulkumar.ajitkumar.golani@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 05:12:33 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,47 +51,81 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VRR DC balance is driven by the PIPEDMC, which is per pipe, and its
-programming and the DSB commit handling around it are only done for the
-pipe whose state is being committed. None of that is coordinated across
-the pipes of a joined set.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/i915/vrr: VRR push omitted when DDB realloc adds only
+  joiner secondary
+- [Medium] drm/i915/vrr: intel_vrr_send_push() skip breaks on mid-commit
+  DDB vblank wait
+--
 
-intel_vrr_dc_balance_possible() only checks for PIPE A/B, so a joiner
-configuration whose primary is PIPE A/B would get DC balance enabled
-once VRR is allowed with the joiner.
+commit 2daea7830583e31c3e8f8ba73782de97e9362224
+Author: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
 
-Explicitly keep DC balance disabled with the joiner.
+drm/i915/vrr: Send VRR push only from the joiner primary
 
-No functional change yet as VRR is not enabled with the joiner.
+This commit skips sending the VRR TRANS_PUSH and checking that it was sent
+for joiner secondary pipes, relying on the joiner primary to send the push
+after all secondaries have written their armed registers.
 
-Signed-off-by: Mitul Golani <mitulkumar.ajitkumar.golani@intel.com>
----
- drivers/gpu/drm/i915/display/intel_vrr.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i=
+915/display/intel_vrr.c
+> index d7267d7b722f8..b828d99697c0a 100644
+> --- a/drivers/gpu/drm/i915/display/intel_vrr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_vrr.c
+> @@ -776,6 +776,10 @@ void intel_vrr_send_push(struct intel_dsb *dsb,
+>  	if (!crtc_state->vrr.enable && !intel_psr_use_trans_push(crtc_state))
+>  		return;
+> =20
+> +	/* A second push would terminate the next frame's vblank early */
+> +	if (crtc_state->vrr.enable && intel_crtc_is_joiner_secondary(crtc_state=
+))
+> +		return;
+> +
 
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index b828d99697c0a..d7ca4d6e65e80 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -449,6 +449,10 @@ intel_vrr_dc_balance_compute_config(struct intel_crtc_state *crtc_state)
- 	    !crtc_state->vrr.enable || !display->params.enable_dc_balance)
- 		return;
- 
-+	/* DC balance is driven by the per-pipe PIPEDMC, not wired up for joiner */
-+	if (crtc_state->joiner_pipes)
-+		return;
-+
- 	crtc_state->vrr.dc_balance.vmax = crtc_state->vrr.vmax;
- 	crtc_state->vrr.dc_balance.vmin = crtc_state->vrr.vmin;
- 	crtc_state->vrr.dc_balance.max_increase =
--- 
-2.48.1
+[Severity: High]
+Can skipping TRANS_PUSH here leave a joiner secondary's update unpushed
+when DDB reallocation pulls only the secondary into the atomic state?
 
+In intel_atomic_check(), intel_joiner_add_affected_crtcs() runs inside
+intel_atomic_check_config() before intel_compute_global_watermarks().
+Later, skl_crtc_allocate_ddb() adds only pipes whose DDB or slice mask
+changed, and nothing adds the joiner primary afterward.
+
+With adlp_allowed_dbufs, primary PIPE_A uses DBUF_S1|DBUF_S2 while
+secondary PIPE_B shares DBUF_S3|DBUF_S4 with PIPE_C.  Disabling PIPE_C
+therefore adds only PIPE_B to the commit, and this early return drops the
+only TRANS_PUSH.
+
+Because joiner secondaries have no uapi.event, nothing waits for PIPE_B
+and intel_atomic_commit_tail() proceeds to post-DDB updates and cleanup
+while PIPE_B's new DDB and plane registers remain unlatched.  Pulling in
+the joiner primary after DDB computation would avoid this.
+
+[Severity: Medium]
+Even when both joined pipes are in update_pipes, does
+skl_commit_modeset_enables() guarantee that the primary updates and pushes
+in the same frame as the secondary?
+
+skl_commit_modeset_enables() visits update_pipes in reverse order, so
+secondary PIPE_B updates first and skips TRANS_PUSH.  When PIPE_B's DDB
+changed and primary PIPE_A is still in update_pipes, it immediately waits
+for the next vblank on PIPE_B before PIPE_A updates or sends a push.
+
+That stalls PIPE_B until vmax and latches the two halves of the joined
+display on different frames.  If skl_ddb_allocation_overlaps() defers a
+secondary past its primary, the primary also sends the only TRANS_PUSH
+before the secondary writes its armed registers, leaving it unpushed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216045010.2314=
+075-1-mitulkumar.ajitkumar.golani@intel.com?part=3D4
