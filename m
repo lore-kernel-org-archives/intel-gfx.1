@@ -2,61 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D952D606A321
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D9F606A31F
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZEVlxVyi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpJ0GYvT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7A358112602;
-	Wed, 16 Dec 2026 09:23:43 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A4D8112602;
- Wed, 16 Dec 2026 09:23:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797413018; x=1828949018;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version:content-transfer-encoding;
- bh=Eh1k0fGBO80fthXEQk7F4Fus8+N26uCeMx5zY7JZIn8=;
- b=ZEVlxVyiUP80zMc+G6kBdcjkCa6oTHl/Rwqb5gbL5/w6YOcknOyGlkvf
- h0g5ZUge1X+V0E9dVecbOYNQVNsRyofp9dxfMSolQVEuwE2oB/scrErxE
- mhaMyytUdmsO9ICTFn/H5SxS1Ioaahkq8ww07WIlBH3zgE+HOAR+CXWC1
- gU4VqBkRIBiMNRQ+98WRFsBG+A0HwQ9rCHudUalQdpWHnl4g/1kfpjG/h
- 8oa08/m0aBfoiHrYI4tHsdPFEfZftv81SXmQT/YSho/lrHugx/QqTJ3m3
- aGtty2iKuBGUXyLrFtPootbcakZh8huSr0ORUS8RD+DSu0ryXufscWXoh g==;
-X-CSE-ConnectionGUID: rJfyckRbSPGWh76ue88gGg==
-X-CSE-MsgGUID: sHsfMcTmTSWUiGvToJaelw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6513251"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6513251"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:23:37 -0800
-X-CSE-ConnectionGUID: 18l/9TeNRAuKXN0c6bd/Zw==
-X-CSE-MsgGUID: qkuHjzicQByuoVxgyH907Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; d="scan'208";a="17380259"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost)
- ([10.245.245.20])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 01:23:35 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
- sashiko-reviews@lists.linux.dev
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 1/4] drm/i915: Call
- intel_display_driver_mmio_suspend_late() during system suspend
-In-Reply-To: <ayFsQFmGmkQkJxy3@intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261215153745.13501-1-ville.syrjala@linux.intel.com>
- <sashiko-outbox-271007@kernel.org> <ayFsQFmGmkQkJxy3@intel.com>
-Date: Wed, 16 Dec 2026 11:23:33 +0200
-Message-ID: <97cf0961d06fcdf912640f8f67f2199390ee907d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9C4D211260C;
+	Wed, 16 Dec 2026 09:24:04 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07F0E112619;
+ Wed, 16 Dec 2026 09:23:58 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E56F043D99;
+ Wed, 16 Dec 2026 09:23:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF0F1F00936;
+ Wed, 16 Dec 2026 09:23:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797413037;
+ bh=S5jWd7VRZreDf2yvU4A8Z175nRcCVQDqkUGGObnQk2c=;
+ h=Date:From:To:Cc:Subject:References:In-Reply-To;
+ b=YpJ0GYvT9cvWw1rYLl73TQDJ8XGpNTbjebYyldbb37k8a9zjLVvA8/hQfrtTGEfE8
+ NbCOfsrjP9ppxjpiD7IWA27ATiBVXyAaSkhvUPLhSP3L8RR9rcy4wSgnBUDnOahSpV
+ DZDopxshc0+OQqrSt6TjGUJaeMoleHgVUDIUIgZ2okBP+Txwf4FfS+2PcXIrF4rT8I
+ mIguQUyp9qjleaT8fKz9lebpHB9H9WWo6QUx2p500JSODa4ymPhlqqvtUfQXLOkyl4
+ yhjaDU3vUNPQvA9RGS6Uev4Yu51LAT3Zt2ID8p0BwwQAoao9pVSvfQAIU2F5Pqwchk
+ lWB9U0UiTnJhA==
+Date: Wed, 16 Dec 2026 10:23:54 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: Michel =?utf-8?Q?D=C3=A4nzer?= <michel.daenzer@mailbox.org>
+Cc: andre@nadox.se, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+Message-ID: <ayJXwuBhgGSQHWFi@houat>
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+ <ayFwANyYfKsZjL6X@houat>
+ <a9f7a0ba-b1b4-450f-8001-205a3259751f@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha384;
+ protocol="application/pgp-signature"; boundary="6gvjggili7tdw5mm"
+Content-Disposition: inline
+In-Reply-To: <a9f7a0ba-b1b4-450f-8001-205a3259751f@mailbox.org>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,71 +57,73 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026, Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com=
-> wrote:
-> On Tue, Dec 15, 2026 at 03:49:08PM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Low] drm/i915: intel_display_driver_mmio_suspend_late() runs on
->>   suspend failure
->> --
->>=20
->> commit 5f7e7b2fb964ed53c7fa880f79ea6a16325b5232
->> Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
->>=20
->> drm/i915: Call intel_display_driver_mmio_suspend_late() during system su=
-spend
->>=20
->> This commit adds a call to intel_display_driver_mmio_suspend_late() in
->> i915_drm_suspend_late() to align system suspend with runtime suspend.
->>=20
->> > diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915=
-/i915_driver.c
->> > index 017871b9aaa2d..0fbde92b5eaf2 100644
->> > --- a/drivers/gpu/drm/i915/i915_driver.c
->> > +++ b/drivers/gpu/drm/i915/i915_driver.c
->> > @@ -1137,6 +1137,8 @@ static int i915_drm_suspend_late(struct drm_devi=
-ce *dev, bool hibernation)
->> >  	if (!dev_priv->uncore.user_forcewake_count)
->> >  		intel_runtime_pm_driver_release(rpm);
->> >=20=20
->> > +	intel_display_driver_mmio_suspend_late(display);
->> > +
->> >  	return ret;
->> >  }
->>=20
->> [Severity: Low]
->> Should intel_display_driver_mmio_suspend_late() be skipped when
->> vlv_suspend_complete() fails?
->>=20
->> When vlv_suspend_complete() returns an error, i915_drm_suspend_late()
->> rolls back display suspend via intel_display_driver_pm_resume_early()
->> but still falls through here.  Because suspend is aborted, the paired
->> intel_display_driver_mmio_resume_early() does not run.
->>=20
->> If an unclaimed access is latched, intel_de_arm_unclaimed_mmio_detection=
-()
->> logs a misleading suspend error, enables oneshot reporting, and clears
->> display->mmio.unclaimed_mmio_check despite the rollback.  By contrast,
->> i915_pm_runtime_suspend() returns early on failure and skips this call.
->
-> I've been tempted to just kill the entire vlv_suspend_complete() error
-> handling. It should never happen so it's just dead code that complicates
-> things for no good reason.
 
-Agreed. And for the same reason the failure handling is bound to be
-untested garbage.
+--6gvjggili7tdw5mm
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+MIME-Version: 1.0
 
-BR,
-Jani.
+On Wed, Dec 16, 2026 at 10:10:09AM +0100, Michel D=E4nzer wrote:
+> On 12/15/26 17:54, Maxime Ripard wrote:
+> > On Tue, Dec 15, 2026 at 12:09:50PM +0100, Andr=E9 Jerleke via B4 Relay =
+wrote:
+> >> From: Andr=E9 Jerleke <andre@nadox.se>
+> >>
+> >> If "max bpc" changes, connectors_changed gets set, and that always
+> >> causes a full modeset. i915 and amdgpu compare the old and the new sta=
+te
+> >> and skip modesets that aren't needed, but they only clear mode_changed,
+> >> so it doesn't help in this case.
+> >=20
+> > Then it might be what we need to fix.
+> >=20
+> >> KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+> >> of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, =
+so
+> >> the output stays the same. Still, the panel turns off for about a
+> >> second, right before the login screen shows up.
+> >>
+> >> Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+> >> already does if the output bpc changes.
+> >=20
+> > That's not the same thing though. max_bpc is the upper limit userspace
+> > sets. output_bpc is the actual value used.
+>=20
+> If max_bpc is larger than the current output_bpc both before and after
+> the commit, as in the scenario described in the patch, can the max_bpc
+> value change itself actually affect anything?
 
+Generally speaking, it would make sense to me, but the actual output_bpc
+being picked by a driver is not tracked anywhere generic so we can't
+check it at the framework level. We need to call into the drivers to
+tell.
 
---=20
-Jani Nikula, Intel
+drm_atomic_helper_connector_hdmi_check() would somewhat solve it, but
+it's only for HDMI, and fairly recent so we have a majority of drivers
+that do not use it.
+
+Maxime
+
+--6gvjggili7tdw5mm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayJYqgAKCRAnX84Zoj2+
+dq0pAYDlh7h2E3T5w9PU2O3RKvFnxkARzwuH4lW+s1/I+iTW7DumxfB+PhQnJDif
+G9qW0OsBgJ0SFKwCd7/qk3s2UKbQ1o9RrzTIQ422+J0zFv1UcthJ/74im7NBLjW4
+CUUkM2MCZw==
+=Ufgc
+-----END PGP SIGNATURE-----
+
+--6gvjggili7tdw5mm--
