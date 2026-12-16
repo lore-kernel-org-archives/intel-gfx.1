@@ -2,52 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADE5606A31D
-	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 03:45:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=jhvc.com header.i=@jhvc.com header.a=rsa-sha256 header.s=key1 header.b=brygzCDb
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3638F606A31D
+	for <intel-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 04:03:01 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B942510E0CC;
-	Wed, 16 Dec 2026 03:45:24 +0000 (UTC)
-Received: from io.pong.be (io.pong.be [5.161.177.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BAE810E0CC;
- Wed, 16 Dec 2026 03:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=jhvc.com;
- s=key1; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject
- :Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=XT4rCrG0tXf9QAiHgR+t7/PofEVs2ydGqudiDiRAlOs=; b=brygzCDbjNRQO53GF+ZKdiuEDA
- 57mk30y2wOKBJaaJZhMNyEasdL/CYI27vr1gZ1Be3r/oJHULiH66VQZIBE7X7P6RK2LsaODVLf3GD
- kBudkHx2nyUUcSvnGgkmHBVezCM+PShrUWODRP8lu6WcBoPNzFuhq0LgA3lKmgeIWM3pj/5HF3QzZ
- PsxFPaQVR9z1gnGXZrYVJAljVfByRN8WuifpjFMg+nSU66QeBLaUUIETFGrBxOjOiAyXCQNnjXWMN
- HQkbqZ2OT/ztgLeJ2SeN2tYSAa2BKg3Azr0Wwhfh0gGgRMid+iXmoZsdFhVB1bs3YcC/qadXplI//
- bB6ZBjUw==;
-Received: (helo=countzero) by io.pong.be with esmtpsa
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
- (Exim 4.98.2) (envelope-from <ward@jhvc.com>)
- id 1xdfx4-00000006BZJ-3MCe; Wed, 16 Dec 2026 03:45:14 +0000
-Date: Tue, 15 Dec 2026 22:45:14 -0500
-From: Ward Vandewege <ward@jhvc.com>
-To: "Ceraolo Spurio, Daniele" <daniele.ceraolospurio@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- suraj.kandpal@intel.com, alan.previn.teres.alexis@intel.com,
- rodrigo.vivi@intel.com, joonas.lahtinen@linux.intel.com,
- tursulin@ursulin.net, uma.shankar@intel.com
-Subject: Re: [PATCH] drm/i915/gsc: zero MTL HECI header before emitting command
-Message-ID: <ayIJSn9m6P_bVHr2@countzero.vandewege.net>
-References: <20261213234142.9060-1-ward@jhvc.com>
- <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id C9C5C10E0D8;
+	Wed, 16 Dec 2026 04:03:00 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E790210E0D8;
+ Wed, 16 Dec 2026 04:02:58 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6068011252162845098=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d29c1bae-3d33-47c3-90f4-304b2c54e79d@intel.com>
-X-URL: http://jhvc.com/
-User-Agent: Mutt/2.2.13 (2024-03-09)
-X-detected-kernel: by mail.pong.be: No match
-X-Clacks-Overhead: GNU Terry Pratchett
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915=3A_Track_SSC_in_?=
+ =?utf-8?q?crtc=5Fstate?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ville Syrjala" <ville.syrjala@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 16 Dec 2026 04:02:58 -0000
+Message-ID: <179739377894.6834.430253135443218664@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261216003727.5603-1-ville.syrjala@linux.intel.com>
+In-Reply-To: <20261216003727.5603-1-ville.syrjala@linux.intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,68 +34,263 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 03:56:50PM -0800, Ceraolo Spurio, Daniele wrote:
-> On 12/13/2026 3:41 PM, Ward Vandewege wrote:
-> > Unlike xe_gsc_emit_header(), intel_gsc_uc_heci_cmd_emit_mtl_header()
-> > does not zero struct intel_gsc_mtl_header before populating fields,
-> > leaving gsc_message_handle, flags, and status untouched.
-> >
-> > intel_huc_fw_auth_via_gsccs() reuses huc->heci_pkt without memsetting
-> > the header beforehand (since commit 08872cb13a71 ("drm/i915/mtl/huc:
-> > auth HuC via GSC")). When HuC auth receives GSC_OUTFLAG_MSG_PENDING on
->
-> Are you actually observing GSC_OUTFLAG_MSG_PENDING being returned by the GSC
-> for the HuC load? If so, is it happening every time or only sometimes? I
-> coded the handling of that to be future-proof, but that wasn't actually an
-> expected return for HuC auth on MTL.
->
-> No problem with the code change itself, but I want to understand what's
-> happening to make sure we're not just hiding some other issue.
+--===============6068011252162845098==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Yes -- I instrumented intel_huc_fw_auth_via_gsccs() to confirm directly,
-and it happens every time (both cold boot and post-S3).
+== Series Details ==
 
-For context, this is on MTL-P (8086:7d55) with Intel ME disabled in
-firmware (Dasharo coreboot), running mtl_gsc_1.bin r102.1.15.1926 and
-mtl_huc_gsc.bin 8.5.4. I haven't tested with ME enabled, so I don't know
-whether disabled ME plays a role or if it's normal for this GSC FW build.
+Series: drm/i915: Track SSC in crtc_state
+URL   : https://patchwork.freedesktop.org/series/181731/
+State : success
 
-Trace from cold boot + one S3 cycle with this patch applied (logging
-msg_in->header before intel_gsc_uc_heci_cmd_emit_mtl_header(), and
-msg_out->header after each submit):
+== Summary ==
 
-  [    5.636161] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
-  [    5.636183] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x0 in_flags=0x0 in_status=0x0
-  [    5.656393] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0x8215ef2248f7d94a out_status=0x0 out_size=36
-  [    5.720947] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0x8215ef2248f7d94a out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
-  [    5.720959] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
-  [    5.721261] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
+CI Bug Log - changes from CI_DRM_19752 -> Patchwork_181731v1
+====================================================
 
-  [  223.298768] i915 0000:00:02.0: [drm] GT1: Loaded GSC firmware i915/mtl_gsc_1.bin (cv1.0, r102.1.15.1926, svn 1)
-  [  223.298784] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth pre-emit: in_handle=0x8215ef2248f7d94a in_flags=0x0 in_status=0x0
-  [  223.318549] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 0: in_handle=0x0 out_flags=0x1 out_handle=0xdb40adabb9760bfb out_status=0x0 out_size=36
-  [  223.383286] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth attempt 1: in_handle=0xdb40adabb9760bfb out_flags=0x0 out_handle=0x0 out_status=0x0 out_size=52
-  [  223.383293] i915 0000:00:02.0: [drm] GT1: HuC: GSC auth reply: huc_out.status=0x0
-  [  223.383510] i915 0000:00:02.0: [drm] GT1: HuC: authenticated for all workloads
+Summary
+-------
 
-Attempt 0 consistently takes ~20 ms before returning out_flags=0x1
-(GSC_OUTFLAG_MSG_PENDING) with out_status=0x0 and a non-zero handle;
-attempt 1 (after msleep(50)) then completes cleanly with out_status=0x0
-and huc_out.status=0x0. The same ~85 ms GSC-load-to-HuC-auth delta shows
-up across all 15 earlier i915 runs (14 at 84.3-84.9 ms, 1 cold boot at
-95.6 ms) and all 5 xe runs (84.3-85.3 ms) on this laptop.
+  **SUCCESS**
 
-(Also, Patchwork noted my address isn't on the CI allowlist -- if this looks
-good to you, could you trigger a CI retest on Patchwork?)
+  No regressions found.
 
-Thanks,
-Ward.
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/index.html
 
+Participating hosts (39 -> 39)
+------------------------------
+
+  Additional (1): bat-adls-6 
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_181731v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - bat-adls-6:         NOTRUN -> [SKIP][1] ([i915#4613]) +3 other tests skip
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html
+
+  * igt@gem_tiled_pread_basic@basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][2] ([i915#15656])
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@gem_tiled_pread_basic@basic.html
+
+  * igt@intel_hwmon@hwmon-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][3] ([i915#7707]) +1 other test skip
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@intel_hwmon@hwmon-read.html
+
+  * igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:
+    - bat-adls-6:         NOTRUN -> [SKIP][4] ([i915#4103]) +1 other test skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html
+
+  * igt@kms_dsc@dsc-basic:
+    - bat-adls-6:         NOTRUN -> [SKIP][5] ([i915#16361])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_dsc@dsc-basic.html
+
+  * igt@kms_force_connector_basic@force-load-detect:
+    - bat-adls-6:         NOTRUN -> [SKIP][6] ([i915#17452])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html
+
+  * igt@kms_pm_backlight@basic-brightness:
+    - bat-adls-6:         NOTRUN -> [SKIP][7] ([i915#5354])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html
+
+  * igt@kms_psr@psr-primary-mmap-gtt:
+    - bat-adls-6:         NOTRUN -> [SKIP][8] ([i915#1072] / [i915#9732]) +3 other tests skip
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html
+
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - bat-adls-6:         NOTRUN -> [SKIP][9] ([i915#3555])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-read:
+    - bat-adls-6:         NOTRUN -> [SKIP][10] ([i915#17448] / [i915#3291]) +2 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@prime_vgem@basic-fence-read.html
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][11] -> [DMESG-WARN][12] ([i915#13400])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19752/bat-rpls-4/igt@vgem_basic@unload.html
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_pm_rpm@module-reload:
+    - bat-rpls-4:         [DMESG-WARN][13] ([i915#13400]) -> [PASS][14]
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19752/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+
+  
+  [i915#1072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#15656]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656
+  [i915#16361]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361
+  [i915#17448]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448
+  [i915#17452]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452
+  [i915#3291]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291
+  [i915#3555]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555
+  [i915#4103]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103
+  [i915#4613]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#7707]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19752 -> Patchwork_181731v1
+
+  CI-20190529: 20190529
+  CI_DRM_19752: 6704e6d33f95290217f94b141319a9c80ae4d01d @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9246: 9246
+  Patchwork_181731v1: 6704e6d33f95290217f94b141319a9c80ae4d01d @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/index.html
+
+--===============6068011252162845098==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915: Track SSC in crtc_state</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181731/">https://patchwork.freedesktop.org/series/181731/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19752 -&gt; Patchwork_181731v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/index.html</p>
+<h2>Participating hosts (39 -&gt; 39)</h2>
+<p>Additional (1): bat-adls-6 <br />
+  Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181731v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4613">i915#4613</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_tiled_pread_basic@basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@gem_tiled_pread_basic@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15656">i915#15656</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@intel_hwmon@hwmon-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/7707">i915#7707</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_cursor_legacy@basic-busy-flip-before-cursor-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/4103">i915#4103</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_dsc@dsc-basic:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_dsc@dsc-basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16361">i915#16361</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17452">i915#17452</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-primary-mmap-gtt:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_psr@psr-primary-mmap-gtt.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1072">i915#1072</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3555">i915#3555</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-read:</p>
+<ul>
+<li>bat-adls-6:         NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-adls-6/igt@prime_vgem@basic-fence-read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17448">i915#17448</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3291">i915#3291</a>) +2 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19752/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@i915_pm_rpm@module-reload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19752/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181731v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19752 -&gt; Patchwork_181731v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19752: 6704e6d33f95290217f94b141319a9c80ae4d01d @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9246: 9246<br />
+  Patchwork_181731v1: 6704e6d33f95290217f94b141319a9c80ae4d01d @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============6068011252162845098==--
