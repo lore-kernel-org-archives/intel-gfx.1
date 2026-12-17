@@ -2,76 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41363606A320
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 01:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB851606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 01:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzyyckLX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jCvOYlMT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D424310E4FE;
-	Thu, 17 Dec 2026 01:31:52 +0000 (UTC)
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
- [74.125.82.169])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B0CB88284
- for <intel-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 01:31:47 +0000 (UTC)
-Received: by mail-dy1-f169.google.com with SMTP id
- 5a478bee46e88-33fb4680717so506820eec.1
- for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 17:31:47 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E68310E46C;
+	Thu, 17 Dec 2026 01:32:51 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 125E710E46C;
+ Thu, 17 Dec 2026 01:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797471106; x=1798075906; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=qVSoFd3MivNrKAqDMWhaDKZpXbtk0hg3TQbmqexB/xY=;
- b=KzyyckLXCwpm/zGroByugvIV+XovuwomMr/dazEA9ja2r5Whuwz3yQmQAQ0jg4zSz2
- br0OHnsDvqt2AbS8/O6XG30OGqI7Bp2f3mLDZpRhXg9DwKGtoXW5Psx0iXopTm6QZgfl
- Mz8+zlwfdTWKGuSqHA+Hi406/OEA7CDoKSk20xa6MiYnfZ/+uFzgGLl9pajBTJPUaCzk
- j/fvxNbhnxaJsvhmEjpNpiIRvcZoSD7RUj695UAoYZ732fTac+XMwnjFzxoJ+LV+ShG6
- Bvhdy9mrFlNvsuf/aicJ6sXBnSxPriae7iCJwN9/5NY1AQerqYgzp28cFMazTY/QopSw
- 8zPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797471106; x=1798075906;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qVSoFd3MivNrKAqDMWhaDKZpXbtk0hg3TQbmqexB/xY=;
- b=lCf7jF9HS3pIT5piT5tKBuW6RLPnYol+YAR8bg0SHf1qXri5lex3EKM+sRqJii2hQX
- JYWipxUNrur1pdb/kVRchXJZOJEFr1/y3XJDFv3nmpenFnluIr0Yvyp/8WHuePrvCUMN
- 1M35CMO1lcdhYeEof3Xr2Cm/0c/eHnMQPs0ZGeYsbDd9bzfl7/SYSfAlzH9WwPEn8Ykn
- ODl4Fdi5ccC56MQ4GmKqVXp0VygMdtCw/RGLCnRmrEUwHfhFJ4QxQWUDnbY7hH4Hgpgs
- qqC2aLR4PQxKoXNmpVSGsE+n56vR+teuEOCo90roeyZnrxdCGcMcNVJksKbx8NZJZayR
- 3DBg==
-X-Gm-Message-State: AB4q+uE4pKVpONBorzQbkf6JZ6sir7naD0W85xbQ0y00Q/cAF6aaucL8
- zwS20cdHt2NsK/FFb1hRMNCXe2w2vepxKhI8Or5KsUHXPUN7VWmww5V68+BR6A==
-X-Gm-Gg: AZFdTZfVO81z2W5839VlNebXFIPdvpV/hHqn2jM8+Rtv8yTSGh4XP5uqBDnxiQN3+ci
- aeGyop9BhQC+vbYwle1njqqnk/jolTr5V3O36oy2qEQzElNIhy8MNoeFwjEsAAJOW7MuYy1838S
- nWf/FR9gSoKwe3NTmYUBLFlM8B+gwT7A6Kn1ZY6uqZ/YtbFWWnrWWRw6WXU/018WYmJ5AITudiZ
- 4JQ+0fGliRssvy8ft4/UhHKgOcxuI8WHzob+CANRq5WiqUVqMYPXF7IWtAYpCbzj2KHVIJzhJ4N
- h9R6cGa0buUr5hEQS/+4mHwrfEzlqmz+XobZBUUEfG6j9RV8PwmZFMRrsGmw5g9mc90EKCIyejf
- gg/kUC9ElcEUmUemHRVpnrdgs/N86Fyu2tR3fv2C1BHOie8Gw1O6QUMxCTtAxnqHI2KH1nDSidL
- L3sVoabhSCRaSZ8CRu8DyKhEglhN4nWukrpYhKiVnxUM8bbzLNYFFokjzzBqQpr78G697NTrYFB
- adoQqmWFYi/x8NHVuEXLFWCmM17NqK6d5bU16tSE9nlA1ejAk5QQYFzxW4zLVZpSnHdybjV3vR5
- B7kEVha318ZQBO7PFZ9UM6jhkMuX2FvGoeKcCPp3GAQirfcxOgfKI3MEiYzElEPNIoQbCcoHteI
- =
-X-Received: by 2002:a05:7300:6da2:b0:386:b826:3f9 with SMTP id
- 5a478bee46e88-38a7259ef93mr191069eec.7.1797471106196; 
- Wed, 16 Dec 2026 17:31:46 -0800 (PST)
-Received: from cachyos ([186.153.252.80]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a5e9da03bsm6426827eec.3.2026.12.16.17.31.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 17:31:45 -0800 (PST)
-From: Javier MV <javiermv@gmail.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: Javier MV <javiermv@duck.com>, jani.nikula@linux.intel.com,
- joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
- tursulin@ursulin.net, matthew.brost@intel.com,
- daniele.ceraolospurio@intel.com, umesh.nerlige.ramappa@intel.com,
- jesus.narvaez@intel.com, vinay.belgaumkar@intel.com
-Subject: [PATCH v8 2/2] drm/i915/guc: Don't unblock a non-schedulable context
-Date: Wed, 16 Dec 2026 22:26:56 -0300
-Message-ID: <20261217012703.54272-3-javiermv@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217012703.54272-1-javiermv@gmail.com>
-References: <20261217012703.54272-1-javiermv@gmail.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797471167; x=1829007167;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=/8cQulg6+OW4KR/4lExDggZTE+bwJKqQLuy2eC0p0Wo=;
+ b=jCvOYlMTH9R6nLZAn0Y2wljbnqMMOFK+HfnnMsq4kKR4KUhfhvFHvkNI
+ cp/03psYpotvpPGdyJY1nqOaDUBlLZ/iTrqUWQbS+PeML5eM6rWXGM0x0
+ LixEjV/ixyNbKwuD5fkofvpMHXoijsWyBUadmZR0qdPk+TJXNwqJuN0mn
+ PAjH3wwK+wVYs51m/i2tOggo3rVFdxVBiJIcLnjRb9Tq5gtgarrOCbWcp
+ T9lpRi6eD4ej1qub8c+VuOh52TRRS02hj9ItAfQNNAobFlFIKMBBdIEO3
+ R+xDH+0RB28J1+DjY4nwlVfSEoNsD1d+kI22U9Cfodvrv2y62tdsDY4lu A==;
+X-CSE-ConnectionGUID: wE+kkfH/Qgund/gGwGs4ag==
+X-CSE-MsgGUID: RFbpPAuPQhWZorDYCcyykg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6607270"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6607270"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 17:32:31 -0800
+X-CSE-ConnectionGUID: m1wQPYW/QeOGynB4lHIcLA==
+X-CSE-MsgGUID: J2UdhHZsTfeg1iPSyzcrAw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17687508"
+Received: from emr-371.sh.intel.com ([10.112.106.129])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Dec 2026 17:32:28 -0800
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ matthew.brost@intel.com, thomas.hellstrom@linux.intel.com,
+ rodrigo.vivi@intel.com, himal.prasad.ghimiray@intel.com,
+ arvind.yadav@intel.com, matthew.auld@intel.com, airlied@gmail.com,
+ simona@ffwll.ch, baoli.zhang@linux.intel.com, stable@vger.kernel.org
+Subject: [PATCH] drm/xe: Fix NULL sg table dereference when binding a DONTNEED
+ VMA
+Date: Thu, 17 Dec 2026 09:32:24 +0800
+Message-ID: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -86,50 +66,145 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Javier MV <javiermv@duck.com>
+Syzkaller hit a WARNING followed by a NULL pointer dereference in
+xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+by binding a system memory BO, running the shrinker with
+"echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
 
-If a context is banned or revoked while guc_context_cancel_request() has
-it blocked, guc_context_revoke() finds the block's schedule disable
-pending and leaves the cancellation to its done handler, which clears
-SCHED_STATE_BANNED. guc_context_unblock() then enables scheduling again.
-GuC resets the context at the first preemption (1 ms timeout).
-guc_handle_context_reset() ignores that second reset, as the context is
-not schedulable, and on ADL-P this ended in a full GT reset.
+  WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+  ...
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+  Call Trace:
+   bind_op_prepare+0x345/0xae0 [xe]
+   op_prepare+0x941/0xab0 [xe]
+   xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+   ops_execute.part.0+0x2cf/0x1cc0 [xe]
+   ops_execute+0x2f0/0x470 [xe]
+   vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+   xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
 
-Also check intel_context_is_schedulable(), which stays false.
+The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+its sg table. The partial unbind is a remap, and the new prev and next
+VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+("drm/xe/madvise: Track purgeability with BO-local counters"),
+vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+the NULL sg table to xe_res_first_sg().
 
-Found with the help of Claude Code.
+vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+state, so this also happens when another VMA keeps the BO itself
+WILLNEED.
 
-Fixes: 9888beaaf118 ("drm/i915/guc: Don't enable scheduling on a banned context, guc_id invalid, not registered")
-Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15301
-Signed-off-by: Javier MV <javiermv@duck.com>
-Reviewed-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+evicted, so these VMAs are rebound to its pages once it is validated
+again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+XE_PTE_NULL only for a purged BO.
+
+Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+Cc: stable@vger.kernel.org # v7.2+
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 ---
- drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 2 ++
- 1 file changed, 2 insertions(+)
+Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+kernel: without this patch, the reproducer below hits the WARNING and
+the oops above every time. A variant that also maps the BO at a second
+address and leaves that VMA WILLNEED, so that the BO itself stays
+WILLNEED, hits them too. With this patch, both pass three runs each, and
+so does the reproducer on a fault-mode VM.
 
-diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index ea7955277d3c..5df70c4d08d7 100644
---- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-+++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -3195,7 +3195,9 @@ static bool context_cant_unblock(struct intel_context *ce)
- {
- 	lockdep_assert_held(&ce->guc_state.lock);
+Also with this patch: a test that marks the remnants WILLNEED again
+after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+value at the right offset in the BO, so the cleared range is rebound to
+the BO's pages on the next exec. 960 runs of the reproducers and that
+test in 4 parallel loops passed with nothing in dmesg. The IGT
+xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+all; xe_evict skips on this GPU) give the same results with and without
+this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+
+Reproducer, run as root (error handling trimmed):
+
+	int fd = open("/dev/dri/renderD128", O_RDWR);
+	struct drm_xe_vm_create vc = {};
+	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+
+	struct drm_xe_gem_create gc = {
+		.size = 0x10000,
+		.placement = 1 << 0,		/* system memory */
+		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+	};
+	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+
+	struct drm_xe_vm_bind b = {
+		.vm_id = vc.vm_id, .num_binds = 1,
+		.bind = { .obj = gc.handle, .range = 0x10000,
+			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+	};
+	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+
+	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+	sleep(1);
+	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+	write(dc, "2", 1);
+
+	__u32 retained = 0;
+	struct drm_xe_madvise ma = {
+		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+	};
+	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+
+	/* Unbind the middle: the prev/next remnants get bound */
+	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+
+ drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index aeeac0f1ab83e..fc1b36f49f55c 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
  
-+	/* The sched disable done handler clears SCHED_STATE_BANNED */
- 	return (ce->guc_state.sched_state & SCHED_STATE_NO_UNBLOCK) ||
-+		!intel_context_is_schedulable(ce) ||
- 		context_guc_id_invalid(ce) ||
- 		!ctx_id_mapped(ce_to_guc(ce), ce->guc_id.id) ||
- 		!intel_context_is_pinned(ce);
+ 	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+ 	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
++
++	/*
++	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
++	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
++	 * eviction moved the BO to system memory, it has no pages to map:
++	 * clear the PTEs.
++	 */
++	if (bo && !is_purged &&
++	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
++	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
++		clear_pt = true;
++
+ 	if (clear_pt) {
+ 		xe_assert(xe, !range);
++		xe_walk.clear_pt = true;
+ 		curs.size = xe_vma_size(vma);
+ 		goto walk_pt;
+ 	}
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.56.1
+2.43.0
 
