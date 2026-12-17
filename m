@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C22606A321
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B4606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltQ8fkuc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu2591He
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C05821120BF;
-	Thu, 17 Dec 2026 05:53:40 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C31CA1120BF;
- Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C626710E0AE;
+	Thu, 17 Dec 2026 05:53:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B099B112827;
+ Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 44A9361FEC;
+ by sea.source.kernel.org (Postfix) with ESMTP id 9425E449BE;
+ Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B361F01569;
  Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91D21F01565;
- Thu, 17 Dec 2026 05:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486814;
- bh=fILP2TBMulDabN6BTYlb2k7GlMW2P96qnjLWfv9xt20=;
+ s=k20260515; t=1797486818;
+ bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=ltQ8fkuc+etu8XmCPVlE8Fd2TWo07EIE8Le4bNFZ7bLiIQi6ClVhsU+0viNs5stCR
- Gk2rf1u1iD5YZcZg+zMRoClMt8j6+u06Jea56Q086hYyAxEHtDfiFXejznuPeNI3gP
- +5YhZdnPvdQ5u6WS/coLvqAeoaU9/tCVi0PXMO4KRVofainSq6sB8pGU/DgF0XaKuD
- HEMqLGvHdpnc7F1MZzHHoDdDswHzJqCdMltnEn4M6ZMOPvXbqQsOy1Rv+H3GR+GUPQ
- sk55EwRpQA+uflpRVN/l6gTyAnw5vtn/baG/w5+XppXfZBJk028y/PPofhRBhK8oJc
- i5jCR7HpZLNfg==
+ b=Qu2591HeUjMWke8PMS3zdQin64KZH4hXiPAv8opqs69Ztwm1hA9V7ubA/JLD0gHvo
+ TxOMxBWBSnQfQXJAbjOBelqUfGYT+vifseisZeSZTg2I/lpaphQRla4QnmmvbK4QHZ
+ Glrs2lDhqYtqctuBqEyKbkB1zd6gA4oc1iZKDVH5ivhrHCd/9GSkqeUgJ3cNBy8+cX
+ J5ZCWKbOu+u17SWqIdz7GnzMrsg2v4AijjE85jEDaP3aLluA35QawsgV+LrG0rDYrd
+ p6hY90wdI8gY/r9piTR8q3RGkknnq7U3pwKmCWxvYT3k2X8+WDKtfNbJA7MkOpvD24
+ lo8/dWHoy2K3A==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:49 -0600
-Subject: [PATCH v3 06/14] drm/nouveau: report the device type
+Date: Wed, 16 Dec 2026 23:52:50 -0600
+Subject: [PATCH v3 07/14] drm/vmwgfx: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-amd-staging-drm-next-v3-6-d86f404866f2@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-amd-staging-drm-next-v3-7-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -95,37 +95,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports whether the device is discrete.
-Chipset-integrated (IGP) and Tegra (SOC) devices, as reported in the
-NVIF platform, are integrated.
+dev_type sysfs attribute reports the device as virtual.
 
-Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_drm.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 30311688618cc..3b0ec9b104793 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -695,6 +695,16 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
- 		pm_runtime_put(dev->dev);
- 	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+index 0f101aedb49a0..6f356899c3796 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+@@ -1643,6 +1643,8 @@ static int vmw_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (ret)
+ 		goto out_error;
  
-+	switch (drm->client.device.info.platform) {
-+	case NV_DEVICE_INFO_V0_IGP:
-+	case NV_DEVICE_INFO_V0_SOC:
-+		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_INTEGRATED);
-+		break;
-+	default:
-+		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_DISCRETE);
-+		break;
-+	}
++	drm_dev_set_type(&vmw->drm, DRM_DEV_TYPE_VIRTUAL);
 +
- 	ret = drm_dev_register(drm->dev, 0);
- 	if (ret) {
- 		nouveau_drm_device_fini(drm);
+ 	ret = drm_dev_register(&vmw->drm, 0);
+ 	if (ret)
+ 		goto out_unload;
 
 -- 
 2.53.0
