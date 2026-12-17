@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7E4606A321
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 04:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E311A606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 04:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J8KWVeiy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpJopSaB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F07E010FCFD;
-	Thu, 17 Dec 2026 04:43:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3EFB210F8E2;
- Thu, 17 Dec 2026 04:43:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797482589; x=1829018589;
- h=from:subject:date:message-id:mime-version:
- content-transfer-encoding:to:cc;
- bh=DIjISaBgV6dMTP783+Mzjwfz0B2M/QY698/0TBtry9c=;
- b=J8KWVeiyu0wnBV0QTf17uxRrhf7VwgcaHj64S8ugTueiA4/eYIOO+ES6
- g2WZDJ9epf+9Aec9Be+4LxPXsXYZ1Zqk1fhxlyuJzHsn3IBHFP6sXw/qU
- I9UxCZ4F+92iBSJ8fq3Fb1wXbkV1Qm9NXlmBbesfgozUxkxrY7SIkKvYH
- DFWXr2gP5GGHpGuYUvkyIsrdBgyQFWIKqct51AI8TCsCA8A5yGK6Kv6s+
- ZyxDDSOi3/kAlSzZ6bJsXaSQuuqxjqf20mwLb/dtR1bxH/mbWtOOsV5U0
- C6L7cTOHnCcBMMFRFKLoQYW7FrNyTWx7ApXn8ZmEsM672hRW81zfGUNdD g==;
-X-CSE-ConnectionGUID: uXiHiCEzSpqRBXXpG52aKg==
-X-CSE-MsgGUID: iw2uVQLeSS6EVf6BU52mSQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6595696"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6595696"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
- by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 20:43:09 -0800
-X-CSE-ConnectionGUID: r3IrEn7+Snuz6u4fCe41+A==
-X-CSE-MsgGUID: fGz8hfTWRS2fRYRbR0e0eQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17803488"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa007.fm.intel.com with ESMTP; 16 Dec 2026 20:43:07 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Subject: [PATCH 0/2] drm/i915/dp: Add UHBR13.5 link rate for PTL+ platforms
-Date: Thu, 17 Dec 2026 10:07:52 +0530
-Message-Id: <20261217-uhbr13-v1-0-d8998fc6717d@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F91510E066;
+	Thu, 17 Dec 2026 04:56:30 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3AB6310E066;
+ Thu, 17 Dec 2026 04:56:24 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id E0C194118F;
+ Thu, 17 Dec 2026 04:56:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C7A1F00936;
+ Thu, 17 Dec 2026 04:56:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797483383;
+ bh=AE5AhG6qfer5HUZ42oyfhBk9j2wEOq1TgQBvIyK8ODQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=TpJopSaBaZ6zwmceM3z7zKNDUFoTMTEnyH57luwHWWAAAzWEPM2NfRgCB1Ab0IPAY
+ cwAJCQLDUr6EMtVr/tFhS1uZeI72EDUglkXH6trF5p1JgaPkm/8BgU7GmjTtvLzAS9
+ q3mlHZpYe56Qklefk0MiDDyK+eTzYVGDlKwWzgnRE7Q5JoEUQb+dE3VcC1Ocsw/f4P
+ 2aAcjv2DYYQb7arDANhDnAa3wXq9ihGH/Bu3Nl7JufJvbaZcyRlcZ37KQ7yYv4liJ4
+ oq2Dr1VoP6+GQgE1dh3yUG9zGD1ARDxeg1fyGUk1HMDVAXY9dchmVSEkO6y1KaiVCD
+ U4GU2nr2B2img==
+Message-ID: <sashiko-outbox-274481@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/i915/dp: Apply the VBT data rate override to
+ all DP ports
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261217-uhbr13-v1-1-d8998fc6717d@intel.com>
+References: <20261217-uhbr13-v1-0-d8998fc6717d@intel.com>
+ <20261217-uhbr13-v1-1-d8998fc6717d@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACBnI2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3dKMpCJDY10zE3ODZCNTCzNzyyQloOKCotS0zAqwQdGxtbUATf3
- ieVgAAAA=
-X-Change-ID: 20261217-uhbr13-6470c258679b
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Uma Shankar <uma.shankar@intel.com>, suraj.kandpal@intel.com, 
- Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+Date: Thu, 17 Dec 2026 04:56:19 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,36 +51,98 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On PTL+ platforms UHBR13.5 is supported and this series adds the support
-back. Also adds an option to override the support of the link rate for
-eDP and DP from the VBT. VBT 263+ has bits to disable the link rate on
-per port basis, i915 overrides the supported link rates with the VBT
-mentioned rates.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/i915/dp: VBT rate override can empty sink_rates and
+  trigger warnings
+- [Medium] drm/i915/dp: filtering sink_rates instead of source_rates
+  bypasses fastset
+--
 
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
-Arun R Murthy (2):
-      drm/i915/dp: Apply the VBT data rate override to all DP ports
-      drm/i915/dp: Add UHBR13.5 to the source rates on display version 30+
+commit 83f03d57a38fc167023f35e10763a97d1c8e1c44
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
- drivers/gpu/drm/i915/display/intel_bios.c |  4 +--
- drivers/gpu/drm/i915/display/intel_bios.h |  4 +--
- drivers/gpu/drm/i915/display/intel_dp.c   | 47 ++++++++++++++++++-------------
- 3 files changed, 32 insertions(+), 23 deletions(-)
----
-base-commit: 800b8d4df8f4cdc8de3189daabe4cd8789a13b4e
-change-id: 20261217-uhbr13-6470c258679b
+drm/i915/dp: Apply the VBT data rate override to all DP ports
 
-Best regards,
--- 
-Arun R Murthy <arun.r.murthy@intel.com>
+This commit renames the VBT data rate override helpers to be DP-generic
+and applies the override mask to non-eDP DP sink rates in
+intel_dp_update_sink_caps().
 
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 0c7c57d9f3abf..6e3a20c723ffa 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -294,6 +294,23 @@ static void intel_dp_set_dpcd_sink_rates(struct inte=
+l_dp *intel_dp)
+>  	intel_dp->num_sink_rates =3D i;
+>  }
+> =20
+> +static void
+> +intel_dp_set_data_override_rates(struct intel_dp *intel_dp)
+> +{
+> +	struct intel_encoder *encoder =3D &dp_to_dig_port(intel_dp)->base;
+> +	int *sink_rates =3D intel_dp->sink_rates;
+> +	int i, count =3D 0;
+> +
+> +	for (i =3D 0; i < intel_dp->num_sink_rates; i++) {
+> +		if (intel_bios_encoder_reject_dp_rate(encoder->devdata,
+> +						      intel_dp->sink_rates[i]))
+> +			continue;
+> +
+> +		sink_rates[count++] =3D intel_dp->sink_rates[i];
+> +	}
+> +	intel_dp->num_sink_rates =3D count;
+> +}
+> +
+
+[Severity: Medium]
+Can intel_dp_set_data_override_rates() leave intel_dp->num_sink_rates at
+zero on an external DP port?
+
+Unlike a fixed eDP panel, an external DP sink plugged in at runtime may
+only support rates that VBT masks, such as a DP 1.1 monitor limited to
+1.62 and 2.7 Gbps.  A VBT that masks all standard DP rates while leaving
+eDP-only bits clear also bypasses the BDB_263_VBT_EDP_RATES_MASK guard.
+
+When count is zero, intel_dp_set_common_link_params() ->
+intel_dp_get_common_rates() triggers both drm_WARN_ON() checks on every
+probe and silently falls back to 162000 kHz even if VBT masked it.
+
+[ ... ]
+
+> @@ -5132,6 +5132,7 @@ void intel_dp_update_sink_caps(struct intel_dp *int=
+el_dp)
+>  	struct intel_display *display =3D to_intel_display(intel_dp);
+> =20
+>  	intel_dp_set_sink_rates(intel_dp);
+> +	intel_dp_set_data_override_rates(intel_dp);
+>  	intel_dp_set_max_sink_lane_count(intel_dp);
+
+[Severity: Medium]
+Should the VBT data rate override filter intel_dp->source_rates in
+intel_dp_set_source_rates() instead of mutating intel_dp->sink_rates
+here?
+
+Because masked rates remain in intel_dp->source_rates,
+intel_initial_commit() -> intel_dp_initial_fastset_check() will accept a
+BIOS-programmed VBT-masked link rate (such as UHBR13.5 on a port whose
+retimer cannot handle it) instead of forcing a full modeset.
+
+Leaving masked rates in source_rates also causes i915_dp_force_link_rate
+to advertise and accept them, and leaves unconnected DP connectors
+initialized in intel_dp_init_connector() without the override until DPCD
+is read.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-uhbr13-v1-=
+0-d8998fc6717d@intel.com?part=3D1
