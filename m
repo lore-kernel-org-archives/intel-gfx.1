@@ -2,45 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73039606A320
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 04:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD963606A336
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 05:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxHXmTNh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hlms58B6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C18AB10E4B7;
-	Thu, 17 Dec 2026 04:59:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 502A310FF7A;
+	Thu, 17 Dec 2026 05:53:14 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C15010E3C6;
- Thu, 17 Dec 2026 04:59:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 22CED10E49B;
+ Thu, 17 Dec 2026 05:53:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 514B260CE5;
- Thu, 17 Dec 2026 04:59:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F921F01564;
- Thu, 17 Dec 2026 04:59:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2748A61F8B;
+ Thu, 17 Dec 2026 05:53:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897B01F0156D;
+ Thu, 17 Dec 2026 05:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797483545;
- bh=OU9TYZ7sUzCtmSKZnQU+Ypb2M5XwKqzrjt0DPTPUGj8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cxHXmTNhcfYCqi3EpQ1w3IxdPbuyh6QdcUO/qKLJFf9NpuU3f9kmwemPgJwPnFN6m
- BUvq/KYKGsV+9mUUAbBbIjrwrZSS+uJzz/UtgjmYqMZSjUaMS4DTiGqf3plP1smh4U
- QSNVjxJJSDQFPTRs+zuSBOKqi8+PEyX0eksxrMcbnZ6+/rKiIJAaD6IHqqWSr8cDJv
- JtE+cQ48BHLEgs6hOvCF7rSEadSjKnZji+7XS7+UPT6jl9IrRnWVPesAQsm4ko3xDB
- TaGUpe9T8P1Oq2TXaBpxGMjwyhjGNLQEb4YTCVMkfbz0EzeXarfLUVCnXGLWuz5BFY
- I3cg1lqKddTWw==
-Message-ID: <sashiko-outbox-274482@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/i915/dp: Add UHBR13.5 to the source rates on
- display version 30+
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261217-uhbr13-v1-2-d8998fc6717d@intel.com>
-References: <20261217-uhbr13-v1-0-d8998fc6717d@intel.com>
- <20261217-uhbr13-v1-2-d8998fc6717d@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797486786;
+ bh=i+G7HnkVA0glO57wwHmki3ExCF4rjOjYyZYI8vPt8Ag=;
+ h=From:Subject:Date:To:Cc;
+ b=Hlms58B64qjTydSgrXDTzurBkcSUJtpbg90cA+DPT27PdVmxQNNIjfhWJFQmmYppg
+ AKk83Ouiozxd5YoGA5xgDkL4Ge3isHpPzCJgMap6nteyXrcQZbbnZL2/pmPLF+/Mfg
+ n7bsmhxGwthwn8Ah9DTgWWLJdefagvn8YqZD6k7lLrglLF39j96yqu6YXMUvGtyfyV
+ +HmQJaEuUl0OoOamMH8FN4AUk1KCdCGptV/U9j+fr4D8KUpjefkzvzr4Q4rNPwDC65
+ NrRusJwF4mfl4j6FMAVNKI1uFjiB3v7K6iSPNUIqihWhCSKtYwfXhBn2w+fjjkMku+
+ 6V+j72uQ9m7XQ==
+From: Mario Limonciello <superm1@kernel.org>
+Subject: [PATCH v3 00/14] drm: add a generic dev_type sysfs attribute
+Date: Wed, 16 Dec 2026 23:52:43 -0600
+Message-Id: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 04:59:04 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RhKsagr72FYlHaAMaGQthIM4
+ e4WPIDLl7z//gqBPFOAe7aCp5kDjy6BPGVgeu06QraJocgLJYr8inqwGKLu2HVo/YCOlogqFxc
+ tlTRVKSFNJ08tL0f2Wf84vJsXmbi3dqPnEEf/OX5nsXt/LmaBAo26tZVubFMK+Uja2YwD1Nu2f
+ QEmN3USyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,81 +88,146 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/i915/dp: UHBR13.5 hits MISSING_CASE in
-  intel_mtl_tbt_clock_select()
-- [Medium] drm/i915/dp: Nova Lake LT PHY eDP exposes UHBR13.5 without
-  PLL table entry
---
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  This series adds a
+dev_type file on card, render, and accel nodes that reads "integrated",
+"discrete", or "virtual", and has amdgpu, i915, xe, radeon, nouveau,
+vmwgfx, virtio, qxl, vkms, amdxdna, nova, and tyr report it.
 
-commit 9658ca2f76aae1aee129ef6dda778ba8fc7c9dbe
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+The file is not present for drivers that don't set the type.
 
-drm/i915/dp: Add UHBR13.5 to the source rates on display version 30+
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+---
+Changes in v3:
+- Rename the sysfs attribute from gpu_type to dev_type (and enum
+  drm_gpu_type to drm_dev_type), expose it on accel nodes as well as
+  card and render nodes, and report it in amdxdna, as suggested by Lijo
+  Lazar.
+- Add an inline drm_dev_set_type() helper (and Rust drm::DeviceType /
+  UnregisteredDevice::set_type() bindings) and use it across C and Rust
+  drivers (including nova and tyr), as suggested by Matthew Brost and
+  Jani Nikula.
+- Add DRM_DEV_TYPE_VIRTUAL ("virtual") as requested by Ian Forbes, and
+  report it in vmwgfx, virtio, qxl, and vkms.
+- Clarify documentation to describe host SoC locality (integrated vs
+  discrete vs virtual).
+- Pick up Christian König's Reviewed-by on amdgpu and radeon, and
+  Acked-by on i915, xe, and nouveau (and Matthew Brost's Reviewed-by on
+  xe).
+- Link to v2: https://patch.msgid.link/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com
 
-This commit adds a ptl_rates[] array containing 1350000 (UHBR13.5) and
-selects it in intel_dp_set_source_rates() for display version 30 and
-newer.
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index 6e3a20c723ffa..4ba150c271685 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Zack Rusin <zack.rusin@broadcom.com>
+To: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+To: David Airlie <airlied@redhat.com>
+To: Gerd Hoffmann <kraxel@redhat.com>
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+To: Gurchetan Singh <gurchetansingh@chromium.org>
+To: Chia-I Wu <olvaffe@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Haneen Mohammed <hamohammed.sa@gmail.com>
+To: Melissa Wen <melissa.srw@gmail.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+To: Min Ma <mamin506@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+To: Boqun Feng <boqun@kernel.org>
+To: Gary Guo <gary@garyguo.net>
+To: Björn Roy Baron <bjorn3_gh@protonmail.com>
+To: Benno Lossin <lossin@kernel.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Alice Ryhl <aliceryhl@google.com>
+To: Trevor Gross <tmgross@umich.edu>
+To: Daniel Almeida <daniel.almeida@collabora.com>
+To: Tamir Duberstein <tamird@kernel.org>
+To: Alexandre Courbot <acourbot@nvidia.com>
+To: Onur Özkan <work@onurozkan.dev>
+Cc: Lijo Lazar <lijo.lazar@amd.com>
+Cc: Ian Forbes <ian.forbes@broadcom.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev
+Cc: spice-devel@lists.freedesktop.org
+Cc: rust-for-linux@vger.kernel.org
+Cc: nova-gpu@lists.linux.dev
 
-[ ... ]
+---
+Mario Limonciello (14):
+      drm/sysfs: add a dev_type attribute
+      drm/amdgpu: report the device type
+      drm/i915: report the device type
+      drm/xe: report the device type
+      drm/radeon: report the device type
+      drm/nouveau: report the device type
+      drm/vmwgfx: report the device type
+      drm/virtio: report the device type
+      drm/qxl: report the device type
+      drm/vkms: report the device type
+      accel/amdxdna: report the device type
+      rust: drm: add DeviceType and UnregisteredDevice::set_type()
+      drm/nova: report the device type
+      drm/tyr: report the device type
 
-> @@ -602,7 +606,11 @@ intel_dp_set_source_rates(struct intel_dp *intel_dp)
->  	drm_WARN_ON(display->drm,
->  		    intel_dp->source_rates || intel_dp->num_source_rates);
-> =20
-> -	if (DISPLAY_VER(display) >=3D 14) {
-> +	if (DISPLAY_VER(display) >=3D 30) {
-> +		source_rates =3D ptl_rates;
-> +		size =3D ARRAY_SIZE(ptl_rates);
-> +		max_rate =3D mtl_max_source_rate(intel_dp);
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c   |  2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  3 ++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  3 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 +++++++
+ drivers/gpu/drm/nova/driver.rs            |  3 +-
+ drivers/gpu/drm/qxl/qxl_drv.c             |  2 ++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  3 ++
+ drivers/gpu/drm/tyr/driver.rs             |  3 +-
+ drivers/gpu/drm/virtio/virtgpu_drv.c      |  2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c           |  2 ++
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c       |  2 ++
+ drivers/gpu/drm/xe/xe_device.c            |  3 ++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ rust/helpers/drm.c                        |  7 +++++
+ rust/kernel/drm/device.rs                 | 28 +++++++++++++++++++
+ rust/kernel/drm/mod.rs                    |  1 +
+ 18 files changed, 171 insertions(+), 2 deletions(-)
+---
+base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+change-id: 20261208-amd-staging-drm-next-6015a363c743
 
-[Severity: High]
-Can a Type-C port in TBT-alt mode now select 1350000 and hit
-MISSING_CASE() in intel_mtl_tbt_clock_select()?
+Best regards,
+--  
+Mario Limonciello <superm1@kernel.org>
 
-When a DP 2.1 sink or USB4/TBT tunnel advertises UHBR13.5, neither rate
-selection nor TBT PLL calculation filters out 1350000.  At modeset enable,
-intel_mtl_pll_enable_clock() -> intel_mtl_tbt_clock_select() has no case
-for 1350000 and falls back to XELPDP_DDI_CLOCK_SELECT_TBT_162.
-
-That misprograms the port clock to 1.62 Gbps, breaking display bring-up
-over TBT and causing a port_clock state mismatch in
-intel_mtl_tbt_calc_port_clock().
-
-Should UHBR13.5 be filtered out for TBT-alt links, or do
-intel_mtl_tbt_clock_select() and intel_mtl_tbt_calc_port_clock() need a
-UHBR13.5 encoding?
-
-[Severity: Medium]
-Does this expose 1350000 on Nova Lake LT PHY eDP connectors where
-xe3plpd_lt_edp_tables[] has no UHBR13.5 entry?
-
-Because intel_encoder_is_c10phy() is false on Nova Lake,
-mtl_max_source_rate() returns 2000000 for eDP encoders, while
-intel_lt_phy_pll_tables_get() routes INTEL_OUTPUT_EDP to
-xe3plpd_lt_edp_tables[], which stops at 810000.
-
-If an eDP panel without a VBT rate cap advertises UHBR13.5, atomic
-modeset fails with -EINVAL in intel_lt_phy_pll_calc_state().  Should
-mtl_max_source_rate() cap LT PHY eDP to 810000, or does
-xe3plpd_lt_edp_tables[] need a UHBR13.5 entry?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-uhbr13-v1-=
-0-d8998fc6717d@intel.com?part=3D2
