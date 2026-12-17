@@ -2,56 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364EE606A320
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:27:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ReySsWsn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6E2606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 07:31:42 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA66710E349;
-	Thu, 17 Dec 2026 06:27:37 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7FC3610E18E;
- Thu, 17 Dec 2026 06:27:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797488852; x=1829024852;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=+BmjsVu2h7X1wj8N3xJ42MG9ldDiyjZBvT3EVkxnKxg=;
- b=ReySsWsn3AH3Z+GV4kf9jDsStzzRdpuq8eXYZprl79EOQf5fVDIT74Oc
- Lm0wonMS9joc7pUrhgAB5IN11XL2F+wvLDxbFSKOJtqBjCErnoN2LCBpy
- j5ylLI1bVaKyN/Fk/EOxtTbVrZVKvZ2jpT4oKKfiubipLXFqh1tkVm8yF
- ut6cvz5k3OmXe4s8uWE8a8s4lSa0eymfHt8yVmfTh+MRJIEmRdRk69DZU
- BuSj8XOq91TRujmwGPGZURrHj56c9y3T72wx+YkjP+lTjupt+gXIhS84z
- t4myzn25YLc1bAmljTExP8fkqu2hqbwzLwqzYDEBooVvZLiSYHivNhXNV g==;
-X-CSE-ConnectionGUID: bBbCzNpFSPSgiHbZTMPUAg==
-X-CSE-MsgGUID: CuHi6twUQTS6eV1Q56ASkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6735479"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6735479"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 22:27:32 -0800
-X-CSE-ConnectionGUID: jRaNzh5/SNa3yeajgZ1CGA==
-X-CSE-MsgGUID: PB+jTcv3Sqik2ZlKktEHUg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17677120"
-Received: from srr4-3-linux-103-aknautiy.iind.intel.com ([10.223.34.160])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Dec 2026 22:27:29 -0800
-From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: jouni.hogander@intel.com, ville.syrjala@linux.intel.com,
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Subject: [PATCH] drm/i915/dp: Compute VSC SDP late
-Date: Thu, 17 Dec 2026 11:42:12 +0530
-Message-ID: <20261217061212.3699388-1-ankit.k.nautiyal@intel.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9FDD810E1E7;
+	Thu, 17 Dec 2026 07:31:41 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F297810E1E7;
+ Thu, 17 Dec 2026 07:31:39 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7310376727363022677=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Compute_VS?=
+ =?utf-8?q?C_SDP_late?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ankit Nautiyal" <ankit.k.nautiyal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Thu, 17 Dec 2026 07:31:39 -0000
+Message-ID: <179749269998.18629.14097025739032418362@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261217061212.3699388-1-ankit.k.nautiyal@intel.com>
+In-Reply-To: <20261217061212.3699388-1-ankit.k.nautiyal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,87 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VSC SDP has fields that depend on PSR and Panel Replay being
-enabled. Since these can get disabled in intel_psr_compute_config_late(),
-due to an insufficient guardband or wake lines, the VSC SDP fields can
-become stale.
+--===============7310376727363022677==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Instead of computing the VSC SDP in the compute_config phase, compute it
-in the compute_config_late phase, as that is the point where we are
-actually sure about PSR/PR enablement.
+== Series Details ==
 
-Also, while computing the optimized guardband, always assume that the
-VSC SDP will be enabled. This doesn't have much impact on the guardband
-requirement, as the GMP SDP, which we already assume to be enabled,
-takes more lines than the VSC SDP.
+Series: drm/i915/dp: Compute VSC SDP late
+URL   : https://patchwork.freedesktop.org/series/181944/
+State : success
 
-Fixes: 0d7f4e99217f ("drm/i915/display: Introduce dp/psr_compute_config_late()")
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
----
- drivers/gpu/drm/i915/display/intel_dp.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+== Summary ==
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index bc7d86d83cc9..ab6de70a4390 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -3884,7 +3884,6 @@ intel_dp_compute_config(struct intel_atomic_state *state,
- 	intel_dp_compute_as_sdp(intel_dp, pipe_config);
- 	intel_alpm_lobf_compute_config(intel_dp, pipe_config, conn_state);
- 	intel_dp_drrs_compute_config(connector, pipe_config, link_bpp_x16);
--	intel_dp_compute_vsc_sdp(intel_dp, pipe_config, conn_state);
- 	intel_dp_compute_hdr_metadata_infoframe_sdp(intel_dp, pipe_config, conn_state);
- 
- 	return intel_dp_tunnel_atomic_compute_stream_bw(state, intel_dp, connector,
-@@ -7633,11 +7632,17 @@ void intel_dp_mst_resume(struct intel_display *display)
- }
- 
- static
--int intel_dp_sdp_compute_config_late(struct intel_crtc_state *crtc_state)
-+int intel_dp_sdp_compute_config_late(struct intel_dp *intel_dp,
-+				     struct intel_crtc_state *crtc_state,
-+				     struct drm_connector_state *conn_state)
- {
- 	struct intel_display *display = to_intel_display(crtc_state);
- 	int guardband = intel_crtc_vblank_length(crtc_state);
--	int min_sdp_guardband = intel_dp_sdp_min_guardband(crtc_state, false);
-+	int min_sdp_guardband;
-+
-+	intel_dp_compute_vsc_sdp(intel_dp, crtc_state, conn_state);
-+
-+	min_sdp_guardband = intel_dp_sdp_min_guardband(crtc_state, false);
- 
- 	if (guardband < min_sdp_guardband) {
- 		drm_dbg_kms(display->drm, "guardband %d < min sdp guardband %d\n",
-@@ -7659,7 +7664,7 @@ int intel_dp_compute_config_late(struct intel_encoder *encoder,
- 
- 	intel_psr_compute_config_late(intel_dp, crtc_state);
- 
--	ret = intel_dp_sdp_compute_config_late(crtc_state);
-+	ret = intel_dp_sdp_compute_config_late(intel_dp, crtc_state, conn_state);
- 	if (ret)
- 		return ret;
- 
-@@ -7759,7 +7764,8 @@ int intel_dp_sdp_min_guardband(const struct intel_crtc_state *crtc_state,
- 		sdp_guardband = max(sdp_guardband,
- 				    intel_dp_get_lines_for_sdp(crtc_state, DP_SDP_ADAPTIVE_SYNC));
- 
--	if (crtc_state->infoframes.enable &
-+	if (assume_all_enabled ||
-+	    crtc_state->infoframes.enable &
- 	    intel_hdmi_infoframe_enable(DP_SDP_VSC))
- 		sdp_guardband = max(sdp_guardband,
- 				    intel_dp_get_lines_for_sdp(crtc_state, DP_SDP_VSC));
--- 
-2.50.1
+CI Bug Log - changes from CI_DRM_19767 -> Patchwork_181944v1
+====================================================
 
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_181944v1 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19767/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19767 -> Patchwork_181944v1
+
+  CI-20190529: 20190529
+  CI_DRM_19767: e1c284b6333c3073b495f3cfb599cee0d4194359 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9248: 9248
+  Patchwork_181944v1: e1c284b6333c3073b495f3cfb599cee0d4194359 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/index.html
+
+--===============7310376727363022677==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dp: Compute VSC SDP late</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181944/">https://patchwork.freedesktop.org/series/181944/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19767 -&gt; Patchwork_181944v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181944v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19767/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181944v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19767 -&gt; Patchwork_181944v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19767: e1c284b6333c3073b495f3cfb599cee0d4194359 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9248: 9248<br />
+  Patchwork_181944v1: e1c284b6333c3073b495f3cfb599cee0d4194359 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============7310376727363022677==--
