@@ -2,79 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B961A606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAA3606A337
 	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFDItDDu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huLe/7Ld
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 44A5F10E501;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42F3E10E395;
 	Thu, 17 Dec 2026 14:47:03 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 18DE710E976;
- Thu, 17 Dec 2026 07:45:08 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 33C1410E976;
+ Thu, 17 Dec 2026 07:45:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F049C40AB5;
- Thu, 17 Dec 2026 07:45:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 15A61609D3;
+ Thu, 17 Dec 2026 07:45:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797493507;
- b=eEoakEwUCL2NuW4ivMufiPq0kRIgoYZNib6jcOy/F+tAbYe8Orx6JbdeRw8aeDJXZbEc
- nOLrsWu2H2vhzqztESz4gkWso+eH5njRuWlPaURkOIaj8B1CT3OtcqWKC8RZDcno6tnfx
- ncE8eH4RRoJtEV5+Fkrxy4oaD03Kub0RQbwGU0lpSOQU+cWLqs6TJgwD6+kAIlmDBM8kc
- TL+l8ASgAXQo80gbyXvDDeUnYgcThYT71q3WWEL/Cr/opJcxP6VlwrNmuU+IVLHl5NMyS
- wuntjRgvpX5RJsyX80goo7F/oxjgGqDPRfozM3IstCWWpb+Fpd9pHNPI6/pbECvHgyQ==
+ t=1797493499;
+ b=K7fC0AA0U/8RalC7cEQmC9wL/TO8Seic18SQQIbG9rgmQIOnpqBtPMRsw8U/NIcLqG6L
+ FRQoAZAIbg6mZnVOPGc6AuW3hscCUdEE2IkFLSz8EmsBPHsOYoxOeogPDGFE95OTRjxhx
+ DXNf5u3jkXFB/jEn23VLL+WN1EWWYGU7g4KqDDQ8v5T4NqgmJEF5GKFHyYaYPu9cdiJfX
+ jkPxbxyC8Mk1kIRdzJDmS2m3OZP1lNc0Ud0pSit9ycadf3I36BG7IKQYTpfFNDY5vt2O6
+ ykkb3LMM/z4f8N9Nx/w186/2oHSYELOcKfynKMpOHjYJCHK5NvdNd2p7HJ5Ps43nwIA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797493507;
+ c=relaxed/relaxed; t=1797493499;
  h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
  Content-Type:MIME-Version:X-Mailer:X-Developer-Signature:
  X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
  Content-Transfer-Encoding;
- bh=3BbGw44ScB/8v0BIESX8sT4nRT+hQZ99PADUGpzKrw0=;
- b=hZ0h3yR9hbT2C4DxpawbjywNamqnQQoOa9OIGTHyJQY2+NGgm+gHqB1Qk++b+FTGrvoQ
- Hpe7+iNW8Zx6hjfTxD91K8Zz3ByT/6LaV/NqyzDEthxJcQJh2Jl5k8Txk/HucBkXo2yA3
- 3JE1hfC3BmMtUc9fRqHtc5gQIO4/WSVBAmRCc4ZSdP0PSQUUjIwhfE5JWnCqGDYdjTLDv
- WyoDvUs0aPbp7rvurrfHK7Um8R6dTFnbgFy+BRe+3NO1Zv019H3Dg1ZBU0jUlhw6cp91w
- f6+tkB3WKTCs0VjHmDVL+1SjS1W3E8Z7RI42LutxnY8zg6xesejqYg7UIpS9sq0YGHw==
+ bh=HNIEqm6hG4qosF6qmCTfq/lt/TyssQLMEWYjg7xbT3g=;
+ b=AmlFbY5TVz0pgw0WRR8wfEwq8fGJjnjMmScRFQF5nUstXgFSes7AY5H+g7gmjP8Xbp/a
+ YjYALWmK3veK+daWxb2Ux1sjmDxdmndBKmeB/IhzTLXqMUNNJzktYtbQ+hdAOLwb9d4kY
+ Oq8F3cAPXyIW7KKK/o1ytlR4qZeqQezdHemjahndwbE48Nhvk/kiSNL3MjgSTNnPucHyU
+ 5R140ptLumZXYk/ZmlERleH2BhBeLHLwajRsWg2zmbCgWF70O0+5d/LLcdnpqvQ2YKuo3
+ 2qMteLAt5rWRU7uOcgokYHUft/d2KuGKRLb22zWmGUE33JN6FO48wL75Lh84llB+oIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 405391F01564;
- Thu, 17 Dec 2026 07:45:07 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 0B8D11F01564;
+ Thu, 17 Dec 2026 07:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797493507;
- bh=3BbGw44ScB/8v0BIESX8sT4nRT+hQZ99PADUGpzKrw0=;
+ s=k20260515; t=1797493499;
+ bh=HNIEqm6hG4qosF6qmCTfq/lt/TyssQLMEWYjg7xbT3g=;
  h=From:To:Cc:Subject:Date:Reply-To;
- b=AFDItDDuVICXFz+uBQD71fcDwktC4qhhV+e46YGZsxUHqkPf8//LFZBqCFl6bJ8tQ
- uj2gr0LP8kuEUqV5xo0VnU32TRq/EdQLipxYFN1yieZnWtMjJF5SnGT7rN9PkY4LOF
- kofLN6Qmv63STejyhPxoyktvU+68ftgdK07u6bYkIk1XONzzegouxTCzpR4ONob8dz
- Ib57C0PaJJ6kaJF+pRpvP0xNuikopTdiL3rie5VQgEaDMzAiTZ1GFr0ASy6HCSIiKM
- eAQuaJE3RBZkvMUVfp+uk5EDduu38ke2dy7uf22icQp68C0zXz/0Ermwwv7LN726cd
- IBLbwOmP8cXVA==
+ b=huLe/7Ld/sudfN3cjzInv1LoD1JszYjaoF1rRRLMCK7xXvNufYjtZoy6jQ2Yc/NPj
+ FQfH0yiJImOYeTecLnUi7vrHvlc5bUTO3tpxF0zx78SSPVRWDRvjeRhvVLuj0Rbu22
+ yxN1/o55+wH7AS0eijWBJ2yr8LZ5X6eYcMcQwav9DrvjEYt5BFtBSFfFWgLL5jSmwz
+ HZaDJ/IHZQhzDkBeQUirWLWwHE7+TxKR7ebRWEMBbrCcBRdMzXTlnf8GZv9bJeUS4n
+ j2+ChPjhoK22/jdb+Hcne+MqOclUNGS27bjdZj/AVB1XY8cZ5m0LZjKnmnJF+g1ozg
+ uwHo67nItztog==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C63F854ADE;
- Thu, 17 Dec 2026 07:45:06 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 83C1254ACD;
+ Thu, 17 Dec 2026 07:44:58 +0000 (UTC)
 From: Qianyou Wu via B4 Relay <devnull+qianywu.gmail.com@kernel.org>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
 Cc: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>, 
  Jani Nikula <jani.nikula@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Ankit Nautiyal <ankit.k.nautiyal@intel.com>, Qianyou Wu <qianywu@gmail.com>
-Subject: [PATCH RESEND] drm/i915/dp: Align DSC slice height with SU Y
- granularity
-Date: Thu, 17 Dec 2026 15:44:59 +0800
-Message-Id: <20261217-i915-dp-dsc-slice-resend-1-1797493497@gmail.com>
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Mika Kahola <mika.kahola@intel.com>, 
+ Qianyou Wu <qianywu@gmail.com>
+Subject: [PATCH RESEND] drm/i915/psr: Quirk SU Y granularity to 8 on Xiaomi
+ Book Pro 14 2026
+Date: Thu, 17 Dec 2026 15:44:57 +0800
+Message-Id: <20261217-xiaomi-psr2-su-gran-resend-1-1797493497@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493506; l=3836;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797493497; l=7179;
  i=qianywu@gmail.com; s=20261217; h=from:subject:message-id;
- bh=5zzEsYczo0yHKP5gBysaHje1cD5jJC6M5/c4ZPjiEFg=;
- b=xy+HT9MMNFOO+THh7Im16aKAMhN2nwoFLrXVw+5mLZG4tqQ5WiBLKCPFiN3+WjGSoVf52LBDQ
- B/sEs7lQ9H/ARvL+E+45HTcfeaNt4CKdno59uwgkFohj/6pUOiu+Ov0
+ bh=tYJGUQOx+K2ZCmBALslegEqKctnn7LvbzpKFy9xm3HY=;
+ b=drLZXx/m4lFDUXIv3G5nBztG6VoNqiNiy7oP9FJz51EYO7ckuC+GWTxKvcoYbO52iRijOcZsp
+ BY7CgmFl1wKAJ3dSn0pAiMbkUn3ylG6cibXe1ekXkJ6iXX8IRfeu9U7
 X-Developer-Key: i=qianywu@gmail.com; a=ed25519;
  pk=Nthg+JDZMJ66YGVlWLzIr5xCrxmmrALxLFo1e+2MFcg=
 X-Endpoint-Received: by B4 Relay for qianywu@gmail.com/20261217 with
@@ -103,88 +103,164 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Qianyou Wu <qianywu@gmail.com>
 
-Since commit b9a2b0944cf7 ("drm/i915/psr: Ensure panel granularity aligns
-with DSC slice height"), psr2_granularity_check() rejects PSR2 selective
-update under DSC whenever vdsc_cfg->slice_height % y_granularity != 0.
-However, intel_dp_get_slice_height(), updated by commit f1dc979b6088
-("drm/i915/dp: Increase slice_height for DP"), starts at 108 and steps
-by 2 without considering the sink's SU Y granularity.
+The eDP OLED panel on Xiaomi Book Pro 14 2026 (EDID EDO/0x4503,
+"EDO14.55", 3120x2080@120Hz/60Hz, Himax TCON DPCD OUI 94-0b-d5)
+advertises DP_PSR2_SU_Y_GRANULARITY = 4 (DPCD 0x0074 = 0x04), but the
+sink hardware actually requires 8-line vertical alignment for PSR2
+selective updates.
 
-On panels such as 3120x2080 (for example, Xiaomi Book Pro 14 2026),
-this selects slice_height = 130 (130 % 4 == 2, and 130 % 8 == 2 with a
-Y granularity of 8), causing psr2_granularity_check() to fail and
-forcing fallback to PSR1 whenever DSC is active (such as in HDR mode).
+On a Xiaomi Book Pro 14 2026 (8086:b080, subsystem 1d72:2424), any
+partial selective update with y1 or y2 congruent to 4 (mod 8) -- e.g.
+PSR2_MAN_TRK_CTL = 0x8064080f (y = 100..2064) -- immediately produces
+horizontal display corruption and triggers DPCD 0x2006 = 0x01 (PSR link
+CRC error). Enforcing a minimum SU Y granularity of 8 eliminates all
+corruption at both 120 Hz and 60 Hz, including strictly 8-aligned
+(non-16-aligned) updates such as y = 456..1096 and y = 96..1992, while
+keeping Sink PSR error status at 0x0 and entering PSR2 sleep/standby
+normally (2080 is divisible by 8).
 
-When the sink supports PSR2 or Panel Replay selective update and vactive
-is divisible by su_y_granularity, first search from roundup(108, step)
-in steps of lcm(2, su_y_granularity) for a divisor below vactive, before
-falling back to the existing search. On 3120x2080 this selects 160
-(13 slices, >= 108, divisible by both 4 and 8), while standard modes
-such as 1080p, 1440p, and 2160p remain unchanged (108, 120, and 108).
+Replace the earlier QUIRK_DISABLE_PSR2 workaround for Xiaomi Book Pro 14
+2026 with a DPCD quirk (QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8) scoped to
+subsystem 1d72:2424 and sink OUI 94-0b-d5 with DEVICE_ID_ANY (covering
+both 0xb080 and 0xb081 SKUs), restoring PSR2 selective fetch support.
+Since Xiaomi Book Pro 14 2026 was the sole user of QUIRK_DISABLE_PSR2,
+remove the unused quirk as well.
 
+Fixes: 5e79af5db00b ("drm/i915/psr: Disable PSR2 on Xiaomi Book Pro 14 2026 as a quirk")
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/7677
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9575
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9789
 Cc: Jouni Högander <jouni.hogander@intel.com>
 Cc: Jani Nikula <jani.nikula@linux.intel.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Cc: Mika Kahola <mika.kahola@intel.com>
+Cc: <stable@vger.kernel.org> # v7.2+
 Signed-off-by: Qianyou Wu <qianywu@gmail.com>
 ---
 
 Resending cleanly via b4 web submission (the previous copy sent via Gmail API
-had lines >78 chars hard-wrapped, causing git am to fail). No code changes.
+had lines >78 chars hard-wrapped, causing git am / CI to fail). No code changes.
 
- drivers/gpu/drm/i915/display/intel_dp.c | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+Re: Jouni's question on how this was figured out -- after narrowing the display
+corruption to PSR2 selective updates (DPCD 0x2006 = 0x01) on 7.3.8, I added a
+small debug module parameter on xe to live-override SU Y granularity (4/8/16/32)
+and other PSR2 knobs, cycled PSR via i915_edp_psr_debug, and correlated
+intel_reg PSR2_MAN_TRK_CTL (0x60910) with DPCD 0x2006 W1C reads over
+/dev/drm_dp_aux0 while moving the cursor. Every partial SU with y1 or y2 == 4
+(mod 8) immediately triggered DPCD 0x2006 = 0x01 and horizontal corruption,
+whereas >= 8 alignment (including non-16 multiples like y=456..1096 and
+y=96..1992) stayed completely clean.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index bc7d86d..7357969 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1982,8 +1982,13 @@ static int intel_dp_sink_dsc_version_minor(const u8 dsc_dpcd[DP_DSC_RECEIVER_CAP
- 		DP_DSC_MINOR_SHIFT;
+Hardware capture notes (Xiaomi Book Pro 14 2026, TM2424, 8086:b080, 1d72:2424):
+  EDID: EDO/0x4503 ("EDO14.55"), 3120x2080@120Hz (vtotal=2232) & 60Hz (vtotal=4464)
+  DPCD 0x0070..0x0074: 03 30 30 0c 04 (PSR2+Y, SU gran req, X=3120, Y=4)
+  DPCD 0x0400..0x0408: 94 0b d5 00 00 00 00 00 00 (Himax TCON OUI 94-0b-d5)
+  Tested A-B-A on drm-tip-equivalent 7.3.8: y_gran=4 corrupts immediately
+  (PSR2_MAN_TRK_CTL=0x8064080f, y=100..2064, DPCD 0x2006=0x01); y_gran=8/16/32
+  clean at both 120Hz (y=456..1096) and 60Hz (y=96..1992), DPCD 0x2006=0x00.
+
+ drivers/gpu/drm/i915/display/intel_psr.c    |  6 ++---
+ drivers/gpu/drm/i915/display/intel_quirks.c | 26 +++++++++++++--------
+ drivers/gpu/drm/i915/display/intel_quirks.h |  2 +-
+ 3 files changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+index 6c68d63..14e2fdc 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr.c
++++ b/drivers/gpu/drm/i915/display/intel_psr.c
+@@ -526,6 +526,9 @@ static void _psr_compute_su_granularity(struct intel_dp *intel_dp,
+ 		y = 1;
+ 
+ exit:
++	if (intel_has_dpcd_quirk(intel_dp, QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8))
++		y = max_t(u8, y, 8);
++
+ 	connector->dp.psr_caps.su_w_granularity = le16_to_cpu(w);
+ 	connector->dp.psr_caps.su_y_granularity = y;
+ }
+@@ -685,9 +688,6 @@ static void _psr_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *co
+ 
+ 	connector->dp.psr_caps.sync_latency = intel_dp_get_sink_sync_latency(intel_dp);
+ 
+-	if (intel_has_quirk(display, QUIRK_DISABLE_PSR2))
+-		return;
+-
+ 	if (DISPLAY_VER(display) >= 9 &&
+ 	    connector->dp.psr_caps.dpcd[0] >= DP_PSR2_WITH_Y_COORD_IS_SUPPORTED) {
+ 		bool y_req = connector->dp.psr_caps.dpcd[1] &
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
+index ec3a79c..f5690a7 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -94,12 +94,6 @@ static void quirk_disable_edp_panel_replay(struct intel_dp *intel_dp)
+ 	drm_info(display->drm, "Applying disable Panel Replay quirk\n");
  }
  
--static int intel_dp_get_slice_height(int vactive)
-+static int intel_dp_get_slice_height(const struct intel_connector *connector,
-+				     int vactive)
+-static void quirk_disable_psr2(struct intel_display *display)
+-{
+-	intel_set_quirk(display, QUIRK_DISABLE_PSR2);
+-	drm_info(display->drm, "PSR2 support not currently available for this setup, applying disable PSR2 quirk\n");
+-}
+-
+ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp)
  {
-+	int su_y_granularity = connector->dp.panel_replay_caps.su_support ?
-+		connector->dp.panel_replay_caps.su_y_granularity :
-+		(connector->dp.psr_caps.su_support ?
-+		 connector->dp.psr_caps.su_y_granularity : 0);
- 	int slice_height;
+ 	struct intel_display *display = to_intel_display(intel_dp);
+@@ -118,6 +112,14 @@ static void quirk_allow_edp_joiner(struct intel_display *display)
+ 	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
+ }
  
- 	/*
-@@ -1991,7 +1996,21 @@ static int intel_dp_get_slice_height(int vactive)
- 	 * lines is an optimal slice height, but any size can be used as long as
- 	 * vertical active integer multiple and maximum vertical slice count
- 	 * requirements are met.
-+	 *
-+	 * When the sink supports PSR2 or Panel Replay selective update, prefer
-+	 * a slice height divisible by the sink's SU Y granularity so that
-+	 * psr2_granularity_check() does not reject selective update under DSC.
- 	 */
-+	if (su_y_granularity > 1 && vactive % su_y_granularity == 0) {
-+		int step = (su_y_granularity & 1) ?
-+			su_y_granularity * 2 : su_y_granularity;
++static void quirk_psr2_min_su_y_granularity_8(struct intel_dp *intel_dp)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
 +
-+		for (slice_height = roundup(108, step); slice_height < vactive;
-+		     slice_height += step)
-+			if (vactive % slice_height == 0)
-+				return slice_height;
-+	}
++	intel_set_dpcd_quirk(intel_dp, QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8);
++	drm_info(display->drm, "Applying PSR2 minimum SU Y granularity of 8 quirk\n");
++}
 +
- 	for (slice_height = 108; slice_height <= vactive; slice_height += 2)
- 		if (vactive % slice_height == 0)
- 			return slice_height;
-@@ -2020,7 +2039,7 @@ static int intel_dp_dsc_compute_params(const struct intel_connector *connector,
- 	vdsc_cfg->rc_model_size = DSC_RC_MODEL_SIZE_CONST;
- 	vdsc_cfg->pic_height = crtc_state->hw.adjusted_mode.crtc_vdisplay;
+ struct intel_quirk {
+ 	int device;
+ 	int subsystem_vendor;
+@@ -278,10 +280,6 @@ static struct intel_quirk intel_quirks[] = {
+ 	/* HP Pavilion Plus Laptop 14-ew1xxx */
+ 	{ 0x7d55, 0x103c, 0x8c31, quirk_edp_limit_rate_hbr2 },
  
--	vdsc_cfg->slice_height = intel_dp_get_slice_height(vdsc_cfg->pic_height);
-+	vdsc_cfg->slice_height = intel_dp_get_slice_height(connector, vdsc_cfg->pic_height);
+-	/* Xiaomi Book Pro 14 2026 */
+-	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
+-	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
+-
+ 	/* ASUS ROG Strix SCAR 18 G835LXG */
+ 	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
+ };
+@@ -327,6 +325,14 @@ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
+ 		.sink_oui = SINK_OUI(0x38, 0xec, 0x11),
+ 		.hook = quirk_enable_dpcd_backlight,
+ 	},
++	/* Xiaomi Book Pro 14 2026 */
++	{
++		.device = DEVICE_ID_ANY,
++		.subsystem_vendor = 0x1d72,
++		.subsystem_device = 0x2424,
++		.sink_oui = SINK_OUI(0x94, 0x0b, 0xd5),
++		.hook = quirk_psr2_min_su_y_granularity_8,
++	},
+ };
  
- 	ret = intel_dsc_compute_params(crtc_state);
- 	if (ret)
+ void intel_init_quirks(struct intel_display *display)
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
+index c64d0fc..1bd25a5 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.h
++++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+@@ -22,9 +22,9 @@ enum intel_quirk_id {
+ 	QUIRK_FW_SYNC_LEN,
+ 	QUIRK_EDP_LIMIT_RATE_HBR2,
+ 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
+-	QUIRK_DISABLE_PSR2,
+ 	QUIRK_ENABLE_DPCD_BACKLIGHT,
+ 	QUIRK_ALLOW_EDP_JOINER,
++	QUIRK_PSR2_MIN_SU_Y_GRANULARITY_8,
+ };
+ 
+ void intel_init_quirks(struct intel_display *display);
 -- 
 2.56.1
 
