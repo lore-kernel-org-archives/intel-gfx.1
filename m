@@ -2,63 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C095A606A32F
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 01:31:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41363606A320
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 01:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jq71UzlS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzyyckLX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A7D310EF85;
-	Thu, 17 Dec 2026 01:31:29 +0000 (UTC)
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com
- [74.125.82.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC44410EF79
- for <intel-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 01:31:23 +0000 (UTC)
-Received: by mail-dy1-f181.google.com with SMTP id
- 5a478bee46e88-387486ad5abso312811eec.0
- for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 17:31:23 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D424310E4FE;
+	Thu, 17 Dec 2026 01:31:52 +0000 (UTC)
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com
+ [74.125.82.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B0CB88284
+ for <intel-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 01:31:47 +0000 (UTC)
+Received: by mail-dy1-f169.google.com with SMTP id
+ 5a478bee46e88-33fb4680717so506820eec.1
+ for <intel-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 17:31:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797471083; x=1798075883; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797471106; x=1798075906; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=R1GI6TtKiXT5B52aBYrsFV3THG401+UgOxSwAnHv/k4=;
- b=Jq71UzlSr5dOkcUP+kuvRLBQamtkX4YQl1EWY1hvnNa6J+UHMdcrrJvqMhopaycBcd
- /p1jtYEzM+fDf/JOzp6E8bkeBGQNDxpEhIL8M/r+4MoFkrUlv/+WssRxlW4opxLCxrVk
- gNo8MY103RjOSvt6YfWe9V+B2jx7GdDXDJeEQoLvia65Wz6N39TOuQtaauSFy4jcXH5U
- BNoLUOz9wnvRihCyyuSOkflt3V4XU8SW39AiTAvjKKg0yUwHCH0+B05InJCyRs5IeWT2
- /Didu4hg+Bjb9+x+1fFmDLIvMOPdDtgGHkIvQquH5rwmsB1jPEbLDbPqs4jKfKNqm9aq
- 1x/Q==
+ bh=qVSoFd3MivNrKAqDMWhaDKZpXbtk0hg3TQbmqexB/xY=;
+ b=KzyyckLXCwpm/zGroByugvIV+XovuwomMr/dazEA9ja2r5Whuwz3yQmQAQ0jg4zSz2
+ br0OHnsDvqt2AbS8/O6XG30OGqI7Bp2f3mLDZpRhXg9DwKGtoXW5Psx0iXopTm6QZgfl
+ Mz8+zlwfdTWKGuSqHA+Hi406/OEA7CDoKSk20xa6MiYnfZ/+uFzgGLl9pajBTJPUaCzk
+ j/fvxNbhnxaJsvhmEjpNpiIRvcZoSD7RUj695UAoYZ732fTac+XMwnjFzxoJ+LV+ShG6
+ Bvhdy9mrFlNvsuf/aicJ6sXBnSxPriae7iCJwN9/5NY1AQerqYgzp28cFMazTY/QopSw
+ 8zPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797471083; x=1798075883;
+ d=1e100.net; s=20260707; t=1797471106; x=1798075906;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=R1GI6TtKiXT5B52aBYrsFV3THG401+UgOxSwAnHv/k4=;
- b=idfmeN4TFk71/juZedrFkBi01fDRewSqEKXrM0ETrrma1tT4BMybBN5Z/jhA8wE6m3
- cOKO+lWx+52CBH+hG2FY2+kOsLJK26miHnkvbfO+cjVqGCErb0+8nTu5WjzEoLl1k+qj
- JlbsS4t29PsON+FU8uKtJu6bz8BZ45Nxnn70w60JkfZh9NcUtEhwR5D5/0fLT1ePc+wJ
- jsaibGsimeuGaqjDTny44kAMzV1DSqZ1OZKjDG5W1ZAewMQepqrIPEmmaCqnLmJwe33/
- uNXoZ5yYcUw79E0xJRLWJX4DcMdynuILOGe3XDUsG6A1hRjtEXjAJnpbZgMQp0o6t0sI
- kqZw==
-X-Gm-Message-State: AB4q+uHgCtOwA2t+LJUnR5zYQziaf7ufUa0CcOaNlIyA5mB7txFX3EHj
- UW2tTyvVgVDxW5EwgPC0qpGeypUI/iiF9MzkFNkhTMow3PQWeQ7UXLCHRt+3OQ==
-X-Gm-Gg: AZFdTZdF4x1T4fdXUpU02xoy0jmx68OVMKOOSR+02gHbtGKhj+j1oesBim7n8aHuKbv
- 8fflttmrsx8zCV2hEpTIlP4KgGLXPUplfACGpidW39Cy3cr8ScZpoAQBzggEZ0kZ6iOAdrUyTlA
- oh6do1XBRuM47Gkc/JGS1CgzhPeiTUE4XRxOR+QDHedTaMNgLUA33nY2/lP7f2mTbfl+d9wW+Fh
- xMGGuu9N71gnosDB0/2Ql3aLY5fkzgerd/9poJjIwTvDJtZK+iSION45e+tOqV+6fLDlCYB08D5
- smzcD+eAUSQ/B/x/yJaXWPEANa84mRxS37a27BJ/9RCZfYXcUG66rIr99+TQeBbc5h+rEF/O4B1
- X0jG93nPQBvDSJSeYYoKAEEnp9WaTfw6zNK+k5Un/dV8xVx/MYMrKmThQFvGT1CoGBh8co3cbBA
- lKZSt23dSi1Z3NqH4UgqaYMz987K6viSoT4Yty6H2Y5U10AhW0/syOBWeD/6hOsyAra+Qvj2Vn2
- FI/stqKpHlOK/u3hC0+YVSyD7E9YMtenvleODX4rfKKeG6wNHjDFzIPaPzye9LYit7vmoFCW9hi
- Q4jz4SZV4plnLpkenTZ+5CI7AhFls311Ew/R6UWWlIW/jAIOGRxHnsj542k6ynwEJLquR1Byf5I
- KCzWuxepWtUySr9x4nu9m
-X-Received: by 2002:a05:7300:1159:10b0:389:ebb6:7d48 with SMTP id
- 5a478bee46e88-38a72616d1fmr144207eec.22.1797471082955; 
- Wed, 16 Dec 2026 17:31:22 -0800 (PST)
+ bh=qVSoFd3MivNrKAqDMWhaDKZpXbtk0hg3TQbmqexB/xY=;
+ b=lCf7jF9HS3pIT5piT5tKBuW6RLPnYol+YAR8bg0SHf1qXri5lex3EKM+sRqJii2hQX
+ JYWipxUNrur1pdb/kVRchXJZOJEFr1/y3XJDFv3nmpenFnluIr0Yvyp/8WHuePrvCUMN
+ 1M35CMO1lcdhYeEof3Xr2Cm/0c/eHnMQPs0ZGeYsbDd9bzfl7/SYSfAlzH9WwPEn8Ykn
+ ODl4Fdi5ccC56MQ4GmKqVXp0VygMdtCw/RGLCnRmrEUwHfhFJ4QxQWUDnbY7hH4Hgpgs
+ qqC2aLR4PQxKoXNmpVSGsE+n56vR+teuEOCo90roeyZnrxdCGcMcNVJksKbx8NZJZayR
+ 3DBg==
+X-Gm-Message-State: AB4q+uE4pKVpONBorzQbkf6JZ6sir7naD0W85xbQ0y00Q/cAF6aaucL8
+ zwS20cdHt2NsK/FFb1hRMNCXe2w2vepxKhI8Or5KsUHXPUN7VWmww5V68+BR6A==
+X-Gm-Gg: AZFdTZfVO81z2W5839VlNebXFIPdvpV/hHqn2jM8+Rtv8yTSGh4XP5uqBDnxiQN3+ci
+ aeGyop9BhQC+vbYwle1njqqnk/jolTr5V3O36oy2qEQzElNIhy8MNoeFwjEsAAJOW7MuYy1838S
+ nWf/FR9gSoKwe3NTmYUBLFlM8B+gwT7A6Kn1ZY6uqZ/YtbFWWnrWWRw6WXU/018WYmJ5AITudiZ
+ 4JQ+0fGliRssvy8ft4/UhHKgOcxuI8WHzob+CANRq5WiqUVqMYPXF7IWtAYpCbzj2KHVIJzhJ4N
+ h9R6cGa0buUr5hEQS/+4mHwrfEzlqmz+XobZBUUEfG6j9RV8PwmZFMRrsGmw5g9mc90EKCIyejf
+ gg/kUC9ElcEUmUemHRVpnrdgs/N86Fyu2tR3fv2C1BHOie8Gw1O6QUMxCTtAxnqHI2KH1nDSidL
+ L3sVoabhSCRaSZ8CRu8DyKhEglhN4nWukrpYhKiVnxUM8bbzLNYFFokjzzBqQpr78G697NTrYFB
+ adoQqmWFYi/x8NHVuEXLFWCmM17NqK6d5bU16tSE9nlA1ejAk5QQYFzxW4zLVZpSnHdybjV3vR5
+ B7kEVha318ZQBO7PFZ9UM6jhkMuX2FvGoeKcCPp3GAQirfcxOgfKI3MEiYzElEPNIoQbCcoHteI
+ =
+X-Received: by 2002:a05:7300:6da2:b0:386:b826:3f9 with SMTP id
+ 5a478bee46e88-38a7259ef93mr191069eec.7.1797471106196; 
+ Wed, 16 Dec 2026 17:31:46 -0800 (PST)
 Received: from cachyos ([186.153.252.80]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a5e9da03bsm6426827eec.3.2026.12.16.17.31.19
+ 5a478bee46e88-38a5e9da03bsm6426827eec.3.2026.12.16.17.31.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 17:31:22 -0800 (PST)
+ Wed, 16 Dec 2026 17:31:45 -0800 (PST)
 From: Javier MV <javiermv@gmail.com>
 To: intel-gfx@lists.freedesktop.org
 Cc: Javier MV <javiermv@duck.com>, jani.nikula@linux.intel.com,
@@ -66,10 +66,9 @@ Cc: Javier MV <javiermv@duck.com>, jani.nikula@linux.intel.com,
  tursulin@ursulin.net, matthew.brost@intel.com,
  daniele.ceraolospurio@intel.com, umesh.nerlige.ramappa@intel.com,
  jesus.narvaez@intel.com, vinay.belgaumkar@intel.com
-Subject: [PATCH v8 1/2] drm/i915/guc: Complete all requests of a
- non-schedulable context
-Date: Wed, 16 Dec 2026 22:26:55 -0300
-Message-ID: <20261217012703.54272-2-javiermv@gmail.com>
+Subject: [PATCH v8 2/2] drm/i915/guc: Don't unblock a non-schedulable context
+Date: Wed, 16 Dec 2026 22:26:56 -0300
+Message-ID: <20261217012703.54272-3-javiermv@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217012703.54272-1-javiermv@gmail.com>
 References: <20261217012703.54272-1-javiermv@gmail.com>
@@ -97,80 +96,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Javier MV <javiermv@duck.com>
 
-guc_dequeue_one_context() merges the queued requests of a context and
-passes only the last one to __guc_add_request(), which marks only that
-one complete when the context is banned or exiting. The earlier ones
-are on ce->guc_state.requests and need the context to run to signal
-their breadcrumbs. After a full GT reset the context is unregistered and
-never runs again, so they never complete and their objects stay pinned.
-Seen on ADL-P after a GuC context reset of a Vulkan compute job: the
-client waited on its fences forever, and 7.5 GB stayed pinned after it
-was killed.
+If a context is banned or revoked while guc_context_cancel_request() has
+it blocked, guc_context_revoke() finds the block's schedule disable
+pending and leaves the cancellation to its done handler, which clears
+SCHED_STATE_BANNED. guc_context_unblock() then enables scheduling again.
+GuC resets the context at the first preemption (1 ms timeout).
+guc_handle_context_reset() ignores that second reset, as the context is
+not schedulable, and on ADL-P this ended in a full GT reset.
 
-Once the context is off the HW, with the same test as
-guc_context_revoke(), find the last complete request of the context (the
-parent, if parallel) from the tail of the list, and complete all the
-requests after it, in order. Requests that arrive after the ban then
-don't walk the whole list each time. If the context is still on the HW,
-leave them to the schedule disable done handler, which cancels the whole
-list in order.
+Also check intel_context_is_schedulable(), which stays false.
 
 Found with the help of Claude Code.
 
-Fixes: ae8ac10dfd2a ("drm/i915/guc: Implement banned contexts for GuC submission")
+Fixes: 9888beaaf118 ("drm/i915/guc: Don't enable scheduling on a banned context, guc_id invalid, not registered")
 Link: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15301
 Signed-off-by: Javier MV <javiermv@duck.com>
+Reviewed-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 ---
- .../gpu/drm/i915/gt/uc/intel_guc_submission.c | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index 788e59cdfac9..ea7955277d3c 100644
+index ea7955277d3c..5df70c4d08d7 100644
 --- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
 +++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -693,6 +693,24 @@ int intel_guc_wait_for_idle(struct intel_guc *guc, long timeout)
- static int guc_context_policy_init_v70(struct intel_context *ce, bool loop);
- static int try_context_registration(struct intel_context *ce, bool loop);
- 
-+/*
-+ * Complete, in order, all requests after the last complete one of ce. If ce is
-+ * the parent of a parallel context, that includes its children's requests.
-+ */
-+static void guc_cancel_new_requests(struct intel_context *ce)
-+{
-+	struct i915_request *rq;
-+
-+	lockdep_assert_held(&ce->guc_state.lock);
-+
-+	list_for_each_entry_reverse(rq, &ce->guc_state.requests, sched.link)
-+		if (rq->context == ce && __i915_request_is_complete(rq))
-+			break;
-+
-+	list_for_each_entry_continue(rq, &ce->guc_state.requests, sched.link)
-+		i915_request_put(i915_request_mark_eio(rq));
-+}
-+
- static int __guc_add_request(struct intel_guc *guc, struct i915_request *rq)
+@@ -3195,7 +3195,9 @@ static bool context_cant_unblock(struct intel_context *ce)
  {
- 	int err = 0;
-@@ -709,7 +727,16 @@ static int __guc_add_request(struct intel_guc *guc, struct i915_request *rq)
- 	 * request resubmitted after the context was banned.
- 	 */
- 	if (unlikely(!intel_context_is_schedulable(ce))) {
--		i915_request_put(i915_request_mark_eio(rq));
-+		/*
-+		 * rq and the requests merged before it are on
-+		 * ce->guc_state.requests. If the context is off the HW, complete
-+		 * them here; otherwise the schedule disable done handler will.
-+		 */
-+		spin_lock(&ce->guc_state.lock);
-+		if (!context_enabled(ce) && !context_pending_disable(ce))
-+			guc_cancel_new_requests(ce);
-+		spin_unlock(&ce->guc_state.lock);
-+
- 		intel_engine_signal_breadcrumbs(ce->engine);
- 		return 0;
- 	}
+ 	lockdep_assert_held(&ce->guc_state.lock);
+ 
++	/* The sched disable done handler clears SCHED_STATE_BANNED */
+ 	return (ce->guc_state.sched_state & SCHED_STATE_NO_UNBLOCK) ||
++		!intel_context_is_schedulable(ce) ||
+ 		context_guc_id_invalid(ce) ||
+ 		!ctx_id_mapped(ce_to_guc(ce), ce->guc_id.id) ||
+ 		!intel_context_is_pinned(ce);
 -- 
 2.56.1
 
