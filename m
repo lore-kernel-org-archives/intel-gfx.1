@@ -2,58 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAE1606A33C
-	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 15:18:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A281606A31D
+	for <intel-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 15:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=auciYESj
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OfO0DKvR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1242511312C;
-	Thu, 17 Dec 2026 15:18:05 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 71FB710EE49;
- Thu, 17 Dec 2026 15:17:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797520678; x=1829056678;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=75ttwGQvUxGLv2VeU+wFx35IosevvF9e0YRfH5TmDyQ=;
- b=auciYESjiIkR/SjIzDYQtr/zcf2gr9p3P5uekkeH948yPJW2K/81uX1I
- F0rcHPwRM5O82935KceAZA8Jl6ZMYztAy9GxrwPCHDBH3D1BbwlH7sBUm
- eygexBSSOCUFDW//dG5qu/09WheKBbDXWEpbkFLISnPN1evgGsvNZ8xxq
- jBulHesnIs83OxDUTGiG9NH3mpzwdKIUJ2DzsqkF1MIy3povTfA5FtAea
- a/qY95OEBekD1SOZW3n66T2EU7FyNsQuj1V+o6gDBHBreD9NqbdY2EpvN
- Ac/FAWi0qkuKeSR1HLQJH03jVNHPMoKy5RSGJOsZvqH2hGHXF7Gex57zH w==;
-X-CSE-ConnectionGUID: u+Mwpo7OQ1G6ug5ELiA6TQ==
-X-CSE-MsgGUID: Fyvq12HUQmGZ8jj2epsmEw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6543946"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6543946"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 07:17:58 -0800
-X-CSE-ConnectionGUID: UIT2hjlHRV6iHRtPQwcRDg==
-X-CSE-MsgGUID: BsXz3mBhSqSKyOy/XIGLEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18233573"
-Received: from xiaolu.sh.intel.com ([10.239.146.103])
- by fmviesa006.fm.intel.com with ESMTP; 17 Dec 2026 07:17:56 -0800
-From: Eriksen Xie <xiaolu.xie@intel.com>
-To: Jani Nikula <jani.nikula@intel.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Imre Deak <imre.deak@intel.com>,
- =?UTF-8?q?Micha=C5=82=20Grzelak?= <michal.grzelak@intel.com>
-Subject: Re: [RFC PATCH] drm/i915/dp_aux: Don't wait the whole software
- timeout for a missing AUX interrupt
-Date: Thu, 17 Dec 2026 23:16:01 +0800
-Message-ID: <20261217151601.1397535-1-xiaolu.xie@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b7473102d743305ae4bd2c1547f5bb6c15b24be9@intel.com>
-References: <b7473102d743305ae4bd2c1547f5bb6c15b24be9@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1DCDA1131C0;
+	Thu, 17 Dec 2026 15:40:18 +0000 (UTC)
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5CEDE1131B1
+ for <intel-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 15:40:11 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id E0176C072A5;
+ Thu, 17 Dec 2026 15:40:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3E4E3604ED;
+ Thu, 17 Dec 2026 15:40:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id F347B103C1C62; Thu, 17 Dec 2026 16:40:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797522008; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=GsQ19MoKmRsNYz6WnIvqR0cyoCrs8zVOl7zuqJDVI0M=;
+ b=OfO0DKvRic52LtMUud5N2ACbk2CTrmU64srW4nuNCLVNI9wHzNNFkBO0xub6pqx4DmgG/7
+ H+LaYX7ZWC6JSMMW9GsATk1X1e+dQ0D+q9I5JXknfNC5lPD70a8mKOM90b2xfcl1aQ43bN
+ C0+CRi9Hu95IbH1BI2DN7QT2wc99ZkdYTrb7hsVCkv3Hu9JGnCam3mYYY5G+uwk0KFJ39M
+ KSPiyte1P8lYCAAoEXcW+2w4oDhlyLQtYQMvc8BI6+0k34tA2KiNCd1dPavn2J+8QsChQn
+ e68GZMovcI6EEK9cwlJXSNTCnuF6DU2NPy2dmRSXDUF6e/Eoofh9xoAOlYbTSg==
+Message-ID: <1a35769c-c31c-4b94-882d-5d03bc2e8c56@bootlin.com>
+Date: Thu, 17 Dec 2026 16:39:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v2 00/10] Move DRM helpers out of i915 driver
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>,
+ Manasi Navare <navaremanasi@google.com>,
+ Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,31 +68,35 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jani,
 
-Yes, when the interrupt is missing it is effectively polling every 200 us.
 
-The problem it solves: if the AUX interrupt is not signalled for a failed
-transfer (e.g. nothing answers on the port), we sleep for the whole 10 ms
-software timeout, although the hardware has given up after about 400 us.
-Every such transfer is then about 25 times slower than needed, and since
-detection of unconnected ports does many of them, it adds up to a visible
-delay at boot and on probing.
+On 11/25/26 15:01, Kory Maincent wrote:
+> This series moves several helpers from the i915 driver into the DRM
+> core helpers.
+> 
+> These helpers were first sent as a preparation for new DRM features in
+> the following patch series:
+> https://patch.msgid.link/20261022-feat_link_cap-v4-0-a4f3f6e8cad9@bootlin.com
+> 
+> However, as these features will take time to be discussed and accepted,
+> the preparation patches have been advised to be sent independently of
+> the original series.
 
-With this patch a failed transfer ends within one 200 us slice after the
-hardware is done. When the interrupt does arrive, nothing changes: we
-still sleep until it wakes us. The 10 ms timeout remains as the upper
-bound.
+Jani, you asked me to sent this preparation series standalone.
+Is it ok for you to have only one user (i915) of these new helpers for now?
+It is standard, so I think, it should belong to DRM core but I still ask 
+for confirmation.
 
-It does not explain why the interrupt is missing, it only limits what
-that costs.
+Regards,
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
-Thanks,
-Eriksen
