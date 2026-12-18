@@ -2,152 +2,162 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F49606A32E
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 22:17:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E5A606A32E
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 23:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UDZljRNu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P17WETHi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC10310E1CE;
-	Fri, 18 Dec 2026 22:17:51 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16DEE10E1CE;
- Fri, 18 Dec 2026 22:17:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C2DC610E19D;
+	Fri, 18 Dec 2026 23:20:02 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A50E210E19D;
+ Fri, 18 Dec 2026 23:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797632266; x=1829168266;
+ t=1797635997; x=1829171997;
  h=date:from:to:cc:subject:message-id:references:
- in-reply-to:mime-version;
- bh=kZ/YOqCUORmXwuM3zaqV91XRJNVfBAbpA0NTAIRpqaI=;
- b=UDZljRNu7jOi/PMxNP53iPcv36/QC9MAPKr9YZx2zcis+w7QGcrSPWSa
- Xte8Ffr5KW7aCLfnfT5tkrZheNdaRxuSwFtmFvDHU3YzhYK+z9EYVtR6o
- U1vlr1EUGxTjRMsaPEj01cddonfc3lE1kDGmz+Em+vaBfZPbcte1l4HVN
- JiQhBqE6av0Wb1WkzeMBcai3LdXobYtkZj0SDWlESqXURS9UBFR5tbztz
- y0On+oAXDvAd2UqlitKpvFyi/FTPEoX99p0t4rgF+yPCWbATcsjX77atx
- n4NwgJuVaxnQTbj39No/3VOqKHdj/tBSZZ/s4Baktr9Sbl/aQpTKib9Ra g==;
-X-CSE-ConnectionGUID: 5hC9T0hESRmQ/VHnYJ1ing==
-X-CSE-MsgGUID: j1tWRVVjT/Kk/j3C0dQaSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6743887"
+ content-transfer-encoding:in-reply-to:mime-version;
+ bh=fmsArzzcl8D6xN783DJJ7wUICwrjQ0khb1ZsbZ9XSj0=;
+ b=P17WETHiF9zfO//85aVCNM/mh9YzrI1axU0FxX4ae87zQ0EZV5XRFZxt
+ 58jsk5GvFIgAyEp1aZHWwp5AeB8b0P3x7ixAYv60EoEtUvLiHsN4Ds+hW
+ RVKo4D42MigeQVa7HOXdXUyeNyffn50sSb06onAPrB2yZLbbkSOB4ivK0
+ AcmYtp4CD1WsYDjBXLd3E3BS4Amsr9+WLcLuAgfOo+AYbvLwEcGclB+DY
+ fgIwjLiSBAG8A61q7HQtlnuKHN1wCJiZpLugU7TsJvicApQVNPDqJ1dDp
+ QasXSXK62UhqmtMsGndeTI0hPB5hC+BVaQew0MdvDTS4hDNVPLBufjkpl Q==;
+X-CSE-ConnectionGUID: JOuufQq0SMK56QieUoqAYA==
+X-CSE-MsgGUID: KBoHoaciTiWJ9nSmbDuRRw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6803919"
 X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6743887"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:17:45 -0800
-X-CSE-ConnectionGUID: wMNa8afgRsqreXlPCP9qLQ==
-X-CSE-MsgGUID: 4Pf7eMlkQrSEFN4QbmGQJA==
+   d="scan'208";a="6803919"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 15:19:56 -0800
+X-CSE-ConnectionGUID: ENvHrBRDQsuhog87+nS7gA==
+X-CSE-MsgGUID: KKdw/G7LTwuW9gOL7PjQDQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="18863047"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 14:17:46 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; d="scan'208";a="20114378"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+ by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 18 Dec 2026 15:19:56 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:17:45 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ 15.2.2562.58; Fri, 18 Dec 2026 15:19:55 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 14:17:44 -0800
-Received: from DM5PR21CU001.outbound.protection.outlook.com (52.101.62.46) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ 15.2.2562.58 via Frontend Transport; Fri, 18 Dec 2026 15:19:55 -0800
+Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.15) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Fri, 18 Dec 2026 14:17:44 -0800
+ 15.2.2562.58; Fri, 18 Dec 2026 15:19:54 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DaLoZ9CiRkq3dOQq8tjI9TUnI8DrP2WI5v3HsHdug+gykIv4NBKX3izpVvjNo5yWFMvg4D/hGURFOu9EOfULYj5jxYCr/Cgjvn/XjsMn+XeHNIh3AoZGsfRETN9KFKfUHJ3EAIw+8zcemsQxVBRXopaouljaZdhWdbfNpswafln2/b+1jKnqNnrtZ3F3QotlpvwQz/97ITv1EoEMUqAu+6SnZVpLm8XLEBYw/Qledq8iKZA0xDeEV8NOnTwOye+TiubfpUr3t6bIj6KTwKJUP8UFfb/t62AEKTDd9CCZ54ZSRjQGLHi/TupdufpJa/ug7aUhqhqfbqLj+XB86gT2RA==
+ b=D8YiqqLwV5Lq6zn6wUbrub5sBlYXfX8knmfj7RWq1YQhp5KwUs8TVjFwYfM+HczOpKVaqELwVzv1Y4nDAbXRkBsMRbuVqIhx7agvtku8DL4OUTkFuVnV318erkyMgcAgdaPTJ0B4qec900f5hY02ntx6ZTO7sGysVrLWB71yiCJMLI0YA6nIlM7+c4GFwQ4AMBJmtXF74creLRSD8nufgm6m8eO5OUH95lV/xKF9u2OzRaJpyzfy6HwdU/hqn8x/h4w5pWtool6cpNbBWtLmALigrL1reS0xDRLg8Iwu3pLwMhcGxhtNMlM9hfUclKqfL3IaGuxbELO0WUcyTjZDMQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kZ/YOqCUORmXwuM3zaqV91XRJNVfBAbpA0NTAIRpqaI=;
- b=mGt3+4u8bLEgXyu1CxtEkNrFGJwKx+6ffY15lsw9dmAf0sS2I5OyFRMYo5YiAUh5dUfMnv89xP4n4QlGGmQZf/9c9ForI08xaZUZ9kSFSJ0fbksLsjpJ/cwUtcw8knMHenGK2U/PrjvD4iBkA7fcwd7TdldzvUWRPLy7EtLgBBcDwk97I2nrpyk7YV/1K5M2JuLI9ta1XoI5NY2sufqVU6XQ5S79lqInu832RGSsmA8YZmHjq5ZVmEBSrYrTZWfD0W5OAqQPaQD0lQJztLhcCPPlkrOIzJkL2a1l8+v8MWkeyaffiGS/QWLhKnnu/YX0ZZv44SUYakAi02zRCL57hA==
+ bh=fmsArzzcl8D6xN783DJJ7wUICwrjQ0khb1ZsbZ9XSj0=;
+ b=S1UNcjphNb57h9IasDcshE30NOxSimQ5q7kweePDfhvZZequUBzkKtLXm0aHIfXzJz881FM2ncrZ9eN5QX2EvpfkkfUYKpzF8X11NayFGgbwqf1V5wlBbIR7ipWIgjg0ZiM8RuxkS5rt1skusAM0wsFuA+sCAg4QB0rMccXRN5oiq4GWufFATMSPFO++CzDIadNUUxQ4N4F8IQGU556nN0fogUbIsXPfcFXWFq9ZOmqq/v1AI7YSfdFLIvYxMU9dpY3O9iy8tHQlBg05w4hzL4tbDkUEG+5etJQMKOI4r2hRswOGjORgdwlKqEHQTKzWTtfR1ycPnCA8JMyk5Jx9Mw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by MW4PR11MB7101.namprd11.prod.outlook.com (2603:10b6:303:219::9)
+ by BL3PR11MB6460.namprd11.prod.outlook.com (2603:10b6:208:3bf::21)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 22:17:40 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
+ 2026 23:19:51 +0000
 Received: from CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
  ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 22:17:40 +0000
-Date: Fri, 18 Dec 2026 14:17:38 -0800
+ 23:19:51 +0000
+Date: Fri, 18 Dec 2026 15:19:49 -0800
 From: Matthew Brost <matthew.brost@intel.com>
-To: Baoli Zhang <baoli.zhang@linux.intel.com>
+To: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
 CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
  <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <thomas.hellstrom@linux.intel.com>, <matthew.auld@intel.com>,
- <rodrigo.vivi@intel.com>, <himal.prasad.ghimiray@intel.com>,
- <honghuan@amd.com>, <maarten.lankhorst@linux.intel.com>,
- <mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <stable@vger.kernel.org>
-Subject: Re: [PATCH v2 5/5] drm/xe: Don't add fences to the BO of a never
- bound VMA on unbind
-Message-ID: <ayWxAoOICZr8LbVJ@gsse-cloud1.jf.intel.com>
-References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
- <20261218062243.106482-6-baoli.zhang@linux.intel.com>
-Content-Type: text/plain; charset=us-ascii
+ <thomas.hellstrom@linux.intel.com>, <rodrigo.vivi@intel.com>,
+ <himal.prasad.ghimiray@intel.com>, <arvind.yadav@intel.com>,
+ <matthew.auld@intel.com>, <airlied@gmail.com>, <simona@ffwll.ch>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH] drm/xe: Fix NULL sg table dereference when binding a
+ DONTNEED VMA
+Message-ID: <ayW/lZRhpux6laKY@gsse-cloud1.jf.intel.com>
+References: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+ <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+ <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218062243.106482-6-baoli.zhang@linux.intel.com>
-X-ClientProxiedBy: MW4PR04CA0195.namprd04.prod.outlook.com
- (2603:10b6:303:86::20) To CO1PR11MB4787.namprd11.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+X-ClientProxiedBy: MW4PR03CA0249.namprd03.prod.outlook.com
+ (2603:10b6:303:b4::14) To CO1PR11MB4787.namprd11.prod.outlook.com
  (2603:10b6:303:95::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|MW4PR11MB7101:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3d30a6c1-38bf-4dc4-4647-08df5d54baa5
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BL3PR11MB6460:EE_
+X-MS-Office365-Filtering-Correlation-Id: d20d1622-2d19-46e5-0f25-08df5d5d6aae
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|11063799006|5023799004|4143699003|6133799003|18002099003|22082099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003|261022105027099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: cdib5YSlHdroHW8HcGYST2VQYL13DpChTisfOK+FNBQBff+Q2fQbeRCCpYiZFO2YgMrzdE06fLI83sPJ3Iih7+jg+IcxYu/G57r5uOV/PBtaTHXrRSRygmPkImKMtU5ggCkDZ6aHzO3h0Q5fx+X7S4lk2N61/SIO4Hgyz+eRqzxxDM23hvXkMgb40USjd1PbRyJfg0R+a38x45iR5Cwrb+GCLmYL+ySqEZXz3xWTMgAt7wAbL9Pkf2sShg1OXwEodcO5faDOwKCrMwFFG4a7NYZJo7aTNWqvTZq+SEQ5HAQya6J3gOMd6y/4MJkiKvP4t50ZIuk4bKEL77OWCqUmOH2HTWxqlpbEN+Od6EoJjWwMP3guGBDUIawOGxvk3cCDZ1S4nIPbRGTms6TLJp4n15hiVnf304e9k0m/veOjXDUeB1/V9+s0RCJKGP0BisU+blIti82CfVkAb3lIaaSynHBbtU2JCBhZ/mlvOLBDc4BlX2aoeO3Jymanlmdx+uP7AQPZlH6vHZwsjKpAM3Q0VJQgiDjrBJERWX0iqrQ4JhY+xcogq5lcMpo3cO7L3nOcbkGNIuT6Td8w08EFBVcGKbQ8G0DajJHb/I9YGmu3YUIG0RjWSf/l6o9dtE9jyi29jd+lRtla42NB9X+2avXQ32PtXoQ0vxvkeyuLskRZsks=
+ ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021135927099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|6133799003|56012099006|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: JkXv5rd3cy+TdLGCVsBTA0emJaIbIhqEpYm76Sf/dj9Ca5DoqSeDsmraU5HPKiHZPm65Zmsa3Y/Y0P+1FmT1d9Xn4IBn9Lvue/a56p+AZaQo6LekWXtt291vOTHFd7jZtZaXPBn7l2q8NK1KDCJeNRopDFT/TGDCX7/j4McVNUzmV1Ry6MZGX8qu79zSS+Gn+EqR3adoCaySGWT9oiRdv4x/KIDxceHns8A1bLauFJarEfVvqgwGIrmyEHu8N+HgjSrpwW9D6PU47SVtUOfB8HbcRGnzES5f2MUc4b/tpm/WmNcKQDmvx6BzejroqoZI0jJFBjO+amIFwqBSdGjZvLDlTFO8/VpD0bbYiuZWGY3LTOnHtHplLjqzvXd0AW7VLTBnztRqLwdppNJTX63QBbnZlgWrsW4jtG/nxgLSvgzL/btzCk97b26+9TnDsPPhN04403j88eGkLK3guDzeFlV/1zeozVtRiuQHeBwOvL7NXhcDowNwlwv1HPjktdUq22eUGikposxqtK6yMFwhBCZoW0g1jBQuxc3kneJ2XjRfL+pzHmZqngOQDoqKS91ftfUoBa+bPCSRMZPi4w5s193WPCR3bs6heyAmcYg0U9WomXWZ3Q6+dIX84pKcpxRg0QE1LCxOJnjHP5nSmaLT0rpzoikLiR8PpCjbXDBeoS4=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003)(261022105027099003)(261026121527099003)(261026140227099003);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021135927099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(6133799003)(56012099006)(5023799004)(11063799006)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pXcARRmWquEcL1oZ3EjjrPWCdJfsq5EUVt8vP/iUtnPnieXuImooK10TNII3?=
- =?us-ascii?Q?3xUcWwa/q23tovbGo2eKL58ET4o4IV+2hlFL/bsEwLVbhTJ1AF+MtDP33YEE?=
- =?us-ascii?Q?Cxwguzgxc/G/RrWLOzfZxxDCghozv3xWLgUUkuYeychuBZ4vddPV9O9RLgs5?=
- =?us-ascii?Q?N1tYM+7/BGqYU5I0+1O7Ob+wk0pOZeISUjD4RwY9RQlBKisID7sa4wK9hMLj?=
- =?us-ascii?Q?PT9X6ErOScKqaKyrfczGQe7hlSZ3GuzSzYyxlFBNg2uSF6KNBuA7ZE/wlWgy?=
- =?us-ascii?Q?7gZt/wphoXwCU5tdwHBsrgETaWiElEPvmtov5BB4vcA7A7e8s15G1rh13Qjc?=
- =?us-ascii?Q?aUqXgCibmYl12yKiqjpOrE0XXjsrVN1x37WW/nCxF5czki1JrsmclsgyUGT3?=
- =?us-ascii?Q?ZUoP0PaIKfVsVqzzFDFy7g/1JYmONSOIWyaTYZ+Mes4z3sD/nwEFnupQLRhq?=
- =?us-ascii?Q?IuFCY8VO+0RMUZ8eWLP+bFowS9cKbeotWnfEWZHbSEHBnpi/iIxLmxpGPZ2Q?=
- =?us-ascii?Q?tEzzQvFg+8r+Ga23KnZJqsrYAtv7FJUOcPVGtIOEoHgbeR5/rqATHN10fxJ2?=
- =?us-ascii?Q?9sdtfP2nb/EbFDSvbO5rmgbeLL560mDIFjg3NAEuke4sMpJ3h1sZeiqA7Yel?=
- =?us-ascii?Q?uSQ/lIpCbFVeuUQlVrNuK036RrLJWzSnuz0HvLxUOSGTZ35QKzYbWyUvlKHj?=
- =?us-ascii?Q?HNUqn68pgLpHdobOiiVE0/h+eakXolUNJ2h5WNOCgpFm8m5c79EhoFlR38fT?=
- =?us-ascii?Q?inyakqrHIOEpHdTYX4nQxBGYJkVGRVS4MbXFe1QWquG8QnfdTt88OG26Rb6t?=
- =?us-ascii?Q?yWtR8PetOqdDWSN9oHkynIqGK9nu7XkfhK62qFl41paOzrIgDiM2u+MU3x+A?=
- =?us-ascii?Q?qgGRaHr/xe6q801aMVsPM3Gn83SGkGjaZ+xd/UaJHLvb3FM5ftybo7pRZe3n?=
- =?us-ascii?Q?2gDWRE2lxWXX9/kL8JyNHgtMB3b8WVYQqJ1dMwIl0IUAAEyngdD1wXhsN51r?=
- =?us-ascii?Q?g9/kika063qGFUSauonSUUtRcl+CDXupJ8gPJ7e0bxoSxu32nRUezmuiS2N7?=
- =?us-ascii?Q?PIxZei7vDglrCEecg892+TL09g3nETcOA2TYetMcUQt0bMlTm9X0hCP8vo0R?=
- =?us-ascii?Q?9opyEpcnRpgaTlZWgaNCCR5OqEqWcNNQdyzwg5qnUwREqLB//HN6ER5RfRUX?=
- =?us-ascii?Q?4h3ZuxRGJGn88XK87nZ442x3xzzXftrxNKjmny8PzRIkAUi3baOvtZy+WH/Y?=
- =?us-ascii?Q?YIRXs4ACIKtvizn8nJhweh8cCHMPvJuweeClEPdY1Oqx/nDtV2yiBwgGt/uH?=
- =?us-ascii?Q?OkO2Vy82xzn3Dez4z71fztsK6UO4OcYPq0StVKhtE+VEe/AaUO6GykNQKICq?=
- =?us-ascii?Q?fUZWJqXft//kKghvH5AfnHoCgQ1CtfN5nxt09XQMivR6V6bh4onq65R9bIFK?=
- =?us-ascii?Q?Uof+wPUV55Er8XmIyU+ehW1lryC1n2SdmIYB54uP+D+VIsKZUSoOVr6Y3RzQ?=
- =?us-ascii?Q?IsJdsTmri9qoI79zg3cZL6Xywjbx4KCRlpKy20/LUYHaWCs0TfOylH/hMiM9?=
- =?us-ascii?Q?JhPzP2N4CBlbU4JzD8e8Mog+8YZ/G2HCy2P6ABjQY8+emn/H+mTJjjYKsC5W?=
- =?us-ascii?Q?LXWIDPUmMESKcouMZjcE+5XWNqkz7I1MLkeE3XpApWbNIb0JxqlaPFx7q++m?=
- =?us-ascii?Q?qC7+VHJpOotOSu150bQX7H54+5veWLU5OGddgyDhrFT5D8mtP1/ia5o81LDw?=
- =?us-ascii?Q?oDsMHnP/ww=3D=3D?=
-X-Exchange-RoutingPolicyChecked: gs/gc8UXwd1ZNnd8I0IIz6j3NlmVimwjEHO5UZ7YG8JY1UA1RuhfWfQ03GVQiCCzv0VzfpsB50h62cOZNUzi5JmnokZbyaaedicRHjQgv2p6vX6bTJwuT6+915ru+hEpShxbqaZRBn5HZ0eoxaHrBsmgyEgejwSIMMC/HqIXRS0xznmNbffqt7j+TUfkKnaEZtGqGoe1DejXBm9XddBtjp2qgYnkMEeWvFvC+qtfNsx1AKLR8W0xgZYYmaWnH1OVPO7hrhGzZPCk8ZTGA+lsGK4XdSFM4wzTgdxoTLpkIXllkXRwAzMDp5v+aZXvuDCbjRmDynv+Dto79/w4X+aQGQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d30a6c1-38bf-4dc4-4647-08df5d54baa5
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QlE4a2JoVkxhN3FoMk0yVFRvTzUrMkQ0QWw4YXVURUZubEduNkFucXlFYVhn?=
+ =?utf-8?B?b0loeGhFQWJaR2d6SGQ3aXZSZWJCTTB6OElRbk9Ea0Q1VXRQOExlbWtZQnZJ?=
+ =?utf-8?B?TEk1WTZpajh2dTMrR3o4QThhT2ZMdTltbHEyN3JYMGVnSHVQbHNiWmZYTTM0?=
+ =?utf-8?B?ZFlxTDFkYTVHVzB5eEFtZVZaWE9Ed2xtWVVKZ0U1ZVZTcHYyamRhTmt6ZGJ2?=
+ =?utf-8?B?eHAyTEQxRi9CMzNob3lJY2lwdUM0YTRRNjJlcWJLOSs3aEozbncxT3BJem9q?=
+ =?utf-8?B?U2Uwb1NXOEFCSmtDazg0bW9aa2tMNTRBKytncFcwc01KdHYzeFJMdmV1UU9W?=
+ =?utf-8?B?M3NqZEpoR2tPUlU1NmxKZ1pRTVdvVVp4M3VEc05vZU5semQ5cGRTYW1sTEJD?=
+ =?utf-8?B?N21iUVJ4OEFrU1M1Z0JEZ2tPTjRCOFV4ellZK0p6RSs2eTc0U1VtbVM2RENE?=
+ =?utf-8?B?ZWdEWDgxMU9LNGphcVEzUUthZ1VSOUJRd1Y5TFFSdUNmaURDL2g4R2h1bXdh?=
+ =?utf-8?B?VjBUR0FPMjJsY0ROVEFPZnh1WVVVWitvRlZuZjhLL2huVElrQ0pRNENkbkIx?=
+ =?utf-8?B?Y0VmM0hJcmVISUxHeUcxakg4dnJWUGkzZHVWNmo3N1hNazJHMjIzVnQ0WWhZ?=
+ =?utf-8?B?OGpPZmR2aWVWSFVCTFpjaEVHWGxnaTlrZUxneUFxYmhuSHpzcHArWjI1MEd1?=
+ =?utf-8?B?bm50Q01aNmI3b1ZqSTZsWWVIUmZ0L0drNFQ4emN4WlNxcWJRZG5mQXlQMjgv?=
+ =?utf-8?B?MFQvYW1YQkxOb1UyRFZFNXIxR1BkczB4S1lmTkgzWmRDWXVRUyttRGRtUXN5?=
+ =?utf-8?B?UG12bjlCcmZwWi9XWTZKV2FTelMyVzZmbW1MeUFiMG9xQTRmeVJOeURHMER2?=
+ =?utf-8?B?TWVITHduYXl3b0xXd1crbml0RFNHT2JKL2xKQ2hSaTdGcHpmWHdMS3BJZkww?=
+ =?utf-8?B?MXlXSWVUd0djYTlVamQ0d2o2WHM5UWZEOGo4a2dQVkVZbkNRcmVCUFRFT1Er?=
+ =?utf-8?B?cU1jTlhKeUVPL3ZYUkJUWkE3RFJzcXBiUERFOUplL21kUGloUlYrR1Y5OWZM?=
+ =?utf-8?B?LzVZRjk1SUdpaEcxelAySlNsMm1kdmdZenFPbUdPd2I1WENEci9XSUtvcmRs?=
+ =?utf-8?B?WlVWRDZxcnlXeVcxT1MvVDNYMTlWWHdtT1VXam9GUzZ3RXpNUjdQTmxxTDZx?=
+ =?utf-8?B?SnF0WVFQTzk4UUpMOHRqRTlnRTI3S29VWVAwVjdFWXFzMHlRazBjakZnbHA0?=
+ =?utf-8?B?alk1UjFwSE4yZ2RwVTZsUS9naWlJY1VCQ2pnQ0h2Wkd3QzUrekNwNDhJbVY5?=
+ =?utf-8?B?SmI1emM5NXRPMjBMVDNnS3NWTVk0bHdsTXQyRnlXU1c5TTZna0NNRXpheDYr?=
+ =?utf-8?B?dTdjS0Rmd2FGbXlOc0NXVHZhNy9nV2R4SVJDNXhMR3FqbmErZzc0TFNpSEp2?=
+ =?utf-8?B?WXpFUUFNOW0vY3BsUHZOQzFXUlNDRFRFdWVDc05VNHB1UVlIb1FLVmFsd1Rm?=
+ =?utf-8?B?R1VneTFvdEhoVkh2Q1dJVFVSN2xmVWN1MHlvSUtISzFBMGc5VmFURFhMRjlo?=
+ =?utf-8?B?dGRIdGtZeGVoNjFZVTFmM3B6dkV4c1JXeFdSRktnTnVzWkxTVy9DTm9JVzd1?=
+ =?utf-8?B?b3cwdjYrTkRoeXB3VVcrazBSNE5uSjJhVlV3ZkNIalByaGltbTc1a1k5aDZM?=
+ =?utf-8?B?UEd5S1I0c2xjTENhM0Q2Qi8zVjZ0NWhMdjdTc2VnVkFFUWVyWXcyYWV6TnZa?=
+ =?utf-8?B?SFpkbmJqemtEVFZSalRUZnhsQUxzN3hpZWdkL0JNZmk0V2lEcEg0amNna0Rv?=
+ =?utf-8?B?bUdHNVcwNE04ZWhQR0ZMMG93TkpXbU1vdlh6UHZKb1pqb2xKeDNGR3pJaFc4?=
+ =?utf-8?B?VUhKb1E0SnVoT1NoMWMrTWFlaGdSclVHR0ZyYi9MRmwwNVJRaVlwNFU3U0hT?=
+ =?utf-8?B?RkN4TW1kbmRESnlYK1poZlN4SEpUeTNmQWpUSVBYRWZBWWpDeWVrNWxpakRY?=
+ =?utf-8?B?SzlYdXY2eHlWTWZqTUxrS2wrRjFhTjZVR1VVQ0gyNHl1akVRMmRhd0JKd3hD?=
+ =?utf-8?B?aUFMUXAzVW1yaXBTOXhuYnRoekpjM3B2RzNqUHdLNHR0L1poa3czbnR0d2Fp?=
+ =?utf-8?B?anNITGJGNDFBYjk5MTJRbnJ4UjNrN2RncUxuc3p2Vlpram55QlNWN1ExTkZM?=
+ =?utf-8?B?RjBRQzJmaUZpeWZMRjNyMlN2NDlGbzJpMzlQSFgxR0FWUzU1N1hVRFRPT2FB?=
+ =?utf-8?B?TlM1TWZHd1BlQTNkYzFzWkdod3hTMDRaWWYzcEhTSDhKOWhablRTY2xkRHEx?=
+ =?utf-8?B?Mkd0ckY2SWsyWkxxZUdNaGNySnc3Z2h6YW1ENmtVV2sxcUp6c0g5UT09?=
+X-Exchange-RoutingPolicyChecked: gbeZ11c8eZBAm9tk3PHwq1ZG7AAaZPZssi028ekcBniKOl7uKKjDCsLBWGaTTL1CFrb1OcOF6e9DJvSPjXSkLkpg8IPL/KE89uqqa09fLwfOmbPcVRQtu3Q4bsa47CxNBM/uw2khW9+yE8oMq/5For1pgmtmdERkNide1Bq5C1YUq+kCdVW77umlUte/91N5gNuU6CJgaKEcwbBDjsmtVxkinXojLW5ut7ut6fG/HdKieHiCUWwAuUJzpzBDQDN/jp/2cPWgZKxB451BgoM1n2ncwNqTjGtYClDugzA1JJ6quqlz0a8BrP19uRio5t1s2mrpVRftPmm5zRdHKeXapw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d20d1622-2d19-46e5-0f25-08df5d5d6aae
 X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:17:40.1792 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 23:19:51.4803 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sUz/tYcU/6iR4Tegy1IlhTnHnM5vg+qU+tC3yXpUrvHipD9lSpCIce9VHRPJ+5xUmGI3yB52PcztmrEgSNlF1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB7101
+X-MS-Exchange-CrossTenant-UserPrincipalName: c+ILH4q43FGGn3gnmUmyyQ9VbSHREH60CkiYB1L3alm2HYkaApi4GeE57x6XdyHC6eFWFyrNUMlypkZqYPV4eg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR11MB6460
 X-OriginatorOrg: intel.com
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -167,62 +177,255 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 02:22:43PM +0800, Baoli Zhang wrote:
-> Syzkaller hit the BUG_ON() in dma_resv_add_fence() that catches a fence
-> added without a reserved slot:
+On Fri, Dec 18, 2026 at 01:35:14PM +0800, Zhang, Baoli wrote:
 > 
->   kernel BUG at drivers/dma-buf/dma-resv.c:319!
->   RIP: 0010:dma_resv_add_fence+0x783/0x840 drivers/dma-buf/dma-resv.c:319
->   Call Trace:
->    unbind_op_commit+0x34a/0x7f0 drivers/gpu/drm/xe/xe_pt.c:2576 [xe]
->    op_commit+0x796/0xa30 drivers/gpu/drm/xe/xe_pt.c:2650 [xe]
->    xe_pt_update_ops_run+0xfcf/0x1de0 drivers/gpu/drm/xe/xe_pt.c:2861 [xe]
->    ops_execute+0x2f0/0x470 drivers/gpu/drm/xe/xe_vm.c:3446 [xe]
->    vm_bind_ioctl_ops_execute+0x39a/0x770 drivers/gpu/drm/xe/xe_vm.c:3615 [xe]
->    xe_vm_bind_ioctl+0x1ebc/0x2460 drivers/gpu/drm/xe/xe_vm.c:4118 [xe]
+> On 12/18/2026 8:34 AM, Matthew Brost wrote:
+> > On Thu, Dec 17, 2026 at 09:32:24AM +0800, Baoli Zhang wrote:
+> > > Syzkaller hit a WARNING followed by a NULL pointer dereference in
+> > > xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+> > > by binding a system memory BO, running the shrinker with
+> > > "echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+> > > with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+> > > 
+> > >    WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+> > >    ...
+> > >    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+> > >    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+> > >    RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+> > >    Call Trace:
+> > >     bind_op_prepare+0x345/0xae0 [xe]
+> > >     op_prepare+0x941/0xab0 [xe]
+> > >     xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+> > >     ops_execute.part.0+0x2cf/0x1cc0 [xe]
+> > >     ops_execute+0x2f0/0x470 [xe]
+> > >     vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+> > >     xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+> > > 
+> > Can we get an IGT for this?
+> Sure， will have that.
+> > > The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+> > > its sg table. The partial unbind is a remap, and the new prev and next
+> > > VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+> > > ("drm/xe/madvise: Track purgeability with BO-local counters"),
+> > > vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+> > > WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+> > > xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+> > > the NULL sg table to xe_res_first_sg().
+> > > 
+> > > vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+> > > state, so this also happens when another VMA keeps the BO itself
+> > > WILLNEED.
+> > > 
+> > > Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+> > > not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+> > > purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+> > > evicted, so these VMAs are rebound to its pages once it is validated
+> > > again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+> > > XE_PTE_NULL only for a purged BO.
+> > > 
+> > > Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+> > > Cc: stable@vger.kernel.org # v7.2+
+> > > Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> > > ---
+> > > Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+> > > kernel: without this patch, the reproducer below hits the WARNING and
+> > > the oops above every time. A variant that also maps the BO at a second
+> > > address and leaves that VMA WILLNEED, so that the BO itself stays
+> > > WILLNEED, hits them too. With this patch, both pass three runs each, and
+> > > so does the reproducer on a fault-mode VM.
+> > > 
+> > > Also with this patch: a test that marks the remnants WILLNEED again
+> > > after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+> > > value at the right offset in the BO, so the cleared range is rebound to
+> > > the BO's pages on the next exec. 960 runs of the reproducers and that
+> > > test in 4 parallel loops passed with nothing in dmesg. The IGT
+> > > xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+> > > xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+> > > all; xe_evict skips on this GPU) give the same results with and without
+> > > this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+> > > 
+> > > Reproducer, run as root (error handling trimmed):
+> > > 
+> > > 	int fd = open("/dev/dri/renderD128", O_RDWR);
+> > > 	struct drm_xe_vm_create vc = {};
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+> > > 
+> > > 	struct drm_xe_gem_create gc = {
+> > > 		.size = 0x10000,
+> > > 		.placement = 1 << 0,		/* system memory */
+> > > 		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+> > > 
+> > > 	struct drm_xe_vm_bind b = {
+> > > 		.vm_id = vc.vm_id, .num_binds = 1,
+> > > 		.bind = { .obj = gc.handle, .range = 0x10000,
+> > > 			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> > > 
+> > > 	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+> > > 	sleep(1);
+> > > 	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+> > > 	write(dc, "2", 1);
+> > > 
+> > > 	__u32 retained = 0;
+> > > 	struct drm_xe_madvise ma = {
+> > > 		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+> > > 		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+> > > 		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+> > > 		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+> > > 	};
+> > > 	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+> > > 
+> > > 	/* Unbind the middle: the prev/next remnants get bound */
+> > > 	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+> > > 		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+> > > 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> > Please convert this into an IGT.
+> Yes, copy that.
+> > >   drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+> > >   1 file changed, 13 insertions(+)
+> > > 
+> > > diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> > > index aeeac0f1ab83e..fc1b36f49f55c 100644
+> > > --- a/drivers/gpu/drm/xe/xe_pt.c
+> > > +++ b/drivers/gpu/drm/xe/xe_pt.c
+> > > @@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+> > >   	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+> > >   	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
+> > Shouldn't we just treat this like if the BO is purged, either way the BO
+> > isn't validated...
+> > 
+> > e.g., rough patch (I'd make is_purged_or_dontneed a proper helper in
+> > xe_bo.h though).
+> > 
+> I tried that today, but it keys off the BO's state, and the bug depends on
+> something else: whether the VMA skipped  the validation, and whether the BO
+> has pages:
 > 
-> unbind_op_prepare() skips a VMA that isn't bound on the tile, so it
-> doesn't reserve fence slots on the VMA's BO. But once any operation in
-> the bind updates the page tables, op_commit() runs for all of them, and
-> unbind_op_commit() adds the bind fences to the BO of an external BO VMA
-> anyway. If the BO's resv has no free slot left, this hits the BUG_ON().
+> 1. vma_locak_and_validate() skips validation based on the VMA's
+> purgeable_state. If the BO is also mapped at another address that stays
+> WILLNEED, the BO itself is WILLNEED, xe_bo_madv_is_dontneed() is false, and
+> we still call xe_res_first_sg() with a NULL sg table.
 > 
-> This happens, for example, when a BO is bound to a fault mode VM without
-> DRM_XE_VM_BIND_FLAG_IMMEDIATE and then unbound, before the GPU faults it
-> in, in the same bind ioctl as an unbind of a bound VMA.
+> 2.A DONTNEED BO that is still in TT has its pages. Treating it as purged
+> clears the remnant PTEs (or, on a scratch  VM, writes PRESENT PTEs to
+> address 0, since pte_encode_vma() sets XE_PTE_NULL onlyuu for purged BOs).
+> Nothing  rebinds them: madvise(WILLNEED) does not, and the BO was never
+> evicted. so after WILLNEED returns retained with 1, GPU access to the
+> remnants faults.
 > 
-> Add the fences only if the VMA was bound on one of the tiles, the same
-> condition the userptr handling below already uses. Nothing was unbound
-> from the BO otherwise, so there is nothing for it to wait for.
-> 
-> Fixes: e8babb280b5e ("drm/xe: Convert multiple bind ops into single job")
-> Cc: stable@vger.kernel.org # v6.12+
-> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Ah, yes. I had condition wrong but change in structure I'm suggesting
+should work with the right condition...
 
-> ---
->  drivers/gpu/drm/xe/xe_pt.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
+e.g.,
+
+static bool xe_bo_is_no_dma(struct xe_bo *bo)
+{
+       return bo && (xe_bo_is_purged(bo) ||
+                     xe_bo_is_mem_type(bo, XE_PL_SYSTEM));
+}
+
+Then... s/bo && xe_bo_is_purged(bo)/xe_bo_is_no_dma(bo) in xe_pt.c 
+
+> I tested my patch and  your proposals with the new xe_madvise subteste:
 > 
-> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-> index b35c4901d77e0..76066cb22fc8b 100644
-> --- a/drivers/gpu/drm/xe/xe_pt.c
-> +++ b/drivers/gpu/drm/xe/xe_pt.c
-> @@ -2629,7 +2629,12 @@ static void unbind_op_commit(struct xe_vm *vm, struct xe_vma *vma,
->  
->  	xe_assert(vm->xe, !xe_vma_is_cpu_addr_mirror(vma));
->  
-> -	vma_add_fences(vma, fences, fence_count, usage);
-> +	/*
-> +	 * Nothing was unbound from the BO of a VMA that isn't bound on any of
-> +	 * these tiles, and unbind_op_prepare() reserved no fence slots for it.
-> +	 */
-> +	if (was_present)
-> +		vma_add_fences(vma, fences, fence_count, usage);
->  
->  	vma->tile_present &= ~tile_mask;
->  	if (!vma->tile_present) {
-> -- 
-> 2.43.0
+
+Thanks for the test! I tested by suggestion above and it seems to work.
+
+Matt
+
+>   subtest                      stock       v1         your diff
+>   rebind                       pass         pass       FAIL: page fault, CAT
+> error [18]
+>   rebind-scratch         pass         pass       FAIL: CAT error [33]
+>   shrunk                       oops        pass       pass
+>   shrunk-mixed           oops        pass       oops (same WARN + KASAN
+> null-ptr-deref)
 > 
+> this patch checks the VMA's state, like vma_lock_and_validate(), plus
+> XE_PL_SYSTEM, so it only clears PTEs that have no pages behind them. The
+> move to SYSTEM marked the BO evicted, so the next exec rebinds them.
+> 
+> Welcome more comments, thanks Matt.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> > index 42b3fb544861..a2b14b581075 100644
+> > --- a/drivers/gpu/drm/xe/xe_pt.c
+> > +++ b/drivers/gpu/drm/xe/xe_pt.c
+> > @@ -445,6 +445,11 @@ xe_pt_insert_entry(struct xe_pt_stage_bind_walk *xe_walk, struct xe_pt *parent,
+> >          return 0;
+> >   }
+> > 
+> > +static bool is_purged_or_dontneed(struct xe_bo *bo)
+> > +{
+> > +       return bo && (xe_bo_is_purged(bo) || xe_bo_madv_is_dontneed(bo));
+> > +}
+> > +
+> >   static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+> >                                     struct xe_pt_stage_bind_walk *xe_walk)
+> >   {
+> > @@ -459,7 +464,7 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+> >                  return false;
+> > 
+> >          /* null VMA's and purged BO's do not have dma addresses */
+> > -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> > +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+> >                  return true;
+> > 
+> >          /* if we are clearing page table, no dma addresses*/
+> > @@ -494,7 +499,7 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+> >                  return false;
+> > 
+> >          /* null VMA's and purged BO's do not have dma addresses */
+> > -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> > +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+> >                  return true;
+> > 
+> >          xe_res_next(&curs, addr - xe_walk->va_curs_start);
+> > @@ -594,7 +599,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+> >                  struct xe_res_cursor *curs = xe_walk->curs;
+> >                  struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+> >                  bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+> > -                                        (bo && xe_bo_is_purged(bo));
+> > +                                        is_purged_or_dontneed(bo);
+> >                  bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+> > 
+> >                  XE_WARN_ON(xe_walk->va_curs_start != addr);
+> > @@ -818,7 +823,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+> >           * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+> >           * zero instead of creating a PRESENT mapping to physical address 0.
+> >           */
+> > -       if (bo && xe_bo_is_purged(bo)) {
+> > +       if (is_purged_or_dontneed(bo)) {
+> >                  is_purged = true;
+> > 
+> >                  /*
+> > 
+> > Matt
+> > 
+> > > +
+> > > +	/*
+> > > +	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
+> > > +	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
+> > > +	 * eviction moved the BO to system memory, it has no pages to map:
+> > > +	 * clear the PTEs.
+> > > +	 */
+> > > +	if (bo && !is_purged &&
+> > > +	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
+> > > +	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
+> > > +		clear_pt = true;
+> > > +
+> > >   	if (clear_pt) {
+> > >   		xe_assert(xe, !range);
+> > > +		xe_walk.clear_pt = true;
+> > >   		curs.size = xe_vma_size(vma);
+> > >   		goto walk_pt;
+> > >   	}
+> > > 
+> > > base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> > > -- 
+> > > 2.43.0
+> > > 
