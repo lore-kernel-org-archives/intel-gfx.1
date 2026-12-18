@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06D6606A32E
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 08:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC5A606A32E
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 08:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UdDEowAI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U9iLg5X6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4BD8A1127F9;
-	Fri, 18 Dec 2026 08:21:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 86FC71128BA;
+	Fri, 18 Dec 2026 08:21:46 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66E1C1125E4;
- Fri, 18 Dec 2026 08:21:11 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8CCDC112666;
+ Fri, 18 Dec 2026 08:21:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797582071; x=1829118071;
+ t=1797582077; x=1829118077;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=jpEa3gvy4MJ8x6VZLhbjGBFsMVVgkmQjEj1Uv0TTw/A=;
- b=UdDEowAISQsD0MpYxN5n+7sBGNd0GIRKpc6zJFBYrO28AjccZ4xZT03f
- 0OsMSrJtDUkA9tK6Spz/1mRKXS2ckVOm/81/HHUkhIysrLk5pkYHcNJb4
- jWAVn8q2ib6Be/YMCNfWxe4yJ4jjmpVNYgCWflmnUZAVrJCK9IuVVaJWW
- Fl9ugyCZ6ol5exsjXG39cJdK3IiVi0qYO0oALal6XAcCvg0xRmCm8RUVt
- PMP+2HZM0yfWOk3M+B+DrFY8en7+76VXN0YtGbHLgUG4lLlTF0Pevc4h1
- ZvBTc0a15sHHZCcAxA/tyNUMOTA9V4RzwJ/ej+/EmSIx/lyq8TPRCJ6i9 A==;
-X-CSE-ConnectionGUID: wQUlN/IhSHSQLpGZFdNsQw==
-X-CSE-MsgGUID: hDN3O73oQTyd/zBP7cm4Pw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6628249"
+ bh=qiFxjIkm4KuNuxaPrBzhVFsJs5l/jV2OdNrgfQlwKEQ=;
+ b=U9iLg5X65RrtzOarQY0sN6DYKdNvb7x5ADaGDmUqzWE0F/lFCAxLMx8a
+ 92Y9F9fEUs6B1eBgzbS3K2HjU4hwpb/Q2sYmSJgHH2ss2Li9aBsyC8mRP
+ HDFwrzgOLAQMG0KiKOn6nx1ohkPN3Ej81ekrVsp4WYKCqf9FY+jrZ9gir
+ 2vcNtZnrz9TouKzgrKDwzN2wwHAfPNlbequozpFws3fw88e31JrAis9+/
+ fi8n//pBcuXx1WvH4eDqsJ1QGCrK4wUIezig0FL7Fs1BMZPazEOUdhtoe
+ IosPzmf1m2CUVPX0aBo4QIxwDQMyCrS6BjOojQ5gbTVj8fvdT0c4TlJ3O Q==;
+X-CSE-ConnectionGUID: MbmDYAVvQjeslKCJEghWEQ==
+X-CSE-MsgGUID: K7y0fvO4TOirDu/KhqVARw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6628255"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6628249"
+   d="scan'208";a="6628255"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 00:21:10 -0800
-X-CSE-ConnectionGUID: EiRRFlwATVaqL/DGvhXxKQ==
-X-CSE-MsgGUID: J1JU0hR2QWydASELXDS1oA==
+ 18 Dec 2026 00:21:16 -0800
+X-CSE-ConnectionGUID: 9ipJ8WZGQ86CnQjb8/0ZIQ==
+X-CSE-MsgGUID: HJLFo8H0R3Ca1Th1EZIxKA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19567196"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="19567225"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 00:21:09 -0800
+ by fmviesa012.fm.intel.com with ESMTP; 18 Dec 2026 00:21:14 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: ankit.k.nautiyal@intel.com,
 	Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v11 15/18] drm/i915/vrr: Split out setting the guardband
-Date: Fri, 18 Dec 2026 13:50:36 +0530
-Message-Id: <20261218082039.3337621-16-suraj.kandpal@intel.com>
+Subject: [PATCH v11 18/18] drm/i915/display: Show transcoder sync state in
+ i915_display_info
+Date: Fri, 18 Dec 2026 13:50:39 +0530
+Message-Id: <20261218082039.3337621-19-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218082039.3337621-1-suraj.kandpal@intel.com>
 References: <20261218082039.3337621-1-suraj.kandpal@intel.com>
@@ -71,88 +72,83 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Move setting the VRR guardband, and the vblank start and pipeline
-full derived from it, out of intel_vrr_compute_guardband() into a
-new intel_vrr_set_guardband(). Pipelock is going to use it to raise
-the guardband of a tile to match the other tiles in its group.
-
-No functional change.
+Print whether a CRTC is a port sync or pipelock primary or secondary,
+and the pipelock config of a secondary. This lets IGT check that the
+tiles of a tiled display are actually synced.
 
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 ---
-v1 -> v2:
-- Rename intel_vrr_guardband_val() to intel_vrr_set_guardband() (Jani)
+ drivers/gpu/drm/i915/display/intel_display.c  |  2 +-
+ drivers/gpu/drm/i915/display/intel_display.h  |  1 +
+ .../drm/i915/display/intel_display_debugfs.c  | 22 +++++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/i915/display/intel_vrr.c | 30 +++++++++++++++---------
- drivers/gpu/drm/i915/display/intel_vrr.h |  1 +
- 2 files changed, 20 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-index cb611821e0fe..99a9cad0703c 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.c
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-@@ -624,22 +624,13 @@ static bool intel_vrr_use_optimized_guardband(const struct intel_crtc_state *crt
- 	return true;
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index e7dfb623277b..240877ed652c 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -173,7 +173,7 @@ icl_wa_cursorclkgating(struct intel_display *display, enum pipe pipe,
+ 		     enable ? CURSOR_GATING_DIS : 0);
  }
  
--void intel_vrr_compute_guardband(struct intel_crtc_state *crtc_state)
-+void intel_vrr_set_guardband(struct intel_crtc_state *crtc_state, int guardband)
+-static bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
++bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *crtc_state)
  {
- 	struct intel_display *display = to_intel_display(crtc_state);
- 	struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
- 	struct drm_display_mode *pipe_mode = &crtc_state->hw.pipe_mode;
--	int guardband;
- 
--	if (!intel_vrr_possible(crtc_state))
--		return;
--
--	if (intel_vrr_use_optimized_guardband(crtc_state))
--		guardband = intel_vrr_compute_optimized_guardband(crtc_state);
--	else
--		guardband = crtc_state->vrr.vmin - adjusted_mode->crtc_vdisplay;
--
--	crtc_state->vrr.guardband = min(guardband, intel_vrr_max_guardband(crtc_state));
-+	crtc_state->vrr.guardband = guardband;
- 
- 	if (intel_vrr_always_use_vrr_tg(display)) {
- 		adjusted_mode->crtc_vblank_start =
-@@ -658,6 +649,23 @@ void intel_vrr_compute_guardband(struct intel_crtc_state *crtc_state)
- 							     crtc_state->vrr.guardband);
+ 	return crtc_state->sync_primary_transcoder != INVALID_TRANSCODER;
  }
+diff --git a/drivers/gpu/drm/i915/display/intel_display.h b/drivers/gpu/drm/i915/display/intel_display.h
+index cca1ec10f8d0..fbba7b9b4181 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.h
++++ b/drivers/gpu/drm/i915/display/intel_display.h
+@@ -364,6 +364,7 @@ intel_cpu_transcoder_mode_valid(struct intel_display *display,
+ enum phy intel_port_to_phy(struct intel_display *display, enum port port);
+ bool intel_crtc_in_sync_group(const struct intel_crtc_state *state);
+ bool intel_crtc_is_sync_primary(const struct intel_crtc_state *state);
++bool intel_crtc_is_sync_secondary(const struct intel_crtc_state *state);
+ u8 intel_joiner_valid_primary_pipe_mask(struct intel_display *display, int num_joined_pipes);
+ u8 intel_crtc_joined_pipe_mask(const struct intel_crtc_state *crtc_state);
+ bool intel_crtc_is_joiner_secondary(const struct intel_crtc_state *crtc_state);
+diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+index 3289535650aa..de9291a900d0 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
++++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+@@ -540,6 +540,26 @@ static void crtc_updates_add(struct intel_crtc *crtc)
+ }
+ #endif
  
-+void intel_vrr_compute_guardband(struct intel_crtc_state *crtc_state)
++static void intel_crtc_sync_info(struct drm_printer *p,
++				 const struct intel_crtc_state *crtc_state)
 +{
-+	struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
-+	int guardband;
++	struct intel_display *display = to_intel_display(crtc_state);
++	const char *name = HAS_PIPELOCK(display) ? "Pipelock" : "Port sync";
 +
-+	if (!intel_vrr_possible(crtc_state))
-+		return;
++	if (intel_crtc_is_sync_primary(crtc_state)) {
++		drm_printf_indent(p, 1, "%s: primary, secondaries: 0x%x\n",
++				  name, crtc_state->sync_secondaries_mask);
++	} else if (intel_crtc_is_sync_secondary(crtc_state)) {
++		drm_printf_indent(p, 1, "%s: secondary of transcoder %s\n",
++				  name, transcoder_name(crtc_state->sync_primary_transcoder));
 +
-+	if (intel_vrr_use_optimized_guardband(crtc_state))
-+		guardband = intel_vrr_compute_optimized_guardband(crtc_state);
-+	else
-+		guardband = crtc_state->vrr.vmin - adjusted_mode->crtc_vdisplay;
-+
-+	intel_vrr_set_guardband(crtc_state,
-+				min(guardband, intel_vrr_max_guardband(crtc_state)));
++		if (HAS_PIPELOCK(display))
++			drm_printf_indent(p, 2, "start delay: %u, per frame sync: %s\n",
++					  crtc_state->pipelock.tg_start_delay,
++					  str_yes_no(crtc_state->pipelock.per_frame_sync));
++	}
 +}
 +
- static u32 trans_vrr_ctl(const struct intel_crtc_state *crtc_state)
+ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
  {
- 	struct intel_display *display = to_intel_display(crtc_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_vrr.h b/drivers/gpu/drm/i915/display/intel_vrr.h
-index 6f7b7e3e2902..ccbd1dcba281 100644
---- a/drivers/gpu/drm/i915/display/intel_vrr.h
-+++ b/drivers/gpu/drm/i915/display/intel_vrr.h
-@@ -24,6 +24,7 @@ void intel_vrr_check_modeset(struct intel_atomic_state *state);
- void intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
- 			      struct drm_connector_state *conn_state);
- void intel_vrr_compute_guardband(struct intel_crtc_state *crtc_state);
-+void intel_vrr_set_guardband(struct intel_crtc_state *crtc_state, int guardband);
- void intel_vrr_set_transcoder_timings(const struct intel_crtc_state *crtc_state);
- void intel_vrr_enable(const struct intel_crtc_state *crtc_state);
- void intel_vrr_send_push(struct intel_dsb *dsb,
+ 	struct intel_display *display = to_intel_display(crtc);
+@@ -581,6 +601,8 @@ static void intel_crtc_info(struct drm_printer *p, struct intel_crtc *crtc)
+ 				  crtc_state->joiner_pipes,
+ 				  intel_crtc_is_joiner_secondary(crtc_state) ? "slave" : "master");
+ 
++	intel_crtc_sync_info(p, crtc_state);
++
+ 	intel_vdsc_state_dump(p, 1, crtc_state);
+ 
+ 	for_each_intel_encoder_mask(display->drm, encoder,
 -- 
 2.34.1
 
