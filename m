@@ -2,28 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC09606A32D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 14:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902B5606A684
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 16:48:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zvbu/tcG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 72EA210F216;
-	Fri, 18 Dec 2026 14:58:01 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A3F2610F216;
- Fri, 18 Dec 2026 14:58:00 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2CE961138D0;
+	Fri, 18 Dec 2026 16:48:28 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 74BFE1138D0;
+ Fri, 18 Dec 2026 16:48:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 30246404E5;
+ Fri, 18 Dec 2026 16:48:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F721F000DB;
+ Fri, 18 Dec 2026 16:48:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797612501;
+ bh=5fPju60xqpKRcn+QP2mht9TfVM1oU/FlMD53bne9iy0=;
+ h=From:To:Cc:Subject:Date;
+ b=Zvbu/tcGkV0/tQoUiv6X4d4sp5j4qM6dRI+ZY94fU5YyQ56S0ULzJS4z61vbjO/QR
+ u2anTdbQLOFR7sjX1/+hMLMmolzuiZyoE1c96ZBIJOSU6iDQPFislRteDvbgdDEMmS
+ eth0xNrulxTm+u/LWhJUKVKNlOgJVrNq2wddN65DmnApcxzuX15rJcUh8VEJiEkAUE
+ 1bfIBXfyY+owX+r81H6EbIb2wmIRYWqx6gQEGCYasZatIxaQq+YYOD9j+Sb2aQCbHp
+ 9wFh35dQoi6aN4Sf0AUA6hGMFgv6Y0Ko9g7IIK+xx74o8ik5kkRY3Kw7m9v6UtK0XB
+ A9THj0t77z9lQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>, Uma Shankar <uma.shankar@intel.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+ John Harrison <John.C.Harrison@Intel.com>, intel-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/i915/guc: Don't unpin contexts under the context_lookup
+ lock
+Date: Fri, 18 Dec 2026 11:48:18 -0500
+Message-ID: <20261218164818.3544517-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E2=9C=97_LGCI=2EVerificationFailed=3A_failure_for_drm/i915/guc=3A?=
- =?utf-8?q?_Fix_requests_of_a_banned_context_never_completing_=28rev10=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Javier MV" <javiermv@gmail.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Fri, 18 Dec 2026 14:58:00 -0000
-Message-ID: <179760588066.30563.17069480197478651615@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261218140952.64425-1-javiermv@gmail.com>
-In-Reply-To: <20261218140952.64425-1-javiermv@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,24 +53,60 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-== Series Details ==
+intel_guc_submission_print_context_info() holds the context_lookup
+xa_lock for the whole walk, and guc_log_context() pins and unpins each
+active context. If the other pins are dropped in between, that unpin
+can end up in unpin_guc_id(), which takes submission_state.lock.
+release_guc_id() and guc_context_destroy() take the same two locks in
+the opposite order, so reading guc_registered_contexts can deadlock
+against context teardown.
 
-Series: drm/i915/guc: Fix requests of a banned context never completing (rev10)
-URL   : https://patchwork.freedesktop.org/series/178201/
-State : failure
+Take a reference on each context and drop the xa_lock while printing
+it, as the other context_lookup walks in this file do. Contexts that
+are already being destroyed are skipped.
 
-== Summary ==
+Found with slockdep.
 
-Series author address 'javiermv@gmail.com' is not on the allowlist, which prevents CI from being automatically triggered.
-If you want CI to run for this series, ask Patchwork project owners to click 'retest' on the series in Patchwork.
-Exception occurred during validation, bailing out!
-Build URL: http://gfx-ci.igk.intel.com:8080/job/CI_PW_kernel/195791/ (on built-in)
+Fixes: 579652698963 ("drm/i915/guc: Debug print LRC state entries only if the context is pinned")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+index 6234ba4b69b03..481d4fcfb5adc 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+@@ -5597,6 +5597,11 @@ void intel_guc_submission_print_context_info(struct intel_guc *guc,
+ 	xa_for_each(&guc->context_lookup, index, ce) {
+ 		GEM_BUG_ON(intel_context_is_child(ce));
+ 
++		if (!kref_get_unless_zero(&ce->ref))
++			continue;
++
++		xa_unlock(&guc->context_lookup);
++
+ 		guc_log_context(p, ce);
+ 		guc_log_context_priority(p, ce);
+ 
+@@ -5629,6 +5634,9 @@ void intel_guc_submission_print_context_info(struct intel_guc *guc,
+ 			for_each_child(ce, child)
+ 				guc_log_context(p, child);
+ 		}
++
++		intel_context_put(ce);
++		xa_lock(&guc->context_lookup);
+ 	}
+ 	xa_unlock_irqrestore(&guc->context_lookup, flags);
+ }
+-- 
+2.53.0
 
