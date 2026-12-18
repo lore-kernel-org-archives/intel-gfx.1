@@ -2,16 +2,16 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D98606A32D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 13:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EBC606A32D
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 13:33:45 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 002D910E63D;
-	Fri, 18 Dec 2026 13:33:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0308510E6AE;
+	Fri, 18 Dec 2026 13:33:45 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 24C8410E6AE;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1B3B710E63D;
  Fri, 18 Dec 2026 13:33:43 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============4346123135150956148=="
+ boundary="===============5906556209462055990=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dsi=3A_Allow_5_m?=
@@ -20,7 +20,7 @@ From: Patchwork <patchwork@emeril.freedesktop.org>
 To: "Mika Kahola" <mika.kahola@intel.com>
 Cc: intel-gfx@lists.freedesktop.org
 Date: Fri, 18 Dec 2026 13:33:43 -0000
-Message-ID: <179760082314.30129.17665729853203460044@4e37c511c3a2>
+Message-ID: <179760082310.30128.11872744473309453182@4e37c511c3a2>
 X-Patchwork-Hint: ignore
 References: <20261218121943.3767135-1-mika.kahola@intel.com>
 In-Reply-To: <20261218121943.3767135-1-mika.kahola@intel.com>
@@ -42,7 +42,7 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4346123135150956148==
+--===============5906556209462055990==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -202,7 +202,7 @@ Build changes
 
 For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_180987v2/index.html
 
---===============4346123135150956148==
+--===============5906556209462055990==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -361,4 +361,4 @@ Content-Transfer-Encoding: 7bit
 </body>
 </html>
 
---===============4346123135150956148==--
+--===============5906556209462055990==--
