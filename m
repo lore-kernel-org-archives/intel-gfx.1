@@ -2,56 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9A6606A31D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 04:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8606B606A32C
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 04:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SLlvWv5D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lcy8kTOM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 41DBE10E6E5;
-	Fri, 18 Dec 2026 04:29:00 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8740F10EE2D;
- Fri, 18 Dec 2026 04:28:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797568134; x=1829104134;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=5dTleZxBs72ZSw9zsLabC8vsXZH1QAFHquMl4Jd3U5Y=;
- b=SLlvWv5DJIXU7lp6+GePl6zFSv4sbvBhAmKBZNQiPyPt5V1p8dvyZeg0
- 0HnP34cwqvJbXSuNo8auqnuSJORUqDVOefTScoz8BM4X2mQBGSxx/YHgy
- cL0UkpiGSX8eFFEMbpyi7Xcn86+RunQ/QtOXJyUD/WARsGwNl33qAk5n6
- nztu+Vo4n4v06cWnAiUvtuJIpDFU9jCxUfvb5EStLhQ0L65LGdiPBI1b9
- c7k2cGUEwaPmCSOiqe/xCqTRdxrpCqPpLLq+gKCbaw04oGyKFki+wcFSV
- seW5DOlL9pyKf0N02l+5HT73/CkSieZopAGncTUuKYgAiPKsbl5Z1/a44 A==;
-X-CSE-ConnectionGUID: x7hxCV8VScqQYRf6MMMp+Q==
-X-CSE-MsgGUID: lQLiHms4QPK3VnIOr2kPxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6658266"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6658266"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 17 Dec 2026 20:28:53 -0800
-X-CSE-ConnectionGUID: zJYY95ZpSsy08VsRSUS7aw==
-X-CSE-MsgGUID: ngC8iLNNTnG0kI9Qrv9oZA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18038035"
-Received: from nemesa.iind.intel.com ([10.190.239.22])
- by orviesa001.jf.intel.com with ESMTP; 17 Dec 2026 20:28:47 -0800
-From: Nemesa Garg <nemesa.garg@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ville.syrjala@linux.intel.com, ankit.k.nautiyal@intel.com,
- Nemesa Garg <nemesa.garg@intel.com>
-Subject: [PATCH 5/5] drm/i915/pfit: Allow pfit scaling with joiner again
-Date: Fri, 18 Dec 2026 09:56:03 +0530
-Message-Id: <20261218042603.1087470-6-nemesa.garg@intel.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261218042603.1087470-1-nemesa.garg@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EDD2710E04B;
+	Fri, 18 Dec 2026 04:40:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7E7C10E04B;
+ Fri, 18 Dec 2026 04:40:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9439E41755;
+ Fri, 18 Dec 2026 04:40:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C7A01F000D9;
+ Fri, 18 Dec 2026 04:40:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797568833;
+ bh=o0R7jfY36hLvWZz4/qyBo44n1k1G+HYUqhAZ7YFRoXc=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Lcy8kTOMunJxYRtEQZpPypAjGV1bdt8n7GSP7Wfhc3j7Zl/zOFW8nt5URudEqG6JM
+ zh+Lr6HeJUXjzcHWRM+CrT3GLEzxTKn74rCEGp8bXL8G1/KzYqFv+1kDtm/oBw55OK
+ DET7daZ2UzGO55Iw4AZUdarSXsxCxKEbaPo8OWSErbrfA5FSSTuUd1mZ/6DM92mpBr
+ TA/XeBYIxQX1VR8pstX7z2ZyNsof1YtjfC/rVo0N+2mfYcaBPm5rK2CwBSMs8ZDgMY
+ 8Syr7iYQF8ngwtYJrCpIp+BMnddAJ1DA/pMDPaTm2uHdzILxNINC66ZmQAUfjBH/N6
+ 2s2AJYkU/VEiw==
+Message-ID: <sashiko-outbox-276706@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/5] drm/i915/display: Clip joiner pipe_src and pfit dst
+To: "Nemesa Garg" <nemesa.garg@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261218042603.1087470-5-nemesa.garg@intel.com>
 References: <20261218042603.1087470-1-nemesa.garg@intel.com>
+ <20261218042603.1087470-5-nemesa.garg@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 04:40:32 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,57 +50,81 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pipe_src and the pfit dst window are now clipped to each joined pipe's
-slice of the output after the joiner state has been set up, so the
-panel fitter can scale with the joiner as well. Drop the restriction.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/i915: zero-width pipe_src in
+  intel_joiner_compute_pfit_dst()
+--
 
-Signed-off-by: Nemesa Garg <nemesa.garg@intel.com>
----
- drivers/gpu/drm/i915/display/intel_pfit.c | 16 ----------------
- 1 file changed, 16 deletions(-)
+commit 050252161eadf6105387c6826fdd3027d19734aa
+Author: Nemesa Garg <nemesa.garg@intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_pfit.c b/drivers/gpu/drm/i915/display/intel_pfit.c
-index 01a2b8bc25af..293ec2aae095 100644
---- a/drivers/gpu/drm/i915/display/intel_pfit.c
-+++ b/drivers/gpu/drm/i915/display/intel_pfit.c
-@@ -6,7 +6,6 @@
- #include <drm/drm_print.h>
- 
- #include "intel_de.h"
--#include "intel_display.h"
- #include "intel_display_core.h"
- #include "intel_display_driver.h"
- #include "intel_display_regs.h"
-@@ -201,21 +200,6 @@ static int ilk_pfit_compute_config(struct intel_crtc_state *crtc_state,
- 	    crtc_state->hw.sharpness_strength == 0)
- 		return 0;
- 
--	/*
--	 * The pfit dst window is computed for the full joined output
--	 * but each joined pipe only drives its own slice of it.
--	 * Reject actual scaling with joiner until the pfit dst/pipe_src
--	 * get clipped to each pipe's slice.
--	 */
--	if (intel_crtc_num_joined_pipes(crtc_state) > 1 &&
--	    (adjusted_mode->crtc_hdisplay != pipe_src_w ||
--	     adjusted_mode->crtc_vdisplay != pipe_src_h)) {
--		drm_dbg_kms(display->drm,
--			    "[CRTC:%d:%s] pfit scaling not supported with joiner\n",
--			    crtc->base.base.id, crtc->base.name);
--		return -EINVAL;
--	}
--
- 	switch (conn_state->scaling_mode) {
- 	case DRM_MODE_SCALE_CENTER:
- 		if (adjusted_mode->crtc_hdisplay < pipe_src_w ||
--- 
-2.25.1
+drm/i915/display: Clip joiner pipe_src and pfit dst
 
+This commit clips the panel fitter destination window to each joined
+pipe's horizontal slice of the output and updates pipe_src accordingly
+via drm_rect_clip_scaled().
+
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 1cd54319cf3c1..0fb5557f3631b 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -2436,27 +2436,69 @@ void intel_encoder_get_config(struct intel_encode=
+r *encoder,
+>  	intel_crtc_readout_derived_state(crtc_state);
+>  }
+> =20
+> -static void intel_joiner_compute_pipe_src(struct intel_crtc_state *crtc_=
+state)
+> +static int intel_joiner_compute_pfit_dst(struct intel_crtc_state *crtc_s=
+tate,
+> +					 const struct drm_rect *clip)
+>  {
+> +	struct intel_display *display =3D to_intel_display(crtc_state);
+> +	struct drm_rect *dst =3D &crtc_state->pfit.dst;
+> +	struct drm_rect src;
+> +
+> +	/* drm_rect_clip_scaled() wants src in 16.16 fixed point */
+> +	drm_rect_init(&src, 0, 0,
+> +		      drm_rect_width(&crtc_state->pipe_src) << 16,
+> +		      drm_rect_height(&crtc_state->pipe_src) << 16);
+> +
+> +	if (!drm_rect_clip_scaled(&src, dst, clip)) {
+> +		drm_dbg_kms(display->drm, "pfit dst doesn't reach this pipe\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	/* convert the edges, not the width, so adjacent pipes share an edge */
+> +	crtc_state->pipe_src.x1 =3D src.x1 >> 16;
+> +	crtc_state->pipe_src.x2 =3D src.x2 >> 16;
+
+[Severity: High]
+Can shifting src.x1 and src.x2 right by 16 leave crtc_state->pipe_src
+with zero width and trigger a divide-by-zero in intel_adjusted_rate()?
+
+drm_rect_clip_scaled() only checks drm_rect_visible(dst), so a narrow
+destination slice can leave src narrower than one pixel. On a 4-pipe
+7680x4320 panel with a 1000x1124 DRM_MODE_SCALE_ASPECT mode, pipe 0
+gets a 2-pixel pfit.dst slice, collapsing pipe_src.x1 and x2 to 0.
+
+intel_crtc_compute_config_final() then runs
+intel_crtc_compute_pixel_rate() -> intel_adjusted_rate() before
+skl_update_scaler_crtc() checks minimum scaler width. With src_w =3D=3D 0,
+intel_adjusted_rate() clamps dst_w to 0 and divides by dst_w * dst_h.
+
+Rejecting !drm_rect_visible(&crtc_state->pipe_src) with -EINVAL after
+converting src.x1 and src.x2 would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218042603.1087=
+470-1-nemesa.garg@intel.com?part=3D4
