@@ -2,44 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2386606A32D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 04:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93CD606A32C
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 05:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgNJYuml
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xs0NlI4R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5858810F091;
-	Fri, 18 Dec 2026 04:44:46 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD8A610F00C;
- Fri, 18 Dec 2026 04:44:39 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D39CC6110B;
- Fri, 18 Dec 2026 04:44:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FD431F000DB;
- Fri, 18 Dec 2026 04:44:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797569078;
- bh=YVfjoo6reOVzms0Gq3pFhMelJybFGxgVG1JGh29BoE0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=KgNJYumlhaDH9+6ZdzJxLByqAwtadwSkllBrwj6Fg0UwfU4/GUhzrnfWvaDtj52+Z
- XwXrSHKcfFpptK8JLhF3DUo3A2cP7bgmMtkArgAdC13Wt7UuAhO7mVhD3cJtz2iYl9
- zdiQO6kjLJBTESr9PB9OPeurUVNPOp64ZFMHZ/ascuDPIsCFuObhYnsBZ9st5EZIWa
- S3sYFUDbhYOrS8rw2YdUM9a6t/3oer0CrSjIF1thZYjger2USxtXet6Mxy94YqguvF
- m7NxoEd/D/gGBxcVVjK9HDn1cg8ISftFHWZWWQa4LmretXF2kmKMbwttSqCxCwrqqc
- RUV+iDeTyH/Lg==
-Message-ID: <sashiko-outbox-276712@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] drm/i915/pfit: Allow pfit scaling with joiner again
-To: "Nemesa Garg" <nemesa.garg@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261218042603.1087470-6-nemesa.garg@intel.com>
-References: <20261218042603.1087470-1-nemesa.garg@intel.com>
- <20261218042603.1087470-6-nemesa.garg@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B90D10F1FA;
+	Fri, 18 Dec 2026 05:35:25 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50AE110F00C;
+ Fri, 18 Dec 2026 05:35:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797572120; x=1829108120;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=F1HwgE12cNnQDpjj41hS0Bsld+GKrERG3fnHCcGaFeg=;
+ b=Xs0NlI4R3msoiBnkuUGyUiHhSWopl+I9pveos4+qJBNTmz78iGYfNTDb
+ 3o08DZq/IDHnlnJlm7Z43QlFf02pG51iP+MrhD7rqW7fUefAunuLEu7K/
+ 201ZQEGVcL+jEKi/yf6k6qntlXMIPuRGbGkZumK3KlRIawBPp6PKi8r4c
+ 5wRne4WQjSweRdywmK7yac90nFOtXPIJcPHEQhFiD6mdZtoDRn+NonDAA
+ 9cnDGyZZDVWhehRK+joWLf5QIpIEfT2Q0Ih3OOUef/WM4d9b84/r4UH4n
+ 35ZADwN7R5kr5eS6Xl2AhG5VovywLATS2aBqoz6J5VCfXmZzG7HrsE4A3 A==;
+X-CSE-ConnectionGUID: pCGi16w8TMaTpPy2OxBgqg==
+X-CSE-MsgGUID: NyJBzqjjSsm2bpqYAadVOw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6636488"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6636488"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:35:19 -0800
+X-CSE-ConnectionGUID: VvXIWcYoTBOtddzfnx7bDQ==
+X-CSE-MsgGUID: ZkcVBpHFTd+mExp0/MZYlQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18053945"
+Received: from linux.intel.com ([10.54.29.200])
+ by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 21:35:19 -0800
+Received: from [10.238.144.109] (unknown [10.238.144.109])
+ by linux.intel.com (Postfix) with ESMTP id D864720B8CEE;
+ Thu, 17 Dec 2026 21:35:15 -0800 (PST)
+Message-ID: <1895b8c5-263f-4ce0-aa92-41316e840a90@linux.intel.com>
+Date: Fri, 18 Dec 2026 13:35:14 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:44:38 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/xe: Fix NULL sg table dereference when binding a
+ DONTNEED VMA
+To: Matthew Brost <matthew.brost@intel.com>
+Cc: intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ thomas.hellstrom@linux.intel.com, rodrigo.vivi@intel.com,
+ himal.prasad.ghimiray@intel.com, arvind.yadav@intel.com,
+ matthew.auld@intel.com, airlied@gmail.com, simona@ffwll.ch,
+ stable@vger.kernel.org
+References: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+ <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+Content-Language: en-US
+From: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+In-Reply-To: <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,96 +73,246 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] drm/i915/pfit: divide-by-zero in intel_adjusted_rate() with
-  joiner scaling
---
 
-commit e8afe3710b7884c1963e49795de410b8906d5b1f
-Author: Nemesa Garg <nemesa.garg@intel.com>
+On 12/18/2026 8:34 AM, Matthew Brost wrote:
+> On Thu, Dec 17, 2026 at 09:32:24AM +0800, Baoli Zhang wrote:
+>> Syzkaller hit a WARNING followed by a NULL pointer dereference in
+>> xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+>> by binding a system memory BO, running the shrinker with
+>> "echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+>> with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+>>
+>>    WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+>>    ...
+>>    Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+>>    KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>>    RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+>>    Call Trace:
+>>     bind_op_prepare+0x345/0xae0 [xe]
+>>     op_prepare+0x941/0xab0 [xe]
+>>     xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+>>     ops_execute.part.0+0x2cf/0x1cc0 [xe]
+>>     ops_execute+0x2f0/0x470 [xe]
+>>     vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+>>     xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+>>
+> Can we get an IGT for this?
+Sure， will have that.
+>   
+>> The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+>> its sg table. The partial unbind is a remap, and the new prev and next
+>> VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+>> ("drm/xe/madvise: Track purgeability with BO-local counters"),
+>> vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+>> WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+>> xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+>> the NULL sg table to xe_res_first_sg().
+>>
+>> vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+>> state, so this also happens when another VMA keeps the BO itself
+>> WILLNEED.
+>>
+>> Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+>> not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+>> purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+>> evicted, so these VMAs are rebound to its pages once it is validated
+>> again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+>> XE_PTE_NULL only for a purged BO.
+>>
+>> Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+>> Cc: stable@vger.kernel.org # v7.2+
+>> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+>> ---
+>> Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+>> kernel: without this patch, the reproducer below hits the WARNING and
+>> the oops above every time. A variant that also maps the BO at a second
+>> address and leaves that VMA WILLNEED, so that the BO itself stays
+>> WILLNEED, hits them too. With this patch, both pass three runs each, and
+>> so does the reproducer on a fault-mode VM.
+>>
+>> Also with this patch: a test that marks the remnants WILLNEED again
+>> after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+>> value at the right offset in the BO, so the cleared range is rebound to
+>> the BO's pages on the next exec. 960 runs of the reproducers and that
+>> test in 4 parallel loops passed with nothing in dmesg. The IGT
+>> xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+>> xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+>> all; xe_evict skips on this GPU) give the same results with and without
+>> this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+>>
+>> Reproducer, run as root (error handling trimmed):
+>>
+>> 	int fd = open("/dev/dri/renderD128", O_RDWR);
+>> 	struct drm_xe_vm_create vc = {};
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+>>
+>> 	struct drm_xe_gem_create gc = {
+>> 		.size = 0x10000,
+>> 		.placement = 1 << 0,		/* system memory */
+>> 		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+>>
+>> 	struct drm_xe_vm_bind b = {
+>> 		.vm_id = vc.vm_id, .num_binds = 1,
+>> 		.bind = { .obj = gc.handle, .range = 0x10000,
+>> 			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+>>
+>> 	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+>> 	sleep(1);
+>> 	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+>> 	write(dc, "2", 1);
+>>
+>> 	__u32 retained = 0;
+>> 	struct drm_xe_madvise ma = {
+>> 		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+>> 		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+>> 		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+>> 		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+>> 	};
+>> 	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+>>
+>> 	/* Unbind the middle: the prev/next remnants get bound */
+>> 	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+>> 		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+>> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> Please convert this into an IGT.
+Yes, copy that.
+>>   drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+>>   1 file changed, 13 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+>> index aeeac0f1ab83e..fc1b36f49f55c 100644
+>> --- a/drivers/gpu/drm/xe/xe_pt.c
+>> +++ b/drivers/gpu/drm/xe/xe_pt.c
+>> @@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+>>   
+>>   	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+>>   	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
+> Shouldn't we just treat this like if the BO is purged, either way the BO
+> isn't validated...
+>
+> e.g., rough patch (I'd make is_purged_or_dontneed a proper helper in
+> xe_bo.h though).
+>
+I tried that today, but it keys off the BO's state, and the bug depends 
+on something else: whether the VMA skipped  the validation, and whether 
+the BO has pages:
 
-drm/i915/pfit: Allow pfit scaling with joiner again
+1. vma_locak_and_validate() skips validation based on the VMA's 
+purgeable_state. If the BO is also mapped at another address that stays 
+WILLNEED, the BO itself is WILLNEED, xe_bo_madv_is_dontneed() is false, 
+and we still call xe_res_first_sg() with a NULL sg table.
 
-This commit removes the joiner panel fitter scaling rejection in
-ilk_pfit_compute_config() and drops the unused intel_display.h include.
+2.A DONTNEED BO that is still in TT has its pages. Treating it as purged 
+clears the remnant PTEs (or, on a scratch  VM, writes PRESENT PTEs to 
+address 0, since pte_encode_vma() sets XE_PTE_NULL onlyuu for purged 
+BOs). Nothing  rebinds them: madvise(WILLNEED) does not, and the BO was 
+never evicted. so after WILLNEED returns retained with 1, GPU access to 
+the remnants faults.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pfit.c b/drivers/gpu/drm/=
-i915/display/intel_pfit.c
-> index 01a2b8bc25af3..293ec2aae0953 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pfit.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pfit.c
+I tested my patch and  your proposals with the new xe_madvise subteste:
 
-[ ... ]
+   subtest                      stock       v1         your diff
+   rebind                       pass         pass       FAIL: page 
+fault, CAT error [18]
+   rebind-scratch         pass         pass       FAIL: CAT error [33]
+   shrunk                       oops        pass       pass
+   shrunk-mixed           oops        pass       oops (same WARN + KASAN 
+null-ptr-deref)
 
-> @@ -201,21 +200,6 @@ static int ilk_pfit_compute_config(struct intel_crtc=
-_state *crtc_state,
->  	    crtc_state->hw.sharpness_strength =3D=3D 0)
->  		return 0;
-> =20
-> -	/*
-> -	 * The pfit dst window is computed for the full joined output
-> -	 * but each joined pipe only drives its own slice of it.
-> -	 * Reject actual scaling with joiner until the pfit dst/pipe_src
-> -	 * get clipped to each pipe's slice.
-> -	 */
-> -	if (intel_crtc_num_joined_pipes(crtc_state) > 1 &&
-> -	    (adjusted_mode->crtc_hdisplay !=3D pipe_src_w ||
-> -	     adjusted_mode->crtc_vdisplay !=3D pipe_src_h)) {
-> -		drm_dbg_kms(display->drm,
-> -			    "[CRTC:%d:%s] pfit scaling not supported with joiner\n",
-> -			    crtc->base.base.id, crtc->base.name);
-> -		return -EINVAL;
-> -	}
+this patch checks the VMA's state, like vma_lock_and_validate(), plus 
+XE_PL_SYSTEM, so it only clears PTEs that have no pages behind them. The 
+move to SYSTEM marked the BO evicted, so the next exec rebinds them.
 
-[Severity: Critical]
-Can re-enabling pfit scaling with joiner trigger a divide-by-zero in
-intel_adjusted_rate()?
+Welcome more comments, thanks Matt.
 
-In intel_joiner_compute_pfit_dst(), drm_rect_clip_scaled() succeeds whenever
-the clipped destination slice is at least one pixel wide, even if the clipp=
-ed
-16.16 fixed-point src falls within a single integer pixel:
-
-drivers/gpu/drm/i915/display/intel_display.c:intel_joiner_compute_pfit_dst(=
-) {
-    ...
-	if (!drm_rect_clip_scaled(&src, dst, clip)) {
-		drm_dbg_kms(display->drm, "pfit dst doesn't reach this pipe\n");
-		return -EINVAL;
-	}
-
-	/* convert the edges, not the width, so adjacent pipes share an edge */
-	crtc_state->pipe_src.x1 =3D src.x1 >> 16;
-	crtc_state->pipe_src.x2 =3D src.x2 >> 16;
-    ...
-}
-
-For example, on a 4-pipe 7680x4320 ultrajoiner display with the default
-DRM_MODE_SCALE_ASPECT scaling mode, a 1921x2160 mode overlaps pipe 0 by one
-pixel (src.x1 =3D 0, src.x2 =3D 0x8000), truncating pipe_src to zero width.
-
-intel_crtc_compute_config_final() then calls intel_crtc_compute_pixel_rate()
--> intel_pipe_pixel_rate() -> intel_adjusted_rate() before
-skl_update_scaler_crtc() checks the source width.
-
-With src_w =3D=3D 0, intel_adjusted_rate() sets dst_w =3D min(src_w, dst_w)=
- to 0
-and DIV_ROUND_UP_ULL() divides by zero.  An unprivileged DRM_MASTER user can
-trigger this kernel crash via an atomic test-only commit.
-
-Should intel_joiner_compute_pfit_dst() reject an empty pipe_src with -EINVA=
-L?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218042603.1087=
-470-1-nemesa.garg@intel.com?part=3D5
+> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> index 42b3fb544861..a2b14b581075 100644
+> --- a/drivers/gpu/drm/xe/xe_pt.c
+> +++ b/drivers/gpu/drm/xe/xe_pt.c
+> @@ -445,6 +445,11 @@ xe_pt_insert_entry(struct xe_pt_stage_bind_walk *xe_walk, struct xe_pt *parent,
+>          return 0;
+>   }
+>
+> +static bool is_purged_or_dontneed(struct xe_bo *bo)
+> +{
+> +       return bo && (xe_bo_is_purged(bo) || xe_bo_madv_is_dontneed(bo));
+> +}
+> +
+>   static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+>                                     struct xe_pt_stage_bind_walk *xe_walk)
+>   {
+> @@ -459,7 +464,7 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+>                  return false;
+>
+>          /* null VMA's and purged BO's do not have dma addresses */
+> -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+>                  return true;
+>
+>          /* if we are clearing page table, no dma addresses*/
+> @@ -494,7 +499,7 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+>                  return false;
+>
+>          /* null VMA's and purged BO's do not have dma addresses */
+> -       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
+> +       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+>                  return true;
+>
+>          xe_res_next(&curs, addr - xe_walk->va_curs_start);
+> @@ -594,7 +599,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+>                  struct xe_res_cursor *curs = xe_walk->curs;
+>                  struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+>                  bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+> -                                        (bo && xe_bo_is_purged(bo));
+> +                                        is_purged_or_dontneed(bo);
+>                  bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+>
+>                  XE_WARN_ON(xe_walk->va_curs_start != addr);
+> @@ -818,7 +823,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+>           * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+>           * zero instead of creating a PRESENT mapping to physical address 0.
+>           */
+> -       if (bo && xe_bo_is_purged(bo)) {
+> +       if (is_purged_or_dontneed(bo)) {
+>                  is_purged = true;
+>
+>                  /*
+>
+> Matt
+>
+>> +
+>> +	/*
+>> +	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
+>> +	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
+>> +	 * eviction moved the BO to system memory, it has no pages to map:
+>> +	 * clear the PTEs.
+>> +	 */
+>> +	if (bo && !is_purged &&
+>> +	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
+>> +	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
+>> +		clear_pt = true;
+>> +
+>>   	if (clear_pt) {
+>>   		xe_assert(xe, !range);
+>> +		xe_walk.clear_pt = true;
+>>   		curs.size = xe_vma_size(vma);
+>>   		goto walk_pt;
+>>   	}
+>>
+>> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+>> -- 
+>> 2.43.0
+>>
