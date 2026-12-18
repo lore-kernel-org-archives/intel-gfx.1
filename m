@@ -2,44 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D14A606A31D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 04:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA45B606A31D
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 04:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLwW7HX0
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Or63H5Oa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C64C910E2C6;
-	Fri, 18 Dec 2026 04:08:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F3DD710E2C6;
- Fri, 18 Dec 2026 04:08:10 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8F87A4081F;
- Fri, 18 Dec 2026 04:08:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551E41F000D9;
- Fri, 18 Dec 2026 04:08:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797566890;
- bh=8vWTpP1+kjFAk/a5StKxqaE91WDiuWL6v9DSOc/Iaus=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=MLwW7HX00HZS0wAdEhUPnR4OJ/cjuc/YVD7AHj8nhdEJPP1ZLnIyufYxXF+UnKm4h
- s7e+wrTeMBmrbwfsSUcCSRq0pzWy/cHUTaZ9YTa+Tpfj71lbYpILD98vvnZWZulczL
- lTA5lCQ8VW/2TD3J/TGQ6DNdIxCz8p9X3PuI5GbQ9WZJsXQsrbhE3s0yM7bl46Ye20
- L1a5nT61spC97nBOqNuTAMt93YNOSwOJi77SEMnX1x7v3NQJK912zj7JgsL46syQkM
- yFTbpjtAJ/YGzYJULKULK9N5PLUPe62AvlnA8GwkLAe6MQiPH9ZV1Ct2aQ3398gTRy
- 897U1brX1QCVw==
-Message-ID: <sashiko-outbox-276680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/i915/gsc: reload GSC FW after S3 when proxy init
- failed
-To: "Ward Vandewege" <ward@jhvc.com>, intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261218035554.6224-1-ward@jhvc.com>
-References: <20261218035554.6224-1-ward@jhvc.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 86D6310E44B;
+	Fri, 18 Dec 2026 04:27:48 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 80F0010E257;
+ Fri, 18 Dec 2026 04:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797568063; x=1829104063;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=PasBfvaMKvrK4pQO8PjbM2uNPJenHLua1VI8q99QCd8=;
+ b=Or63H5OaJVRtQJTS5HCphTV4RRF1zLCLkdrvvyP3tFvdv17X0lkf9SDA
+ ZVOdI830onFjh/VuCq2YIDvWMNAlvBdru2l6wkrZS3WBxb1F5ybewOxGu
+ nCeJx4ehdNu/1y1YhfeT+hbwmb1m8Nqi1+gWpLeLYQ9x3f4xvWsuDPi3b
+ XUP2rwtaAh8PgdvlGmRTwO5UzPcgAfAmqJDRK15KTj4ZphHT8JVB+JLpZ
+ KiPlF9VIqJTVBpb5EqIdmjq7oL3ahpi3ezKRw/2kT3LxkKhSUJDa3DYQK
+ 1a4bG7vn65wOBlrwmD0yDua7tb7inU7HpkWhOUdctNiAwuWa7XlH6iTxX A==;
+X-CSE-ConnectionGUID: m3NJbsXhRXGP3irJklLUrQ==
+X-CSE-MsgGUID: UMGzkdVFSuqt2bdpqcif6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6658220"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6658220"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 20:27:42 -0800
+X-CSE-ConnectionGUID: ypWgeAB8QousexIsrVeVmw==
+X-CSE-MsgGUID: VaJpsczsSMCvA71YoiGo7A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="18037934"
+Received: from nemesa.iind.intel.com ([10.190.239.22])
+ by orviesa001.jf.intel.com with ESMTP; 17 Dec 2026 20:27:40 -0800
+From: Nemesa Garg <nemesa.garg@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: ville.syrjala@linux.intel.com, ankit.k.nautiyal@intel.com,
+ Nemesa Garg <nemesa.garg@intel.com>
+Subject: [PATCH 0/5]  Consider joiner calculation for panel fitting
+Date: Fri, 18 Dec 2026 09:55:58 +0530
+Message-Id: <20261218042603.1087470-1-nemesa.garg@intel.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 04:08:09 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,123 +61,32 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/gsc: unblocked proxy IRQs desync gsc->fw and
-  proxy.init_failed
---
+With joiner, each joined pipe drives only its own slice of the output,
+but the pfit dst window and pipe_src are computed for the full output.
+When the panel fitter scales, the joined pipes end up scaling the wrong
+part of the source into the wrong window.
 
-commit da1046d6b1f5a462274758e41a72a5a94e0a0f12
-Author: Ward Vandewege <ward@jhvc.com>
+Compute pipe_src and the pfit dst per pipe after the joiner state is set
+up, and clip them to each pipe's slice.
 
-drm/i915/gsc: reload GSC FW after S3 when proxy init failed
+Nemesa Garg (5):
+  drm/i915/pfit: Reject pfit scaling with joiner
+  drm/i915/display: Compute pipe_src and pixel rate after joiner
+  drm/i915/display: Read out joiner pipe_src widths
+  drm/i915/display: Clip joiner pipe_src and pfit dst
+  drm/i915/pfit: Allow pfit scaling with joiner again
 
-This commit tracks GSC proxy initialization failure separately in
-gsc->proxy.init_failed so that intel_gsc_uc_load_start() can reload GSC
-firmware after S3 resets the hardware, while keeping gsc->fw in
-INTEL_UC_FIRMWARE_LOAD_FAIL and skipping proxy initialization.
+ drivers/gpu/drm/i915/display/intel_display.c | 155 ++++++++++++++-----
+ 1 file changed, 120 insertions(+), 35 deletions(-)
 
-> diff --git a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c b/drivers/gpu/drm/=
-i915/gt/uc/intel_gsc_uc.c
-> index 3d3191deb0ab9..716d1a0c38ac6 100644
-> --- a/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
-> +++ b/drivers/gpu/drm/i915/gt/uc/intel_gsc_uc.c
+-- 
+2.25.1
 
-[ ... ]
-
-> @@ -26,15 +27,23 @@ static void gsc_work(struct work_struct *work)
->  	spin_lock_irq(gt->irq_lock);
->  	actions =3D gsc->gsc_work_actions;
->  	gsc->gsc_work_actions =3D 0;
-> +	proxy_failed =3D gsc->proxy.init_failed;
->  	spin_unlock_irq(gt->irq_lock);
-> =20
->  	if (actions & GSC_ACTION_FW_LOAD) {
->  		ret =3D intel_gsc_uc_fw_upload(gsc);
-> -		if (!ret)
-> -			/* setup proxy on a new load */
-> -			actions |=3D GSC_ACTION_SW_PROXY;
-> -		else if (ret !=3D -EEXIST)
-> +		if (!ret) {
-> +			/* setup proxy on a new load unless proxy init previously failed */
-> +			if (!proxy_failed)
-> +				actions |=3D GSC_ACTION_SW_PROXY;
-> +		} else if (ret !=3D -EEXIST) {
-> +			if (proxy_failed) {
-> +				spin_lock_irq(gt->irq_lock);
-> +				gsc->proxy.init_failed =3D false;
-> +				spin_unlock_irq(gt->irq_lock);
-> +			}
->  			goto out_put;
-> +		}
-
-[ ... ]
-
-> @@ -86,6 +102,9 @@ static void gsc_work(struct work_struct *work)
->  				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_RUNNING);
->  			} else {
->  				gt_err(gt, "GSC status reports proxy init not complete\n");
-> +				spin_lock_irq(gt->irq_lock);
-> +				gsc->proxy.init_failed =3D true;
-> +				spin_unlock_irq(gt->irq_lock);
->  				intel_uc_fw_change_status(&gsc->fw, INTEL_UC_FIRMWARE_LOAD_FAIL);
->  			}
->  		}
-
-[Severity: Medium]
-Can unblocked HECI2 proxy interrupts desynchronize gsc->fw and
-gsc->proxy.init_failed?
-
-gsc_work() only checks proxy_failed before OR-ing GSC_ACTION_SW_PROXY inside
-the GSC_ACTION_FW_LOAD block, not before running the GSC_ACTION_SW_PROXY
-handler itself.  HECI_H_CSR_IE is never disabled after proxy init fails (and
-i915_gsc_proxy_component_bind() unconditionally re-enables it on late bind =
-or
-rebind), and intel_gsc_proxy_irq_handler() still queues GSC_ACTION_SW_PROXY
-without checking gsc->proxy.init_failed.
-
-If a proxy IRQ arrives on resume and coalesces with GSC_ACTION_FW_LOAD befo=
-re
-gsc_work() runs, proxy handling still executes and can transition gsc->fw to
-INTEL_UC_FIRMWARE_RUNNING while leaving gsc->proxy.init_failed set:
-
-<hardirq>                         resume / kworker
-                                  intel_gsc_uc_load_start()
-                                    gsc_work_actions |=3D GSC_ACTION_FW_LOAD
-intel_gsc_proxy_irq_handler()
-  gsc_work_actions |=3D GSC_ACTION_SW_PROXY
-                                  gsc_work()
-                                    actions =3D FW_LOAD | SW_PROXY
-                                    proxy_failed =3D true
-                                    intel_gsc_uc_fw_upload()
-                                    intel_gsc_proxy_request_handler()
-                                    intel_uc_fw_change_status(RUNNING)
-                                      <-- proxy.init_failed still true
-
-On the next S3 resume, intel_gsc_uc_fw_upload() calls intel_uc_fw_sanitize()
-to demote RUNNING to INTEL_UC_FIRMWARE_LOADABLE and then skips transitioning
-to TRANSFERRED because proxy_failed is still true.  That strands gsc->fw in
-LOADABLE so intel_gsc_uc_fw_proxy_get_status() returns -EAGAIN indefinitely
-instead of -ENOLINK (and intel_pxp_get_readiness_status() stays at 2 instead
-of -ENODEV).  If that reload fails instead, intel_gsc_uc_fw_upload() skips
-intel_uc_fw_mark_load_failed() while gsc_work() clears init_failed, leaving
-gsc->fw in LOADABLE to retry failed uploads on later resumes.
-
-Disabling HECI_H_CSR_IE on proxy init failure (and skipping it in
-i915_gsc_proxy_component_bind() when init_failed is set), ignoring proxy IR=
-Qs
-in intel_gsc_proxy_irq_handler() when init_failed is true, and gating the
-GSC_ACTION_SW_PROXY block in gsc_work() on !proxy_failed would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218035554.6224=
--1-ward@jhvc.com?part=3D1
