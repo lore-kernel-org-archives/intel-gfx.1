@@ -2,107 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC45C606A331
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:14:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7Rl7QXS
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D586A606A32D
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:21:55 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 45D12113958;
-	Fri, 18 Dec 2026 18:14:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A5164113958;
- Fri, 18 Dec 2026 18:14:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4DD9541FE4;
- Fri, 18 Dec 2026 18:14:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE641F000DD;
- Fri, 18 Dec 2026 18:14:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797617659;
- bh=jSHAsHgp4Ok2dBdZYpyiEd8BHO8YDBYLMLDIlQe2wZ8=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=C7Rl7QXS+0TueNjpzBiIy9yKYvnfDy9wXrmh1ma5iMvwx3vOXt13/nTEqHtJClo1B
- 9JuO0wfMMDPBPsaAyQ2b+Z1+g2DT/os6rQGaGZQr5LvXNBYp5D6zNp2P5sftjqVJUc
- tYCEXHOBbFvQI2wOm+7bd4G0jNLKCia+WCjxHPE7RVimh/m+Aw/Wdkn1KuWI5ZR5ea
- FVuzpOCp2XmgIYrfJHO3LECsCN9GpaYWOL6hsOsLmIFgDhctDbjZXa4kDBMk1p9dR+
- XaCZbUnLvzMbussHYKXo/4MEn8hyVFug2oCt5cKPBhxhUm7JT6DhKbgc80NKK15HKE
- CbTiBcEegBKLQ==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
- by mailfauth.ams.internal (Postfix) with ESMTP id 93380198004A;
- Fri, 18 Dec 2026 13:14:14 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
- by ams-compute-01.internal (MEProxy); Fri, 18 Dec 2026 13:14:14 -0500
-X-ME-Sender: <xms:9ncla4kzO57kpxLdwXnsdqg67DOcudKFpVIhpKWMRKWu_Cq_jK40jA>
- <xme:9ncla_bmRpuU_f3cHlU6r6VSD1FlVkF0nczelvjyqVj025V80jl8OAdBPK0qL-cjV
- jk0UXG0B-NeJUDLCzExOEy56HmenQkprgJ439tfvhfEh7cONbp7A_2f>
-X-ME-Received: <xmr:9ncla-N3sbOj3EpUSWwOzJJvaHlnRnqT81nZ7VZOqeRzF7hplBf0PYsxVLEZuUaVf7M>
-X-ME-Proxy-Cause: dmFkZTEj+OA3Fsu2l8fw0cT0QChBuLEdw5OIJWLg6Elpi+471P3W/o4vx+t2465RFkghxo
- hTJk1yhu1X0ZeyKUdNSLhJaNMquOxfS1yUMwzGq0yQdqbeXKPnaHDEFFftkVMiiWytwlEO
- MO0Kgqc3nbDbeSdmvZyQOMfQ2TZD+oxoYi7UolXtvibL6N8tEL84RtRhaOlYAotjnpAFdP
- rvq0n4k/jS1rB8WVNygkpjH6G1pSf+3IK8YODpTlJHJQh9dDhloVUZJ4KqvPiZ9tCuxe2v
- xLpakVZKeSw7LBZWD8QPcIuxjOCyh3cx+htRDIZYBtRXEKXtGO0YLNsNXfUHVuHctGkjR/
- SiU5DpIIMP+SbiCl/SoduZkdTEToABZNhZtsc+/BriCUCsZiVZjEyMUdfbAGB0ornsFTWu
- +qTMcA7cO83bWHZxZx8NT8i3+8BtFd5Fb1ja5mtGgTE3L3BY83/UVvrYttFruRFYoAVVEx
- 37M2t+szJvSweEnaGbyNB0Jnvi0DdUZTz9Lf5InB8yeS/ZfwSfXN4DtDY61nGS8VRwEgDo
- omHYwxJg0I743o2V32juJbbFnF5E4XdgzlYw6kpQJF+Yd7tInzCEpVf1Z3jBc4zViuISQY
- C0aycQg+VF2OLYtxsBgL3wih9l0dp8q5IxkMku9zxSRpHYW5x1zLcPA2H2Cw
-X-ME-Proxy: <xmx:9ncla0iFvOC1jl5cL0Ck8OSMV2SUfdlrKOzRzUm28SWUmhZg5BoFjA>
- <xmx:9nclayPIa8X-ylioYzlpWja1u1St-nq4gFwJ_J9OgZPbm1B7gt3RfA>
- <xmx:9ncla8p_RFpQ8XUJbZZQLYO6KXMc_51axUqeFBBOY_cgbFQFpoIKyw>
- <xmx:9nclawLdo8C6XzaZbQ8NAqL1F4pxcBPeASYiPQQ-lHRtnayUqVN1lA>
- <xmx:9ncla3imGQaYMnA9EzOKkXXFPy-jD03E5lMx53EjmL5iOdUlSGam00wI>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 13:14:06 -0500 (EST)
-Message-ID: <09663d7b-d5aa-43cb-9207-0c9f0a7109e7@kernel.org>
-Date: Fri, 18 Dec 2026 19:14:06 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6EE01113967;
+	Fri, 18 Dec 2026 18:21:55 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A3BED113965;
+ Fri, 18 Dec 2026 18:21:54 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============8083453960134067060=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 12/14] rust: drm: add DeviceType and
- UnregisteredDevice::set_type()
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Tvrtko Ursulin
- <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Lyude Paul <lyude@redhat.com>, Zack Rusin <zack.rusin@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, David Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
- <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>,
- Haneen Mohammed <hamohammed.sa@gmail.com>,
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>,
- Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>,
- Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Lijo Lazar <lijo.lazar@amd.com>, Ian Forbes <ian.forbes@broadcom.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org,
- rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev
-References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
- <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261216-amd-staging-drm-next-v3-12-d86f404866f2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/guc=3A_Don=27t_u?=
+ =?utf-8?q?npin_contexts_under_the_context=5Flookup_lock?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Fri, 18 Dec 2026 18:21:54 -0000
+Message-ID: <179761811466.31842.3632176490790658060@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261218164818.3544517-1-sashal@kernel.org>
+In-Reply-To: <20261218164818.3544517-1-sashal@kernel.org>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,30 +34,197 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 6:52 AM, Mario Limonciello wrote:
-> @@ -259,6 +279,14 @@ pub fn new(
->          // won't be called during its lifetime and that the device is unregistered.
->          Ok(Self(unsafe { ARef::from_raw(raw_drm) }, NotThreadSafe))
->      }
-> +
-> +    /// Set the device type reported through the `"dev_type"` sysfs attribute.
-> +    pub fn set_type(&mut self, dev_type: DeviceType) {
-> +        // SAFETY: `self.as_raw()` is a valid pointer to an unregistered `struct drm_device`, and
-> +        // `UnregisteredDevice` is `!Send` / `!Sync` with exclusive `&mut self` access, so there
-> +        // is no concurrent access to `dev_type`.
-> +        unsafe { bindings::drm_dev_set_type(self.as_raw(), dev_type as bindings::drm_dev_type) };
-> +    }
->  }
+--===============8083453960134067060==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-I'd just pass this as Option<DeviceType> to the constructor of UnregisteredDevice.
+== Series Details ==
 
-Thanks,
-Danilo
+Series: drm/i915/guc: Don't unpin contexts under the context_lookup lock
+URL   : https://patchwork.freedesktop.org/series/182202/
+State : success
+
+== Summary ==
+
+CI Bug Log - changes from CI_DRM_19778 -> Patchwork_182202v1
+====================================================
+
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_182202v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Possible fixes ####
+
+  * igt@i915_selftest@live:
+    - bat-arlh-2:         [INCOMPLETE][3] ([i915#16547]) -> [PASS][4]
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-arlh-2/igt@i915_selftest@live.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-arlh-2/igt@i915_selftest@live.html
+
+  * igt@i915_selftest@live@mman:
+    - bat-arlh-2:         [INCOMPLETE][5] -> [PASS][6]
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-arlh-2/igt@i915_selftest@live@mman.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-arlh-2/igt@i915_selftest@live@mman.html
+
+  * igt@i915_selftest@live@sanitycheck:
+    - fi-kbl-7567u:       [DMESG-WARN][7] ([i915#13735]) -> [PASS][8] +79 other tests pass
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_busy@basic@flip:
+    - fi-kbl-7567u:       [DMESG-WARN][9] ([i915#13735] / [i915#180]) -> [PASS][10]
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@kms_busy@basic@flip.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - fi-kbl-7567u:       [DMESG-WARN][11] ([i915#13735] / [i915#15673] / [i915#180]) -> [PASS][12] +52 other tests pass
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
+  [i915#16547]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19778 -> Patchwork_182202v1
+
+  CI-20190529: 20190529
+  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9251: 9251
+  Patchwork_182202v1: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/index.html
+
+--===============8083453960134067060==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/guc: Don&#x27;t unpin contexts under the context_lookup lock</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182202/">https://patchwork.freedesktop.org/series/182202/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19778 -&gt; Patchwork_182202v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_182202v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@i915_selftest@live:</p>
+<ul>
+<li>bat-arlh-2:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-arlh-2/igt@i915_selftest@live.html">INCOMPLETE</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547">i915#16547</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-arlh-2/igt@i915_selftest@live.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@mman:</p>
+<ul>
+<li>bat-arlh-2:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/bat-arlh-2/igt@i915_selftest@live@mman.html">INCOMPLETE</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/bat-arlh-2/igt@i915_selftest@live@mman.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@i915_selftest@live@sanitycheck.html">PASS</a> +79 other tests pass</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_busy@basic@flip:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@kms_busy@basic@flip.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@kms_busy@basic@flip.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>fi-kbl-7567u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19778/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182202v1/fi-kbl-7567u/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> +52 other tests pass</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19778 -&gt; Patchwork_182202v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19778: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9251: 9251<br />
+  Patchwork_182202v1: cb2f7cec5e776a3cfa233bf356d359cd9f798ea8 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============8083453960134067060==--
