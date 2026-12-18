@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9F5606A32D
-	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 08:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D12606A32D
+	for <intel-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 08:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrZwFju8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzuSHiwK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EDDD8112DAF;
-	Fri, 18 Dec 2026 08:36:44 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D5B1112C68;
- Fri, 18 Dec 2026 08:36:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 821FC113426;
+	Fri, 18 Dec 2026 08:43:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B40FD10E338;
+ Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A5F42443E8;
- Fri, 18 Dec 2026 08:36:13 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6691F000DC;
- Fri, 18 Dec 2026 08:36:13 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 382BC62235;
+ Fri, 18 Dec 2026 08:43:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D4F1F000D9;
+ Fri, 18 Dec 2026 08:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797582973;
- bh=Mz4Ixd8rxCmkjpuFap8pyIDGPlt6gNzlSbhejn/oj6M=;
+ s=k20260515; t=1797583409;
+ bh=86jhfgMS2iJKnZUB8cJvB+6L/w4u+9k01+Va6vWZbU8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=FrZwFju85lGCFxoHlmk9QVg0HL0shR/2OihDDmIUQ7jjv9ZcCDlAe4XlPxZhJDB3O
- 4PTGtJsB1WmXN/kXFb5IykK9WzrKF9aVCGZCpZEqotIY0V5IJnPAtPoltb4BsGN7Bn
- KyEZ5RHMcjfm0pZCqGC5T/johj6Qohwcuu5zbPLBdgVD1l1J9DouBENee+g3hACgpB
- O/iLotcoE1skePe5r0f95u3EzefmQLoyboniW878XsFisJWCqR1NJ3WfH4k3Z0WEKk
- /G5roFyGMYuiLhUkiOMN8HjAdsl4IjGzPObVe6o3+4clmwA035IQEl4xg7SNkKegl5
- 4+53FJOr635Jg==
-Message-ID: <sashiko-outbox-277010@kernel.org>
+ b=OzuSHiwKP0OC6L5rUJCF0Zjnf4xyhQQTbZPbX0pl9zkMzQJpEnZSOuhEaZK+h13uC
+ X8Zm2b7YBuKIfg8GEisybcFV4Sa04nFLq9EfmMAIJZtaska1GfFowL7iTZrv8MorIC
+ TSaZ0hUjr/HobgCTT0k3xXmlcNcvsBvNzMZCcRDRIHeWm4gI0jQA1j/cmg6zbD5pQX
+ CsUlrKPOZmeO5N/n84UdzuN9ynzf2Ok6PAr+tulLBbAsJCUT+qZG3jcg0z4A+qIaBm
+ lODj+5r0HT1xByIvrDGZFOqgcck9PlhvzbPbdfjnKg8i/C/0uAGShrAIbuMIo9L570
+ BB8ZoG4GtN8vA==
+Message-ID: <sashiko-outbox-277019@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 12/18] drm/i915/pipelock: Turn PSR, panel replay and
- LOBF off on pipelocked CRTCs
+Subject: Re: [PATCH v11 16/18] drm/i915/pipelock: Equalize the guardband
+ across a pipelock group
 To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <20261218082039.3337621-13-suraj.kandpal@intel.com>
+In-Reply-To: <20261218082039.3337621-17-suraj.kandpal@intel.com>
 References: <20261218082039.3337621-1-suraj.kandpal@intel.com>
- <20261218082039.3337621-13-suraj.kandpal@intel.com>
+ <20261218082039.3337621-17-suraj.kandpal@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:36:13 +0000
+Date: Fri, 18 Dec 2026 08:43:29 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -55,71 +55,80 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/i915: stale DP_SDP_VSC state left after late PSR/PR
-  disable
+- [Medium] drm/i915/pipelock: non-modesetting peer tile skips guardband
+  equalization
 --
 
-commit 494165d1d9dfdc46335b32ab89cd5bd6eb68f855
+commit 1c163bda43822d71236a0e1e3a24c64d69f07eae
 Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked CRTCs
+drm/i915/pipelock: Equalize the guardband across a pipelock group
 
-This commit adds an intel_pipelock_enabled() helper and uses it in
-intel_psr_compute_config_late() and intel_alpm_lobf_compute_config_late() to
-disable PSR, panel replay, and LOBF on pipelocked CRTCs.
+This commit drops the guardband equality check from
+intel_pipelock_compatible() and raises each pipelocked CRTC's VRR
+guardband to the maximum in its group during
+intel_pipelock_compute_config().
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i=
-915/display/intel_psr.c
-> index 6c68d63a2c550..dd660cee387ab 100644
-> --- a/drivers/gpu/drm/i915/display/intel_psr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+> diff --git a/drivers/gpu/drm/i915/display/intel_pipelock.c b/drivers/gpu/=
+drm/i915/display/intel_pipelock.c
+> index 16d2f0d804c4d..c4e74d6a6d092 100644
+> --- a/drivers/gpu/drm/i915/display/intel_pipelock.c
+> +++ b/drivers/gpu/drm/i915/display/intel_pipelock.c
 
 [ ... ]
 
-> @@ -4727,6 +4728,16 @@ void intel_psr_compute_config_late(struct intel_dp=
- *intel_dp,
->  	int vblank =3D intel_crtc_vblank_length(crtc_state);
->  	int wake_lines;
+> @@ -168,7 +169,6 @@ bool intel_pipelock_compatible(const struct intel_crt=
+c_state *crtc_state1,
+>  		crtc_state1->vrr.vmin =3D=3D crtc_state2->vrr.vmin &&
+>  		crtc_state1->vrr.vmax =3D=3D crtc_state2->vrr.vmax &&
+>  		crtc_state1->vrr.flipline =3D=3D crtc_state2->vrr.flipline &&
+> -		crtc_state1->vrr.guardband =3D=3D crtc_state2->vrr.guardband &&
+>  		(crtc_state1->infoframes.enable & infoframes_mask) =3D=3D
+>  		(crtc_state2->infoframes.enable & infoframes_mask) &&
+>  		intel_dpll_compare_hw_state(display, pipelock_dpll_hw_state(crtc_state=
+1),
+
+[ ... ]
+
+> @@ -194,6 +213,10 @@ void intel_pipelock_compute_config(struct intel_crtc=
+_state *crtc_state)
+>  	 */
+>  	crtc_state->update_lrr =3D false;
 > =20
-> +	if (intel_pipelock_enabled(crtc_state) &&
-> +	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
-> +		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pi=
-pelock\n");
-> +		crtc_state->has_psr =3D false;
-> +		crtc_state->has_panel_replay =3D false;
-> +		crtc_state->has_sel_update =3D false;
-> +		crtc_state->enable_psr2_su_region_et =3D false;
-> +		crtc_state->enable_psr2_sel_fetch =3D false;
-> +	}
-> +
->  	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
->  		wake_lines =3D crtc_state->alpm_state.aux_less_wake_lines;
->  	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
+> +	guardband =3D pipelock_group_guardband(state, transcoder_mask);
+> +	if (guardband !=3D crtc_state->vrr.guardband)
+> +		intel_vrr_set_guardband(crtc_state, guardband);
 
 [Severity: Medium]
-Does clearing has_panel_replay here leave stale DP_SDP_VSC state in
-crtc_state->infoframes?
+Can a peer tile CRTC in transcoder_mask skip guardband equalization if it
+does not need a modeset?
 
-In intel_dp_compute_config(), intel_dp_compute_vsc_sdp() runs after
-intel_psr_compute_config().  On a Panel-Replay-capable DP SST tiled display,
-it enables DP_SDP_VSC in crtc_state->infoframes.enable and populates
-infoframes.vsc with Panel Replay revision 0x6 (or 0x7 with VSC colorimetry).
+intel_ddi_port_sync_transcoder_mask() includes any compatible peer tile
+CRTC present in the atomic state without checking
+intel_crtc_needs_modeset(), while intel_atomic_check_config() only runs
+intel_modeset_pipe_config_late() on modesetting CRTCs.
 
-At modeset enable, intel_dp_set_infoframes() clears VIDEO_DIP_ENABLE_VSC_HSW
-when !crtc_state->has_psr, then calls intel_write_dp_sdp() ->
-hsw_write_infoframe().  Because DP_SDP_VSC is still set, it writes the stale
-SDP and re-enables VIDEO_DIP_ENABLE_VSC_HSW while Panel Replay is disabled.
+This happens when a DP tunnel bandwidth reduction triggers
+__intel_link_bw_reduce_bpp() -> intel_modeset_pipes_in_mask_early() on a
+single tile pipe after drm_atomic_helper_check_modeset() has finished,
+bypassing intel_modeset_tile_group().
 
-intel_dp_sdp_compute_config_late() also still sees DP_SDP_VSC set and
-enforces the VSC SDP minimum guardband unnecessarily.
+When that peer tile is in the state without a modeset, it keeps its old
+vrr.guardband and unsynced state.  Either verify_crtc_state() then hits a
+sync_secondaries_mask mismatch warning on the primary, or the secondary
+enables pipelock against a primary running a different guardband.
+
+Requiring intel_crtc_needs_modeset() in
+intel_ddi_port_sync_transcoder_mask() would avoid pairing with a
+non-modesetting peer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218082039.3337=
-621-1-suraj.kandpal@intel.com?part=3D12
+621-1-suraj.kandpal@intel.com?part=3D16
