@@ -2,80 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A4A606A31A
-	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 22:27:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6E2606A31A
+	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 22:31:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FAxdZFzY
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CB4qncnG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F01C710E28F;
-	Mon, 21 Dec 2026 22:27:50 +0000 (UTC)
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com
- [209.85.167.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B619C10E28F
- for <intel-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 22:27:44 +0000 (UTC)
-Received: by mail-lf1-f45.google.com with SMTP id
- 2adb3069b0e04-5c3a13bd8d7so100459e87.0
- for <intel-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 14:27:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797892062; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B94C10EF03;
+	Mon, 21 Dec 2026 22:31:50 +0000 (UTC)
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com
+ [209.85.208.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6A42B10EA04
+ for <intel-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 22:31:43 +0000 (UTC)
+Received: by mail-lj1-f171.google.com with SMTP id
+ 38308e7fff4ca-3b02ef6d3fbso2204591fa.3
+ for <intel-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 14:31:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797892301; cv=none;
  d=google.com; s=arc-20260327;
- b=rMhYYOoTREiF+u+PPZtP1r+YAGr8BK0HQjEtZQO3Y9c4O2SBcROpBO1vuLh05bypM/
- KK+Ak4H+HTdGQ4mxiTMlCRo84inh5Aldd6wAI0A4hOuSrpI1xuR+XAj0wVG1VYWpvzoh
- Mtjb3cZQRWJKVOcqsF0HGIAFBl/hdXI/NH1H6V19eJHM9sJpfodAzY91wBd74ijDjk7k
- 6GnzK+V8N/fhBjFaFaMnp6Kh4xpsmCWRq9Re/hxocEybVD795GU+mMynwdfzTayVYNX5
- p1g0TRsCXy2MEGiEoHIXR4E6ZDZhiauTfdOGz1K3LaCa23oosXpILM0c3mK+iyJBsrG4
- eKyQ==
+ b=DDjBKNm3H6FVr8XZoNUdxok4KCM9C88ju+lY880P86TfZM2XdTInN6ptGZHWHG5WEf
+ pT1JFkDvAp89dRNegeygcOYLsYI2fvq6EawCANyaA4r1R8Pd6gO64ZE/OuD68kyCeKhl
+ ypqxgR9DSDAtYXyFlLl7VeURD5+Y+2OiSJmusfLV/S8ae77MgDGqbwb7BIFQBb/zE0ht
+ iPvUALeuQ2tV8CKRVuWNyRiCx5qbobsY2Qi9oHZwyCdnwP1b8XYUGAM9oZI73/LnlFZm
+ WTNC+O8+o3rwjfXtXzsJFnU9w31QZs4aF+YEqaAnS+VbNd02exx3+Rg52eYtx4UaICI9
+ QpoQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=306WZVGaVTrDku9jCzArHTxPUOvKYUU+wO9x7hmL7vA=;
- fh=cCQNMglZ757ciHcsthYOIcAxSukx5+UztMA7H6WLVYE=;
- b=LKe/v/54Qph1yOXdfbKu8DfprpoRnbIYR4aGgLUQIB3Jg8/CMpCd4Z+mwSUfNGGdvM
- C0vC8AGcWfQV8PUWfbJsikO+wizYb7FJ6CI2T+ic1ILm8mhs2yr7dLeO30ulhLKOcX5L
- zpWzLBvlq9MAT5rPAkO0cyKPNUIgXlj/SyVb06PhV+6AEjS0wvwTKvhibN4AamjHobJ3
- pgC3hlyULdqX+zn+hmFZOB1tsES55sQO96hFz9C6RNvU5+05FHw5KOG6djg30RjSN0eM
- rd8XbcYjv1cwdygU7Wr50sSsmUm+9DGObGeVdA7c+6GvzBkrFm6TEA9wANrTq2UbTQxw
- eBag==; darn=lists.freedesktop.org
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=b4uTXLFXnoJVOmPIfZoasIz/rrzQth3VzNCLzl6bTf0=;
+ fh=7XPXZaHtVQ2xJsMoSlWlAXfwhJA/6AYbF2hoxiLbiws=;
+ b=i6ixt2aFn/ZAjR/aWByT7c6+soJRlQs2ME7HDA0OSamFKlqWOTJJRM7Pwjq3KJNr1n
+ OUpyuqhj7c05MKgpTBFIaK1J6xZnsXIg9eddWx29STEZgXBxf4Ers9ycU39gFEO5mcd8
+ Y3LTBskDwJEA9p0xGy4hQgM0M936opXN+vtYS7/akP4Dmiq3M9KOK7kCTAg037LvnfRt
+ 5ZsygpKoC4ElpYhpfK8aPQAmTbrEQsLje9F/4n2nDFX+kOk3n+j6RvKulS7SVByK6Z9v
+ cau/Ys2NRS3UUT7VBv1nJFojX4AMAZvAEbfveW+RrC1tURedIR1TfqMw0bNTrGlEBO5Z
+ me4A==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797892062; x=1798496862;
+ d=google.com; s=20260707; t=1797892301; x=1798497101;
  darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=306WZVGaVTrDku9jCzArHTxPUOvKYUU+wO9x7hmL7vA=;
- b=FAxdZFzYCDlx9FRUayh68GcWNIky9PS4yog7MGY9DWLDe5pWVnkht0f0jyioWF/rzg
- GzHZjDJAItrUlumRcrqSQXcokRI6lkQCwmBeGJDp4xchQDbfP3ijDC9/adcQ8eoCy5K/
- tDp7kfVXPjwe5lVISxIrZukNfgF+VrPhginVT7u3m6EmCWCOa0bWKfx2AnA6Af32WdvK
- wZu1WtxcRjjVWrNajm1z6pdfFyimNnmt53QaQvF4TojNGeEL1pGIL8BHACHiBOamGtzQ
- 9/8GICI2pBtSZHV9EDEmyq8AANPQ/fxPkCWGI7KqrWJ7cSEC8Zqjh+c1hpyT/AIYupdS
- 7cLA==
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=b4uTXLFXnoJVOmPIfZoasIz/rrzQth3VzNCLzl6bTf0=;
+ b=CB4qncnG0lBJjDZoECi1EI0b1FSza7gazGYsrUbYatDqNHwws3d04joHow+X+Blwge
+ f7Z5//GzksoxgOoYhHxSlzMwmy6/xlXuGr6UirD8DGN9Rt/JkK1B7nw4OE4VUXSGa5co
+ kK1yOz9Q05nKt6Ejs/DCwUsDzMUlyhFw44NvloFfj0aWKPd6HSpymvuJJEDuMH4fKTqQ
+ EffG6ujTE+I5mWPi/kLntg6zHKwIXIE4sAYLhQc5wSsip/nNAEO0kRokGG5jqawkT2YO
+ sE+vlhqzt0JNYBtMklLDpmdo/8Y5OQZV3F9vmn7J+c8wCzZ9y2BAnqbDt1e8o01qMXKo
+ i1Ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797892062; x=1798496862;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=306WZVGaVTrDku9jCzArHTxPUOvKYUU+wO9x7hmL7vA=;
- b=uOUHcSJzkpCTDgRJOvkWmcQUJo49/WKQllnPKyUtc5rYbD8k1sSiXSt8oty8rJWuiu
- Gz5Mnvxri+OJNscVjzZMcQfY+XuK91LrLmZ7qSXW6ZbQAOndMeEh8S/INJRZCjVMEdgH
- 5M70jS+BuSyugwf0SjMTNuA/ZOwWai8g0aSjbS0qpXk3X5t4yWqKPvWgxHLevDbVbqFJ
- mN/1MH3lYGOLLaJRF9f0vSW05Trka33/b3AJGLPKJt17y1sWJiRLkg4GDyLYm8DQs1gY
- V+zIJrxF/xcPGitjFnsIuLkLtSmej6eV+C+7kta/DyalKDwjsBoCj1TsIKPP/qRTJKqw
- m+CQ==
+ d=1e100.net; s=20260707; t=1797892301; x=1798497101;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=b4uTXLFXnoJVOmPIfZoasIz/rrzQth3VzNCLzl6bTf0=;
+ b=EfKjCoHHd/PG9HkI+Ainb1Rq1sdo4GAnvPG3xmrWd3eu5uMCUprCoWfostNuS9dHlB
+ CLqfYHc7DuZtYkixPXIvACNEuETRVLXy9O+EElYL9xFoRtBIsS9VSZItpTw5vIacdwoQ
+ VhOsgA53dLXBtZTpP5MgY7Inq/ZlQ1bBIRLV3GWxK0F7Bnj5w3lVKbji42lLLvsdFlm4
+ GwUxrAch4ihFpDOjvjAHf6RnlA/I8Ymfh9S2f/YZ82KQxvsSkyUwVG40x6yKtxTHEvRS
+ zOUiF9oAbUFFGqSnyCJ8O12+gMVUDieSSTj5BBDM65aiquInAcpbg21YlvJKJlUmkGoP
+ rsYQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEpmhESTOOq4h4d9QgnawdyJbdLqTKJ/XC5vZ6Crt6KMWL546XYafHCGwMJfZ9hsyO0mXkYKseRPGo=@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uE+SfFBLowhy/AJmtDxqqr0K2Ot6qC0WI+7v4DqqzY6t0D9Y+Tj
- 2P1oA4zngwXO//CTQIgKtMgx/e6cp8++OQzpLh6giUxO2K6Zp2N1gfbEvzbPRXYvWuZ6OC4EIgw
- IG30OuXfHg4TwXglhLd0GMshbOVfEd2o9h8DiD8Wb
-X-Gm-Gg: AZFdTZcgyl2hgfJsZu/gk0OPJZvFoDXUe6zYyMjGEFkLbToeFeTlT538oxjsYm3WFYm
- zdFetigyKPzXpQleW3eMA2/xdOiIzE1YMba/Zto3hTyPB7rxwXzZfl9HAL6aQiBqViAU2SBfLXL
- oXsHzfnQGtYjAu+VVJ+9QhWUBU21VHWYirToY1haMh2ixLa8Ha244A9eEIC1mBpMLxMaMuX13gP
- GmSIwFQXTp2A4RV+kAvwdcrZzuofxt7xhakRQzpXY7Rrdc4I6N1bftPsV0XWI4R8Vhg5lsCytRm
- mr8sz5UGrbOB/8LJ6VO1rGZjsQmvH/LNMGLUSZU2IuGwdToTFh169n4zsmDg+BEeeyoiy17AUC+
- A7/DPxDuNPw50SD7qU1EX3I5KQMnDldjDyhbjKA/Rqr8xGTIfcBUp98zsCe7Hg2Ec/k6rqpH+xB
- Z36iXdK7c0p5IViqH8h1UmhroZUCp+4D+0g3M1OonZGGMBQoLdmav0qUmS
-X-Received: by 2002:a05:6512:1251:b0:5c3:b41c:dbdc with SMTP id
- 2adb3069b0e04-5c5a3cfd759mr6527e87.17.1797892061880; Mon, 21 Dec 2026
- 14:27:41 -0800 (PST)
+ AL+hErF9EMZxBk2GoIuQY4r5kECwHc2fEUl5e6+MyFXG49sU59G/G/m8CnRmg5HGqln1U2zsmBIR+gmLqSo=@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH7K4wMLxcPnUoBI+kOfHxtSW65xr+HAEpZxnqBQ5T9KTGRA9QO
+ nnoiDQIWZtuQ/lArjCJHa9Gx/K16FEGCLxpIXc5S15qX7f0W4vW1NzKLZf0Kf4omSeg2Csx3ZdM
+ BpCMWywvPh0HVUCwYdggQVAEveZBJc0PktzwpICNI
+X-Gm-Gg: AZFdTZesGj1Qf9/tid8tCX1zGjvztvscDK2jBNUdSnuu0U4LK5hHSKzgnt2LG8vi7ry
+ Evd3XEfC2ia8J4CTZPkJP98hvlI70MTvb2zMJXFogcDm1iEyrRIJzSsY2yVhpGU9Zqc4/SjS8Qz
+ hh7dAgmOFlw6VC8f2u4LwI6Jy6sTEtR6/ehWDwhNPZISlmfJ6+70Bj8KsMLCqFxdA40v8yUogY5
+ dwh18htI6E8IRmqwjHDlpseJfcI9W/eVbZu7L/Q9k0T6XyQi4cOU5KdfPCOrDNsYBECV0DQNOUM
+ creLmMedW98J1DKWvAUDGJXRBGbM4ITiGC0pj30gozLITiA6xNAEX4/PxqjAbkLoWO8WUEEICrr
+ WUx/WgtpUpeixlDdbGA9zIznKQYSY7EvSdYAWRd8PYp5XwKo8YJrF0e51wHtPlo+qVvYBszt+SN
+ dM5kfCemLrSK0A4HVInuAYZe9DQCFnALXhcHx/Z+XV39yWtMlCZD82YqJN
+X-Received: by 2002:a05:651c:b08:b0:3b0:277b:5632 with SMTP id
+ 38308e7fff4ca-3c253f37dbemr380271fa.15.1797892301075; Mon, 21 Dec 2026
+ 14:31:41 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261012-feat_link_cap-v3-0-7517f4aba0f3@bootlin.com>
@@ -85,13 +87,12 @@ References: <20261012-feat_link_cap-v3-0-7517f4aba0f3@bootlin.com>
  <20261117091117.GA1851633@killaraus.ideasonboard.com>
 In-Reply-To: <20261117091117.GA1851633@killaraus.ideasonboard.com>
 From: Manasi Navare <navaremanasi@google.com>
-Date: Mon, 21 Dec 2026 14:27:29 -0800
-X-Gm-Features: Aa3M54p9T7TMoexdekayN85uG7G0Nu8VP_q6PG5xP-LeORhS8yBy4jr6QUZi2p8
-Message-ID: <CAMNLLoQz_riqRsgO0pNqEzpPwpkajfbF-jpp7iC7TB3mQ7eQow@mail.gmail.com>
+Date: Mon, 21 Dec 2026 14:31:29 -0800
+X-Gm-Features: Aa3M54ri7kI0B-Z5kRK7HgzeuIXXB0nK4xz2iZBWWBK4Q7B6xN3viOUvGX79HYQ
+Message-ID: <CAMNLLoRuiwJiRnYKwCDcffmVSp8i8xp5_S9ZRRmNQmcABfWGeg@mail.gmail.com>
 Subject: Re: [PATCH RFC v3 0/8] Add support for DisplayPort link training
  information report
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Jani Nikula <jani.nikula@intel.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 Cc: Kory Maincent <kory.maincent@bootlin.com>,
  Jani Nikula <jani.nikula@linux.intel.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -115,7 +116,8 @@ Cc: Kory Maincent <kory.maincent@bootlin.com>,
  linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
  intel-xe@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
  linux-arm-kernel@lists.infradead.org
-Content-Type: multipart/alternative; boundary="000000000000b2d53906632c5d26"
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,86 +129,79 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000b2d53906632c5d26
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Thank you @K=C3=B6ry Maincent <kory.maincent@bootlin.com>  for the RFC patc=
-h and
-thank you @Jani Nikula <jani.nikula@intel.com>  and @Laurent Pinchart
-<Laurent.pinchart@ideasonboard.com>  for your feedback here.
-I think the effort started here as a requirement for our userspace to get
-more diagnostics after the kernel has successfully link trained after
-certain fallback.
+Thank you @K=C3=B6ry Maincent  for the RFC patch and thank you @Jani Nikula
+ and @Laurent Pinchart  for your feedback here.
+I think the effort started here as a requirement for our userspace to
+get more diagnostics after the kernel has successfully link trained
+after certain fallback.
 This is useful to even just pass it to our UI in a diagnostic/debug mode.
 
-So to keep it simple, we would want the link info link rate and lane count
-at which the link was trained and as Jani suggested
-it would be good to have info like max available bandwidth per connector
-exposed to usersapce, this will be far better useful
-since the userspace can request a mode based on this rather than playing a
-fallback based on atomic check rejections.
+So to keep it simple, we would want the link info link rate and lane
+count at which the link was trained and as Jani suggested
+it would be good to have info like max available bandwidth per
+connector exposed to usersapce, this will be far better useful
+since the userspace can request a mode based on this rather than
+playing a fallback based on atomic check rejections.
 
 Regards
 Manasi
 
-On Tue, Nov 17, 2026 at 1:11=E2=80=AFAM Laurent Pinchart <
-laurent.pinchart@ideasonboard.com> wrote:
-
+On Tue, Nov 17, 2026 at 1:11=E2=80=AFAM Laurent Pinchart
+<laurent.pinchart@ideasonboard.com> wrote:
+>
 > On Mon, Nov 16, 2026 at 05:49:31PM +0200, Laurent Pinchart wrote:
 > > On Mon, Nov 16, 2026 at 04:13:52PM +0100, Kory Maincent wrote:
 > > > On 11/16/26 14:10, Jani Nikula wrote:
-> > > > On Mon, 12 Oct 2026, Kory Maincent <kory.maincent@bootlin.com>
-> wrote:
-> > > >> DisplayPort link training negotiates the physical-layer parameters
-> needed
-> > > >> for a reliable connection: lane count, link rate, and optionally
-> Display
+> > > > On Mon, 12 Oct 2026, Kory Maincent <kory.maincent@bootlin.com> wrot=
+e:
+> > > >> DisplayPort link training negotiates the physical-layer parameters=
+ needed
+> > > >> for a reliable connection: lane count, link rate, and optionally D=
+isplay
 > > > >> Stream Compression (DSC). Currently, each driver exposes this stat=
-e
-> in
+e in
 > > > >> its own way, often through driver-specific debugfs entries, with n=
 o
 > > > >> standard interface for userspace diagnostic and monitoring tools.
 > > > >>
-> > > >> This series introduces generic helpers, for exposing DP link
-> capabilities
+> > > >> This series introduces generic helpers, for exposing DP link capab=
+ilities
 > > > >> and state as standard sysfs entries.
 > > > >
 > > > > So how did we end up with sysfs here?
 > > >
-> > > In the first RFC it was in DRM properties. I presented it in the
-> display
+> > > In the first RFC it was in DRM properties. I presented it in the disp=
+lay
 > > > hackfest in Nice last years. People suggested to use sysfs instead bu=
 t
 > > > if the need appears later in the development move back to DRM
-> > > properties. I first though DRM properties seems better as it is the
-> user
-> > > interface used by distros but I had no strong argument about the
-> change
+> > > properties. I first though DRM properties seems better as it is the u=
+ser
+> > > interface used by distros but I had no strong argument about the chan=
+ge
 > > > to sysfs, so I moved on to it.
 > > >
-> > > >> The aim of such development is to guide users to select the most
-> suitable
-> > > >> DisplayPort connector for their needs. For example, if you have a
-> USB-C
+> > > >> The aim of such development is to guide users to select the most s=
+uitable
+> > > >> DisplayPort connector for their needs. For example, if you have a =
+USB-C
 > > > >> hub with lesser capabilities than your computer=E2=80=99s native D=
 isplayPort
-> > > >> connector (such as HBR2 versus HBR3 support), the system could
-> recommend
+> > > >> connector (such as HBR2 versus HBR3 support), the system could rec=
+ommend
 > > > >> connecting high-resolution displays directly to the computer=E2=80=
 =99s port
 > > > >> instead of through the hub to ensure optimal performance.
 > > > >
-> > > > I do wonder how all this is supposed to work in more complex real
-> world
+> > > > I do wonder how all this is supposed to work in more complex real w=
+orld
 > > > > scenarios, though.
 > > > >
 > > > > I believe the user primarily cares about *modes*. Which display mod=
@@ -217,42 +212,40 @@ es
 he
 > > > > required bandwidth for modes in userspace? I think it's going to be=
  a
-> > > > lot of work to compute the bandwidth requirements, taking into
-> account
-> > > > DP SST vs. MST vs. UHBR and DSC and bit depth and everything, and
-> you'll
-> > > > still miss any driver/GPU specific contraints. Or are you just
-> proposing
+> > > > lot of work to compute the bandwidth requirements, taking into acco=
+unt
+> > > > DP SST vs. MST vs. UHBR and DSC and bit depth and everything, and y=
+ou'll
+> > > > still miss any driver/GPU specific contraints. Or are you just prop=
+osing
 > > > > to match the physical characteristics only?
 > > >
 > > > This is a requirement from Google, yes they want to compute the
 > > > bandwidth for modes in the userspace side.
 > > > @Manasi could describe in detail how would you implement it?
 > > >
-> > > > Given all the connectors and displays and their modes on a system,
-> you
+> > > > Given all the connectors and displays and their modes on a system, =
+you
 > > > > could estimate a) for each display, what modes could be used on eac=
 h
 > > > > connector, and b) for each connector, what modes could be used on a
-> > > > display, if connected. From the user POV, they could be shown why
-> some
-> > > > display mode is not available on the current connector, and
-> crucially,
+> > > > display, if connected. From the user POV, they could be shown why s=
+ome
+> > > > display mode is not available on the current connector, and crucial=
+ly,
 > > > > on which connector it could be available.
 > > > >
 > > > > In general, I'm wondering if you're really after higher level
 > > > > information, something like "connector max available bandwidth
 > > > > with/without DSC", that would more directly map to the user needs a=
-s
-> I
+s I
 > > > > see them than low level link details.
 > > > >
 > > > > Do you have the userspace somewhere? That's needed for merging UABI
 > > > > anyway [1].
 > > > >
-> > > > [1]
-> https://docs.kernel.org/gpu/drm-uapi.html#open-source-userspace-requireme=
-nts
+> > > > [1] https://docs.kernel.org/gpu/drm-uapi.html#open-source-userspace=
+-requirements
 > > >
 > > > I wanted to add it to IGT GPU tools, but I was hopping for community
 > > > review on this RFC before the IGT development.
@@ -270,18 +263,18 @@ nts
 >
 > > would likely be needed.
 > >
-> > > >> The new drm_dp_source_set_caps and drm_dp_sink_set_caps helper
-> expose
-> > > >> source and sink training capabilities to userspace via sysfs
-> attributes
-> > > >> under dp_link. Finally drm_dp_set_cur_link_params helper is
-> provided to
+> > > >> The new drm_dp_source_set_caps and drm_dp_sink_set_caps helper exp=
+ose
+> > > >> source and sink training capabilities to userspace via sysfs attri=
+butes
+> > > >> under dp_link. Finally drm_dp_set_cur_link_params helper is provid=
+ed to
 > > > >> report current link information at runtime.
 > > > >>
 > > > >> Three drivers are updated as reference implementations: i915 (dire=
 ct
-> > > >> connector path), ANX7625 and MediaTek (via the bridge connector
-> framework
+> > > >> connector path), ANX7625 and MediaTek (via the bridge connector fr=
+amework
 > > > >> using a new DRM_BRIDGE_OP_DP flag).
 > > > >>
 > > > >> Here is a sysfs example:
@@ -304,8 +297,8 @@ e
 ,
 > > > >> given that it mixes core development with driver changes?
 > > > >
-> > > > For development, please just base your work on top of drm-tip, and
-> the
+> > > > For development, please just base your work on top of drm-tip, and =
+the
 > > > > tree(s) will be sorted out later.
 > > >
 > > > Oh, ok, thanks you.
@@ -314,207 +307,3 @@ e
 > Regards,
 >
 > Laurent Pinchart
->
-
---000000000000b2d53906632c5d26
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Thank you=C2=A0<a class=3D"gmail_plusreply" id=3D"plu=
-sReplyChip-0" href=3D"mailto:kory.maincent@bootlin.com" tabindex=3D"-1">@K=
-=C3=B6ry Maincent</a>=C2=A0 for the RFC patch and thank you=C2=A0<a class=
-=3D"gmail_plusreply" id=3D"plusReplyChip-1" href=3D"mailto:jani.nikula@inte=
-l.com" tabindex=3D"-1">@Jani Nikula</a>=C2=A0 and=C2=A0<a class=3D"gmail_pl=
-usreply" id=3D"plusReplyChip-2" href=3D"mailto:Laurent.pinchart@ideasonboar=
-d.com" tabindex=3D"-1">@Laurent Pinchart</a>=C2=A0 for your=C2=A0feedback h=
-ere.</div><div>I think the effort started here as a requirement for our use=
-rspace to get more diagnostics after the kernel has successfully link train=
-ed after certain fallback.</div><div>This is useful to even just pass it to=
- our UI in a diagnostic/debug mode.</div><div><br></div><div>So to keep it =
-simple, we would want the link info link rate and lane count at which=C2=A0=
-the link was trained and as Jani suggested</div><div>it would be good to ha=
-ve info like max available bandwidth per connector exposed to usersapce, th=
-is will be far better useful</div><div>since the userspace can request a mo=
-de based on this rather than playing a fallback based on atomic check rejec=
-tions.</div><div><br></div><div>Regards</div><div>Manasi</div><br><div clas=
-s=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_att=
-r">On Tue, Nov 17, 2026 at 1:11=E2=80=AFAM Laurent Pinchart &lt;<a href=3D"=
-mailto:laurent.pinchart@ideasonboard.com">laurent.pinchart@ideasonboard.com=
-</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:=
-0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">=
-On Mon, Nov 16, 2026 at 05:49:31PM +0200, Laurent Pinchart wrote:<br>
-&gt; On Mon, Nov 16, 2026 at 04:13:52PM +0100, Kory Maincent wrote:<br>
-&gt; &gt; On 11/16/26 14:10, Jani Nikula wrote:<br>
-&gt; &gt; &gt; On Mon, 12 Oct 2026, Kory Maincent &lt;<a href=3D"mailto:kor=
-y.maincent@bootlin.com" target=3D"_blank">kory.maincent@bootlin.com</a>&gt;=
- wrote:<br>
-&gt; &gt; &gt;&gt; DisplayPort link training negotiates the physical-layer =
-parameters needed<br>
-&gt; &gt; &gt;&gt; for a reliable connection: lane count, link rate, and op=
-tionally Display<br>
-&gt; &gt; &gt;&gt; Stream Compression (DSC). Currently, each driver exposes=
- this state in<br>
-&gt; &gt; &gt;&gt; its own way, often through driver-specific debugfs entri=
-es, with no<br>
-&gt; &gt; &gt;&gt; standard interface for userspace diagnostic and monitori=
-ng tools.<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; This series introduces generic helpers, for exposing DP =
-link capabilities<br>
-&gt; &gt; &gt;&gt; and state as standard sysfs entries.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; So how did we end up with sysfs here?<br>
-&gt; &gt; <br>
-&gt; &gt; In the first RFC it was in DRM properties. I presented it in the =
-display <br>
-&gt; &gt; hackfest in Nice last years. People suggested to use sysfs instea=
-d but <br>
-&gt; &gt; if the need appears later in the development move back to DRM <br=
->
-&gt; &gt; properties. I first though DRM properties seems better as it is t=
-he user <br>
-&gt; &gt; interface used by distros but I had no strong argument about the =
-change <br>
-&gt; &gt; to sysfs, so I moved on to it.<br>
-&gt; &gt; <br>
-&gt; &gt; &gt;&gt; The aim of such development is to guide users to select =
-the most suitable<br>
-&gt; &gt; &gt;&gt; DisplayPort connector for their needs. For example, if y=
-ou have a USB-C<br>
-&gt; &gt; &gt;&gt; hub with lesser capabilities than your computer=E2=80=99=
-s native DisplayPort<br>
-&gt; &gt; &gt;&gt; connector (such as HBR2 versus HBR3 support), the system=
- could recommend<br>
-&gt; &gt; &gt;&gt; connecting high-resolution displays directly to the comp=
-uter=E2=80=99s port<br>
-&gt; &gt; &gt;&gt; instead of through the hub to ensure optimal performance=
-.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; I do wonder how all this is supposed to work in more complex=
- real world<br>
-&gt; &gt; &gt; scenarios, though.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; I believe the user primarily cares about *modes*. Which disp=
-lay modes<br>
-&gt; &gt; &gt; can be used with each display/connector pair.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; With the low level link information, are you proposing to co=
-mpute the<br>
-&gt; &gt; &gt; required bandwidth for modes in userspace? I think it&#39;s =
-going to be a<br>
-&gt; &gt; &gt; lot of work to compute the bandwidth requirements, taking in=
-to account<br>
-&gt; &gt; &gt; DP SST vs. MST vs. UHBR and DSC and bit depth and everything=
-, and you&#39;ll<br>
-&gt; &gt; &gt; still miss any driver/GPU specific contraints. Or are you ju=
-st proposing<br>
-&gt; &gt; &gt; to match the physical characteristics only?<br>
-&gt; &gt; <br>
-&gt; &gt; This is a requirement from Google, yes they want to compute the <=
-br>
-&gt; &gt; bandwidth for modes in the userspace side.<br>
-&gt; &gt; @Manasi could describe in detail how would you implement it?<br>
-&gt; &gt; <br>
-&gt; &gt; &gt; Given all the connectors and displays and their modes on a s=
-ystem, you<br>
-&gt; &gt; &gt; could estimate a) for each display, what modes could be used=
- on each<br>
-&gt; &gt; &gt; connector, and b) for each connector, what modes could be us=
-ed on a<br>
-&gt; &gt; &gt; display, if connected. From the user POV, they could be show=
-n why some<br>
-&gt; &gt; &gt; display mode is not available on the current connector, and =
-crucially,<br>
-&gt; &gt; &gt; on which connector it could be available.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; In general, I&#39;m wondering if you&#39;re really after hig=
-her level<br>
-&gt; &gt; &gt; information, something like &quot;connector max available ba=
-ndwidth<br>
-&gt; &gt; &gt; with/without DSC&quot;, that would more directly map to the =
-user needs as I<br>
-&gt; &gt; &gt; see them than low level link details.<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; Do you have the userspace somewhere? That&#39;s needed for m=
-erging UABI<br>
-&gt; &gt; &gt; anyway [1].<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; [1] <a href=3D"https://docs.kernel.org/gpu/drm-uapi.html#ope=
-n-source-userspace-requirements" rel=3D"noreferrer" target=3D"_blank">https=
-://docs.kernel.org/gpu/drm-uapi.html#open-source-userspace-requirements</a>=
-<br>
-&gt; &gt; <br>
-&gt; &gt; I wanted to add it to IGT GPU tools, but I was hopping for commun=
-ity <br>
-&gt; &gt; review on this RFC before the IGT development.<br>
-&gt; <br>
-&gt; Note the following requirement:<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0The open-source userspace must not be a toy/test applicati=
-on, but the<br>
-&gt;=C2=A0 =C2=A0real thing. Specifically it needs to handle all the usual =
-error and<br>
-&gt;=C2=A0 =C2=A0corner cases. These are often the places where new uAPI fa=
-lls apart<br>
-&gt;=C2=A0 =C2=A0and hence essential to assess the fitness of a proposed in=
-terface.<br>
-&gt; <br>
-&gt; I think think IGT qualifies. An implementation in a desktop environmen=
-t<br>
-<br>
-I meant I *don&#39;t* think IGT qualifies.<br>
-<br>
-&gt; would likely be needed.<br>
-&gt; <br>
-&gt; &gt; &gt;&gt; The new drm_dp_source_set_caps and drm_dp_sink_set_caps =
-helper expose<br>
-&gt; &gt; &gt;&gt; source and sink training capabilities to userspace via s=
-ysfs attributes<br>
-&gt; &gt; &gt;&gt; under dp_link. Finally drm_dp_set_cur_link_params helper=
- is provided to<br>
-&gt; &gt; &gt;&gt; report current link information at runtime.<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; Three drivers are updated as reference implementations: =
-i915 (direct<br>
-&gt; &gt; &gt;&gt; connector path), ANX7625 and MediaTek (via the bridge co=
-nnector framework<br>
-&gt; &gt; &gt;&gt; using a new DRM_BRIDGE_OP_DP flag).<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; Here is a sysfs example:<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; cur_link_info_dsc=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 sink_link_caps_nlanes<br>
-&gt; &gt; &gt;&gt; cur_link_info_link_rate=C2=A0 =C2=A0 =C2=A0 source_link_=
-caps_dsc<br>
-&gt; &gt; &gt;&gt; cur_link_info_nlanes=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0so=
-urce_link_caps_link_rates<br>
-&gt; &gt; &gt;&gt; sink_link_caps_dsc=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0source_link_caps_nlanes<br>
-&gt; &gt; &gt;&gt; sink_link_caps_link_rates<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; 1620000 2160000 2700000 3240000 4320000 5400000<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; 1620000 2700000 5400000 10000000 20000000<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; 5400000<br>
-&gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt;&gt; This series is rebased on top of drm-misc and may confli=
-ct with the<br>
-&gt; &gt; &gt;&gt; current state of the drm i915 tree. Which tree should pi=
-ck this up,<br>
-&gt; &gt; &gt;&gt; given that it mixes core development with driver changes=
-?<br>
-&gt; &gt; &gt; <br>
-&gt; &gt; &gt; For development, please just base your work on top of drm-ti=
-p, and the<br>
-&gt; &gt; &gt; tree(s) will be sorted out later.<br>
-&gt; &gt; <br>
-&gt; &gt; Oh, ok, thanks you.<br>
-<br>
--- <br>
-Regards,<br>
-<br>
-Laurent Pinchart<br>
-</blockquote></div></div>
-
---000000000000b2d53906632c5d26--
