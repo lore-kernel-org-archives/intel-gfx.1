@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9D7606A31A
-	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 06:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A93606A31A
+	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 07:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJkYNXtj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGVCt4jx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0269010EBCF;
-	Mon, 21 Dec 2026 06:54:01 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8065B10EBCF;
- Mon, 21 Dec 2026 06:53:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 10DC610E025;
+	Mon, 21 Dec 2026 07:17:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BA7410E025;
+ Mon, 21 Dec 2026 07:17:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3A7DE61381;
- Mon, 21 Dec 2026 06:53:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC4E1F000D9;
- Mon, 21 Dec 2026 06:53:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 09CCC40849;
+ Mon, 21 Dec 2026 07:17:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4A371F000D9;
+ Mon, 21 Dec 2026 07:16:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797836032;
- bh=izHe1092tfltwDafyCgqlPXBP/hntu/ZBY3YJBlRBl4=;
+ s=k20260515; t=1797837419;
+ bh=56cowFJ86m1ErXthRPbPPa7XwBZ/8of1vZhNiZb6B3w=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JJkYNXtjbs12Us8N+pfXjnQ9ESQPwDrvNXNHd6FIOz3O9gFEF2iXAsX9jhyFV234Y
- rd/KuLRtOQCgsHQKgdEnivI0SK7gbfGpzfqYsIHC68IEMeZtvp4QR5mUDG8PudP0Zw
- LDtVE90c6wMC4asnCF0K6841CxWKYZ9ClO+FWlwRu+fo314US6FkpCJOnvOmaH0EEK
- WXN7Yg+bUdQrxQHR62KLMrULVhl6biKB3osXOJc0Q61xYLWn3DIOo8hk1eZvSIKJVL
- M94SaU7KLhRrQ6uu3qe8KPcXLr+NEnPrtwYYy00/f2NzsaxYI+nfFtaaCu8/KXlF54
- LLYK+6UDyAEtw==
-Message-ID: <sashiko-outbox-281040@kernel.org>
+ b=XGVCt4jxQ+AqzbjOztSl0SGlNYUnNoXuGCQNRVZoKjrIDF6ERpwtQ3jUx58stizBZ
+ KldxONySLVrN7xEILXFmLOzj7mIdskPlvzjxlypQZoQzgEJf280ZbST2btcc9UtvHw
+ tePoF40kmkzEzbkDxFdz1bvvpwFAFuY6exNRBuU84z7PyjyKWjEK6UFVukj02JpJ01
+ 9s0q3Dpb4S7w6vL8nMwTtpXs8hYI02EJsB83lPBSS2zL0Jl1oFQz41qoO7OoZUlyWb
+ lY2U+vPPuCacwyOft7/LM/2fZxib1FlzI5Iskd9l7PC0W+Dq62ta17eMstfW4n9Kw/
+ 7v9G2UvyngU4g==
+Message-ID: <sashiko-outbox-281070@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/2] drm/edid: prefer the highest vrefresh native
- mode for adaptive sync panels
+Subject: Re: [PATCH v8 2/2] drm/i915/panel: anchor VRR on the highest
+ vrefresh mode of the panel
 To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  intel-xe@lists.freedesktop.org
-In-Reply-To: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <4361f6687ba52b1ec248eff891417c957290062b.1797832747.git.cengjianeng@huaqin.corp-partner.google.com>
- <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+In-Reply-To: <58a3072b3ff53123ea2553db8b4df236075c8f92.1797836438.git.cengjianeng@huaqin.corp-partner.google.com>
+References: <8c81d177a20c19497e223f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google.com>
+ <58a3072b3ff53123ea2553db8b4df236075c8f92.1797836438.git.cengjianeng@huaqin.corp-partner.google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 06:53:52 +0000
+Date: Mon, 21 Dec 2026 07:16:57 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,121 +56,154 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Critical] drm/edid: uninitialized cur_mode in
-  edid_fixup_preferred_max_vrefresh()
-- [Medium] drm/edid: missing cur_mode reset in
-  edid_fixup_preferred_max_vrefresh()
-- [Low] drm/edid: _drm_edid_connector_add_modes() scans pre-existing
-  probed_modes
+- [Medium] drm/i915/panel: !old_crtc_state->inherited skips VRR anchor
+  on resume
+- [Medium] drm/i915/panel: VRR anchor accepts joiner modes that disable
+  VRR/LRR
+- [Medium] drm/i915/panel: no fallback if VRR anchor fails
+  intel_dp_compute_config()
+- [Low] drm/i915/panel: shadowed old_crtc_state and dead !fixed_mode
+  check
+- [Low] drm/i915/panel: unused linux/overflow.h include instead of
+  linux/math64.h
 --
 
-commit cf846c1030858e02656ad1cf2f6a4b3484b8160f
+commit 99e5071a5d55962aaf4acd2c88e7adbe6a121169
 Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
 
-drm/edid: prefer the highest vrefresh native mode for adaptive sync panels
+drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
 
-This commit adds the DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE EDID
-quirk and applies it to five eDP panels so that mode probing promotes the
-highest refresh rate timing descriptor matching the preferred mode's
-resolution.
+This commit anchors VRR-capable quirked MRR panels to their highest
+validated refresh rate fixed mode on full modesets so subsequent refresh
+rate switches can stay seamless via vblank stretching.
 
-> diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-> index b57a193df391e..94f90a2813667 100644
-> --- a/drivers/gpu/drm/drm_edid.c
-> +++ b/drivers/gpu/drm/drm_edid.c
-
-[ ... ]
-
-> @@ -3139,6 +3149,221 @@ static void edid_fixup_preferred(struct drm_conne=
-ctor *connector)
->  	preferred_mode->type |=3D DRM_MODE_TYPE_PREFERRED;
->  }
-
-[ ... ]
-
-> +static void
-> +edid_fixup_preferred_max_vrefresh(struct drm_connector *connector,
-> +				  struct drm_display_mode *first)
-> +{
-> +	struct drm_display_mode *cur_mode, *preferred_mode =3D NULL, *candidate=
- =3D NULL;
-> +
-> +	if (!first)
-> +		return;
-> +
-> +	list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->type & DRM_MODE_TYPE_PREFERRED) {
-> +			preferred_mode =3D cur_mode;
-> +			break;
-> +		}
-> +	}
-
-[Severity: Critical]
-Is cur_mode ever initialized before list_for_each_entry_from()?
-
-list_for_each_entry_from() does not initialize its cursor, so cur_mode is
-dereferenced uninitialized (or as NULL under CONFIG_INIT_STACK_ALL_ZERO)
-as soon as a quirked EDID with a timing descriptor is probed, causing an
-immediate kernel oops.  Initializing cur_mode =3D first before the loop
-fixes this.
-
-[ ... ]
-
-> +	list_for_each_entry_from(cur_mode, &connector->probed_modes, head) {
-> +		if (cur_mode->hdisplay !=3D preferred_mode->hdisplay ||
-> +		    cur_mode->vdisplay !=3D preferred_mode->vdisplay)
-> +			continue;
-
-[Severity: Medium]
-Does cur_mode need to be reset to first before this second loop?
-
-After the first loop breaks on preferred_mode, cur_mode still points at
-preferred_mode, so this loop skips all modes between first and
-preferred_mode.  When the base EDID has no valid preferred timing and
-DisplayID lists a higher-refresh non-preferred timing before a
-lower-refresh preferred timing, the earlier higher-refresh mode is
-skipped instead of being promoted as edid_prefer_displayid_mode()
-expects.
-
-[ ... ]
-
-> @@ -7294,12 +7526,38 @@ static int _drm_edid_connector_add_modes(struct d=
-rm_connector *connector,
->  	 * XXX order for additional mode types in extension blocks?
->  	 */
->  	num_modes +=3D add_detailed_modes(connector, drm_edid);
-> +
-> +	/*
-> +	 * Do this right after the detailed timings were added, so that the
-> +	 * candidates are limited to the panel's own timing descriptors.
-> +	 */
-> +	if (drm_edid_has_quirk(connector, DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH=
-_NATIVE))
-> +		edid_fixup_preferred_max_vrefresh(connector,
-> +			list_first_entry_or_null(&connector->probed_modes,
-> +						 struct drm_display_mode, head));
+> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
+/i915/display/intel_panel.c
+> index 81e638d0c7b33..1df7d89243332 100644
+> --- a/drivers/gpu/drm/i915/display/intel_panel.c
+> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
+> @@ -29,9 +29,11 @@
+>   */
+> =20
+>  #include <linux/kernel.h>
+> +#include <linux/overflow.h>
+>  #include <linux/pwm.h>
 
 [Severity: Low]
-Can connector->probed_modes already contain modes from an earlier probe
-before add_detailed_modes() runs?
+Nothing in intel_panel.c uses symbols from <linux/overflow.h>, while the new
+mul_u32_u32() calls come from <linux/math64.h>.  Should this include
+<linux/math64.h> instead?
 
-Callers such as cdv_intel_lvds_init() -> psb_intel_ddc_get_modes() leave
-modes on connector->probed_modes before cdv_intel_lvds_get_modes() calls
-drm_add_edid_modes() again.  Starting from the head of probed_modes lets
-edid_fixup_preferred_max_vrefresh() scan pre-existing non-descriptor
-modes and potentially promote one to preferred.  Snapshotting
-connector->probed_modes.prev before add_detailed_modes(), as done for
-add_displayid_detailed_modes() below, would restrict this pass to newly
-added detailed timings.
+[ ... ]
+
+> +static const struct drm_display_mode *
+> +panel_anchor_fixed_mode(struct intel_connector *connector)
+> +{
+> +	const struct drm_display_mode *fixed_mode, *best_mode =3D NULL;
+> +
+> +	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+> +		enum drm_mode_status status;
+
+[ ... ]
+
+> +		status =3D connector->base.helper_private->mode_valid ?
+> +			connector->base.helper_private->mode_valid(&connector->base,
+> +								   fixed_mode) :
+> +			MODE_OK;
+
+[Severity: Medium]
+Can this pick a high-refresh eDP fixed mode that requires pipe joining?
+
+intel_dp_mode_valid_format() iterates for_each_joiner_candidate() and retur=
+ns
+MODE_OK even when a mode only fits with multiple joined pipes.
+
+Anchoring a single-pipe lower-refresh mode onto such a mode forces pipe
+joining, which makes intel_vrr_compute_config() clear vrr.in_range and
+disable VRR and LRR, or fails the commit with -EINVAL in
+intel_atomic_check_joiner() if the adjacent CRTC is already enabled.
+
+[ ... ]
+
+> @@ -243,14 +363,58 @@ static int intel_panel_compute_config_vrr(struct in=
+tel_atomic_state *state,
+>  					  struct intel_connector *connector)
+>  {
+>  	struct drm_display_mode *adjusted_mode =3D &crtc_state->hw.adjusted_mod=
+e;
+> +	const struct intel_crtc_state *old_crtc_state =3D
+> +		intel_atomic_get_old_crtc_state(state,
+> +						to_intel_crtc(crtc_state->uapi.crtc));
+>  	const struct drm_display_mode *fixed_mode =3D NULL;
+>  	int vrefresh, fixed_mode_vrefresh;
+
+[ ... ]
+
+> +	if (state->base.allow_modeset &&
+> +	    !old_crtc_state->inherited &&
+> +	    HAS_LRR(to_intel_display(connector)) &&
+> +	    drm_edid_has_quirk(&connector->base,
+> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
+> +	    panel_has_mrr_fixed_modes(connector))
+> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+
+[Severity: Medium]
+Does !old_crtc_state->inherited skip anchoring on suspend/resume?
+
+During __intel_display_driver_resume(), intel_modeset_readout_hw_state() se=
+ts
+inherited =3D true on all CRTCs, including disabled ones, and resume commits
+via drm_atomic_helper_commit_duplicated_state() without intel_initial_commi=
+t()
+clearing inherited on inactive CRTCs.
+
+A system suspended at a lower refresh rate then resumes on that lower clock
+family, causing a full modeset on the next switch to high refresh rate.
+Checking !(old_crtc_state->inherited && old_crtc_state->hw.enable) would ke=
+ep
+BIOS fastboot on active pipes while still anchoring on resume.
+
+[Severity: Medium]
+What happens if the anchor chosen by panel_anchor_fixed_mode() fails later =
+in
+intel_dp_compute_config()?
+
+Static intel_dp_mode_valid_format() is looser than dynamic link computation:
+for eDP DSC it does not verify compressed link bandwidth, and it cannot che=
+ck
+atomic-state limits such as HDR 30 bpp or bw_constrained retries.
+
+When intel_dp_compute_formats() rejects the higher-clock anchor,
+intel_dp_compute_config() returns the error directly without falling back to
+a lower fixed mode, breaking valid lower-refresh modesets.
+
+[ ... ]
+
+>  	/*
+>  	 * Attempt a VRR based refresh rate change if possible
+>  	 * when userspace has forbidden a full modeset.
+>  	 */
+> -	if (!state->base.allow_modeset) {
+> +	if (!state->base.allow_modeset && !fixed_mode) {
+>  		struct intel_crtc *crtc =3D to_intel_crtc(crtc_state->uapi.crtc);
+>  		const struct intel_crtc_state *old_crtc_state =3D
+>  			intel_atomic_get_old_crtc_state(state, crtc);
+
+[Severity: Low]
+This inner old_crtc_state shadows the outer one added at the top of
+intel_panel_compute_config_vrr() with an identical lookup (triggering
+-Wshadow under W=3D2).  Also, fixed_mode is only assigned when allow_modese=
+t is
+true, so the && !fixed_mode check here is always true and can be dropped.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8c81d177a20c19497e2=
-23f6d42d354ec6c3217f6.1797835056.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/7457cbbb3b4f89a7004=
+a2d72b29926e0d2ed3d0d.1797836438.git.cengjianeng@huaqin.corp-partner.google=
+.com?part=3D2
