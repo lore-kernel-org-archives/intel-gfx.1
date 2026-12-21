@@ -2,46 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396D5606A31A
-	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 09:18:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgTJlgu8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BEA606A31A
+	for <intel-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 09:18:35 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AFFF110F495;
-	Mon, 21 Dec 2026 09:18:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D57F510F450;
- Mon, 21 Dec 2026 09:18:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E85B860CBB;
- Mon, 21 Dec 2026 09:18:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799471F000D9;
- Mon, 21 Dec 2026 09:18:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797844695;
- bh=d59RdIvw11y3KZqBoaUkR8u4vwJ25gAyV5RzSY9uJAg=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mgTJlgu8O355+koXriEVLF/02ZdDn1UGKFoQVoALG1mTHZouhVY0nWB/gq8SAwCh5
- 7dW0n93KqBzSsJHp9QKVuMvgBOLuRIFFzMW0KRZSLWFIlkAzQpuoWcqiygmC3rH/V1
- ledJLrlnP9S+2vnvtsoxjzauyFWRmUc0iqXFxhYIkv27fB0V3dnSfrT18/O1I3M3Qx
- xbVIvXIoDznCx51TuGM4gHblpi1gjTCOIRZCXzvSY08WoKZTzfIxYJo5D4Ss9g0sNA
- aS9+awI4d77v1zhJ8QMRWPPl75dE2bzYh1pfsKRwvfrJLmt0d9oVBkRqEdDVdX2NkU
- i8HKuVVqE6q5A==
-Message-ID: <sashiko-outbox-281323@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 2/2] drm/i915/panel: anchor VRR on the highest
- vrefresh mode of the panel
-To: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <c42f0e6ec1d8a5063879014ead8acb4c5d6240d4.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
-References: <8613e43fc3c2e4454bae0f10f388fea68fc27e11.1797838830.git.cengjianeng@huaqin.corp-partner.google.com>
- <c42f0e6ec1d8a5063879014ead8acb4c5d6240d4.1797842983.git.cengjianeng@huaqin.corp-partner.google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1B7C310F486;
+	Mon, 21 Dec 2026 09:18:35 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3667510F47F;
+ Mon, 21 Dec 2026 09:18:33 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============6178653783313992913=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:18:15 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/gsc=3A_re-enable?=
+ =?utf-8?q?_GSCCS_idle_messaging_on_reset_and_S3_resume_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ward Vandewege" <ward@jhvc.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Mon, 21 Dec 2026 09:18:33 -0000
+Message-ID: <179784471321.40447.1527498711292952775@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261219151606.6528-1-ward@jhvc.com>
+In-Reply-To: <20261219151606.6528-1-ward@jhvc.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,149 +34,311 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/i915/panel: panel_vrr_stretch_ok() mishandles unstretched
-  fixed modes
-- [Medium] drm/i915/panel: panel_anchor_fixed_mode() ignores joiner, BW,
-  and DSC limits
-- [Medium] drm/i915/panel: anchoring demotes post-fastboot fastsets to
-  full modesets
-- [Low] drm/i915/panel: missing encoder_mask check in inherited fastboot
-  anchor guard
---
+--===============6178653783313992913==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit a7111f5c536a92f6c0ee2269314ae0520a1a8a24
-Author: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+== Series Details ==
 
-drm/i915/panel: anchor VRR on the highest vrefresh mode of the panel
+Series: drm/i915/gsc: re-enable GSCCS idle messaging on reset and S3 resume (rev3)
+URL   : https://patchwork.freedesktop.org/series/181460/
+State : success
 
-This commit anchors VRR fixed-mode selection on the highest refresh rate
-fixed mode during full modesets for quirked MRR panels with LRR support,
-and adds vblank stretch bounds checking in intel_panel_fixed_mode_vrr().
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm=
-/i915/display/intel_panel.c
-> index 81e638d0c7b33..5f4f2d38e5430 100644
-> --- a/drivers/gpu/drm/i915/display/intel_panel.c
-> +++ b/drivers/gpu/drm/i915/display/intel_panel.c
+CI Bug Log - changes from CI_DRM_19782 -> Patchwork_181460v3
+====================================================
 
-[ ... ]
+Summary
+-------
 
-> @@ -82,6 +84,126 @@ static bool is_vrr_compatible(const struct drm_displa=
-y_mode *mode1,
->  			      DRM_MODE_MATCH_3D_FLAGS);
->  }
+  **SUCCESS**
 
-[ ... ]
+  No regressions found.
 
-> +static bool panel_vrr_stretch_ok(const struct drm_display_mode *fixed_mo=
-de,
-> +				 int vrefresh)
-> +{
-> +	u64 vtotal;
-> +
-> +	vtotal =3D DIV_ROUND_CLOSEST_ULL(mul_u32_u32(fixed_mode->clock, 1000),
-> +				       fixed_mode->htotal * vrefresh);
-> +
-> +	return vtotal <=3D VRR_STRETCH_VTOTAL_MAX &&
-> +	       vtotal >=3D fixed_mode->vtotal - fixed_mode->vsync_start +
-> +			 fixed_mode->vdisplay;
-> +}
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/index.html
 
-[Severity: High]
-Can panel_vrr_stretch_ok() reject a panel's own fixed mode at its native
-refresh rate?
+Participating hosts (39 -> 39)
+------------------------------
 
-intel_panel_compute_config_vrr() keeps vtotal and vsync_start unchanged
-when fixed_mode_vrefresh =3D=3D vrefresh, yet panel_vrr_stretch_ok() always
-recomputes vtotal from integer vrefresh.  A mode whose rate rounds up
-(e.g. 59.80 Hz to 60 Hz) with a 3-line front porch drops below the bound.
+  Additional (1): fi-bsw-nick 
+  Missing    (1): bat-dg2-13 
 
-Because intel_panel_fixed_mode_vrr() runs this for all VRR panels, valid
-native modes are skipped, breaking seamless !allow_modeset VRR switches.
-Conversely, an unstretched mode with fixed_mode->vtotal above
-VRR_STRETCH_VTOTAL_MAX can bypass the upper bound if its rate rounds up.
+Known issues
+------------
 
-Checking fixed_mode->vtotal <=3D VRR_STRETCH_VTOTAL_MAX and
-fixed_mode->vsync_start >=3D fixed_mode->vdisplay directly when vrefresh
-matches drm_mode_vrefresh(fixed_mode) would match the programmed timings.
+  Here are the changes found in Patchwork_181460v3 that come from known issues:
 
-[ ... ]
+### IGT changes ###
 
-> +		status =3D connector->base.helper_private->mode_valid ?
-> +			connector->base.helper_private->mode_valid(&connector->base,
-> +								   fixed_mode) :
-> +			MODE_OK;
-> +		if (status =3D=3D MODE_OK &&
-> +		    connector->base.dev->mode_config.funcs->mode_valid)
-> +			status =3D connector->base.dev->mode_config.funcs->mode_valid(connect=
-or->base.dev,
-> +										    fixed_mode);
-> +		if (status !=3D MODE_OK) {
+#### Issues hit ####
 
-[Severity: Medium]
-Is static mode_valid() validation sufficient to prevent an anchor mode
-from breaking valid lower-refresh modesets?
+  * igt@fbdev@info:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][1] ([i915#1849])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@fbdev@info.html
 
-intel_dp_mode_valid_format() accepts high-refresh eDP modes that require
-pipe joiner.  Anchoring a 60 Hz modeset onto such a mode either fails with
--EINVAL in intel_atomic_check_joiner() when the adjacent CRTC is busy, or
-engages joiner_pipes and disables VRR and LRR in intel_vrr_compute_config().
+  * igt@fbdev@read:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][2] ([i915#17464]) +3 other tests skip
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@fbdev@read.html
 
-Without a fallback to the requested mode, anchoring still forces the
-high-refresh clock under bw_constrained retries or multi-display bandwidth
-and CDCLK limits.  For eDP DSC, intel_dp_mode_valid_format() skips
-compressed link bandwidth checks, so an anchor can still fail link config.
+  * igt@gem_huc_copy@huc-copy:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][3] ([i915#17468])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@gem_huc_copy@huc-copy.html
 
-[ ... ]
+  * igt@gem_lmem_swapping@parallel-random-engines:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][4] ([i915#11671]) +3 other tests skip
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@gem_lmem_swapping@parallel-random-engines.html
 
-> @@ -243,18 +368,60 @@ static int intel_panel_compute_config_vrr(struct in=
-tel_atomic_state *state,
+  * igt@intel_hwmon@hwmon-write:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][5] ([i915#11680]) +1 other test skip
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@intel_hwmon@hwmon-write.html
 
-[ ... ]
+  * igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][6] ([i915#17469])
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html
 
-> +	if (state->base.allow_modeset &&
-> +	    !(old_crtc_state->inherited && old_crtc_state->hw.enable) &&
-> +	    HAS_LRR(to_intel_display(connector)) &&
-> +	    drm_edid_has_quirk(&connector->base,
-> +			       DRM_EDID_QUIRK_PREFER_HIGHEST_REFRESH_NATIVE) &&
-> +	    panel_has_mrr_fixed_modes(connector))
-> +		fixed_mode =3D panel_anchor_fixed_mode(connector);
+  * igt@kms_flip@basic-flip-vs-wf_vblank:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][7] ([i915#3637]) +3 other tests skip
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_flip@basic-flip-vs-wf_vblank.html
 
-[Severity: Medium]
-Does checking only old_crtc_state->inherited demote post-fastboot fastsets
-to full modesets?
+  * igt@kms_force_connector_basic@force-load-detect:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][8] ([i915#17465])
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_force_connector_basic@force-load-detect.html
 
-When BIOS boots at 60 Hz, the first non-internal commit clears inherited
-in intel_atomic_check() and completes as a fastset on the 60 Hz clock
-family.
+  * igt@kms_frontbuffer_tracking@basic:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][9] ([i915#17466])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_frontbuffer_tracking@basic.html
 
-On the next allow_modeset commit at 60 Hz that changes a fastset property
-(such as VRR_ENABLED), old_crtc_state->inherited is false.  Switching to
-the 120 Hz anchor clock family then fails intel_pipe_config_compare() in
-intel_crtc_check_fastset(), turning a fastset into a full modeset.
+  * igt@kms_pipe_crc_basic@read-crc-frame-sequence:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][10] ([i915#11190]) +16 other tests skip
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html
 
-[Severity: Low]
-Should the inherited fastboot guard also check that
-old_crtc_state->uapi.encoder_mask matches crtc_state->uapi.encoder_mask,
-like the !allow_modeset branch below?
+  * igt@kms_pm_backlight@basic-brightness:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][11] ([i915#18117])
+   [11]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_pm_backlight@basic-brightness.html
 
-If firmware drives an external display on a CRTC and the first userspace
-commit reassigns that CRTC to the quirked eDP panel, inherited and
-hw.enable are both true even though a full modeset is unavoidable.
-Skipping anchoring leaves the panel unanchored until a later full modeset.
+  * igt@kms_psr@psr-sprite-plane-onoff:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][12] ([i915#9732]) +3 other tests skip
+   [12]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_psr@psr-sprite-plane-onoff.html
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e1392fa1b2badfec611=
-424d9cd151689eeb0e28d.1797842983.git.cengjianeng@huaqin.corp-partner.google=
-.com?part=3D2
+  * igt@kms_setmode@basic-clone-single-crtc:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][13] ([i915#17463])
+   [13]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_setmode@basic-clone-single-crtc.html
+
+  * igt@prime_vgem@basic-fence-flip:
+    - fi-bsw-nick:        NOTRUN -> [SKIP][14] ([i915#17467])
+   [14]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@prime_vgem@basic-fence-flip.html
+
+  
+#### Warnings ####
+
+  * igt@kms_pm_backlight@basic-brightness:
+    - bat-dg2-14:         [SKIP][15] ([i915#5354]) -> [SKIP][16] ([i915#18117] / [i915#5354])
+   [15]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-14/igt@kms_pm_backlight@basic-brightness.html
+   [16]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-14/igt@kms_pm_backlight@basic-brightness.html
+    - bat-dg2-8:          [SKIP][17] ([i915#5354]) -> [SKIP][18] ([i915#18117] / [i915#5354])
+   [17]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-8/igt@kms_pm_backlight@basic-brightness.html
+   [18]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-8/igt@kms_pm_backlight@basic-brightness.html
+    - fi-rkl-11600:       [SKIP][19] ([i915#5354]) -> [SKIP][20] ([i915#18117] / [i915#5354])
+   [19]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/fi-rkl-11600/igt@kms_pm_backlight@basic-brightness.html
+   [20]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-rkl-11600/igt@kms_pm_backlight@basic-brightness.html
+    - bat-dg2-9:          [SKIP][21] ([i915#5354]) -> [SKIP][22] ([i915#18117] / [i915#5354])
+   [21]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-9/igt@kms_pm_backlight@basic-brightness.html
+   [22]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-9/igt@kms_pm_backlight@basic-brightness.html
+    - bat-dg1-6:          [SKIP][23] ([i915#12311] / [i915#5354]) -> [SKIP][24] ([i915#12311] / [i915#18117] / [i915#5354])
+   [23]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg1-6/igt@kms_pm_backlight@basic-brightness.html
+   [24]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg1-6/igt@kms_pm_backlight@basic-brightness.html
+
+  
+  [i915#11190]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11190
+  [i915#11671]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671
+  [i915#11680]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680
+  [i915#12311]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12311
+  [i915#17463]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17463
+  [i915#17464]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17464
+  [i915#17465]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17465
+  [i915#17466]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17466
+  [i915#17467]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17467
+  [i915#17468]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17468
+  [i915#17469]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17469
+  [i915#18117]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117
+  [i915#1849]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849
+  [i915#3637]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3637
+  [i915#5354]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354
+  [i915#9732]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19782 -> Patchwork_181460v3
+
+  CI-20190529: 20190529
+  CI_DRM_19782: f848bcad7d0863f401b436cbe657f3ce7daeb93d @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9252: 9252
+  Patchwork_181460v3: f848bcad7d0863f401b436cbe657f3ce7daeb93d @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/index.html
+
+--===============6178653783313992913==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/gsc: re-enable GSCCS idle messaging on reset and S3 resume (rev3)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181460/">https://patchwork.freedesktop.org/series/181460/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19782 -&gt; Patchwork_181460v3</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/index.html</p>
+<h2>Participating hosts (39 -&gt; 39)</h2>
+<p>Additional (1): fi-bsw-nick <br />
+  Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_181460v3 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@fbdev@info:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@fbdev@info.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/1849">i915#1849</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@fbdev@read:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@fbdev@read.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17464">i915#17464</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_huc_copy@huc-copy:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@gem_huc_copy@huc-copy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17468">i915#17468</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@gem_lmem_swapping@parallel-random-engines:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@gem_lmem_swapping@parallel-random-engines.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11671">i915#11671</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@intel_hwmon@hwmon-write:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@intel_hwmon@hwmon-write.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11680">i915#11680</a>) +1 other test skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_addfb_basic@addfb25-y-tiled-small-legacy:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_addfb_basic@addfb25-y-tiled-small-legacy.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17469">i915#17469</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_flip@basic-flip-vs-wf_vblank:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_flip@basic-flip-vs-wf_vblank.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/3637">i915#3637</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_force_connector_basic@force-load-detect:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_force_connector_basic@force-load-detect.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17465">i915#17465</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_frontbuffer_tracking@basic:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_frontbuffer_tracking@basic.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17466">i915#17466</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pipe_crc_basic@read-crc-frame-sequence:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_pipe_crc_basic@read-crc-frame-sequence.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/11190">i915#11190</a>) +16 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_backlight@basic-brightness:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_psr@psr-sprite-plane-onoff:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_psr@psr-sprite-plane-onoff.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/9732">i915#9732</a>) +3 other tests skip</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_setmode@basic-clone-single-crtc:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@kms_setmode@basic-clone-single-crtc.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17463">i915#17463</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@prime_vgem@basic-fence-flip:</p>
+<ul>
+<li>fi-bsw-nick:        NOTRUN -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-bsw-nick/igt@prime_vgem@basic-fence-flip.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17467">i915#17467</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Warnings</h4>
+<ul>
+<li>igt@kms_pm_backlight@basic-brightness:<ul>
+<li>bat-dg2-14:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-14/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-14/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+<li>bat-dg2-8:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-8/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-8/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+<li>fi-rkl-11600:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/fi-rkl-11600/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/fi-rkl-11600/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+<li>bat-dg2-9:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg2-9/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg2-9/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+<li>bat-dg1-6:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19782/bat-dg1-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12311">i915#12311</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181460v3/bat-dg1-6/igt@kms_pm_backlight@basic-brightness.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/12311">i915#12311</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18117">i915#18117</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/5354">i915#5354</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19782 -&gt; Patchwork_181460v3</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19782: f848bcad7d0863f401b436cbe657f3ce7daeb93d @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9252: 9252<br />
+  Patchwork_181460v3: f848bcad7d0863f401b436cbe657f3ce7daeb93d @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============6178653783313992913==--
