@@ -2,159 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED947606A338
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 13:00:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA58606A31A
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 13:11:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VN0nZGJY
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q4y6fbSv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92EB810FAC8;
-	Tue, 22 Dec 2026 13:00:21 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0BD110FAC8;
- Tue, 22 Dec 2026 13:00:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7EC7E10FAD2;
+	Tue, 22 Dec 2026 13:11:42 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5E85510FACB;
+ Tue, 22 Dec 2026 13:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797944415; x=1829480415;
- h=message-id:date:subject:to:cc:references:from:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=aLoFqlW0c88P1nhM7lq9TWeYt5Yu86E+189ziob4Z9Q=;
- b=VN0nZGJY4A4mXH3uvhc66f1+9lE2w3I0VtaGPwPPzavKpCcf1Uf9nSgw
- mOaFZ/5XHg1N3bZkTc6eLVooKsDlJEsoNykWEcNS3Pu1tbSYX/OqvFlxr
- 8LquekN8YFj73UOU/2BYIsyK9VEtHD4+EbExy9oZ3SfFarp6okLl2cDjX
- TwslGOQE8Hofpc2QHfEja43JsuMND/ZmfrFqZ9o5IsXbS/qiW4HrxghwC
- uzUoV2BFl4GrE8N5qRx7Vu89P6whv0+OfMeAo9m3k5ic74XpQsOky6fbI
- E+On/POyd2q0wlfI3b19IGdjOvgGAci6kNBp4El7r2QcHy42mFPESP4nt w==;
-X-CSE-ConnectionGUID: B5oF7BueQiW/Ghf9I9noow==
-X-CSE-MsgGUID: NZfBfR7cSbSbp6+Qyle5oA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7075894"
+ t=1797945096; x=1829481096;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:content-transfer-encoding:in-reply-to;
+ bh=pEwcHtp8w9HDqQrCkt7jQfj8SwfYByD46umgbpLANCA=;
+ b=Q4y6fbSvehCU7vxLnRE6iRAOYZFD7r3O+oCBATQQfeEiLYFCFABwLyjy
+ KyIPHrjOnfV911R53UBpN6a4NxYPZpsTXwGtjsFZe5OzX+5Z8vwIjqhac
+ nMzW1LZWq4kJUXjXlnajW5DSHn7feaE7VxlqZBWgPYBmeiMwQVGK2TWd8
+ cnaM+3SemalzaClqV8xpTKk9oZidXAOOYktm+pmimfc83tI++UrqNs3VS
+ Ol3qPP2YQ042v3PylOtFO5Xf85Unk02k8+i9OFoahUgED3y7KAVKBHINW
+ RbhYvtZrt0LyTDw2r9v2b8sDXsk9mVM67fLPXC53tW3hAc0jNgZetwx92 Q==;
+X-CSE-ConnectionGUID: ZBaLbeNfRxKxXmjZ9jP5jQ==
+X-CSE-MsgGUID: 4kZ+mnCLS82ZEQk/z3PVHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7058802"
 X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="7075894"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:00:14 -0800
-X-CSE-ConnectionGUID: pIG3xmtaSK6kuhLT2elxkg==
-X-CSE-MsgGUID: dM+mzzRYRkW6JsaUd9KIdg==
+   d="scan'208";a="7058802"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 05:11:35 -0800
+X-CSE-ConnectionGUID: 7Fv3Aup1Rj62OTgvGY2dpg==
+X-CSE-MsgGUID: grgljK6EQRuUTJlERjEvMA==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="18974125"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
- by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 05:00:14 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 05:00:13 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 22 Dec 2026 05:00:13 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.24) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 05:00:13 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iGeP3cUhMkU5UNmThMId4m9wtwF6cJSzluK3XH3OmwF8Vz1XlO9N37wnLHdx73OXL0iiKGXlqsG/2Dxu1W7pQsTeFOeZrNw4YD6Y2alqFPNYbp7NW7jgalGdVJbkozZ5pjXB9BHgj6cNrXOnkjgs3XednAGcBiK9aUNezH+21R8480A+B8Q/2u7pfTkgVcNoQO69zdP+Pm+/vCJ1Ho8J160Pvmw8nsByztyVuffDgdEaKb7Ca9++zvNHZmy+sNPuViKRVEsJsEChvYqxh3PcxwAplr8ku2MRo92iw4tXRyybQDBHEQxEfpYjRUqXAk9ufrepTDnjcgS4XUlip/HACQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aLoFqlW0c88P1nhM7lq9TWeYt5Yu86E+189ziob4Z9Q=;
- b=lMcywexUCKtJxNdLJYm9A32Bzv+hZX5ke3gJ9faIIqU7KnZcIreKHA6YBxwrKqHzJvDO6w4FJnCA/zGYO3mx6qw7Q2oFtBBdzEqhJag8C7Qq7LUmjgs/JjicMzmR7NyE0NqZDMedJLyuNVMi7TFoHnpHHxbOIM8sq6zZ1p8dbDZJZFN2LiuvmFfjZvewxaNH5goKoSHZqCAXzlGpPA4ox02JHjSKyLe9NB8GSHDJoZcpK+MOB6++dqjgI/SJGUijG4YX9NBJikkgEHji6BbgWOvqYlHUZyVoR8pu40zjFdFr74zl/z5naLrXBGv95vVmiUPrKKrUP7c0cSzTOW5Ziw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS6PR11MB533224.namprd11.prod.outlook.com (2603:10b6:8:46b::19)
- by PH8PR11MB9771.namprd11.prod.outlook.com (2603:10b6:510:3a4::11)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 13:00:11 +0000
-Received: from DS6PR11MB533224.namprd11.prod.outlook.com
- ([fe80::42d2:2116:225d:d046]) by DS6PR11MB533224.namprd11.prod.outlook.com
- ([fe80::42d2:2116:225d:d046%6]) with mapi id 15.21.0731.009; Tue, 22 Dec 2026
- 13:00:11 +0000
-Message-ID: <aa1642ab-7bfa-4fe7-b6e4-7869a6aab95e@intel.com>
-Date: Tue, 22 Dec 2026 18:30:03 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] drm/i915/vrr: Introduce intel_vrr_can_use_vrr_tg()
-To: Ville Syrjala <ville.syrjala@linux.intel.com>,
- <intel-gfx@lists.freedesktop.org>
-CC: <intel-xe@lists.freedesktop.org>, Xizhe Tang <xizheTang2005@163.com>
-References: <20260923164321.9230-1-ville.syrjala@linux.intel.com>
- <20260923164321.9230-2-ville.syrjala@linux.intel.com>
-Content-Language: en-US
-From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <20260923164321.9230-2-ville.syrjala@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA0PR01CA0084.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:ae::18) To DS6PR11MB533224.namprd11.prod.outlook.com
- (2603:10b6:8:46b::19)
+X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; d="scan'208";a="10612924"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.243])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 05:11:34 -0800
+Date: Tue, 22 Dec 2026 15:11:30 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Yitian Shao <fighters390@qq.com>
+Cc: intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v8 0/5] drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP
+Message-ID: <ayp3At4gc1TbIrTW@intel.com>
+References: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS6PR11MB533224:EE_|PH8PR11MB9771:EE_
-X-MS-Office365-Filtering-Correlation-Id: 597e64ad-6d20-4841-8afe-08df602b831d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|366016|1800799024|56012099006|261021123027099003|261021121427099003|261009223027099003|10067099003|260925022911599003|4143699003|11063799006|260925021911599003|260925021311599003|261022075727099003|261102123227099003|261026121527099003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: gywBMJ+UTEeP9IlQpAZuht7gCnQF3CWgaE5bc5R3YwhgwKiPqztIWJ4ORRryO3iZSP+a24t3QGNMDQ0Fw3dF0/NFD9e3h9RScMMuJoAlRzgC4GL/zgpUjky13VVzbx6EXZe9ZGj6YlgLTXQJe9SMOStgiD58KXsImojSBtnIX0/LT5VH/xEeoPeNldJ75MqGbahH439+uS60CUuBsU+c/BuCBniDCRO0U1c/MksCg0TerH7BolNtuNLFW4I0AVOW//W755F/yUie0XEz3QSme3oZZHuCB0djFZSw2lOmg1rq4IacfXqt9+SyYE7Ii4feR6m1RWxgDIdNS7BgTDBI8a1gHcBbJIm7MNhVd6E5vJewVBGjI5Xk3QnTEaEb1Yy7akIFpI+yrxecl5Z9Qnbxy7jl2G8eh1OjDXq546sucx4NO73tMz56TFrR8JFsjcSIvWkxCYTlgwY84VdH08BK5EoP3DFEhmFhSgdqjDhsCvpFVtXIoB7kA7aZQ2kwHxcEErFjeCR4ZQiir+egRjnROEEAb2eADa9Jib2rIQ6TXmRfCWXekfWr8Uo2fREX6YTeVBMoRibMkLzh+KFi5gc1D15E97W0RaNDkAqWyDaEI/M=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS6PR11MB533224.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(56012099006)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003)(260925022911599003)(4143699003)(11063799006)(260925021911599003)(260925021311599003)(261022075727099003)(261102123227099003)(261026121527099003)(18002099003)(22082099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RWdFZEFMaU5JRzFMMVhEa1JWbEtYOGJXTVJtR0p6cit2YkVnRVlLR0ZOMDVn?=
- =?utf-8?B?OEJKRGNHUk4wY3hRY2luYVE0OE5tTXJORFdtSFJyLzFJZWk5a3ZpNkd3N1c4?=
- =?utf-8?B?L3hkTHJXNzRBeFp6bGtqNW5JbEFrMWtwMnVOVWNmVVBISFRpWlQ2REREWlQr?=
- =?utf-8?B?cnN3blpXbDJBVEFJSWxMZlYzMXpVRktOS0trMXpySXN3YUpINW5kZEJLZDd2?=
- =?utf-8?B?RWNkRmtBaGx0NmtNQVFHRUZuYlpYNFdOWCt6WnhiU0xFWFNiOXJUNkorWW9T?=
- =?utf-8?B?YnpKQ05QazVEbmswQStCdGJyZVVPRlEwVjI4MjRIQjNIL0ViZGJ0ckhBZVN6?=
- =?utf-8?B?cTRJQitLNXRieFMzT05IVEI1d1haTmlvSzE4aWZyYktDUDJEMjZlUHpzMlh3?=
- =?utf-8?B?elkyUk9sWUpDUFB3NVV3SERXUWs2Vyt0N1g4QmdySjBnRUdicUxaTThROTd4?=
- =?utf-8?B?RUt6MlFwNWlUdndkVHNBTEl2bWhVSm10YURkWmxQYVY4WEJrcS9aWG0xZnVy?=
- =?utf-8?B?dHVBQU43Y3F4NDlYQ2E0ZjJtMjJxditRL1NBTHBNOURJY1Y2V25OVXVuUXBM?=
- =?utf-8?B?aHo4YURJOFRyV1NaWDBXMGNtV2VEbW1mRGdTQWNGN2txTWNBcXNScWpZVGZN?=
- =?utf-8?B?OUN6ZTNSZ1ducjBzTElGam1FbUtxR0l1ejUwYTNjZWp5NVAvczJSNWpubjhD?=
- =?utf-8?B?bng4OXBCanhMTytXM3hmOW1GREZXMXZuUWpBbU5CM3VZZHVsa1VNV3NGRFoy?=
- =?utf-8?B?c3c0VFNSYlplWmp5K1k3UGZjNlVrZWNzbzI3RTN2ZUdtSXNXTGZ4d1hSTXdF?=
- =?utf-8?B?RHNmUzVEcHZyTmo1d245Ni9RTVFqaDBGY1FKekJFWWFsTHRaM2NIcm5kMGFX?=
- =?utf-8?B?a3VFUmNHbEhFSGkyN1hKZmxjbHlwbWVTRTNxSCtLTWc1NCtUV1JRKzJzbXI4?=
- =?utf-8?B?MVo5SnBXdWpUUnNteCsvZW04QUhrc0gyYVp1WEFmb2FIbkZ0dU1uR1ZtQ0tP?=
- =?utf-8?B?MTFWUmxxMmxza2lYblhvUm5STUZRTHRldVZEeEx2R1lGM08zcFpyMHY4VXlU?=
- =?utf-8?B?U0lhTTJYbWRYSHZYTlBEbUlFTFJzb3U0eVV6WTVzRWpNWDRBMWNXY0RlNm5C?=
- =?utf-8?B?MmtlWVhZd29rOWYvZE1CWWE5OWhOY0YzWTBuTHJra0tVMGk0bXphNWNUcTVz?=
- =?utf-8?B?a2c3UExjbFpnQkJrTU0xQU4zS1ZvUHo5SS9WeTJhZGZobE1RbGNXZThPMDU3?=
- =?utf-8?B?N2Z1RE5QcEZGS2pOanFuZDk1T28wQXMyYVVzaWdGeUs1YmRrTWw4NHA5QWdG?=
- =?utf-8?B?TDJpUndSZkFtZXZBTDUrdk1SWTErT3VPT3lQbmg0a3BtTG40YjhXRUZXa1ZK?=
- =?utf-8?B?aWpQQlpsSndYSy9hRmRKVHNIZ2hDZGpMVlA5aWprZ0xkNENsWGViU0ptQTZN?=
- =?utf-8?B?OHZWNEFkUFh1cmJGYzJOc241MEJkMHVHT2FEZUdvWGk3Yk9lREN1SXdVeFh2?=
- =?utf-8?B?eEpzNGVtRTJnL3h5Nldib1hycmN0QUk4NUN2NlhSaUxGMHJiQzYzeG5EbWR0?=
- =?utf-8?B?ZHVYSmlwdFN4bkVMdURoZ2hPKzdEMjFRTGNMckZNMnFpWm04cmVOdG9oa2tU?=
- =?utf-8?B?eDJ1SmV2Y0JwYmZVbWQvYlBVZmo4Z3c2Z0xjaDFjRlZxTFQxUFhjTStFdmhv?=
- =?utf-8?B?ZnJlV1Z4a1NiWEFsN0NTWDFWQTRsUHdWbWRRTFVTVnhoa0lERWFEWGRibDRm?=
- =?utf-8?B?RUc5emlaemZpK2lUNTNOakllVnhPdC9OOTcwNVhIOHJmZjRlZC8vRFZxL3ZO?=
- =?utf-8?B?alQ3ZWk3VktzMzdLTmFRWHFXNmdpUGpWTGhRUmlQc1I2eGo3MS9kU3FlS3pC?=
- =?utf-8?B?cjcvZE5TNVBXWGRyTnV5MnhJaHcyaE5KZkIzZUNkUkZBSzVDVEJDM1hSelBG?=
- =?utf-8?B?YnhWL21DZUFpVE1Wb0lxamhBR0pqR1pYdkF4Tm5TWDJGRXM4M2JyemlFem90?=
- =?utf-8?B?dFNQSnFrL3dxQkt0dUQ5dllxbk0wcGMwbE4vYkFmSjdzTGQyOVFTd3NFT3BV?=
- =?utf-8?B?bjdkRk81TXhZMzc2ZkhXUzZ5SzFBOUpOeTZ5aWFGUUk3b1pnU0l4UnF6UXQr?=
- =?utf-8?B?TDlzc2IyS2FCVmFWTGpiclhpSjFKREcvL21rWDAyYXp6dnNtdzVlVGJtMjk1?=
- =?utf-8?B?NlVXd284alhkN3RMTHNJQnVrSHJJYnZtQUc4cjdHV21BUVNETVFlNFROWEly?=
- =?utf-8?B?RXBqazBNZ0RtUWdtUlpDMGI1M3A0NEhjWDJtSHlKMERQZjdCUXRJTzQ2eWwx?=
- =?utf-8?B?dVREWFFQbHIwYk45UzFaK3c5MVlyRHo2NG5sTWQ5THNVY3ZGcHcyMkNuN3pV?=
- =?utf-8?Q?iT4lAz64orR9tKOE=3D?=
-X-Exchange-RoutingPolicyChecked: nEbVV4F3ReFq4UjfvKBEOi0TSJDrUJO6xoGY5NiLrjX6CaFQ2LFqe8l0fGgR5A3IpUPhpN0RTyhIMgQVywp5ZQ+Zrsgrppx+8urzZ0hrFMTowOTCqMOXacxoeGdM3LtKphdMQ5IcixJkVjoFEER8ku7/GwTeNxkk/bmHDhU2UpOLaVu9kcBdc+ibMs8jH0lnan6iC9TLbd1bcSaSt/vLX8LKjrEOlWueQusNKgI7z/Cp9SWQrI1ZxGlSY8ayNha/jrQ2rUPnW505SmWxrY+kKdvqyUKlPKQTq24HIfRo/g2xjqCCD0x98SIUCN7J/2gWb0mkf3KEcXON/IZWqvtoGw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 597e64ad-6d20-4841-8afe-08df602b831d
-X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB533224.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 13:00:11.2870 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ixiQf99fZpXS+RECcZ0XvcPAanLarTTfUIXJKPSMbVz3OvyT/LY4j3rAzrKyiEQ2mUTrjdefubSVYINScBywLS8lviTNWP3hJk9Hu3wZkwM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB9771
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <tencent_6D02E7B9E38ED8BBD6722DC930DDCD242605@qq.com>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -166,92 +67,118 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, Dec 16, 2026 at 06:48:04PM +0800, Yitian Shao wrote:
+> This series makes HDR work on pre-ICL eDP panels that decode the metadata
+> through the Intel AUX HDR interface instead of a gamut metadata DIP.
+> 
+> Patch 1 removes the LSPCON check from intel_dp_has_gamut_metadata_dip(),
+> which made the helper answer the wrong question.
+> 
+> Patch 2 attaches HDR_OUTPUT_METADATA on eDP when the panel's TCON advertises
+> PQ decoding, and skips the infoframe when no DIP is available.
+> 
+> Patch 3 refuses HDR support on an LSPCON whose port cannot transmit the
+> gamut metadata DIP.
+> 
+> Patch 4 writes the content luminance unconditionally.
+> 
+> Patch 5 makes a metadata change force a full modeset on connectors that use
+> the AUX HDR interface, instead of relying on mode_changed, which
+> intel_crtc_check_fastset() clears again for a metadata-only change. This is
+> the fastset issue Ville described: the AUX HDR interface also sets up the PQ
+> decode and the segmented backlight, so the TCON has to be reprogrammed even
+> when nothing else in the mode changes.
+> 
+> v8:
+>  - Address the Fi.CI.CHECKPATCH findings:
+>    * patch 1: rewrap the commit message line that exceeded 75 columns.
+>    * patch 2: fix the continuation line alignment of
+>      intel_dp_hdr_metadata_supported().
+>    * patch 5: split the over-long privacy_screen_sw_state condition line.
+>    No functional change.
+> 
+> v7:
+>  - Fix the threading: the patches now reply to this cover letter. The
+>    previous version was sent through a mail provider that rewrites the
+>    Message-ID header, so the In-Reply-To of the patches pointed at an ID
+>    that did not exist as delivered. The patches are now sent in a second
+>    pass with an explicit --in-reply-to pointing at the delivered cover
+>    letter.
+>  - Patch 2: require the backlight to be present in
+>    intel_dp_aux_is_hdr_backlight(), so the HDR metadata property is not
+>    attached when intel_backlight_enable() would bail out and leave the TCON
+>    unprogrammed. Reported by Sashiko. The Reviewed-by is kept since this
+>    only adds a guard; Ville, please drop it if you would rather re-check.
+>  - Patch 4: add the Fixes tag for b0944c983d27. Suggested by Sashiko.
+>  - Patch 5: add the Fixes tag for 82ab75c4520c. Suggested by Sashiko.
+> 
+> v6:
+>  - Rebased onto current drm-intel-next. Fi.CI could not apply v5: patch 2
+>    still expected the old include block in intel_dp.c, and patch 3 the
+>    drm_dp_dpcd_read() based intel_lspcon_detect_hdr_capability(). Only the
+>    context changed, the patches themselves are identical to v5.
+> 
+> v5:
+>  - Add patch 5, following Ville's suggestion to flag connectors_changed
+>    instead of mode_changed for connectors using the AUX HDR interface.
+>  - Patch 4 carries the Tested-by from Daniel Green.
+> 
+> v4:
+>  - Reword the patch 1 commit message: the gamut metadata DIP exists
+>    regardless of LSPCON; lspcon_write_infoframe() uses the same DIP.
+>  - Patch 4 drops the luminance check instead of inverting it, since
+>    INTEL_EDP_HDR_TCON_SDP_OVERRIDE_AUX already selects which value the
+>    TCON uses.
+>  - Added the Reviewed-by tags.
+> 
+> v3:
+>  - Drop the LSPCON check from intel_dp_has_gamut_metadata_dip() and move it
+>    to intel_dp_add_properties().
+>  - Fold the checks into intel_dp_hdr_metadata_supported().
+>  - Add the LSPCON DIP check as a separate patch.
+> 
+> v2:
+>  - Do not skip the infoframe on LSPCON.
+>  - Only attach the property when the Intel AUX HDR backlight interface is in
+>    use, to avoid reading the untagged union.
+> 
+> Testing: CometLake-U (Gen9.5) laptop with a 3840x2160 10bpc eDP panel that
+> advertises BT2020 + ST2084. With patches 1-4 applied the connector exposes
+> HDR_OUTPUT_METADATA, GNOME 50 offers the HDR switch, the DP Colorspace
+> property switches to BT2020_RGB with eotf PQ, and a 4K HDR10 HEVC file plays
+> with VA-API while the output stays in BT2020/PQ. The TCON HDR backlight
+> interface was already in use before the change. v6 passed i915.CI.BAT and
+> i915.CI.Full. Patch 5 is compile-tested only; I have not re-run the runtime
+> test for the patches 2 and 5 changes in v7.
+> 
+> Yitian Shao (5):
+>   drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+>   drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+>   drm/i915/display: Check gamut metadata DIP support in LSPCON HDR
+>     detection
+>   drm/i915/dp: Always write the HDR content luminance
+>   drm/i915/display: Force a full modeset on HDR metadata change
 
-On 9/23/2026 10:13 PM, Ville Syrjala wrote:
-> From: Ville Syrjälä <ville.syrjala@linux.intel.com>
->
-> Supposedly Wa_14015401596 is only relevant when using the VRR
-> timing generator. intel_vrr_possible() can return true even if
-> we can never use the VRR TG (eg. when always_use_vrr_tg()==false,
-> and we're outside the VRR range). So we're currently enabling
-> the workaround even when not strictly needed.
->
-> Introduce a new helper intel_vrr_can_use_vrr_tg() which will
-> actually tell us whether the VRR TG might get used (now or later).
+All pushed to drm-intel-next. Thanks.
 
+> 
+>  drivers/gpu/drm/i915/display/intel_atomic.c   | 18 +++++++++--
+>  drivers/gpu/drm/i915/display/intel_dp.c       | 32 ++++++++++++++++---
+>  .../drm/i915/display/intel_dp_aux_backlight.c |  9 ++++--
+>  .../drm/i915/display/intel_dp_aux_backlight.h |  3 ++
+>  drivers/gpu/drm/i915/display/intel_lspcon.c   |  5 +++
+>  5 files changed, 58 insertions(+), 9 deletions(-)
+> 
+> -- 
+> 2.53.0
 
-LGTM.
-
-This also seems to close issue: 
-https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/18071
-
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-
-
-Regards,
-
-Ankit
-
-
->
-> Cc: Xizhe Tang <xizheTang2005@163.com>
-> Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-> Signed-off-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-> ---
->   drivers/gpu/drm/i915/display/intel_psr.c | 2 +-
->   drivers/gpu/drm/i915/display/intel_vrr.c | 8 ++++++++
->   drivers/gpu/drm/i915/display/intel_vrr.h | 1 +
->   3 files changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-> index f1d48b69a18f..08abaa2277b0 100644
-> --- a/drivers/gpu/drm/i915/display/intel_psr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
-> @@ -1373,7 +1373,7 @@ int _intel_psr_min_set_context_latency(const struct intel_crtc_state *crtc_state
->   		return 0;
->   
->   	/* Wa_14015401596 */
-> -	if (intel_vrr_possible(crtc_state) && IS_DISPLAY_VER(display, 13, 14))
-> +	if (intel_vrr_can_use_vrr_tg(crtc_state) && IS_DISPLAY_VER(display, 13, 14))
->   		return 1;
->   
->   	/* Rest is for SRD_STATUS needed on LunarLake and onwards */
-> diff --git a/drivers/gpu/drm/i915/display/intel_vrr.c b/drivers/gpu/drm/i915/display/intel_vrr.c
-> index d43a06907d18..bb2bfa8e76e2 100644
-> --- a/drivers/gpu/drm/i915/display/intel_vrr.c
-> +++ b/drivers/gpu/drm/i915/display/intel_vrr.c
-> @@ -839,6 +839,14 @@ bool intel_vrr_always_use_vrr_tg(struct intel_display *display)
->   	return false;
->   }
->   
-> +bool intel_vrr_can_use_vrr_tg(const struct intel_crtc_state *crtc_state)
-> +{
-> +	struct intel_display *display = to_intel_display(crtc_state);
-> +
-> +	return intel_vrr_always_use_vrr_tg(display) ||
-> +		crtc_state->vrr.in_range;
-> +}
-> +
->   static int intel_vrr_hw_vmin(const struct intel_crtc_state *crtc_state)
->   {
->   	struct intel_display *display = to_intel_display(crtc_state);
-> diff --git a/drivers/gpu/drm/i915/display/intel_vrr.h b/drivers/gpu/drm/i915/display/intel_vrr.h
-> index 19c7990be1b2..f04e81593d99 100644
-> --- a/drivers/gpu/drm/i915/display/intel_vrr.h
-> +++ b/drivers/gpu/drm/i915/display/intel_vrr.h
-> @@ -48,6 +48,7 @@ void intel_vrr_set_fixed_rr_timings(const struct intel_crtc_state *crtc_state,
->   void intel_vrr_dcb_reset(const struct intel_crtc_state *old_crtc_state,
->   			 struct intel_crtc *crtc);
->   bool intel_vrr_always_use_vrr_tg(struct intel_display *display);
-> +bool intel_vrr_can_use_vrr_tg(const struct intel_crtc_state *crtc_state);
->   int intel_vrr_safe_window_start(const struct intel_crtc_state *crtc_state);
->   int intel_vrr_vmin_safe_window_end(const struct intel_crtc_state *crtc_state);
->   
+-- 
+Ville Syrj�l�
+Intel
