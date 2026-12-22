@@ -2,28 +2,63 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6C9606A337
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 16:40:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87770606A31A
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 16:58:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDo8hvGv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2954310ED8A;
-	Tue, 22 Dec 2026 16:40:02 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32B0A10ED8A;
- Tue, 22 Dec 2026 16:40:00 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8333755742307480497=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2121710E5AD;
+	Tue, 22 Dec 2026 16:58:01 +0000 (UTC)
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E345C10EA27
+ for <intel-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 16:57:54 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 8DD3E1A19A1;
+ Tue, 22 Dec 2026 16:57:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 60979602E5;
+ Tue, 22 Dec 2026 16:57:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id E6614103C1215; Tue, 22 Dec 2026 17:57:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1797958668; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=M+dQwGFlfou7t9D3qv74O1QOnJXx3HsO7F5V00j9tps=;
+ b=kDo8hvGvPJH8qpKN+eBd/CHIflLIiMCXDci4B7vEFw6+yMZEPVKBzHPJCz/uOjnyspRDES
+ cNv7bArIabm8nTLWgROnTnBD8bt0IbrzAmjUZlrDG4wdr6fk3Q6rUox+Ox+kxhulXkiSxF
+ X4rYHRAtacDNutNqbgciL94CGDXjiH55Yr1evpEFCOMlHC4E2kroKMKMfdQ803c1259P4U
+ nqWc1OX6M/z4hh6TC40TtU9ils84NISGteFBG5eDzA7g3pqnjy9Gz1+q8yx9Fe5Yt7EvbQ
+ zzgPq12E4PkTujl8ZYXN3cmPS15SssYAjN+DqzCFtFaZtiSzCIeqxZnH7QLj4Q==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/psr=3A_Fix_full_?=
- =?utf-8?q?update_area_with_panel_fitting_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: =?utf-8?q?Jouni_H=C3=B6gander?= <jouni.hogander@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 22 Dec 2026 16:40:00 -0000
-Message-ID: <179795760019.49710.12045980531818355694@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261222141658.2229883-1-jouni.hogander@intel.com>
-In-Reply-To: <20261222141658.2229883-1-jouni.hogander@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 01/10] drm/dp: Move max DPRX link rate helper out of
+ i915
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Mark Yacoub <markyacoub@google.com>, Sean Paul <seanpaul@google.com>, 
+ Manasi Navare <navaremanasi@google.com>, 
+ Drew Davenport <ddavenport@google.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
+References: <20261125-feat_move_i915_helper-v2-0-aa04d39bc415@bootlin.com>
+ <20261125-feat_move_i915_helper-v2-1-aa04d39bc415@bootlin.com>
+Date: Tue, 22 Dec 2026 17:57:35 +0100
+Message-Id: <179795865565.362218.9987237846579725559.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,173 +69,104 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8333755742307480497==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Kory,
 
-== Series Details ==
+> Move the drm_dprx_max_rate() helper from the i915 driver into the
+> generic DRM helpers. It returns the maximum DPRX link rate, either from
+> the DP tunnel capabilities when bandwidth allocation is enabled or from
+> the DPCD DP_MAX_LINK_RATE register.
+>
+> Keep the Intel eDP HBR2 limitation quirk handling in the driver.
+>
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+>
+> diff --git a/drivers/gpu/drm/display/drm_dp_helper.c b/drivers/gpu/drm/display/drm_dp_helper.c
+> index c22a62169920..b090769071a4 100644
+> --- a/drivers/gpu/drm/display/drm_dp_helper.c
+> +++ b/drivers/gpu/drm/display/drm_dp_helper.c
+> @@ -37,6 +37,7 @@
+>
+>  #include <drm/display/drm_dp_helper.h>
+>  #include <drm/display/drm_dp_mst_helper.h>
+> +#include <drm/display/drm_dp_tunnel.h>
 
-Series: drm/i915/psr: Fix full update area with panel fitting (rev2)
-URL   : https://patchwork.freedesktop.org/series/181206/
-State : success
+Looks like this patch is making drm_dp_helper depend on drm_dp_tunnel in
+the code, but not in Kconfig. Did you try an allmodconfig build?
 
-== Summary ==
+Also, there is already the reverse dependency in Kconfig:
 
-CI Bug Log - changes from CI_DRM_19806 -> Patchwork_181206v2
-====================================================
+  config DRM_DISPLAY_DP_TUNNEL
+          bool
+          select DRM_DISPLAY_DP_HELPER
 
-Summary
--------
+So I think this patch would create a circular dependency, no?
 
-  **SUCCESS**
+>  #include <drm/drm_edid.h>
+>  #include <drm/drm_fixed.h>
+>  #include <drm/drm_print.h>
+> @@ -4912,3 +4913,13 @@ int drm_dp_max_dprx_data_rate(int max_link_rate, int max_lanes)
+>  				  1000000 * 8);
+>  }
+>  EXPORT_SYMBOL(drm_dp_max_dprx_data_rate);
+> +
+> +int drm_dprx_max_rate(const struct drm_dp_tunnel *tunnel,
+> +		      const u8 dpcd[DP_RECEIVER_CAP_SIZE])
+> +{
+> +	if (tunnel && drm_dp_tunnel_bw_alloc_is_enabled(tunnel))
+> +		return drm_dp_tunnel_max_dprx_rate(tunnel);
+> +	else
+> +		return drm_dp_bw_code_to_link_rate(dpcd[DP_MAX_LINK_RATE]);
+> +}
+> +EXPORT_SYMBOL_GPL(drm_dprx_max_rate);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+> index ef164a797618..96379c18b8cd 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -159,28 +159,6 @@ int intel_dp_link_symbol_clock(int rate)
+>  	return DIV_ROUND_CLOSEST(rate * 10, intel_dp_link_symbol_size(rate));
+>  }
+>
+> -static int max_dprx_rate(struct intel_dp *intel_dp)
+> -{
+> -	struct intel_display *display = to_intel_display(intel_dp);
+> -	int max_rate;
+> -
+> -	if (intel_dp_tunnel_bw_alloc_is_enabled(intel_dp))
+> -		max_rate = drm_dp_tunnel_max_dprx_rate(intel_dp->tunnel);
+> -	else
+> -		max_rate = drm_dp_bw_code_to_link_rate(intel_dp->dpcd[DP_MAX_LINK_RATE]);
+> -
+> -	/*
+> -	 * Some platforms + eDP panels may not reliably support HBR3
+> -	 * due to signal integrity limitations, despite advertising it.
+> -	 * Cap the link rate to HBR2 to avoid unstable configurations for the
+> -	 * known machines.
+> -	 */
+> -	if (intel_dp_is_edp(intel_dp) && intel_has_quirk(display, QUIRK_EDP_LIMIT_RATE_HBR2))
+> -		max_rate = min(max_rate, 540000);
+> -
+> -	return max_rate;
+> -}
 
-  No regressions found.
+It would be nice to split this in two: move the code to dp_helper with
+minimal changes to intel_dp.c, then inline max_dprx_rate() into the
+caller. This would make the diff more readable.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/index.html
+Otherwise looks good.
 
-Participating hosts (40 -> 39)
-------------------------------
+Luca
 
-  Missing    (1): bat-dg2-13 
+-- 
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-Known issues
-------------
-
-  Here are the changes found in Patchwork_181206v2 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@kms_pm_rpm@basic-pci-d3-state:
-    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@kms_pm_rpm@basic-pci-d3-state.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/bat-rpls-4/igt@kms_pm_rpm@basic-pci-d3-state.html
-
-  
-#### Possible fixes ####
-
-  * igt@i915_selftest@live:
-    - fi-bsw-nick:        [ABORT][3] ([i915#17881] / [i915#18069]) -> [PASS][4]
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/fi-bsw-nick/igt@i915_selftest@live.html
-
-  * igt@i915_selftest@live@hangcheck:
-    - fi-bsw-nick:        [ABORT][5] ([i915#18069]) -> [PASS][6]
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][7] ([i915#13400]) -> [PASS][8]
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@vgem_basic@unload.html
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
-  [i915#18069]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19806 -> Patchwork_181206v2
-
-  CI-20190529: 20190529
-  CI_DRM_19806: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9260: 9260
-  Patchwork_181206v2: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/index.html
-
---===============8333755742307480497==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/psr: Fix full update area with panel fitting (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/181206/">https://patchwork.freedesktop.org/series/181206/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19806 -&gt; Patchwork_181206v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_181206v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@kms_pm_rpm@basic-pci-d3-state:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/bat-rpls-4/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live:</p>
-<ul>
-<li>fi-bsw-nick:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/fi-bsw-nick/igt@i915_selftest@live.html">PASS</a></li>
-</ul>
-</li>
-<li>
-<p>igt@i915_selftest@live@hangcheck:</p>
-<ul>
-<li>fi-bsw-nick:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html">PASS</a></li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_181206v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19806 -&gt; Patchwork_181206v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19806: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9260: 9260<br />
-  Patchwork_181206v2: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============8333755742307480497==--
