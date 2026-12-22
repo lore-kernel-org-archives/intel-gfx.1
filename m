@@ -2,50 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8982C606A31A
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06575606A333
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FE/5beSI
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HzNpzzeC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C33C010FBE7;
-	Tue, 22 Dec 2026 18:31:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0E7510E56F;
+	Tue, 22 Dec 2026 18:31:56 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C569010FBC3;
- Tue, 22 Dec 2026 18:31:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F90689EFF;
+ Tue, 22 Dec 2026 18:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964298; x=1829500298;
+ t=1797964308; x=1829500308;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=mjeMa+EbaEXMSlPN913tlCvUy9HL4xMbB4PisFFHr1E=;
- b=FE/5beSI0kz8VHBun5jbyHMw6FTn41BYF1d+JTlGgq1JRSLddxFDQo5E
- rxNTYevDzdJ1QH6Fi/VNKPGri7sJWs/zLwJeSFca0V55dBg2cmxiNO1gi
- caH9+oRLFeNwo7pZqZkwgPjoQuZqcZbBc+BhyU+7dTEcrExI+DkmPtGci
- bJ1NdOudr+dDVK7JLAIipG5kLJjL/Nemob8aE4YVtIJact9tmnR2AEOoI
- 5P33JtP06S6gG/MHTAfeQhD5usZPSWvAtPaJxYmdaUv9G3a4womLH+M7G
- x+3bJ/mpdNye1++I/ezgs0NH0pgELB2KOxodftuiKjhKFSzhBfRKnOKLl Q==;
-X-CSE-ConnectionGUID: 3q77lmsZR9+D6lv8oXmaLQ==
-X-CSE-MsgGUID: qgs8wfUoQra4z9IGBRGmkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041057"
+ bh=keEkns/VbLlFzKSAdSjedqg6580YtehAGoG6AHA5dLQ=;
+ b=HzNpzzeCVPXZi4ZLjB0Xg46CxHwQkEczZMiD1fZg+MRggvEC+26L8t7t
+ ilvXogCdas3+QD0sXMS8csXUq+k2zIphOkeKglraTNVbsFDx1ZPXPRkHm
+ SyBt1Uih3v3MjUAHruCEogaXYG//pS4uJ1AY96Z3Wx0EIFGUDl6RUxiAL
+ Lwql5s/6fkVbskaj4BkZS1fkrTx9jejVIHW9IG1xdV/tmxeVm961EsVYw
+ ZR/Q9JiLD9Bfx3+ZHtoOW3DjamR+mpZ/OATQgKXIUuGmHdO6DVtY8f5ab
+ ro4nOdCDGmulNFFkAPiTrFSTC2mT9yLsqBH+X7+AuepZvsVLNJnFJaeFf w==;
+X-CSE-ConnectionGUID: jto30IfOQ72swta/SN0pZw==
+X-CSE-MsgGUID: Tm3d9Kv7QmisHizNv2kvtA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041088"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041057"
+   d="scan'208";a="7041088"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:31:37 -0800
-X-CSE-ConnectionGUID: 5I4Urj/6QmiCJtggIbvEog==
-X-CSE-MsgGUID: wFuQRQIbQNWoO5t55KQwOQ==
+ 22 Dec 2026 10:31:48 -0800
+X-CSE-ConnectionGUID: 9Dq5xyhRS3KVlrXdbL2ejQ==
+X-CSE-MsgGUID: vyZI5WE7TFOcdcP6lhZ38g==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16243999"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244045"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:35 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:46 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 06/20] drm/i915/alpm: alpm_init() for DP2.1
-Date: Wed, 23 Dec 2026 00:00:12 +0530
-Message-ID: <20261222183110.3466923-7-animesh.manna@intel.com>
+Subject: [PATCH v8 10/20] drm/i915/alpm: Modify AUX_LESS_WAKE_TIME bitfield
+ for Xe3p
+Date: Wed, 23 Dec 2026 00:00:16 +0530
+Message-ID: <20261222183110.3466923-11-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -72,121 +73,102 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Initialize ALPM for DP2.1 and separate out ALPM mutex-init
-from alpm-init.
+The AUX_LESS_WAKE_TIME bitfield in ALPM_CTL is widened from 6 bits to
+8 bits starting from Xe3p (display version 35). Add the register mask
+and field macro for the wider bitfield and program the wake time using
+the appropriate macro based on the display version. Also use the wider
+limit when validating the computed wake lines and for the safest params
+fallback.
 
-v2: Separate out mutex-init. [Jani]
-v3: Refactor further to avoid DISPLAY_VER check in multiple places. [Jani]
-v4: Cosmetic changes. [Suraj]
-v5: Reset alpm_dpcd and simplify source-supported check.
-v6: Drop display-version check for eDP for backward compatible.
-v7:
-- Read ALPM DPCD in detect only for DP, eDP already does it. [Jouni]
-- Move source-supported check into intel_alpm_init/_dpcd(). [Jouni]
-- Check source support instead of sink caps in intel_alpm_disable()
-  as alpm_dpcd is reset on disconnect before the CRTC is disabled.
-  [Sashiko]
+v2: Modify AUX_LESS_WAKE_TIME bitfield for xe3lpd. [Suraj]
+v3: Separate out AUX_LESS_WAKE_TIME bitfield change into its own
+patch. [Jouni]
+v4: Use the wider bitfield limit in aux-less wake time computation
+and safest params. [Jouni, sashiko]
+v5:
+- Display version 35 is Xe3p, not xe3lpd. Fix the naming in the
+  commit message and in the macros. [Suraj]
+- Use REG_FIELD_MAX() for the aux-less wake lines limit. [Jouni]
 
+Bspec: 71477
 Cc: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
 Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 19 ++++++++++++++++++-
- drivers/gpu/drm/i915/display/intel_dp.c   |  9 ++++++---
- 2 files changed, 24 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c     | 22 +++++++++++++++----
+ drivers/gpu/drm/i915/display/intel_psr_regs.h |  2 ++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index fed7c6224a60..a1d2e957a238 100644
+index 571f1641f194..d1911aa4d70b 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -44,11 +44,21 @@ bool intel_alpm_is_alpm_aux_less(struct intel_dp *intel_dp,
- 		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp));
+@@ -220,6 +220,14 @@ static int _lnl_compute_aux_less_wake_time(struct intel_dp *intel_dp,
+ 			    establishment_period, 1000);
  }
  
-+static bool intel_alpm_source_supported(struct intel_dp *intel_dp)
++static int get_aux_less_wake_lines_max(struct intel_display *display)
 +{
-+	struct intel_display *display = to_intel_display(intel_dp);
++	if (DISPLAY_VER(display) >= 35)
++		return REG_FIELD_MAX(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P);
 +
-+	return intel_dp_is_edp(intel_dp) || DISPLAY_VER(display) >= 35;
++	return REG_FIELD_MAX(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK);
 +}
 +
- int intel_alpm_init_dpcd(struct intel_dp *intel_dp)
- {
- 	u8 dpcd;
- 	int ret;
+ static int
+ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ 				  struct intel_crtc_state *crtc_state)
+@@ -236,7 +244,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
  
-+	if (!intel_alpm_source_supported(intel_dp))
-+		return 0;
-+
- 	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, DP_RECEIVER_ALPM_CAP, &dpcd);
- 	if (ret < 0)
- 		return ret;
-@@ -60,6 +70,9 @@ int intel_alpm_init_dpcd(struct intel_dp *intel_dp)
+ 	lfps_half_cycle = get_lfps_half_cycle_clocks(crtc_state);
  
- void intel_alpm_init(struct intel_dp *intel_dp)
- {
-+	if (!intel_alpm_source_supported(intel_dp))
-+		return;
-+
- 	mutex_init(&intel_dp->alpm.lock);
- 	intel_dp->alpm.transcoder = INVALID_TRANSCODER;
- }
-@@ -754,7 +767,11 @@ void intel_alpm_disable(struct intel_dp *intel_dp)
- 	struct intel_display *display = to_intel_display(intel_dp);
- 	enum transcoder cpu_transcoder;
+-	if (aux_less_wake_lines > ALPM_CTL_AUX_LESS_WAKE_TIME_MASK ||
++	if (aux_less_wake_lines > get_aux_less_wake_lines_max(display) ||
+ 	    silence_period < 1 ||
+ 	    silence_period > PORT_ALPM_CTL_SILENCE_PERIOD_MASK + 1 ||
+ 	    lfps_half_cycle < 1 ||
+@@ -244,7 +252,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ 		return false;
  
--	if (DISPLAY_VER(display) < 20 || !intel_dp->alpm_dpcd)
-+	/*
-+	 * Don't check sink ALPM caps here, they are reset on disconnect
-+	 * before the CRTC is disabled.
-+	 */
-+	if (DISPLAY_VER(display) < 20 || !intel_alpm_source_supported(intel_dp))
- 		return;
+ 	if (display->params.psr_safest_params)
+-		aux_less_wake_lines = ALPM_CTL_AUX_LESS_WAKE_TIME_MASK;
++		aux_less_wake_lines = get_aux_less_wake_lines_max(display);
  
- 	mutex_lock(&intel_dp->alpm.lock);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 4e8133966556..35361b85468b 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -6661,6 +6661,7 @@ intel_dp_detect(struct drm_connector *_connector,
- 		connector->dp.panel_replay_caps.su_support = false;
- 		connector->dp.panel_replay_caps.dsc_support =
- 			INTEL_DP_PANEL_REPLAY_DSC_NOT_SUPPORTED;
-+		intel_dp->alpm_dpcd = 0;
- 
- 		intel_dp_mst_disconnect(intel_dp);
- 
-@@ -6683,8 +6684,10 @@ intel_dp_detect(struct drm_connector *_connector,
- 	if (ret == 1)
- 		connector->base.epoch_counter++;
- 
--	if (!intel_dp_is_edp(intel_dp))
-+	if (!intel_dp_is_edp(intel_dp)) {
-+		intel_alpm_init_dpcd(intel_dp);
- 		intel_psr_init_dpcd(intel_dp, connector);
-+	}
- 
- 	intel_dp_detect_dsc_caps(intel_dp, connector);
- 
-@@ -7335,8 +7338,6 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
+ 	crtc_state->alpm_state.aux_less_wake_lines = aux_less_wake_lines;
+ 	crtc_state->alpm_state.silence_period_sym_clocks = silence_period;
+@@ -635,10 +643,16 @@ static void lnl_alpm_configure(struct intel_dp *intel_dp,
+ 	 * check panel support at this point.
  	 */
- 	intel_hpd_enable_detection(encoder);
- 
--	intel_alpm_init(intel_dp);
--
- 	/* Cache DPCD and EDID for edp. */
- 	has_dpcd = intel_edp_init_dpcd(intel_dp, connector);
- 
-@@ -7552,6 +7553,8 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
- 
- 	intel_psr_init(intel_dp);
- 
-+	intel_alpm_init(intel_dp);
+ 	if (intel_alpm_is_alpm_aux_less(intel_dp, crtc_state)) {
++		int wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
 +
- 	return true;
+ 		alpm_ctl = ALPM_CTL_ALPM_ENABLE |
+ 			ALPM_CTL_ALPM_AUX_LESS_ENABLE |
+-			ALPM_CTL_AUX_LESS_SLEEP_HOLD_TIME_50_SYMBOLS |
+-			ALPM_CTL_AUX_LESS_WAKE_TIME(crtc_state->alpm_state.aux_less_wake_lines);
++			ALPM_CTL_AUX_LESS_SLEEP_HOLD_TIME_50_SYMBOLS;
++
++		if (DISPLAY_VER(display) < 35)
++			alpm_ctl |= ALPM_CTL_AUX_LESS_WAKE_TIME(wake_lines);
++		else
++			alpm_ctl |= ALPM_CTL_AUX_LESS_WAKE_TIME_XE3P(wake_lines);
  
- fail:
+ 		if (intel_dp->as_sdp_supported)
+ 			intel_alpm_configure_pr_as_sdp(intel_dp, crtc_state);
+diff --git a/drivers/gpu/drm/i915/display/intel_psr_regs.h b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+index 7241965d8da6..50ed0b5b7ba9 100644
+--- a/drivers/gpu/drm/i915/display/intel_psr_regs.h
++++ b/drivers/gpu/drm/i915/display/intel_psr_regs.h
+@@ -301,7 +301,9 @@
+ #define  ALPM_CTL_EXTENDED_FAST_WAKE_MIN_LINES		5
+ #define  ALPM_CTL_EXTENDED_FAST_WAKE_TIME(lines)	REG_FIELD_PREP(ALPM_CTL_EXTENDED_FAST_WAKE_TIME_MASK, (lines) - ALPM_CTL_EXTENDED_FAST_WAKE_MIN_LINES)
+ #define  ALPM_CTL_AUX_LESS_WAKE_TIME_MASK		REG_GENMASK(5, 0)
++#define  ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P		REG_GENMASK(7, 0)
+ #define  ALPM_CTL_AUX_LESS_WAKE_TIME(val)		REG_FIELD_PREP(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK, val)
++#define  ALPM_CTL_AUX_LESS_WAKE_TIME_XE3P(val)		REG_FIELD_PREP(ALPM_CTL_AUX_LESS_WAKE_TIME_MASK_XE3P, val)
+ 
+ #define _ALPM_CTL2_A	0x60954
+ #define ALPM_CTL2(dev_priv, tran)	_MMIO_TRANS2(dev_priv, tran, _ALPM_CTL2_A)
 -- 
 2.43.0
 
