@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B50606A333
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA41606A31A
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QuAXOnth
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lseW/FWZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7360B10FBB1;
-	Tue, 22 Dec 2026 18:31:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7F6DA10F016;
+	Tue, 22 Dec 2026 18:31:51 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8E35910FBCD;
- Tue, 22 Dec 2026 18:31:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9D30710E56F;
+ Tue, 22 Dec 2026 18:31:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964295; x=1829500295;
+ t=1797964306; x=1829500306;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=Gbbgt1wfnvO3U7rY8BtlopJQGY6Gj9yE7vsFMB+5+cg=;
- b=QuAXOnthMsUJAeqBb3jBKe6aDFKDZQOuCCPWlWD8gj4F1BJ8p676I3Gt
- eFe6/HoDth8PdtbKaqZFIhjWphSuMUKR0eUZFIVIW5hk0BPxflWZNS3qT
- gqyPL5O/yD39q3fbf/Bqx1sE54L4ibG7tl71RFWHYQYMaedORkpJKEChQ
- 3e9imYoIvLBwI+OQHGdMXAKi965jlyvHJ5A2kcCIc1qolOVIvfbkszrda
- FYg8VT+ASntaweeMb5cuKtfvZ91hhX8iqblFAgUDGAl95aaXYP/PPn29l
- s9j+O2abwCPLlHt8hTRB7ProPdkC0W3nDtgmOsdubQsrZ6yc67hCSz73B A==;
-X-CSE-ConnectionGUID: mXDTrYrVQiKgVWaotiUurA==
-X-CSE-MsgGUID: ZPGRRD9CTPal23sUfIUkBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041031"
+ bh=IN/qepbu3LJL3EEmEVR2W30k5mXnMPjLZgQDoYgPIA8=;
+ b=lseW/FWZJuOkRVzy4ujWskBWWGJill2oQ7ZB/wS6EthaaO4XA9e92zkW
+ ZEsc6B1D7UpxI+6NlwbD9D6fL7fMBWa9XoaF7djJU7c9yH1LZuRKfz9X4
+ vnWEgXOFz2177543VaZdlls/DQtNB/Z3c6DSLa5EkoLBDdm4FH3ZFE5RN
+ 9GlVtUR5OLkaIK+NOsw0tfORyMt2BLNKKihuLp2Lp/ZiJTNHNtbJMRRwe
+ xBNcaw8KpHf72MWa6LXjQUKlCf+JvxA5JEZErpxPqIqzaAjId51jVn2Zy
+ tD1ni6Ja65g59KuJeWgr2Ou0mMm0Om8XbTv0+hxw2UcGe2GfaCTCdf+JC A==;
+X-CSE-ConnectionGUID: 0/fnHwF8QjeeeJfVtwyskg==
+X-CSE-MsgGUID: 9C2SbnYJRBGcFDS6XcCUaQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041086"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041031"
+   d="scan'208";a="7041086"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:31:34 -0800
-X-CSE-ConnectionGUID: ezvYRfx8QfiCwDNqfxHC+Q==
-X-CSE-MsgGUID: 1atz08OzQve0IxLXZ8cP1Q==
+ 22 Dec 2026 10:31:45 -0800
+X-CSE-ConnectionGUID: Imb5re0jQdeMkfBhI18woA==
+X-CSE-MsgGUID: CMFXTbEWSTigleqG5g127A==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16243987"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244036"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:33 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:31:43 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 05/20] drm/i915/alpm: Move alpm sink capability readout
- into a separate function
-Date: Wed, 23 Dec 2026 00:00:11 +0530
-Message-ID: <20261222183110.3466923-6-animesh.manna@intel.com>
+Subject: [PATCH v8 09/20] drm/i915/alpm: Auxless wake time calculation for Xe3p
+Date: Wed, 23 Dec 2026 00:00:15 +0530
+Message-ID: <20261222183110.3466923-10-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -72,79 +71,169 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Abstract ALPM DPCD initialization into its own function.
+Add support for auxless waketime calculation for DP2.1 ALPM
+as dependent parameter got changed.
 
-v2:
-- Improve commit description. [Suraj, Jouni]
-- Handle error value of intel_alpm_init_dpcd() with an early exit
-  in intel_edp_init_dpcd(). [Jouni]
+With LTTPRs the minimum establishment period is defined with the max
+silence and LFPS periods, so use those there instead of the periods
+programmed to the PHY. This gives the establishment periods tabulated
+in the DP2.1 spec for 1 to 6 LTTPRs, so a separate table is not needed.
+
+v1: Initial version.
+v2: Use intel_dp_is_uhbr(). [Jani]
 v3:
-- Return int and propagate the original error instead of
-  flattening it to bool. [Jani]
+- Separate out switch to active latency calculation.
+- Use macro definition for ML_PHY_LOCK length. [Suraj]
+v4:
+- Fix 32-bit signed integer overflow. [sashiko]
+- Fix negative return of drm_dp_lttpr_count(). [sashiko]
+- Introduce get_ml_phy_lock_len() and get_dp_link_symbol_size(). [Jouni]
+- Align variable naming with bpec formula of establishment_period. [Jouni]
+v5:
+- Use HAS_LT_PHY() for PHY P2 to P0 latency. [Jouni]
+- Use existing intel_dp_link_symbol_size() instead of a duplicate. [Jouni]
+- Fix tML_PHY_LOCK comments to use Rate Div. [Jouni]
+- Check drm_dp_lttpr_count() return value. [Jouni]
+- Keep num_ml_phy_lock and return establishment period directly. [Jouni]
+v6:
+- Use max silence and LFPS periods for the establishment period with
+  LTTPRs and drop the table based establishment period patch. [Jouni]
 
+Bspec: 71477
 Cc: Jouni Högander <jouni.hogander@intel.com>
-Cc: Jani Nikula <jani.nikula@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 14 ++++++++++++++
- drivers/gpu/drm/i915/display/intel_alpm.h |  1 +
- drivers/gpu/drm/i915/display/intel_dp.c   |  5 +----
- 3 files changed, 16 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c | 84 ++++++++++++++++++++---
+ 1 file changed, 73 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 845c50077608..fed7c6224a60 100644
+index 125cead2b65a..571f1641f194 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -44,6 +44,20 @@ bool intel_alpm_is_alpm_aux_less(struct intel_dp *intel_dp,
- 		(crtc_state->has_lobf && intel_alpm_aux_less_wake_supported(intel_dp));
+@@ -105,28 +105,88 @@ static int get_lfps_cycle_time(const struct intel_crtc_state *crtc_state)
+ 	return tlfps_cycle_min +  (tlfps_cycle_max - tlfps_cycle_min) / 2;
  }
  
-+int intel_alpm_init_dpcd(struct intel_dp *intel_dp)
++static int get_lfps_cycle_max_time(const struct intel_crtc_state *crtc_state)
 +{
-+	u8 dpcd;
-+	int ret;
++	int tlfps_cycle_min, tlfps_cycle_max;
 +
-+	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, DP_RECEIVER_ALPM_CAP, &dpcd);
-+	if (ret < 0)
-+		return ret;
++	get_lfps_cycle_min_max_time(crtc_state, &tlfps_cycle_min,
++				    &tlfps_cycle_max);
 +
-+	intel_dp->alpm_dpcd = dpcd;
-+
-+	return 0;
++	return tlfps_cycle_max;
 +}
 +
- void intel_alpm_init(struct intel_dp *intel_dp)
+ static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
  {
- 	mutex_init(&intel_dp->alpm.lock);
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.h b/drivers/gpu/drm/i915/display/intel_alpm.h
-index f8f605d94f96..1cb226bc342a 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.h
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.h
-@@ -15,6 +15,7 @@ struct intel_connector;
- struct intel_atomic_state;
- struct intel_crtc;
+ 	return get_lfps_cycle_time(crtc_state) * crtc_state->port_clock / 1000 /
+ 		1000 / (2 * LFPS_CYCLE_COUNT);
+ }
  
-+int intel_alpm_init_dpcd(struct intel_dp *intel_dp);
- void intel_alpm_init(struct intel_dp *intel_dp);
- bool intel_alpm_compute_params(struct intel_dp *intel_dp,
- 			       struct intel_crtc_state *crtc_state);
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 183bee3db39c..4e8133966556 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -5111,10 +5111,7 @@ intel_edp_init_dpcd(struct intel_dp *intel_dp, struct intel_connector *connector
- 	 */
- 	intel_dp_init_source_oui(intel_dp);
++#define ML_PHY_LOCK_LEN		252
++#define ML_PHY_LOCK_LEN_UHBR	396
++
+ static int get_tphy2_p2_to_p0(const struct intel_crtc_state *crtc_state)
+ {
+-	return 12 * 1000;
++	struct intel_display *display = to_intel_display(crtc_state);
++
++	return HAS_LT_PHY(display) ? 20 * 1000 : 12 * 1000;
++}
++
++static int get_ml_phy_lock_len(const struct intel_crtc_state *crtc_state)
++{
++	return intel_dp_is_uhbr(crtc_state) ? ML_PHY_LOCK_LEN_UHBR : ML_PHY_LOCK_LEN;
+ }
  
--	/* Read the ALPM DPCD caps */
--	ret = drm_dp_dpcd_read_byte(&intel_dp->aux, DP_RECEIVER_ALPM_CAP,
--				    &intel_dp->alpm_dpcd);
--	if (ret < 0)
-+	if (intel_alpm_init_dpcd(intel_dp))
- 		return false;
+-static int get_establishment_period(const struct intel_crtc_state *crtc_state)
++static int get_establishment_period(struct intel_dp *intel_dp,
++				    const struct intel_crtc_state *crtc_state)
+ {
++	struct intel_display *display = to_intel_display(intel_dp);
+ 	int t1 = 50 * 1000;
+-	int tps4 = 252;
+-	/* port_clock is link rate in 10kbit/s units */
+-	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state->port_clock;
++	/*
++	 * port_clock is link rate in 10kbit/s units, so tML_PHY_LOCK in ns is
++	 * ML_PHY_LOCK Length * Rate Div * 100000 / port_clock
++	 */
++	int tml_phy_lock = get_ml_phy_lock_len(crtc_state) *
++		intel_dp_link_symbol_size(crtc_state->port_clock) * 100000 /
++		crtc_state->port_clock;
++	int lttpr_count = 0;
+ 	int num_ml_phy_lock, tcds;
  
- 	/*
+-	num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_EDP)) {
++		num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
++	} else {
++		num_ml_phy_lock = 7;
++
++		lttpr_count = drm_dp_lttpr_count(intel_dp->lttpr_common_caps);
++		if (lttpr_count < 0) {
++			drm_dbg_kms(display->drm,
++				    "Invalid LTTPR count (%pe), assuming no LTTPR\n",
++				    ERR_PTR(lttpr_count));
++			lttpr_count = 0;
++		}
++	}
++
+ 	tcds = num_ml_phy_lock * tml_phy_lock;
+ 
++	if (lttpr_count > 0) {
++		/*
++		 * tlw and tcs values are taken from DP2.1 spec. The minimum
++		 * establishment period with LTTPRs is defined with the max
++		 * silence and LFPS periods, not the ones programmed to the PHY.
++		 */
++		int tlw = 13000;
++		int tcs = 10000;
++		int tlfps_period = get_lfps_cycle_max_time(crtc_state);
++		int tdcs = SILENCE_PERIOD_MAX_TIME + t1 + tcs +
++			   (lttpr_count - 1) * (tlw + tlfps_period);
++		int tacds = 70000;
++		int tds = 7 * tml_phy_lock;
++
++		/* tdrl is same as tcds */
++		return tlw + tlfps_period + tdcs + tacds +
++		       (lttpr_count - 1) * tds + tcds;
++	}
++
++	/* TODO: Add a check for data realign by DPCD 0x116[3] */
+ 	return SILENCE_PERIOD_TIME + t1 + tcds;
+ }
+ 
+@@ -146,13 +206,15 @@ static int get_establishment_period(const struct intel_crtc_state *crtc_state)
+  * adding the "+ 1" term ensures all ML_PHY_LOCK sequences that start
+  * within the CDS period complete within the CDS period regardless of
+  * entry into the period
+- * tML_PHY_LOCK = TPS4 Length * ( 10 / (Link Rate in MHz) )
+- * TPS4 Length = 252 Symbols
++ * tML_PHY_LOCK = ML_PHY_LOCK Length * ( Rate Div / (Link Rate in Mbps) )
++ * ML_PHY_LOCK Length = 252 symbols for 8b/10b, 396 super symbols for 128b/132b
++ * Rate Div = 10 for 8b/10b, 32 for 128b/132b
+  */
+-static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state *crtc_state)
++static int _lnl_compute_aux_less_wake_time(struct intel_dp *intel_dp,
++					   const struct intel_crtc_state *crtc_state)
+ {
+ 	int tphy2_p2_to_p0 = get_tphy2_p2_to_p0(crtc_state);
+-	int establishment_period = get_establishment_period(crtc_state);
++	int establishment_period = get_establishment_period(intel_dp, crtc_state);
+ 
+ 	return DIV_ROUND_UP(tphy2_p2_to_p0 + get_lfps_cycle_time(crtc_state) +
+ 			    establishment_period, 1000);
+@@ -167,7 +229,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ 		lfps_half_cycle;
+ 
+ 	aux_less_wake_time =
+-		_lnl_compute_aux_less_wake_time(crtc_state);
++		_lnl_compute_aux_less_wake_time(intel_dp, crtc_state);
+ 	aux_less_wake_lines = intel_usecs_to_scanlines(&crtc_state->hw.adjusted_mode,
+ 						       aux_less_wake_time);
+ 	silence_period = get_silence_period_symbols(crtc_state);
 -- 
 2.43.0
 
