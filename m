@@ -2,44 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2AD606A31A
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 17:10:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2h0wmJ9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28204606A31A
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 17:19:34 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A435410FB94;
-	Tue, 22 Dec 2026 17:10:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0BD8A10FB91;
- Tue, 22 Dec 2026 17:10:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E511D44EC8;
- Tue, 22 Dec 2026 17:10:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09FF1F000DC;
- Tue, 22 Dec 2026 17:10:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797959431;
- bh=4ZOIRsp+3xvCTKFJ+Qhv5GO1wr0o/kv+eBM7JRAfCBA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=b2h0wmJ9qZgIrRKgmqjm+g1zl/uBL7EDqVHLTLxtgvP14e1jBgTBW5fC8hflRUlfs
- aKdecCf6u65IfeNilPMA/5pHR968r6KGh0ZqIO6leuOtr6dVPHivjQwjJ4XKESq32V
- zvhgJ2wv/JcjcgjS9HfDGZhKoYHtQ/fK/lHsVtB5lz1/8iMRgsTxrfhn3U9hQVxHtp
- DdVYs+/iLL3m5/PYleLbrTKQ8orqY85z283x0y42cWN8ppXuX0WI841e056HpWXh17
- NQiCAsnbgQIUMBd3onzE/z4hqVwKLwwn1piGE6k6XnySmntzockKExQinzoW8xUQQc
- bOeMK+uk5jbZw==
-Message-ID: <sashiko-outbox-284688@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/pps: Don't use a tiny BIOS power up delay
- before the panel type is known
-To: "Eriksen Xie" <xiaolu.xie@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261222165646.1990539-1-xiaolu.xie@intel.com>
-References: <20261222165646.1990539-1-xiaolu.xie@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id ABA9B10E077;
+	Tue, 22 Dec 2026 17:19:33 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6F17910E077;
+ Tue, 22 Dec 2026 17:19:32 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============5185771610864524223=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:10:31 +0000
+Subject: =?utf-8?q?=E2=9C=97_i915=2ECI=2EBAT=3A_failure_for_drm/i915/vrr=3A_Don=27t_t?=
+ =?utf-8?q?ouch_VRR_timing_registers_on_pre-MTL+HDMI?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Ville Syrjala" <ville.syrjala@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Tue, 22 Dec 2026 17:19:32 -0000
+Message-ID: <179795997244.49710.334164147266282370@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261222144825.18196-1-ville.syrjala@linux.intel.com>
+In-Reply-To: <20261222144825.18196-1-ville.syrjala@linux.intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,85 +34,212 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/i915/pps: pps.initializing cleared too late in
-  intel_pps_init_late()
---
+--===============5185771610864524223==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit 02fc791d3037dc1d78986cd51de9b31c37b35a18
-Author: Eriksen Xie <xiaolu.xie@intel.com>
+== Series Details ==
 
-drm/i915/pps: Don't use a tiny BIOS power up delay before the panel type is=
- known
+Series: drm/i915/vrr: Don't touch VRR timing registers on pre-MTL+HDMI
+URL   : https://patchwork.freedesktop.org/series/182466/
+State : failure
 
-This commit clamps the eDP power up delay to at least the spec limit in
-pps_init_delays() while pps.initializing is set and VBT delays are
-unavailable.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i=
-915/display/intel_pps.c
-> index cb240b7d4acf3..37456924e5ffb 100644
-> --- a/drivers/gpu/drm/i915/display/intel_pps.c
-> +++ b/drivers/gpu/drm/i915/display/intel_pps.c
-> @@ -1583,6 +1583,19 @@ static void pps_init_delays(struct intel_dp *intel=
-_dp)
->  	assign_final(power_cycle);
->  #undef assign_final
-> =20
-> +	/*
-> +	 * The panel specific VBT delays are not available until the panel
-> +	 * type is known, which can require reading the EDID, i.e. powering
-> +	 * up the panel. The delays read out from the PPS registers are only
-> +	 * good for a panel the firmware has powered up itself, some firmware
-> +	 * programs a tiny power up delay. If the panel is off and we have to
-> +	 * power it up for the first AUX access, don't wait less than the spec
-> +	 * limit. intel_pps_init_late() recalculates the delays once the panel
-> +	 * type is known.
-> +	 */
-> +	if (intel_dp->pps.initializing && !pps_delays_valid(&vbt))
-> +		final->power_up =3D max(final->power_up, spec.power_up);
+CI Bug Log - changes from CI_DRM_19806 -> Patchwork_182466v1
+====================================================
 
-[Severity: Medium]
-Does checking intel_dp->pps.initializing here actually prevent the
-spec.power_up clamp from applying during intel_pps_init_late()?
+Summary
+-------
 
-intel_pps_init_late() clears intel_dp->pps.initializing only after
-recalculating the delays, and later callers return early once
-pps_delays_valid(final) is true:
+  **FAILURE**
 
-drivers/gpu/drm/i915/display/intel_pps.c:intel_pps_init_late() {
-	...
-		memset(&intel_dp->pps.pps_delays, 0, sizeof(intel_dp->pps.pps_delays));
-		pps_init_delays(intel_dp);
-		pps_init_registers(intel_dp, false);
+  Serious unknown changes coming with Patchwork_182466v1 absolutely need to be
+  verified manually.
+  
+  If you think the reported changes have nothing to do with the changes
+  introduced in Patchwork_182466v1, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them
+  to document this new failure mode, which will reduce false positives in CI.
 
-		intel_dp->pps.initializing =3D false;
-	...
-}
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/index.html
 
-On systems where VBT eDP PPS delays remain absent after
-intel_bios_init_panel_late() (for example, when BDB_EDP is missing) and
-firmware programmed a shorter delay, intel_pps_init_late() clamps
-final->power_up to the 210 ms spec limit again and writes it to PP_ON.
+Participating hosts (40 -> 39)
+------------------------------
 
-That permanently inflates panel_power_up_delay and the hardware PP_ON
-delay in steady state, adding blocking latency under display->pps.mutex
-on every VDD-on and panel power-on.
+  Missing    (1): bat-dg2-13 
 
-Clearing intel_dp->pps.initializing before pps_init_delays() in
-intel_pps_init_late() would restrict the clamp to initial probe as
-intended.
+Possible new issues
+-------------------
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222165646.1990=
-539-1-xiaolu.xie@intel.com?part=3D1
+  Here are the unknown changes that may have been introduced in Patchwork_182466v1:
+
+### IGT changes ###
+
+#### Possible regressions ####
+
+  * igt@i915_selftest@live@gt_mocs:
+    - bat-arlh-3:         [PASS][1] -> [INCOMPLETE][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-arlh-3/igt@i915_selftest@live@gt_mocs.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-arlh-3/igt@i915_selftest@live@gt_mocs.html
+
+  
+Known issues
+------------
+
+  Here are the changes found in Patchwork_182466v1 that come from known issues:
+
+### IGT changes ###
+
+#### Issues hit ####
+
+  * igt@i915_selftest@live:
+    - bat-arlh-3:         [PASS][3] -> [INCOMPLETE][4] ([i915#16547])
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-arlh-3/igt@i915_selftest@live.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-arlh-3/igt@i915_selftest@live.html
+
+  * igt@kms_pm_rpm@basic-rte:
+    - bat-rpls-4:         [PASS][5] -> [DMESG-WARN][6] ([i915#13400])
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html
+
+  
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][7] ([i915#13400]) -> [PASS][8]
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@vgem_basic@unload.html
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+#### Warnings ####
+
+  * igt@i915_selftest@live@hangcheck:
+    - fi-bsw-nick:        [ABORT][9] ([i915#18069]) -> [ABORT][10] ([i915#17881] / [i915#18069])
+   [9]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html
+   [10]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#16547]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547
+  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
+  [i915#18069]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19806 -> Patchwork_182466v1
+
+  CI-20190529: 20190529
+  CI_DRM_19806: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9260: 9260
+  Patchwork_182466v1: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/index.html
+
+--===============5185771610864524223==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/vrr: Don&#x27;t touch VRR timing registers on pre-MTL+HDMI</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182466/">https://patchwork.freedesktop.org/series/182466/</a></td></tr>
+<tr><td><b>State:</b></td><td>failure</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19806 -&gt; Patchwork_182466v1</h1>
+<h2>Summary</h2>
+<p><strong>FAILURE</strong></p>
+<p>Serious unknown changes coming with Patchwork_182466v1 absolutely need to be<br />
+  verified manually.</p>
+<p>If you think the reported changes have nothing to do with the changes<br />
+  introduced in Patchwork_182466v1, please notify your bug team (I915-ci-infra@lists.freedesktop.org) to allow them<br />
+  to document this new failure mode, which will reduce false positives in CI.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Possible new issues</h2>
+<p>Here are the unknown changes that may have been introduced in Patchwork_182466v1:</p>
+<h3>IGT changes</h3>
+<h4>Possible regressions</h4>
+<ul>
+<li>igt@i915_selftest@live@gt_mocs:<ul>
+<li>bat-arlh-3:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-arlh-3/igt@i915_selftest@live@gt_mocs.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-arlh-3/igt@i915_selftest@live@gt_mocs.html">INCOMPLETE</a></li>
+</ul>
+</li>
+</ul>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_182466v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@i915_selftest@live:</p>
+<ul>
+<li>bat-arlh-3:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-arlh-3/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-arlh-3/igt@i915_selftest@live.html">INCOMPLETE</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16547">i915#16547</a>)</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-rte:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-rpls-4/igt@kms_pm_rpm@basic-rte.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h4>Warnings</h4>
+<ul>
+<li>igt@i915_selftest@live@hangcheck:<ul>
+<li>fi-bsw-nick:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19806/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182466v1/fi-bsw-nick/igt@i915_selftest@live@hangcheck.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19806 -&gt; Patchwork_182466v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19806: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9260: 9260<br />
+  Patchwork_182466v1: 04fe7e13e4a989e268e4c5d590bfff9cca9e64df @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============5185771610864524223==--
