@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB1A606A31A
-	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8884606A333
+	for <intel-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Uaa6d6p7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A8420iTe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1257010FC0B;
-	Tue, 22 Dec 2026 18:32:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C8CAE10FC0C;
+	Tue, 22 Dec 2026 18:32:13 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1798010F027;
- Tue, 22 Dec 2026 18:32:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C70DB10FC04;
+ Tue, 22 Dec 2026 18:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797964324; x=1829500324;
+ t=1797964327; x=1829500327;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=32cYiNr/g4+CGWjb9ElbHSpO7Zf9scTyFCvpxhFfoq8=;
- b=Uaa6d6p7x/FI6B5YhHFw6DiZcMEraVx+TOAnZ0QsyiDv6hhDVFAv9f1M
- vrl8dEbSbkApM0RqxR7M2FVGkZNiEpPzlql9MobfKK88uYT1mfpi13R+1
- YXk4DcM7BFJUsX6/gOaW9mk8YZxK7gve8/7/zdh+4pbtytnUOtEhMVxKy
- RSCXOmFnDh49TwhxwZ80Loz9lK17OUpZz+5/vWqmei7HnBI7XJsYKOT0h
- caxCkEhfu1+sdRjRTrGjdfNhNr6QQk3a1xUla93OYglqfOLGkur269NyX
- bHc9kdLiXNa7ogZQu+ipjtNBiMO0eNK322uCLigBFxKttY9ETxDOA9lgC A==;
-X-CSE-ConnectionGUID: uPAurVNVSCOb7663rY9jtA==
-X-CSE-MsgGUID: XFmQEQ1nT8aNO3plLpX/+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041150"
+ bh=Sot/j41V4kuFPJD8xFWOENVgLrDWpMfodMI4H7Uvnjs=;
+ b=A8420iTeiyNmWkKYWnsC5sM6TjN1baoyCB6kb4MvXy/vBP4MgcRvp8ED
+ OF1fgNhQq+W1+DN56p+3UHKC8kD9ee+MmkZM/8uFUqY7c+m+ebR4nzl/H
+ 6rRVCdkGN6AnmMCok4l+9HcINZnMicyEWFTMaG4l82dsIFVhkeOneFQ+d
+ 9QzGmoX701yXSq47wvvBqGdinxmhL6arPhGgmjhOg4pnfEVq/Z/F3z28g
+ NtU7kEh9IFzN+YfjIH1ENjjjtPO76Z0YZyXAbxkkLmdbWnLDBws0L8xdA
+ Eb8NXezRQnN/B64xPJl8NUDgHodO1srjEfmhU8dG8HD5FkrHcXxnVriR5 A==;
+X-CSE-ConnectionGUID: Wgo3OWsdR4+v94L12KV9HQ==
+X-CSE-MsgGUID: g5ayjbYtTGyfFzcR0Ekpkg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7041168"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7041150"
+   d="scan'208";a="7041168"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 10:32:04 -0800
-X-CSE-ConnectionGUID: Tbx9+3wzRSi0rjQnIT2vIg==
-X-CSE-MsgGUID: urHi4F3LS42XDwmrpaY4eQ==
+ 22 Dec 2026 10:32:06 -0800
+X-CSE-ConnectionGUID: /7WoPqiST3eut1sK/TIt9g==
+X-CSE-MsgGUID: 5Hm0WkB/SFmmgGNm02lZDw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244182"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="16244200"
 Received: from srr4-3-linux-101-amanna.iind.intel.com ([10.190.238.88])
- by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:32:02 -0800
+ by fmviesa001.fm.intel.com with ESMTP; 22 Dec 2026 10:32:05 -0800
 From: Animesh Manna <animesh.manna@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org
 Cc: jouni.hogander@intel.com, jani.nikula@intel.com, suraj.kandpal@intel.com,
  Animesh Manna <animesh.manna@intel.com>
-Subject: [PATCH v8 16/20] drm/i915/alpm: Compute and program switch to active
- latency
-Date: Wed, 23 Dec 2026 00:00:22 +0530
-Message-ID: <20261222183110.3466923-17-animesh.manna@intel.com>
+Subject: [PATCH v8 17/20] drm/i915/alpm: Replace is_edp() with
+ alpm_is_possible()
+Date: Wed, 23 Dec 2026 00:00:23 +0530
+Message-ID: <20261222183110.3466923-18-animesh.manna@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222183110.3466923-1-animesh.manna@intel.com>
 References: <20261222183110.3466923-1-animesh.manna@intel.com>
@@ -68,120 +68,139 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Program the ALPM switch to active latency into ALPM_CTL2. For UHBR link
-rates the latency is derived from the link symbol clock and converted to
-scanlines, for non-UHBR rates it is zero.
+Add a separate alpm_is_possible() which will check for alpm
+capability from dpcd info.
 
-v2: Use macro instead of magic number wherever possible. [Jouni]
+ALPM is possible if the sink supports AUX-wake or AUX-less ALPM. With
+LTTPRs present only AUX-less ALPM is possible, so both the sink and the
+LTTPRs must support AUX-less ALPM.
+
+DP2.1 ALPM is not supported on UHBR (128b/132b) link rates on the NVL
+platform. Report ALPM as not possible in intel_alpm_is_possible() for
+external DP running at a UHBR rate on display version 35, so that ALPM
+and the features relying on it are not enabled in that case. eDP is
+excluded so eDP ALPM keeps working at any link rate.
+
+LOBF enable is only called based on has_lobf in the crtc state, which is
+computed using alpm_is_possible(), so drop the capability check from
+there.
+
+LOBF disable is called for the encoders of the new crtc state, which may
+differ from the encoder LOBF was enabled on. alpm.lock is initialized
+only if the source supports ALPM, so check the source support there
+instead of is_edp() to avoid locking an uninitialized mutex. The sink
+capabilities are not checked, as they are reset on hot-unplug before
+LOBF is disabled and checking them would leave ALPM_CTL enabled.
+
+v2: Drop DISPLAY_VER() check as intel_alpm_source_supported
+already checking and populating dpcd info. [Jouni]
 v3:
-- Use intel_dp_link_symbol_clock(). [Jouni]
-- Fix switch to active time which was 32 times too long as the symbol
-  clock already accounts for the 32 bits per symbol. [sashiko]
-- Round the switch to active time up to microseconds. [sashiko]
-- Check the switch to active latency fits into ALPM_CTL2. [sashiko]
+- Check ALPM capability bits of sink and LTTPR. [sashiko]
+- Drop alpm_is_possible() check from LOBF enable/disable. [Jouni, sashiko]
+v4:
+- Squash "Disallow ALPM for UHBR link rate" to avoid allowing ALPM on
+  UHBR link rates in between. [Jouni]
+- Check source ALPM support in LOBF disable to avoid locking an
+  uninitialized alpm.lock. [sashiko]
 
 Cc: Jouni Högander <jouni.hogander@intel.com>
 Signed-off-by: Animesh Manna <animesh.manna@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c     | 35 +++++++++++++++++--
- .../drm/i915/display/intel_display_types.h    |  1 +
- 2 files changed, 34 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_alpm.c | 41 +++++++++++++++++++----
+ drivers/gpu/drm/i915/display/intel_alpm.h |  2 ++
+ 2 files changed, 37 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 4a8b6283df48..fd929e384f81 100644
+index fd929e384f81..8ba7809c2357 100644
 --- a/drivers/gpu/drm/i915/display/intel_alpm.c
 +++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -252,6 +252,31 @@ static int get_establishment_period(struct intel_dp *intel_dp,
- 	return SILENCE_PERIOD_TIME + t1 + tcds;
+@@ -102,6 +102,32 @@ void intel_alpm_init(struct intel_dp *intel_dp)
+ 	intel_dp->alpm.transcoder = INVALID_TRANSCODER;
  }
  
-+static int get_switch_to_active(const struct intel_crtc_state *crtc_state)
++bool intel_alpm_is_possible(struct intel_dp *intel_dp,
++			    const struct intel_crtc_state *crtc_state)
 +{
-+	int switch_to_active;
++	struct intel_display *display = to_intel_display(intel_dp);
++	u8 lttpr_alpm_caps;
 +
-+	if (intel_dp_is_uhbr(crtc_state)) {
-+		/* link symbol clock (fLink / 32) in kHz */
-+		int symbol_clock = intel_dp_link_symbol_clock(crtc_state->port_clock);
++	if (!(intel_dp->alpm_dpcd & (DP_ALPM_CAP | DP_ALPM_AUX_LESS_CAP)))
++		return false;
 +
-+		/*
-+		 * tSwitch to Active = 32 * (ML_PHY_LOCK Length + 3 + 64) / fLink
-+		 *		     = (ML_PHY_LOCK Length + 3 + 64) / symbol clock
-+		 *
-+		 * The "+ 3" term is the trailing zero padding after the
-+		 * POST_LT_SCRAMBLER_RESET, the "+ 64" term represents the MTP
-+		 * time slots. The result is rounded up to microseconds.
-+		 */
-+		switch_to_active = DIV_ROUND_UP((ML_PHY_LOCK_LEN_UHBR + 3 + 64) * 1000,
-+						symbol_clock);
-+	} else {
-+		switch_to_active = 0;
-+	}
++	/* DP2.1 ALPM is not supported on UHBR (128b/132b) link rates on NVL. */
++	if (DISPLAY_VER(display) == 35 && !intel_dp_is_edp(intel_dp) &&
++	    intel_dp_is_uhbr(crtc_state))
++		return false;
 +
-+	return switch_to_active;
++	if (drm_dp_lttpr_count(intel_dp->lttpr_common_caps) <= 0)
++		return true;
++
++	/* With LTTPRs only AUX-less ALPM is possible and LTTPRs must support it */
++	lttpr_alpm_caps =
++		intel_dp->lttpr_common_caps[DP_LTTPR_ALPM_CAPABILITIES -
++					    DP_LT_TUNABLE_PHY_REPEATER_FIELD_DATA_STRUCTURE_REV];
++
++	return intel_alpm_aux_less_wake_supported(intel_dp) &&
++	       lttpr_alpm_caps & DP_LTTPR_AUX_LESS_ALPM_SUPPORTED;
 +}
 +
- /*
-  * AUX-Less Wake Time = CEILING( ((PHY P2 to P0) + tLFPS_Period, Max+
-  * tSilence, Max+ tPHY Establishment + tCDS) / tline)
-@@ -298,7 +323,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+ static int get_silence_period_symbols(const struct intel_crtc_state *crtc_state)
  {
- 	struct intel_display *display = to_intel_display(intel_dp);
- 	int aux_less_wake_time, aux_less_wake_lines, silence_period,
--		lfps_half_cycle;
-+		lfps_half_cycle, switch_to_active_lines;
+ 	return SILENCE_PERIOD_TIME * intel_dp_link_symbol_clock(crtc_state->port_clock) /
+@@ -545,7 +571,7 @@ void intel_alpm_lobf_compute_config(struct intel_dp *intel_dp,
+ 	if (intel_dp->alpm.sink_alpm_error)
+ 		return;
  
- 	aux_less_wake_time =
- 		_lnl_compute_aux_less_wake_time(intel_dp, crtc_state);
-@@ -308,11 +333,15 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
+-	if (!intel_dp_is_edp(intel_dp))
++	if (!intel_alpm_is_possible(intel_dp, crtc_state))
+ 		return;
  
- 	lfps_half_cycle = get_lfps_half_cycle_clocks(crtc_state);
+ 	if (DISPLAY_VER(display) < 20)
+@@ -837,7 +863,12 @@ void intel_alpm_lobf_disable(const struct intel_crtc_state *new_crtc_state)
  
-+	switch_to_active_lines = intel_usecs_to_scanlines(&crtc_state->hw.adjusted_mode,
-+							  get_switch_to_active(crtc_state));
-+
- 	if (aux_less_wake_lines > get_aux_less_wake_lines_max(display) ||
- 	    silence_period < 1 ||
- 	    silence_period > PORT_ALPM_CTL_SILENCE_PERIOD_MASK + 1 ||
- 	    lfps_half_cycle < 1 ||
--	    lfps_half_cycle > PORT_ALPM_LFPS_CTL_LAST_LFPS_HALF_CYCLE_DURATION_MASK + 1)
-+	    lfps_half_cycle > PORT_ALPM_LFPS_CTL_LAST_LFPS_HALF_CYCLE_DURATION_MASK + 1 ||
-+	    switch_to_active_lines > REG_FIELD_MAX(ALPM_CTL2_SWITCH_TO_ACTIVE_LATENCY_MASK))
- 		return false;
+ 		intel_dp = enc_to_intel_dp(encoder);
  
- 	if (display->params.psr_safest_params)
-@@ -321,6 +350,7 @@ _lnl_compute_aux_less_alpm_params(struct intel_dp *intel_dp,
- 	crtc_state->alpm_state.aux_less_wake_lines = aux_less_wake_lines;
- 	crtc_state->alpm_state.silence_period_sym_clocks = silence_period;
- 	crtc_state->alpm_state.lfps_half_cycle_num_of_syms = lfps_half_cycle;
-+	crtc_state->alpm_state.switch_to_active = switch_to_active_lines;
+-		if (!intel_dp_is_edp(intel_dp))
++		/*
++		 * alpm.lock is initialized only if the source supports ALPM.
++		 * Don't check sink ALPM caps here, they are reset on disconnect
++		 * before LOBF is disabled.
++		 */
++		if (!intel_alpm_source_supported(intel_dp))
+ 			continue;
  
- 	return true;
+ 		mutex_lock(&intel_dp->alpm.lock);
+@@ -878,10 +909,8 @@ void intel_alpm_lobf_enable(const struct intel_crtc_state *new_crtc_state)
+ 
+ 		intel_dp = enc_to_intel_dp(encoder);
+ 
+-		if (intel_dp_is_edp(intel_dp)) {
+-			intel_alpm_enable_sink(intel_dp, new_crtc_state);
+-			intel_alpm_configure(intel_dp, new_crtc_state);
+-		}
++		intel_alpm_enable_sink(intel_dp, new_crtc_state);
++		intel_alpm_configure(intel_dp, new_crtc_state);
+ 	}
  }
-@@ -739,6 +769,7 @@ static void lnl_alpm_configure(struct intel_dp *intel_dp,
- 		lttpr_count = 0;
  
- 	alpm_ctl2 = ALPM_CTL2_NUMBER_OF_LTTPR(lttpr_count);
-+	alpm_ctl2 |= ALPM_CTL2_SWITCH_TO_ACTIVE_LATENCY(crtc_state->alpm_state.switch_to_active);
+diff --git a/drivers/gpu/drm/i915/display/intel_alpm.h b/drivers/gpu/drm/i915/display/intel_alpm.h
+index 1cb226bc342a..24c319bc5eff 100644
+--- a/drivers/gpu/drm/i915/display/intel_alpm.h
++++ b/drivers/gpu/drm/i915/display/intel_alpm.h
+@@ -17,6 +17,8 @@ struct intel_crtc;
  
- 	intel_de_write(display, ALPM_CTL2(display, cpu_transcoder), alpm_ctl2);
- 	intel_de_write(display, ALPM_CTL(display, cpu_transcoder), alpm_ctl);
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index b173ce69fc6a..c478bf6b7e92 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -1472,6 +1472,7 @@ struct intel_crtc_state {
- 		u8 aux_less_wake_lines;
- 		u8 silence_period_sym_clocks;
- 		u8 lfps_half_cycle_num_of_syms;
-+		int switch_to_active;
- 	} alpm_state;
- 
- 	/* to track changes in plane color blocks */
+ int intel_alpm_init_dpcd(struct intel_dp *intel_dp);
+ void intel_alpm_init(struct intel_dp *intel_dp);
++bool intel_alpm_is_possible(struct intel_dp *intel_dp,
++			    const struct intel_crtc_state *crtc_state);
+ bool intel_alpm_compute_params(struct intel_dp *intel_dp,
+ 			       struct intel_crtc_state *crtc_state);
+ void intel_alpm_lobf_compute_config(struct intel_dp *intel_dp,
 -- 
 2.43.0
 
