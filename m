@@ -2,28 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA632606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F553606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 03:50:29 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66F5310E119;
-	Wed, 23 Dec 2026 03:23:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C724910E0C0;
+	Wed, 23 Dec 2026 03:50:28 +0000 (UTC)
 Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AB68410E119;
- Wed, 23 Dec 2026 03:23:09 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DBED810E0C0;
+ Wed, 23 Dec 2026 03:50:27 +0000 (UTC)
 Content-Type: multipart/alternative;
- boundary="===============0661825170571839058=="
+ boundary="===============4883979100974359183=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/xe=3A_Fix_binding_a_D?=
- =?utf-8?q?ONTNEED_VMA_whose_BO_has_no_pages?=
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Use_c?=
+ =?utf-8?q?rtc-=3Epipe_for_pmdemand_port_clock_readout?=
 From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+To: "Arun R Murthy" <arun.r.murthy@intel.com>
 Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 23 Dec 2026 03:23:09 -0000
-Message-ID: <179799618969.52214.6074185221764612431@4e37c511c3a2>
+Date: Wed, 23 Dec 2026 03:50:27 -0000
+Message-ID: <179799782789.52213.7672807089166676258@4e37c511c3a2>
 X-Patchwork-Hint: ignore
-References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
-In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+References: <20261223030124.3789228-1-arun.r.murthy@intel.com>
+In-Reply-To: <20261223030124.3789228-1-arun.r.murthy@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -42,20 +42,20 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0661825170571839058==
+--===============4883979100974359183==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
 == Series Details ==
 
-Series: drm/xe: Fix binding a DONTNEED VMA whose BO has no pages
-URL   : https://patchwork.freedesktop.org/series/182524/
+Series: drm/i915/display: Use crtc->pipe for pmdemand port clock readout
+URL   : https://patchwork.freedesktop.org/series/182530/
 State : success
 
 == Summary ==
 
-CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182524v1
+CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182530v1
 ====================================================
 
 Summary
@@ -65,7 +65,7 @@ Summary
 
   No regressions found.
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/index.html
 
 Participating hosts (40 -> 39)
 ------------------------------
@@ -75,7 +75,7 @@ Participating hosts (40 -> 39)
 Known issues
 ------------
 
-  Here are the changes found in Patchwork_182524v1 that come from known issues:
+  Here are the changes found in Patchwork_182530v1 that come from known issues:
 
 ### IGT changes ###
 
@@ -84,7 +84,7 @@ Known issues
   * igt@vgem_basic@unload:
     - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
    [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/bat-rpls-4/igt@vgem_basic@unload.html
 
   
   [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
@@ -93,18 +93,18 @@ Known issues
 Build changes
 -------------
 
-  * Linux: CI_DRM_19808 -> Patchwork_182524v1
+  * Linux: CI_DRM_19808 -> Patchwork_182530v1
 
   CI-20190529: 20190529
   CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
   IGT_9260: 9260
-  Patchwork_182524v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
+  Patchwork_182530v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
 
 == Logs ==
 
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/index.html
 
---===============0661825170571839058==
+--===============4883979100974359183==
 Content-Type: text/html; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -124,42 +124,42 @@ Content-Transfer-Encoding: 7bit
 
 <b>Patch Details</b>
 <table>
-<tr><td><b>Series:</b></td><td>drm/xe: Fix binding a DONTNEED VMA whose BO has no pages</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182524/">https://patchwork.freedesktop.org/series/182524/</a></td></tr>
+<tr><td><b>Series:</b></td><td>drm/i915/display: Use crtc-&gt;pipe for pmdemand port clock readout</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182530/">https://patchwork.freedesktop.org/series/182530/</a></td></tr>
 <tr><td><b>State:</b></td><td>success</td></tr>
 
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html</a></td></tr>
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/index.html</a></td></tr>
 
 </table>
 
 
-    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182524v1</h1>
+    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182530v1</h1>
 <h2>Summary</h2>
 <p><strong>SUCCESS</strong></p>
 <p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/index.html</p>
 <h2>Participating hosts (40 -&gt; 39)</h2>
 <p>Missing    (1): bat-dg2-13 </p>
 <h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_182524v1 that come from known issues:</p>
+<p>Here are the changes found in Patchwork_182530v1 that come from known issues:</p>
 <h3>IGT changes</h3>
 <h4>Possible fixes</h4>
 <ul>
 <li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182530v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
 </ul>
 </li>
 </ul>
 <h2>Build changes</h2>
 <ul>
-<li>Linux: CI_DRM_19808 -&gt; Patchwork_182524v1</li>
+<li>Linux: CI_DRM_19808 -&gt; Patchwork_182530v1</li>
 </ul>
 <p>CI-20190529: 20190529<br />
   CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
   IGT_9260: 9260<br />
-  Patchwork_182524v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+  Patchwork_182530v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
 
 </body>
 </html>
 
---===============0661825170571839058==--
+--===============4883979100974359183==--
