@@ -2,60 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48005606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 09:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A834606A333
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 09:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CZblcTbu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awbKRH2d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C823810E4D7;
-	Wed, 23 Dec 2026 09:40:10 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32E3410E4D7;
- Wed, 23 Dec 2026 09:40:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798018805; x=1829554805;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=47p2OnQVhE7pkpn2DVmPG5qE3IbHCtecg/qidhLta0U=;
- b=CZblcTbus5F+aJQGztaHOFzYjTdT3YLVeB7oy0IpYs5cMWS7jnZchx0X
- gFUYFXwasfb9MIBwB0Xqt9/e8ENwQyQ2gZpDFC3X8jCSGxgfrPlnH2PSh
- hFr+dspOSMymrZ6hVRavcVeuT4fc/ZHptbndNIqzXUnfEXOXOAXdflHUY
- RqxxG6jl3KhKzH2VWu3oRhOyDG6Cg460LrdHCg09P+6cyqTEJ5G1SAaxR
- Fn3MotsmxrX8BG047EfByrPuZwwDxMgKUJ3ikPbcLjiR4QhtVXBfIi5Qz
- HaSM8hU/7RitmIYvJQwhZx5w9Vuf5FIfHgcxCpm4gfoZybqypoE29Qae3 w==;
-X-CSE-ConnectionGUID: y+BVML23Sx6cm601U6uT/A==
-X-CSE-MsgGUID: K7LsDJwGTGWLX1egKemwww==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="240280"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="240280"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
- by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 01:40:05 -0800
-X-CSE-ConnectionGUID: zXDpzM92TjSV5rPVrZlaqw==
-X-CSE-MsgGUID: Lajm5doTTo21WsYNQSA/yg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="16101194"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa003.fm.intel.com with ESMTP; 23 Dec 2026 01:40:02 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: imre.deak@intel.com, ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
- chaitanya.kumar.borah@intel.com, Suraj Kandpal <suraj.kandpal@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Maarten Lankhorst <dev@lankhorst.se>
-Subject: [PATCH 4/4] drm/xe/display: Bind the initial FB at the firmware's
- GGTT address
-Date: Wed, 23 Dec 2026 15:09:47 +0530
-Message-Id: <20261223093947.2381297-5-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223093947.2381297-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 96E9D10E36F;
+	Wed, 23 Dec 2026 09:53:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F5B510E17B;
+ Wed, 23 Dec 2026 09:53:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C7658412A0;
+ Wed, 23 Dec 2026 09:53:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F12C1F000D9;
+ Wed, 23 Dec 2026 09:53:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798019591;
+ bh=BVo+yy77NO5fmm/I8IubVFPMjwm1PAWNGa7r+bMuCRo=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=awbKRH2dz0lszTxYGgSMIj+ECX1cOfLnu1IrYELNp0A/inJveFBm7F2LJrHx7UnEj
+ xPfrsBzRIBzFDwQxD4ZscoEjJWlxNKHs7mFx4fMG2N8xRZaeAfYs84rMAazDuhSFza
+ 41rmC2AvDv4IaB+ZVx00BSoopsIEgbu5CzvGP7T7Umk0vQXVgM5VVNBLtzZqh+RaMH
+ ZzP1y6EAAnmaQchFLR9sW2RIqe6NNnlMkfiHnID9WtMpjOy88HBF4jWY68XgiP18Wl
+ xbOmON4Fw0ppH8axttLMGcYrJg3MHUpdN3Jp4UBLncjEmDiiyluwHfxfHEzHnKBkwW
+ qTiIsnmWqvi+A==
+Message-ID: <sashiko-outbox-285882@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] drm/xe: Let callers pick the GGTT address of a
+ fixed BO
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261223093947.2381297-4-suraj.kandpal@intel.com>
 References: <20261223093947.2381297-1-suraj.kandpal@intel.com>
+ <20261223093947.2381297-4-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 09:53:11 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,55 +51,72 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that the initial FB isn't assumed to be mapped 1:1 anymore, its new
-GGTT binding can end up overlapping the range the plane still scans out
-from, and overwrite live PTEs before the plane gets moved.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: out-of-BAR2 ioremap for stolen BOs via
+  xe_bo_ggtt_insert_at()
+--
 
-Bind it at the GGTT address the firmware used instead, like i915 does.
-The PTEs then keep pointing at the same pages and the plane doesn't
-have to move. If that range doesn't fit in the GGTT, the BO goes
-somewhere else without overlapping it.
+commit 6b1c2e1aa068e688443a327252fa406ecf036ed4
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
-Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Cc: Maarten Lankhorst <dev@lankhorst.se>
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
- drivers/gpu/drm/xe/display/xe_initial_plane.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+drm/xe: Let callers pick the GGTT address of a fixed BO
 
-diff --git a/drivers/gpu/drm/xe/display/xe_initial_plane.c b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-index 64993c7c0248..d9af73163ad1 100644
---- a/drivers/gpu/drm/xe/display/xe_initial_plane.c
-+++ b/drivers/gpu/drm/xe/display/xe_initial_plane.c
-@@ -121,8 +121,8 @@ initial_plane_bo(struct xe_device *xe,
- 			    dma_addr, &phys_base);
- 	}
- 
--	bo = xe_bo_create_pin_map_at_novm(xe, tile0, size, phys_base,
--					  ttm_bo_type_kernel, flags, 0, false);
-+	bo = xe_bo_create_pin_map_at_ggtt_novm(xe, tile0, size, phys_base, base,
-+					       ttm_bo_type_kernel, flags, 0, false);
- 	if (IS_ERR(bo)) {
- 		drm_dbg_kms(&xe->drm,
- 			    "Failed to create bo phys_base=%pa size %u with flags %x: %li\n",
-@@ -130,6 +130,9 @@ initial_plane_bo(struct xe_device *xe,
- 		return NULL;
- 	}
- 
-+	drm_dbg_kms(&xe->drm, "Initial plane bound at GGTT 0x%x (firmware 0x%x)\n",
-+		    xe_bo_ggtt_addr(bo), base);
-+
- 	return bo;
- }
- 
--- 
-2.34.1
+This commit adds xe_bo_create_pin_map_at_ggtt_novm() and
+xe_bo_ggtt_insert_at() so callers can request a specific GGTT address for
+a pinned, mapped BO, falling back to below or above that range if it is
+already occupied.
 
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index ac5dacdd51b23..f8ae5252ce1f6 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
+> @@ -2772,10 +2772,25 @@ static int __xe_bo_fixed_placement(struct xe_devi=
+ce *xe,
+>  	return 0;
+>  }
+> =20
+> +static int xe_bo_ggtt_insert_at(struct xe_ggtt *ggtt, struct xe_bo *bo,
+> +				u64 ggtt_offset, struct drm_exec *exec)
+> +{
+> +	u64 ggtt_end =3D ggtt_offset + xe_bo_size(bo);
+> +	int err;
+> +
+> +	err =3D xe_ggtt_insert_bo_at(ggtt, bo, ggtt_offset, ggtt_end, exec);
+> +	if (err =3D=3D -ENOSPC)
+> +		err =3D xe_ggtt_insert_bo_at(ggtt, bo, 0, ggtt_offset, exec);
+> +	if (err =3D=3D -ENOSPC)
+> +		err =3D xe_ggtt_insert_bo_at(ggtt, bo, ggtt_end, U64_MAX, exec);
+> +
+> +	return err;
+> +}
+
+[Severity: Medium]
+Can this bind a stolen BO above the PCI BAR2 mappable aperture on pre-MTL
+integrated GPUs?
+
+When xe_ttm_stolen_cpu_access_needs_ggtt(xe) is true,
+xe_bo_create_pin_map_at_aligned() calls xe_bo_vmap() ->
+__xe_ttm_stolen_io_mem_reserve_stolen(), which sets
+mem->bus.offset =3D xe_bo_ggtt_addr(bo) + mgr->io_base with no BAR2 check.
+
+If firmware mapped the initial framebuffer above BAR2, or the fallback
+[ggtt_end, U64_MAX) lands there, ttm_bo_ioremap() calls ioremap_wc() past
+BAR2.  That either fails initial framebuffer takeover or maps physical
+space outside BAR2 and exposes it to fbdev.
+
+Should xe_bo_ggtt_insert_at() cap the GGTT placement to the BAR2 length
+when XE_BO_FLAG_STOLEN and xe_ttm_stolen_cpu_access_needs_ggtt(xe) apply?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223093947.2381=
+297-1-suraj.kandpal@intel.com?part=3D3
