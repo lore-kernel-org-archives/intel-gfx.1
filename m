@@ -2,28 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23225606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5C0606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 09:40:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VD4rSMw7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8EB3C10F155;
-	Wed, 23 Dec 2026 08:59:28 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 775A110E9E8;
- Wed, 23 Dec 2026 08:59:27 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============8267849561013434407=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id B30B510E385;
+	Wed, 23 Dec 2026 09:39:59 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 01ABD10E17B;
+ Wed, 23 Dec 2026 09:39:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798018794; x=1829554794;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=ce9ou2uahAAD1TlS632Ejuw5DJjHnjdCyBGsrnrKMw8=;
+ b=VD4rSMw7/MBTzWCSVJiQ5UD4/k7f7lbs8VFcksCowb6ISxNv1Bn+vnBg
+ qaMpMKBDt9kBJwCbvlQHJmPVFVvPYJyhZ1rDfzuoitdff+n/EjdZ15wzu
+ F4uoV5FIPd+bEHNN3YRikVT/PrPOURqoxFhx2EacNZjS0Oo9cKBvS8D1D
+ 8ZG8Bdv2fUdqLr0NtQwesXq2pH+Qd4qeHBdmjw3V/LrQ2NldXpnPUoN4E
+ e8F3I7/jB2Rg5cyslfyc1IGdWzLbEvWtoYzXF7Ohpp7GkWCV01Xl6Ysm2
+ ce2bZuENZw1NqGo0wfX11ar0a7HIGDS13RMD8BsQ+lFjwkRcM77JWfFac A==;
+X-CSE-ConnectionGUID: 93WzGcjPQOGHJxjdvNh5Lw==
+X-CSE-MsgGUID: WNk9L8VlTlSGZfMKDqG3mg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="240274"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="240274"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 01:39:54 -0800
+X-CSE-ConnectionGUID: 6J4VDu/DTQWEzLbrgUXZow==
+X-CSE-MsgGUID: roz36hhQTgWCPeTj/PnL4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="16101031"
+Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
+ by fmviesa003.fm.intel.com with ESMTP; 23 Dec 2026 01:39:52 -0800
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: imre.deak@intel.com, ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
+ chaitanya.kumar.borah@intel.com, Suraj Kandpal <suraj.kandpal@intel.com>
+Subject: [PATCH 0/4] drm/xe: Fix the BIOS FB takeover
+Date: Wed, 23 Dec 2026 15:09:43 +0530
+Message-Id: <20261223093947.2381297-1-suraj.kandpal@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/display=3A_Fix_D?=
- =?utf-8?q?SB_timeouts_with_PSR2_and_joiner_=28rev2=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Mika Kahola" <mika.kahola@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 23 Dec 2026 08:59:27 -0000
-Message-ID: <179801636748.53062.8214617054824416832@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261223080635.932158-1-mika.kahola@intel.com>
-In-Reply-To: <20261223080635.932158-1-mika.kahola@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,132 +61,58 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8267849561013434407==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On NVL the GOP maps its framebuffer at GGTT 0xfdc00000, while the pages
+sit at the start of stolen memory. xe assumes that the GGTT address is
+also the offset in stolen, so it fails to take over the BIOS FB and
+both primary planes get disabled at boot:
 
-== Series Details ==
+  Failed to create bo phys_base=0x00000000fdc00000 size 33177600 with flags 430: -12
 
-Series: drm/i915/display: Fix DSB timeouts with PSR2 and joiner (rev2)
-URL   : https://patchwork.freedesktop.org/series/182341/
-State : success
+Commit 1 derives the stolen offset from the GGTT PTE, like i915 does.
 
-== Summary ==
+Commit 2 makes a pipe reuse the FB of another pipe scanning out the
+same FB, before trying to allocate it again. The GOP shows the same FB
+on both pipes here, and the second allocation can't succeed.
 
-CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182341v2
-====================================================
+Commits 3 and 4 bind the BO at the GGTT address the firmware used.
+Without the 1:1 assumption the new binding could otherwise land on the
+range the plane still scans out from, and overwrite live PTEs. If that
+range doesn't fit in the GGTT, the BO is bound below or above it
+without overlapping it.
 
-Summary
--------
+Commit 1 was sent before as part of "Fix the BIOS FB takeover and
+handover commit" [1]. Sashiko pointed out the GGTT overlap there, which
+commits 3 and 4 fix.
 
-  **SUCCESS**
+Tested on NVL with a 3840x2400 eDP panel and a 4K DP monitor. Both
+planes keep the BIOS FB. The firmware's range doesn't fit in the GGTT
+there, so the BO was bound below it.
 
-  No regressions found.
+[1] https://patchwork.freedesktop.org/patch/782017/?series=182118&rev=1
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/index.html
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 
-Participating hosts (40 -> 39)
-------------------------------
+Suraj Kandpal (4):
+  drm/xe: Derive the initial FB stolen offset from its GGTT PTE
+  drm/i915/display: Reuse a shared initial FB before allocating it again
+  drm/xe: Let callers pick the GGTT address of a fixed BO
+  drm/xe/display: Bind the initial FB at the firmware's GGTT address
 
-  Missing    (1): bat-dg2-13 
+ .../drm/i915/display/intel_initial_plane.c    | 16 ++---
+ drivers/gpu/drm/xe/display/xe_initial_plane.c | 28 ++++++--
+ drivers/gpu/drm/xe/xe_bo.c                    | 71 ++++++++++++++++---
+ drivers/gpu/drm/xe/xe_bo.h                    |  5 ++
+ 4 files changed, 97 insertions(+), 23 deletions(-)
 
-Known issues
-------------
+-- 
+2.34.1
 
-  Here are the changes found in Patchwork_182341v2 that come from known issues:
-
-### IGT changes ###
-
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19808 -> Patchwork_182341v2
-
-  CI-20190529: 20190529
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9260: 9260
-  Patchwork_182341v2: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/index.html
-
---===============8267849561013434407==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/display: Fix DSB timeouts with PSR2 and joiner (rev2)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182341/">https://patchwork.freedesktop.org/series/182341/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182341v2</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_182341v2 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182341v2/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19808 -&gt; Patchwork_182341v2</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9260: 9260<br />
-  Patchwork_182341v2: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============8267849561013434407==--
