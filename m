@@ -2,55 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEE5606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 03:07:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ssz2a0NI
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA632606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:11 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CFD9710E070;
-	Wed, 23 Dec 2026 03:07:01 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 31B9610E03F;
- Wed, 23 Dec 2026 03:06:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797995216; x=1829531216;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=2Kzo8nakHaICYi0ne6Jf8Aj7iVid1N2btJ2SUrjdtWs=;
- b=Ssz2a0NIg5kRx3Eq0DHk/QzkNpcShK7Y2Ik+hUJmiLTVH0EaJBceXAnK
- LNdkMqtHbV2yQ2/MPsVsLkAroE8AHV8H6qULppjwCQ0LvaikxJHPHxUZO
- HskXR1mwWf7llqzGjjLZsg03cxtJtSUHFMu9YrIZQalLxUCSbKBZsPBxV
- M2YcPhKMLMWzgYRrIubI7TvF6Y+mpf7wf0ntMTDSbXj8GBihJhsiPxtm/
- ybwLK9lG+53/Zo+872K4iu9lW04E9wbU7kesDfKO9AKrzJmbXGGSN3e2T
- Uro42EsN59yJZ8JYs+OSNhHz/DaJCAGewtztSVr9LiDR4MPHemQ8e28cI w==;
-X-CSE-ConnectionGUID: rK0j/Jw1S2qTjIk7X2UivQ==
-X-CSE-MsgGUID: ioRg8Hg7Sxar5enXApFrEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7112054"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7112054"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 19:06:55 -0800
-X-CSE-ConnectionGUID: IXGJko4dSzOhSvvJtYtXXQ==
-X-CSE-MsgGUID: 2VBiL1hHSwSN+4dxzp7Eag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19494026"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa009.fm.intel.com with ESMTP; 22 Dec 2026 19:06:53 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: gustavo.sousa@intel.com, jani.nikula@intel.com,
- Arun R Murthy <arun.r.murthy@intel.com>, stable@vger.kernel.org
-Subject: [PATCH] drm/i915/display: Use crtc->pipe for pmdemand port clock
- readout
-Date: Wed, 23 Dec 2026 08:31:24 +0530
-Message-Id: <20261223030124.3789228-1-arun.r.murthy@intel.com>
-X-Mailer: git-send-email 2.25.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66F5310E119;
+	Wed, 23 Dec 2026 03:23:11 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB68410E119;
+ Wed, 23 Dec 2026 03:23:09 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============0661825170571839058=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/xe=3A_Fix_binding_a_D?=
+ =?utf-8?q?ONTNEED_VMA_whose_BO_has_no_pages?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Zhang, Baoli" <baoli.zhang@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 03:23:09 -0000
+Message-ID: <179799618969.52214.6074185221764612431@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
+In-Reply-To: <20261223020724.3967107-1-baoli.zhang@linux.intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,65 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In intel_modeset_readout_hw_state(), 'pipe' is only assigned inside the
-encoder loop, but it is also used after the loop, when the per-CRTC port
-clock is stored via intel_pmdemand_update_port_clock().
+--===============0661825170571839058==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-If no encoders are registered, 'pipe' is never initialized and is used as
-an index into pmdemand_state->ddi_clocks[], giving an out-of-bounds
-write. Otherwise it holds whatever the last encoder reported, so every
-CRTC stores its port clock in the same, wrong, slot.
+== Series Details ==
 
-Use crtc->pipe instead, and make 'pipe' local to the encoder loop so it
-can't be misused outside it again.
+Series: drm/xe: Fix binding a DONTNEED VMA whose BO has no pages
+URL   : https://patchwork.freedesktop.org/series/182524/
+State : success
 
-Fixes: 4c4cc7ac207f ("drm/i915/mtl: Add support for PM DEMAND")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_modeset_setup.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+== Summary ==
 
-diff --git a/drivers/gpu/drm/i915/display/intel_modeset_setup.c b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-index 6ef68ac39a89..c3c46cffd0a6 100644
---- a/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-+++ b/drivers/gpu/drm/i915/display/intel_modeset_setup.c
-@@ -713,7 +713,6 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
- {
- 	struct intel_pmdemand_state *pmdemand_state =
- 		to_intel_pmdemand_state(display->pmdemand.obj.state);
--	enum pipe pipe;
- 	struct intel_crtc *crtc;
- 	struct intel_encoder *encoder;
- 	struct intel_connector *connector;
-@@ -744,8 +743,7 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
- 
- 	for_each_intel_encoder(display->drm, encoder) {
- 		struct intel_crtc_state *crtc_state = NULL;
--
--		pipe = 0;
-+		enum pipe pipe = 0;
- 
- 		if (encoder->get_hw_state(encoder, &pipe)) {
- 			crtc = intel_crtc_for_pipe(display, pipe);
-@@ -887,7 +885,7 @@ static void intel_modeset_readout_hw_state(struct intel_display *display)
- 		drm_dbg_kms(display->drm, "[CRTC:%d:%s] min_cdclk %d kHz\n",
- 			    crtc->base.base.id, crtc->base.name, crtc_state->min_cdclk);
- 
--		intel_pmdemand_update_port_clock(display, pmdemand_state, pipe,
-+		intel_pmdemand_update_port_clock(display, pmdemand_state, crtc->pipe,
- 						 crtc_state->port_clock);
- 	}
- 
--- 
-2.25.1
+CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182524v1
+====================================================
 
+Summary
+-------
+
+  **SUCCESS**
+
+  No regressions found.
+
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html
+
+Participating hosts (40 -> 39)
+------------------------------
+
+  Missing    (1): bat-dg2-13 
+
+Known issues
+------------
+
+  Here are the changes found in Patchwork_182524v1 that come from known issues:
+
+### IGT changes ###
+
+#### Possible fixes ####
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][1] ([i915#13400]) -> [PASS][2]
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19808 -> Patchwork_182524v1
+
+  CI-20190529: 20190529
+  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9260: 9260
+  Patchwork_182524v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html
+
+--===============0661825170571839058==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/xe: Fix binding a DONTNEED VMA whose BO has no pages</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182524/">https://patchwork.freedesktop.org/series/182524/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182524v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_182524v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Possible fixes</h4>
+<ul>
+<li>igt@vgem_basic@unload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182524v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19808 -&gt; Patchwork_182524v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9260: 9260<br />
+  Patchwork_182524v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============0661825170571839058==--
