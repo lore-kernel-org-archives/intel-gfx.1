@@ -2,28 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F93606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 10:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD4D606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 10:49:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gigxE1md
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9659710E8BD;
-	Wed, 23 Dec 2026 10:30:34 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DF3A310E8BD;
- Wed, 23 Dec 2026 10:30:32 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============3045582516305031837=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1338510E401;
+	Wed, 23 Dec 2026 10:49:49 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AD57D10E401;
+ Wed, 23 Dec 2026 10:49:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1798022983; x=1829558983;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=F2BbANjSi8N+1FUVH6CizkLjBsriDhXeaFNEn4HxoUU=;
+ b=gigxE1md31rsbQdhX+f3fmA70TQrVQ0X0fwyRdj6FV0b3jCz+ETzr3hJ
+ tJtK6fU20p6sTPtP1+pDr3hRbvIcMp6uSTlim0KYJC76mwixwvErIbfI2
+ 2RJSW+ymAntav3N30Q7bu2Ec6Pp/Ucm9DhmiDyjLGIXS/DhVZILAFIOH5
+ 5Z2nLtJJr7yvIXKyVz6Mv7o1xDqCg2D7yaLvtO5PddTxC+yMOT78fzMDZ
+ Wm1IgDw876FSdH3P9WMxQ3L0racEi7OQyGG6bbKR4TWgA2kG3bsNRfYlZ
+ AU+//SevnyhbjodwSAuwL+GCDgsjSlFTmhFPp36jvEU6kIhggyKWUqQrH g==;
+X-CSE-ConnectionGUID: rss1rKAcQCmIwqihiorLrA==
+X-CSE-MsgGUID: M6Tfrs13SiuiWd07qNY7+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7075037"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7075037"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+ by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 23 Dec 2026 02:49:43 -0800
+X-CSE-ConnectionGUID: VfLe/SxDSD+XCjer7U4/4Q==
+X-CSE-MsgGUID: bz01pPhTRm2xNKKnomV7UQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; d="scan'208";a="19967787"
+Received: from vsrini4-xps-8920.iind.intel.com ([10.223.167.75])
+ by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 02:49:39 -0800
+From: Vidya Srinivas <vidya.srinivas@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: ville.syrjala@linux.intel.com, rodrigo.vivi@intel.com,
+ uma.shankar@intel.com, jani.nikula@intel.com,
+ vinod.govindapillai@intel.com, gildekel@google.com, sammc@google.com,
+ Vidya Srinivas <vidya.srinivas@intel.com>
+Subject: [RFC PATCH v2 1/2] drm/i915/pmdemand: Use the pmdemand state's own
+ serialization
+Date: Wed, 23 Dec 2026 16:08:20 +0530
+Message-ID: <20261223103821.2225036-2-vidya.srinivas@intel.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261223103821.2225036-1-vidya.srinivas@intel.com>
+References: <20261221163905.2214677-1-vidya.srinivas@intel.com>
+ <20261223103821.2225036-1-vidya.srinivas@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/xe=3A_Fix_the_BIOS_FB?=
- =?utf-8?q?_takeover?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Wed, 23 Dec 2026 10:30:32 -0000
-Message-ID: <179802183290.53993.17145543168749304898@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261223093947.2381297-1-suraj.kandpal@intel.com>
-In-Reply-To: <20261223093947.2381297-1-suraj.kandpal@intel.com>
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,162 +66,120 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============3045582516305031837==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Since commit e0aee99015a7 ("drm/i915: Rework global state serializaiton")
+serializing a global state no longer pulls all CRTCs into the commit,
+the global state commit tracking takes care of the ordering instead.
+But intel_atomic_global_state_is_serialized() still checks for all
+CRTCs, so pmdemand treats almost every commit as unserialized and uses
+the current register value as a floor. A modeset that doesn't touch
+all pipes can then never lower the PM Demand parameters.
 
-== Series Details ==
+This shows up when the firmware lit eDP is taken over without a full
+modeset of all CRTCs (e.g. to keep the boot logo): PM Demand keeps the
+firmware's QCLK GV BW of 0xffff, which keeps SAGV disabled and memory
+at its max frequency (~800 mW extra at idle) until suspend/resume.
+DPMS off/on or unplugging a display doesn't lower it either.
 
-Series: drm/xe: Fix the BIOS FB takeover
-URL   : https://patchwork.freedesktop.org/series/182567/
-State : success
+Use the serialized flag of the pmdemand global state instead, and let
+a serialized commit reprogram the registers even if the software state
+didn't change, as the hardware may still hold higher values. Drop the
+now unused intel_atomic_global_state_is_serialized().
 
-== Summary ==
+Fixes: e0aee99015a7 ("drm/i915: Rework global state serializaiton")
+Signed-off-by: Vidya Srinivas <vidya.srinivas@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_global_state.c | 12 ------------
+ drivers/gpu/drm/i915/display/intel_global_state.h |  1 -
+ drivers/gpu/drm/i915/display/intel_pmdemand.c     | 15 +++++++++++----
+ 3 files changed, 11 insertions(+), 17 deletions(-)
 
-CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182567v1
-====================================================
+diff --git a/drivers/gpu/drm/i915/display/intel_global_state.c b/drivers/gpu/drm/i915/display/intel_global_state.c
+index c4aea021fb82..d05526cc7802 100644
+--- a/drivers/gpu/drm/i915/display/intel_global_state.c
++++ b/drivers/gpu/drm/i915/display/intel_global_state.c
+@@ -326,18 +326,6 @@ int intel_atomic_serialize_global_state(struct intel_atomic_state *state,
+ 	return 0;
+ }
+ 
+-bool
+-intel_atomic_global_state_is_serialized(struct intel_atomic_state *state)
+-{
+-	struct intel_display *display = to_intel_display(state);
+-	struct intel_crtc *crtc;
+-
+-	for_each_intel_crtc(display, crtc)
+-		if (!intel_atomic_get_new_crtc_state(state, crtc))
+-			return false;
+-	return true;
+-}
+-
+ int
+ intel_atomic_global_state_setup_commit(struct intel_atomic_state *state)
+ {
+diff --git a/drivers/gpu/drm/i915/display/intel_global_state.h b/drivers/gpu/drm/i915/display/intel_global_state.h
+index 8aef5c2ee4f2..a161b7a4fa91 100644
+--- a/drivers/gpu/drm/i915/display/intel_global_state.h
++++ b/drivers/gpu/drm/i915/display/intel_global_state.h
+@@ -62,6 +62,5 @@ int intel_atomic_global_state_setup_commit(struct intel_atomic_state *state);
+ void intel_atomic_global_state_commit_done(struct intel_atomic_state *state);
+ int intel_atomic_global_state_wait_for_dependencies(struct intel_atomic_state *state);
+ 
+-bool intel_atomic_global_state_is_serialized(struct intel_atomic_state *state);
+ 
+ #endif
+diff --git a/drivers/gpu/drm/i915/display/intel_pmdemand.c b/drivers/gpu/drm/i915/display/intel_pmdemand.c
+index 4916f145f970..a469f9691ac3 100644
+--- a/drivers/gpu/drm/i915/display/intel_pmdemand.c
++++ b/drivers/gpu/drm/i915/display/intel_pmdemand.c
+@@ -640,7 +640,11 @@ void intel_pmdemand_pre_plane_update(struct intel_atomic_state *state)
+ 	if (!HAS_PMDEMAND(display))
+ 		return;
+ 
+-	if (!new_pmdemand_state ||
++	if (!new_pmdemand_state)
++		return;
++
++	/* The hardware may still hold higher values, e.g. from firmware */
++	if (!new_pmdemand_state->base.serialized &&
+ 	    !intel_pmdemand_state_changed(new_pmdemand_state,
+ 					  old_pmdemand_state))
+ 		return;
+@@ -649,7 +653,7 @@ void intel_pmdemand_pre_plane_update(struct intel_atomic_state *state)
+ 
+ 	intel_pmdemand_program_params(display, new_pmdemand_state,
+ 				      old_pmdemand_state,
+-				      intel_atomic_global_state_is_serialized(state));
++				      new_pmdemand_state->base.serialized);
+ }
+ 
+ void intel_pmdemand_post_plane_update(struct intel_atomic_state *state)
+@@ -663,7 +667,10 @@ void intel_pmdemand_post_plane_update(struct intel_atomic_state *state)
+ 	if (!HAS_PMDEMAND(display))
+ 		return;
+ 
+-	if (!new_pmdemand_state ||
++	if (!new_pmdemand_state)
++		return;
++
++	if (!new_pmdemand_state->base.serialized &&
+ 	    !intel_pmdemand_state_changed(new_pmdemand_state,
+ 					  old_pmdemand_state))
+ 		return;
+@@ -671,5 +678,5 @@ void intel_pmdemand_post_plane_update(struct intel_atomic_state *state)
+ 	WARN_ON(!new_pmdemand_state->base.changed);
+ 
+ 	intel_pmdemand_program_params(display, new_pmdemand_state, NULL,
+-				      intel_atomic_global_state_is_serialized(state));
++				      new_pmdemand_state->base.serialized);
+ }
+-- 
+2.45.2
 
-Summary
--------
-
-  **SUCCESS**
-
-  No regressions found.
-
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/index.html
-
-Participating hosts (40 -> 38)
-------------------------------
-
-  Missing    (2): bat-dg2-13 bat-adls-6 
-
-Known issues
-------------
-
-  Here are the changes found in Patchwork_182567v1 that come from known issues:
-
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live@late_gt_pm:
-    - fi-cfl-8109u:       [PASS][1] -> [DMESG-WARN][2] ([i915#13735]) +80 other tests dmesg-warn
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html
-
-  * igt@kms_pipe_crc_basic@read-crc:
-    - fi-cfl-8109u:       [PASS][3] -> [DMESG-WARN][4] ([i915#13735] / [i915#15673]) +49 other tests dmesg-warn
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html
-
-  
-#### Possible fixes ####
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][5] ([i915#13400]) -> [PASS][6]
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
-  [i915#15673]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19808 -> Patchwork_182567v1
-
-  CI-20190529: 20190529
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9260: 9260
-  Patchwork_182567v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/index.html
-
---===============3045582516305031837==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/xe: Fix the BIOS FB takeover</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182567/">https://patchwork.freedesktop.org/series/182567/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182567v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/index.html</p>
-<h2>Participating hosts (40 -&gt; 38)</h2>
-<p>Missing    (2): bat-dg2-13 bat-adls-6 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_182567v1 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@i915_selftest@live@late_gt_pm:</p>
-<ul>
-<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/fi-cfl-8109u/igt@i915_selftest@live@late_gt_pm.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +80 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pipe_crc_basic@read-crc:</p>
-<ul>
-<li>fi-cfl-8109u:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/fi-cfl-8109u/igt@kms_pipe_crc_basic@read-crc.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/15673">i915#15673</a>) +49 other tests dmesg-warn</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>igt@vgem_basic@unload:<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182567v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19808 -&gt; Patchwork_182567v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9260: 9260<br />
-  Patchwork_182567v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============3045582516305031837==--
