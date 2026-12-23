@@ -2,51 +2,50 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF1A606A339
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 06:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FE2606A334
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 06:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FrpRi/CL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l6wvvaC+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B081410E332;
-	Wed, 23 Dec 2026 06:06:56 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3250510E332;
- Wed, 23 Dec 2026 06:06:50 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D68BA10E083;
+	Wed, 23 Dec 2026 06:38:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6D61A10E06A;
+ Wed, 23 Dec 2026 06:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798006010; x=1829542010;
+ t=1798007878; x=1829543878;
  h=from:to:cc:subject:date:message-id:mime-version:
  content-transfer-encoding;
- bh=4oYPS3u1l35LpTqBqvyK3HaLv+NNmu+2hNFa9ZnuEws=;
- b=FrpRi/CLbMIyxLVu3CZ2nEeoom9RVwGRBTiGeZHcB7gZnJs0NAFLm+Ii
- beJTSaaa4/3xbhh1L6aCi97UeN+dUJh/R/Qz0JKMnI5ql2rgzIT7/UNlC
- QWby9cjZVxPpi7VcKC/oYd0l+1DaCdPlMnBj+MQh2uU3S2l9EbgeO6UgN
- rLaUQLg5t+a+bShrWqh1PAKKgMk/0zmUiXPplANrEQTXHdOlrqHoGI71W
- LxqcwuB4yBiqOZNcjnTU4wtfHt1vEuzpBBrdwpJq4tH+2+A6EmZc5dkh0
- jIAn0A4RUaQFYtDYBxspVSQxicNgGp1g+/anto76oDh7ufhVzm/lkrTP0 g==;
-X-CSE-ConnectionGUID: 4uVdTU+QSPGWGEGjzVvLXA==
-X-CSE-MsgGUID: UpGwbIDaTfKsFPe5c9JoJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7052360"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7052360"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 22 Dec 2026 22:06:50 -0800
-X-CSE-ConnectionGUID: kWx2xTDXSamEO2TgmkmV/A==
-X-CSE-MsgGUID: GUum9MCMTqqaFickn5JGNQ==
+ bh=5Da8vDzdWnm7Jobl5OF/OwaZ/ba8NOMAclRpFf2Bac0=;
+ b=l6wvvaC+X+FYbuS0wd9/PtVdNKM0a+8C5XDSqAb2zX9M2eFI4WGWigu5
+ MGeMfV0+cCWoB1rfkJhYTPRvEUavOGqOob2IggImrkMxGIwNx8wNpTxco
+ utIWcQ36tf9C/kRq4rkBocNEcPUm3d1yZR9/JhCBwkn6UbauCj1K6bOS+
+ Shpf2cdLsmtwnFpn+RUP9Ak4onMWW4FnkytmRs7KZS1N7wwufppysILPM
+ 33+7wR1cpD19gVb67CCkbw1wIIJlZ2Vi/AgcG4TNcEQ/AJlOafYX8jRf0
+ or6CAYSNS7DFdDbfXVcr+Zc4ZjVm1h84uotLkidx2IOJlvhZN6wSTEXSC g==;
+X-CSE-ConnectionGUID: UoSBePI+SHa1Z7w6lrt6Bw==
+X-CSE-MsgGUID: GLHqci93Qiel3GrOZRNBSg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7004900"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7004900"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 22 Dec 2026 22:37:57 -0800
+X-CSE-ConnectionGUID: 1LiOCX1iTlGb4F8zI7JoUA==
+X-CSE-MsgGUID: qCewxhy+ROeT87XRF4RgNQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19463461"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; d="scan'208";a="19531982"
 Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by orviesa001.jf.intel.com with ESMTP; 22 Dec 2026 21:47:41 -0800
+ by fmviesa009.fm.intel.com with ESMTP; 22 Dec 2026 22:37:55 -0800
 From: Suraj Kandpal <suraj.kandpal@intel.com>
 To: intel-gfx@lists.freedesktop.org,
 	intel-xe@lists.freedesktop.org
 Cc: imre.deak@intel.com, ankit.k.nautiyal@intel.com, uma.shankar@intel.com,
  chaitanya.kumar.borah@intel.com, Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH] drm/i915/tc: Disconnect the PHY synchronously only if the
- sink is gone
-Date: Wed, 23 Dec 2026 11:17:19 +0530
-Message-Id: <20261223054718.1890970-1-suraj.kandpal@intel.com>
+Subject: [PATCH] drm/i915/dp: Retry reading the EDID of a connected sink
+Date: Wed, 23 Dec 2026 12:07:51 +0530
+Message-Id: <20261223063751.2047775-1-suraj.kandpal@intel.com>
 X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -70,69 +69,99 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit c598c335da42 ("drm/i915/tc: Reset TypeC PHYs left enabled
-in DP-alt mode after the sink disconnects"), disabling a TypeC port
-disconnects its PHY synchronously. This is so that a port left active in
-DP-alt mode with its sink disconnected doesn't keep blocking the HPD
-status update of other such ports. However it also happens when the
-sink is still connected, including a modeset that enables the port
-again right away. The PHY then gets disconnected and reconnected within
-a few milliseconds, instead of staying connected as intended by the
-delayed disconnect added in commit 3e0abc7661c8 ("drm/i915/tc: Fix
-TypeC PHY connect/disconnect logic on ADL-P").
+Some DP sinks NACK EDID reads for a while after their link was trained,
+even though they already answer DPCD reads. On some 4K DP monitor
+behind an LTTPR on a DP-alt port, every EDID read about 100 ms after the
+link was trained gets an I2C NACK. The connector then only gets the
+640x480 failsafe mode until a later probe happens to read the EDID.
+drm_edid_read_ddc() retries the transfers only for a few milliseconds.
+If the DPCD says that a sink is connected, retry a failed EDID read a
+few times, 100 ms apart, before giving up. Sinks whose EDID can be read
+right away are not affected, and for a connected sink without an EDID
+the detection takes 300 ms longer.
 
-A port whose sink is still connected doesn't block the HPD status of
-other ports. So only disconnect the PHY synchronously if the sink is
-gone, i.e. if the port's TypeC mode needs to be reset, and otherwise
-leave it to the delayed disconnect, which a modeset enabling the port
-again cancels. This is how the PHY was disconnected before the above
-commit; the DPLL is still disabled before the PHY gets disconnected, as
-required since commit b108bdd0e22a ("drm/i915: Disable DPLLs before
-disconnecting the TC PHY").
-
-If the HPD status of the port itself is stuck in the connected state
-because of another such port, its PHY now gets disconnected after one
-second instead of right away, still well within the firmware timeout
-the above commit guards against.
-
-Fixes: c598c335da42 ("drm/i915/tc: Reset TypeC PHYs left enabled in DP-alt mode after the sink disconnects")
 Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_tc.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_dp.c | 27 +++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
-index 63191cae6fff..ddedd961a05d 100644
---- a/drivers/gpu/drm/i915/display/intel_tc.c
-+++ b/drivers/gpu/drm/i915/display/intel_tc.c
-@@ -2024,9 +2024,11 @@ void intel_tc_port_get_link(struct intel_digital_port *dig_port,
- void intel_tc_port_put_link(struct intel_digital_port *dig_port)
- {
- 	struct intel_tc_port *tc = to_tc_port(dig_port);
-+	bool sink_gone;
- 
- 	intel_tc_port_lock(dig_port);
- 	__intel_tc_port_put_link(tc);
-+	sink_gone = !tc->link_refcount && intel_tc_port_needs_reset(tc);
- 	intel_tc_port_unlock(dig_port);
- 
- 	/*
-@@ -2034,8 +2036,14 @@ void intel_tc_port_put_link(struct intel_digital_port *dig_port)
- 	 * that are active in DP-alt mode with their sink disconnected, until
- 	 * this port is disabled and its PHY gets disconnected. Make sure this
- 	 * happens in a timely manner by disconnecting the PHY synchronously.
-+	 *
-+	 * A port whose sink is still connected doesn't block anything, so
-+	 * leave its PHY to the delayed disconnect. A modeset enabling the port
-+	 * again right away then keeps the PHY connected, instead of resetting
-+	 * the TypeC mode, which some sinks take a long time to recover from.
- 	 */
--	intel_tc_port_flush_work(dig_port);
-+	if (sink_gone)
-+		intel_tc_port_flush_work(dig_port);
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index a4c70a8133df..f4c9512590aa 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -6372,11 +6372,17 @@ bool intel_digital_port_connected(struct intel_encoder *encoder)
+ 	return ret;
  }
  
- int intel_tc_port_init(struct intel_digital_port *dig_port, bool is_legacy)
++#define INTEL_DP_EDID_READ_TRIES	4
++#define INTEL_DP_EDID_READ_RETRY_MS	100
++
+ static const struct drm_edid *
+-intel_dp_get_edid(struct intel_dp *intel_dp)
++intel_dp_get_edid(struct intel_dp *intel_dp, bool retry)
+ {
++	struct intel_display *display = to_intel_display(intel_dp);
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+ 	const struct drm_edid *fixed_edid = connector->panel.fixed_edid;
++	const struct drm_edid *drm_edid;
++	int tries = retry ? INTEL_DP_EDID_READ_TRIES : 1;
+ 
+ 	/* Use panel fixed edid if we have one */
+ 	if (fixed_edid) {
+@@ -6387,7 +6393,15 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
+ 		return drm_edid_dup(fixed_edid);
+ 	}
+ 
+-	return drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
++	while (true) {
++		drm_edid = drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
++		if (drm_edid || !--tries)
++			return drm_edid;
++
++		drm_dbg_kms(display->drm, "[CONNECTOR:%d:%s] EDID read failed, retrying\n",
++			    connector->base.base.id, connector->base.name);
++		msleep(INTEL_DP_EDID_READ_RETRY_MS);
++	}
+ }
+ 
+ static void
+@@ -6478,7 +6492,7 @@ intel_dp_update_420(struct intel_dp *intel_dp)
+ }
+ 
+ static void
+-intel_dp_set_edid(struct intel_dp *intel_dp)
++intel_dp_set_edid(struct intel_dp *intel_dp, bool retry)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
+ 	struct intel_connector *connector = intel_dp->attached_connector;
+@@ -6486,7 +6500,7 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
+ 	bool vrr_capable;
+ 
+ 	intel_dp_unset_edid(intel_dp);
+-	drm_edid = intel_dp_get_edid(intel_dp);
++	drm_edid = intel_dp_get_edid(intel_dp, retry);
+ 	connector->detect_edid = drm_edid;
+ 
+ 	/* Below we depend on display info having been updated */
+@@ -6740,7 +6754,8 @@ intel_dp_detect(struct drm_connector *_connector,
+ 	intel_dp->aux.i2c_nack_count = 0;
+ 	intel_dp->aux.i2c_defer_count = 0;
+ 
+-	intel_dp_set_edid(intel_dp);
++	/* only retry if the DPCD says there is a sink */
++	intel_dp_set_edid(intel_dp, status == connector_status_connected);
+ 	if (intel_dp_is_edp(intel_dp) || connector->detect_edid)
+ 		status = connector_status_connected;
+ 
+@@ -6782,7 +6797,7 @@ intel_dp_force(struct drm_connector *_connector)
+ 	if (connector->base.status != connector_status_connected)
+ 		return;
+ 
+-	intel_dp_set_edid(intel_dp);
++	intel_dp_set_edid(intel_dp, false);
+ 
+ 	intel_dp_dpcd_set_probe(intel_dp, false);
+ }
 -- 
 2.34.1
 
