@@ -2,43 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 281E1606A31A
-	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 06:50:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq22Pfyw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8CB606A31A
+	for <intel-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 07:07:22 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 143D710EAE6;
-	Wed, 23 Dec 2026 06:50:48 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5423A10E72B;
- Wed, 23 Dec 2026 06:50:41 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 734FA6129B;
- Wed, 23 Dec 2026 06:50:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8641F000D9;
- Wed, 23 Dec 2026 06:50:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798008640;
- bh=LtSbmeAufHP3L1hfpbL+BxJMiK/QtBG2Jpwy37jsMJQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Nq22PfywGUQVzV8S2ynfp53fBESMoBqsBvADD4Ns44t+U400BojA6GIZEXGJmADB2
- X2vKmxnDmY9AwoGOw8AZyq4NbX3Nks5R5DhQyYA+7va5YoEC5lVpO4K7QCiqC1ZbJB
- InJQng30RlW0KGWQ5H0Gzody2flwDWmttZ7sTVZz3hwM32e+F3usyU1gyBVsJlk/m3
- JlXuq28U3E1/1kXh4YRPRLLq4Oq3Bzs4E3lihMVrZOOTpe02EqigEQeD6OV5Sd8ZEE
- aCfxPLjZynOakeLeY2T/dPQkPCEGlY9WmKOUASj/fqLTgypTiVvGjzWsD5QWYOngEk
- 79r76q8J/0NVg==
-Message-ID: <sashiko-outbox-285668@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/i915/dp: Retry reading the EDID of a connected sink
-To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261223063751.2047775-1-suraj.kandpal@intel.com>
-References: <20261223063751.2047775-1-suraj.kandpal@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0779410EB06;
+	Wed, 23 Dec 2026 07:07:22 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C5E5C10E72B;
+ Wed, 23 Dec 2026 07:07:20 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============3956804861260293749=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 06:50:39 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/tc=3A_Disconnect?=
+ =?utf-8?q?_the_PHY_synchronously_only_if_the_sink_is_gone?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 23 Dec 2026 07:07:20 -0000
+Message-ID: <179800964078.52904.64344663764534317@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261223054718.1890970-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261223054718.1890970-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,110 +34,132 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/i915/dp: intel_dp_get_edid() blindly retries on all NULL
-  EDID reads
-- [Medium] drm/i915/dp: intel_dp_get_edid() sleeps 300 ms holding global
-  KMS locks
-- [Medium] drm/i915/dp: intel_dp_get_edid() fails to reset I2C
-  NACK/DEFER counts
---
+--===============3956804861260293749==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit fc150c5fb95f13f9db329849e82c805de753ff6f
-Author: Suraj Kandpal <suraj.kandpal@intel.com>
+== Series Details ==
 
-drm/i915/dp: Retry reading the EDID of a connected sink
+Series: drm/i915/tc: Disconnect the PHY synchronously only if the sink is gone
+URL   : https://patchwork.freedesktop.org/series/182536/
+State : success
 
-This commit retries failed DDC EDID reads up to four times, 100 ms apart,
-when DPCD reports a connected sink during connector detection.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index bc7d86d83cc91..2e7e8dd5de2fe 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-[ ... ]
-> @@ -6383,7 +6389,15 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
->  		return drm_edid_dup(fixed_edid);
->  	}
-> =20
-> -	return drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
-> +	while (true) {
-> +		drm_edid =3D drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
-> +		if (drm_edid || !--tries)
-> +			return drm_edid;
+CI Bug Log - changes from CI_DRM_19808 -> Patchwork_182536v1
+====================================================
 
-[Severity: Medium]
-Can this loop retry NULL returns from drm_edid_read_ddc() that cannot
-succeed?
+Summary
+-------
 
-When a DP sink is attached to a DRM_FORCE_OFF connector,
-intel_hotplug_detect_connector() still invokes intel_dp_detect(), and
-drm_edid_read_ddc() returns NULL immediately without touching DDC.  This
-loop then logs spurious retry messages and sleeps 300 ms.
+  **SUCCESS**
 
-For corrupt or all-zero EDIDs, _drm_do_get_edid() already retries corrupt
-blocks four times and fails fast on EDID_BLOCK_ZERO, so retrying here
-quadruples those reads, null_edid_counter/bad_edid_counter increments, and
-bad-EDID dumps.
+  No regressions found.
 
-If the cable is unplugged mid-loop, intel_dp_aux_xfer() returns -ENXIO,
-which drm_edid_read_ddc() turns into NULL, sleeping 300 ms on a disconnected
-port.  On AUX timeouts, inner retries in drm_do_probe_ddc_edid() and
-intel_dp_aux_xfer() push the total stall to around 700 ms per detect call.
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/index.html
 
-> +		drm_dbg_kms(display->drm, "[CONNECTOR:%d:%s] EDID read failed, retryin=
-g\n",
-> +			    connector->base.base.id, connector->base.name);
-> +		msleep(INTEL_DP_EDID_READ_RETRY_MS);
-> +	}
+Participating hosts (40 -> 39)
+------------------------------
 
-[Severity: Medium]
-Is it safe to call uninterruptible msleep() for up to 300 ms here while
-holding drm_mode_config.connection_mutex and drm_mode_config.mutex?
+  Missing    (1): bat-dg2-13 
 
-intel_dp_detect() holds connection_mutex, and callers such as
-i915_hotplug_work_func() also hold mode_config.mutex.  Sleeping here stalls
-atomic commits on unrelated displays in drm_atomic_get_connector_state() and
-blocks hotplug handling for all other connectors.
+Known issues
+------------
 
-On Type-C ports, intel_ddi_hotplug() retries unchanged hotplug state up to
-five times, amplifying this to 1.8+ seconds of global KMS lock stalls.
-Reusing the asynchronous INTEL_HOTPLUG_RETRY mechanism would avoid holding
-KMS locks across retries.
+  Here are the changes found in Patchwork_182536v1 that come from known issues:
 
-[ ... ]
+### IGT changes ###
 
-> @@ -6736,7 +6750,8 @@ intel_dp_detect(struct drm_connector *_connector,
->  	intel_dp->aux.i2c_nack_count =3D 0;
->  	intel_dp->aux.i2c_defer_count =3D 0;
-> =20
-> -	intel_dp_set_edid(intel_dp);
-> +	/* only retry if the DPCD says there is a sink */
-> +	intel_dp_set_edid(intel_dp, status =3D=3D connector_status_connected);
+#### Issues hit ####
 
-[Severity: Medium]
-Should intel_dp->aux.i2c_nack_count and i2c_defer_count be reset before each
-retry attempt in intel_dp_get_edid()?
+  * igt@i915_pm_rpm@module-reload:
+    - bat-rpls-4:         [PASS][1] -> [DMESG-WARN][2] ([i915#13400])
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html
 
-drm_dp_i2c_do_msg() monotonically increments both counters.  If earlier
-failed attempts accumulate more than 6 I2C DEFERs before a retry succeeds,
-intel_dp_autotest_edid() sees i2c_defer_count > 6 and falsely forces
-INTEL_DP_RESOLUTION_FAILSAFE instead of writing DP_TEST_EDID_CHECKSUM.
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
 
-When all retries fail during DP CTS 4.2.2.4 or 4.2.2.5, the counters also
-accumulate up to four times the single-attempt NACK and DEFER counts.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223063751.2047=
-775-1-suraj.kandpal@intel.com?part=3D1
+Build changes
+-------------
+
+  * Linux: CI_DRM_19808 -> Patchwork_182536v1
+
+  CI-20190529: 20190529
+  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9260: 9260
+  Patchwork_182536v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/index.html
+
+--===============3956804861260293749==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/tc: Disconnect the PHY synchronously only if the sink is gone</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182536/">https://patchwork.freedesktop.org/series/182536/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19808 -&gt; Patchwork_182536v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_182536v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@i915_pm_rpm@module-reload:<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19808/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182536v1/bat-rpls-4/igt@i915_pm_rpm@module-reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19808 -&gt; Patchwork_182536v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19808: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9260: 9260<br />
+  Patchwork_182536v1: e01fa3523da0eecd03ae028b0ad9f5114de8580a @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============3956804861260293749==--
