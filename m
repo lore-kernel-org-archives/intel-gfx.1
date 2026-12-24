@@ -2,28 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B76606A31F
-	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADE6606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:54:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bPBLql0v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9F1D10EB9C;
-	Thu, 24 Dec 2026 09:53:42 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7EE6F10E43C;
- Thu, 24 Dec 2026 09:53:41 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============4605716926498265522=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0759110E11F;
+	Thu, 24 Dec 2026 09:53:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F73910EBBC;
+ Thu, 24 Dec 2026 09:53:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 57C7D60D54;
+ Thu, 24 Dec 2026 09:53:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1711F000D9;
+ Thu, 24 Dec 2026 09:53:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798106030;
+ bh=H5n/teJ1wEXgyieJr5HSB8dqwSDTvPfGIaJkxEYdGM0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=bPBLql0v+8jUSnqQuAgNP0Z98X2/+9pX7CgyyWpnJdJuX2lE9x0eRUm4i87oddHrs
+ nAP/99H6vKD9FML9xErqZojWnOzGEr5djpaBOtOc+F/XACGfbsxQYiNTN1J+Xqeb+V
+ d8kFQonmA/jflVf2eoEbCDIPn2IgtF1KDOR3F1P/oSbS+g7bAeko+vfzh7MSfCYuY+
+ U9ZzhN76BUXSM1YLt/IgMhQFJDjOoFz1M+ExSKEdJ63fjXIoR536g/H2/C8BKzBeDV
+ ZkSKBWaZ4H4Nm0yrX6A9MsKc5qv6GGJPPxlVf6HvDtbt9OJohKnnSSeIYmL1U2PNg/
+ DbGVihGlraiLA==
+Message-ID: <sashiko-outbox-287165@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 18/19] drm/i915/dp: Enable the DP symbol TG
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-18-c193173c6215@intel.com>
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+ <20261224-vlk-64036-dp-symbol-tg-v8-18-c193173c6215@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Add_suppor?=
- =?utf-8?q?t_for_the_DP_symbol_based_timing_generator_=28rev8=29?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Arun R Murthy" <arun.r.murthy@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Thu, 24 Dec 2026 09:53:41 -0000
-Message-ID: <179810602151.57694.8316523348154479803@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+Date: Thu, 24 Dec 2026 09:53:49 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,170 +50,166 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============4605716926498265522==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/i915/dp: NULL deref in intel_dp_stream_link_required() on
+  MST tunnel
+- [Medium] drm/i915/dp: data race on dp_symbol_tg data_m/n in
+  commit_tail vs check
+- [Medium] drm/i915/dp: intel_dp_mode_valid_format() only checks UHBR
+  symbol TG rate
+- [Low] drm/i915/dp: missing BPP step-down for UHBR eDP DSC in symbol TG
+  check
+- [Low] drm/i915/dp: missing UHBR rate filter for eDP MSO triggers
+  symbol TG WARN
+--
 
-== Series Details ==
+commit 33ac5fa3f579a1cb78e7ef0ad19e3383a025af69
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev8)
-URL   : https://patchwork.freedesktop.org/series/177002/
-State : success
+drm/i915/dp: Enable the DP symbol TG
 
-== Summary ==
+This commit enables the DisplayPort symbol-based timing generator for
+8b/10b MST and 128b/132b SST/MST streams on platforms that support it
+(DISPLAY_VER >=3D 35).
 
-CI Bug Log - changes from CI_DRM_19812 -> Patchwork_177002v8
-====================================================
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index 7afd3303b9922..0eaa10267ec3a 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+> @@ -1307,15 +1307,13 @@ bool intel_dp_has_dsc(const struct intel_connecto=
+r *connector)
+>  	return true;
+>  }
+> =20
+> -/*
+> - * The symbol based timing generator is to be used for 8b/10b MST and 12=
+8b/132b
+> - * SST/MST, but only once all the pieces needed for that are in place, w=
+hich is
+> - * done by a later patch.
+> - */
+> +/* The symbol based timing generator is used for 8b/10b MST and 128b/132=
+b SST/MST */
+>  bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
+>  			    bool is_mst, bool is_uhbr)
+>  {
+> -	return false;
+> +	struct intel_display *display =3D to_intel_display(connector);
+> +
+> +	return HAS_DP_SYMBOL_TG(display) && (is_mst || is_uhbr);
+>  }
 
-Summary
--------
+[Severity: High]
+Can enabling intel_dp_use_symbol_tg() for MST trigger a NULL pointer
+dereference in intel_dp_stream_link_required() during DP tunnel detection?
 
-  **SUCCESS**
+When an MST pipe is active, allocate_initial_tunnel_bw_for_pipes() calls
+intel_dp_config_required_rate() with the root SST connector
+(intel_dp->attached_connector), whose connector->mst.dp is NULL.
+intel_dp_config_required_rate() then passes is_mst =3D true with that
+connector to intel_dp_stream_link_required():
 
-  No regressions found.
+drivers/gpu/drm/i915/display/intel_dp.c:intel_dp_stream_link_required() {
+    ...
+	struct intel_dp *intel_dp =3D is_mst ? connector->mst.dp :
+					     intel_attached_dp(connector);
+    ...
+}
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html
+Now that intel_dp_use_symbol_tg() returns true for MST,
+intel_dp_stream_link_required() passes NULL to
+intel_dp_symbol_tg_bw_params() -> intel_dp_symbol_tg_ssc_allowed(),
+crashing on the NULL dereference.
 
-Participating hosts (40 -> 39)
-------------------------------
+Using intel_attached_dp(connector) directly in
+intel_dp_stream_link_required() would handle both SST and MST connectors.
 
-  Missing    (1): bat-dg2-13 
+[Severity: Medium]
+Is there a data race on dp_symbol_tg.data_m and data_n between
+intel_atomic_commit_tail() and a concurrent intel_atomic_check()?
 
-Known issues
-------------
+On a non-blocking Type-C modeset, commit 1 publishes crtc->state and
+drops crtc->mutex before intel_atomic_commit_tail() runs.  Commit 1 then
+updates intel_dpll and dp_symbol_tg.data_m/n in place without locking
+while commit 2 is checking against the same state as old_crtc_state:
 
-  Here are the changes found in Patchwork_177002v8 that come from known issues:
+CPU0 (commit 1)                    CPU1 (commit 2)
+intel_atomic_swap_state()
+  publish crtc->state
+  unlock crtc->mutex
+intel_atomic_commit_tail()
+  ...
+  icl_set_active_port_dpll()
+    crtc_state->intel_dpll =3D ...
+                                   intel_atomic_check()
+                                     intel_crtc_duplicate_state()
+                                     xe3plpd_compute_tc_phy_dplls()
+                                       reads old_crtc_state->intel_dpll
+    intel_dp_symbol_tg_select_mn()
+      tg->data_m[0..1] =3D ...
+                                     intel_pipe_config_compare()
+                                       reads dp_symbol_tg.data_m/n <-- race
+      tg->data_n[0..1] =3D ...
 
-### IGT changes ###
+For non-modeset CRTCs, intel_encoders_update_prepare() similarly copies
+into new_crtc_state->dp_symbol_tg.data_m/n in intel_atomic_commit_tail()
+without crtc->mutex.
 
-#### Issues hit ####
+Commit 2 can copy torn values in intel_crtc_duplicate_state() or see the
+new intel_dpll with stale data_m/n in intel_pipe_config_compare(),
+causing a spurious fastset mismatch that fails a non-modeset commit with
+-EINVAL or forces an unnecessary full modeset.
 
-  * igt@i915_module_load@reload:
-    - bat-apl-1:          [PASS][1] -> [DMESG-WARN][2] ([i915#13735] / [i915#180]) +3 other tests dmesg-warn
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_module_load@reload.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_module_load@reload.html
+[Severity: Medium]
+Could intel_dp_mode_valid_format() spuriously prune valid uncompressed
+SST modes over a DP tunnel when a sink supports UHBR?
 
-  * igt@i915_selftest@live@sanitycheck:
-    - bat-apl-1:          [PASS][3] -> [DMESG-WARN][4] ([i915#13735]) +77 other tests dmesg-warn
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+With symbol TG enabled for UHBR SST, intel_dp_symbol_tg_bw_params() adds
+symbol-cycle padding and the 0.6% SSC margin, so a UHBR config requires
+more bandwidth than an 8b/10b pixel TG config for the same mode.
 
-  * igt@kms_pm_rpm@basic-pci-d3-state:
-    - bat-apl-1:          [PASS][5] -> [DMESG-WARN][6] ([i915#13735] / [i915#180] / [i915#18010]) +45 other tests dmesg-warn
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+Over a bandwidth-allocated DP tunnel, intel_dp_max_link_data_rate()
+clamps max_rate to drm_dp_tunnel_available_bw(), giving UHBR and 8b/10b
+the same ceiling when tunnel bandwidth is below the 8b/10b link rate.
 
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [PASS][7] -> [DMESG-WARN][8] ([i915#13400])
-   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-rpls-4/igt@vgem_basic@unload.html
-   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-rpls-4/igt@vgem_basic@unload.html
+Because intel_dp_mode_valid_format() only checks max_bw_config (UHBR),
+it rejects a mode with MODE_CLOCK_HIGH whenever tunnel bandwidth falls
+between the 8b/10b and UHBR rates (e.g. 3840x2160@60Hz at 18 bpp needs
+1,336,500 kB/s on HBR3 vs 1,349,188 kB/s on UHBR10).
 
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
-  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
-  [i915#18010]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010
+[Severity: Low]
+Will dsc_compute_compressed_bpp() reject valid UHBR eDP DSC modes when
+max_bpp_x16 exceeds symbol TG bandwidth?
 
+With intel_dp_use_symbol_tg() enabled for UHBR, the eDP path in
+dsc_compute_compressed_bpp() checks is_bw_sufficient_for_dsc_config()
+only at max_bpp_x16 and returns -EINVAL if it does not fit, rather than
+stepping down toward min_bpp_x16 by bpp_step_x16 like the non-eDP loop.
 
-Build changes
--------------
+[Severity: Low]
+Should UHBR link rates be filtered out for eDP MSO panels now that
+intel_dp_use_symbol_tg() enables the symbol TG for all UHBR streams?
 
-  * Linux: CI_DRM_19812 -> Patchwork_177002v8
+On DISPLAY_VER >=3D 35, UHBR rates are included in intel_dp->source_rates
+for eDP, and neither intel_edp_mso_init() nor link config selection
+excludes them when intel_dp->mso_link_count is non-zero.
 
-  CI-20190529: 20190529
-  CI_DRM_19812: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9262: 9262
-  Patchwork_177002v8: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux
+If an eDP MSO panel advertises UHBR, intel_dp_compute_config() can pick
+a UHBR rate and then hit drm_WARN_ON(display->drm,
+crtc_state->splitter.enable) and return -EINVAL in
+intel_dp_compute_symbol_tg() instead of falling back to an 8b/10b rate.
 
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html
-
---===============4605716926498265522==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>drm/i915/dp: Add support for the DP symbol based timing generator (rev8)</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177002/">https://patchwork.freedesktop.org/series/177002/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19812 -&gt; Patchwork_177002v8</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_177002v8 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>
-<p>igt@i915_module_load@reload:</p>
-<ul>
-<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_module_load@reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_module_load@reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +3 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@i915_selftest@live@sanitycheck:</p>
-<ul>
-<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +77 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
-<ul>
-<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010">i915#18010</a>) +45 other tests dmesg-warn</li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19812 -&gt; Patchwork_177002v8</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19812: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9262: 9262<br />
-  Patchwork_177002v8: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============4605716926498265522==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
+dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D18
