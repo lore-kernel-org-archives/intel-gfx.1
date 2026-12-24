@@ -2,56 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C043606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 04:49:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0C1606A31F
+	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 05:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=H0W8WnRH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E+gRTZt8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0E43C10E17F;
-	Thu, 24 Dec 2026 04:49:25 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CB5F310E17F;
- Thu, 24 Dec 2026 04:49:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798087759; x=1829623759;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=mTexSXNxjqY+Pb5GT5NaWA3yhnq925eE1GociIk8b3g=;
- b=H0W8WnRH2nnV8hhAlhlULp5itlJnVS1/NRmhvSGCxxjgxcwmmKM1DfEE
- GdoHUC+c4Eoz/RHPawXRUcahMxhUkZ/BvZRxC9ucOkp6cC6WyHvk5uIde
- yReUYExmZ2f2yy6Qotv9sXSCvBsWHrW4zFu7iOkh4JcwQkCn4omkfl6be
- Ua11ZNeZYSvOcCQOhsJXj+JM0yXdawR3NbqMTy3c+Nweww1NbC/Bm2HHD
- HInCoiSvpL4iACzN8EqZ0gkEY3yaZ7GQNExBzIo8H0IjVvZdhfGLO8TA1
- z1JQJGVkScUWILhnRDxcI6WVQ2zX7yiJs+tOKJg7iRlKC192oCxUTwWns w==;
-X-CSE-ConnectionGUID: kKUdlQx5SFSE/7EVj65RlA==
-X-CSE-MsgGUID: VBX/j6lgRqapvlBVaVekvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7202449"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7202449"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 23 Dec 2026 20:49:19 -0800
-X-CSE-ConnectionGUID: 0bha7AwEQcyg3pY/Ey11OQ==
-X-CSE-MsgGUID: IdAtznvNQmOP2u+zjKWFFg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; d="scan'208";a="19976898"
-Received: from kandpal-x299-ud4-pro.iind.intel.com ([10.190.239.10])
- by fmviesa006.fm.intel.com with ESMTP; 23 Dec 2026 20:49:17 -0800
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-To: intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org
-Cc: ankit.k.nautiyal@intel.com, chaitanya.kumar.borah@intel.com,
- Suraj Kandpal <suraj.kandpal@intel.com>
-Subject: [PATCH v2] drm/i915/dp: Retry reading the EDID of a connected sink
-Date: Thu, 24 Dec 2026 10:19:13 +0530
-Message-Id: <20261224044913.3058476-1-suraj.kandpal@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223063751.2047775-1-suraj.kandpal@intel.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 85AF310E3C3;
+	Thu, 24 Dec 2026 05:00:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1AD6310E3C3;
+ Thu, 24 Dec 2026 05:00:15 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C96F243CFA;
+ Thu, 24 Dec 2026 05:00:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921D91F000D9;
+ Thu, 24 Dec 2026 05:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798088414;
+ bh=elqHbsFoK2lDLoIGQKC8FHnnXB+wCUbF8Qb/frDe1fA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=E+gRTZt86MIfEZiNymzyTb2r+1qC/Hd+SbSDFHYzUTtfOLJf50qxu+9i+8To9HApc
+ KtAxtYhhKfUqt6UJwAMkglK0klU4v7ELbZ3k2WJGJatW75v06Ut/+tnY2rNmd23pqe
+ hj1VEA/zFA0xbdL6UqmFyDI12XE7hPnsaExu7u5PaFUnWI0oXIW8yBydopgxpPlJsS
+ G7LZnJ/P7P4BJ3hBUytbqNBlfazRFdcRvTGBOr25VyfnqCeiEUKAdV9aBnFHWz9z13
+ 44vMD4sfEkRtIIAMOdAnJ35Ze4ybQ2Lhkdu5otztSCzQdPddjrMC6K+Fg14K1x2pc2
+ ITILMrD7z/vtg==
+Message-ID: <sashiko-outbox-286887@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/i915/dp: Retry reading the EDID of a connected sink
+To: "Suraj Kandpal" <suraj.kandpal@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org
+In-Reply-To: <20261224044913.3058476-1-suraj.kandpal@intel.com>
 References: <20261223063751.2047775-1-suraj.kandpal@intel.com>
+ <20261224044913.3058476-1-suraj.kandpal@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 05:00:14 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,127 +50,141 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some DP sinks NACK EDID reads for a while after their link was trained,
-even though they already answer DPCD reads. On some 4K DP monitor
-behind an LTTPR on a DP-alt port, every EDID read about 100 ms after the
-link was trained gets an I2C NACK. The connector then only gets the
-640x480 failsafe mode until a later probe happens to read the EDID.
-drm_edid_read_ddc() retries the transfers only for a few milliseconds.
-If the DPCD says that a sink is connected and the failed read got I2C
-NACKs or DEFERs, retry it a few times, 100 ms apart, before giving up.
-Reset the NACK and DEFER counts before each read, so the retry and the
-DP compliance code only see the last read. Sinks whose EDID can be read
-right away are not affected, and neither are a corrupt EDID, a
-disconnect or a forced off connector, as those don't NACK. For a sink
-that keeps NACKing, the detection takes 300 ms longer.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/i915/dp: intel_dp_get_edid() retries corrupt EDIDs on
+  routine I2C DEFERs
+- [Medium] drm/i915/dp: intel_dp_get_edid() sleeps 300+ ms under global
+  KMS locks
+- [Medium] drm/i915/dp: intel_dp_get_edid() accesses aux I2C counters
+  without hw_mutex
+--
 
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
----
-v1 -> v2:
-- Only retry if the failed read got I2C NACKs or DEFERs, and reset
-  their counts before each read (Sashiko)
+commit 1ba2f7dd56a9a0efb0e12331c94a66d79f9bbec7
+Author: Suraj Kandpal <suraj.kandpal@intel.com>
 
- drivers/gpu/drm/i915/display/intel_dp.c | 40 +++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 6 deletions(-)
+drm/i915/dp: Retry reading the EDID of a connected sink
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index a4c70a8133df..a752ab29887c 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -6372,11 +6372,17 @@ bool intel_digital_port_connected(struct intel_encoder *encoder)
- 	return ret;
- }
- 
-+#define INTEL_DP_EDID_READ_TRIES	4
-+#define INTEL_DP_EDID_READ_RETRY_MS	100
-+
- static const struct drm_edid *
--intel_dp_get_edid(struct intel_dp *intel_dp)
-+intel_dp_get_edid(struct intel_dp *intel_dp, bool retry)
- {
-+	struct intel_display *display = to_intel_display(intel_dp);
- 	struct intel_connector *connector = intel_dp->attached_connector;
- 	const struct drm_edid *fixed_edid = connector->panel.fixed_edid;
-+	const struct drm_edid *drm_edid;
-+	int tries = retry ? INTEL_DP_EDID_READ_TRIES : 1;
- 
- 	/* Use panel fixed edid if we have one */
- 	if (fixed_edid) {
-@@ -6387,7 +6393,28 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
- 		return drm_edid_dup(fixed_edid);
- 	}
- 
--	return drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
-+	while (true) {
-+		/* Count the NACKs and DEFERs of the last read only */
-+		if (retry) {
-+			intel_dp->aux.i2c_nack_count = 0;
-+			intel_dp->aux.i2c_defer_count = 0;
-+		}
-+
-+		drm_edid = drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
-+
-+		/*
-+		 * Only a sink that NACKed or deferred the read may answer later.
-+		 * A corrupt EDID, a disconnect or a forced off connector won't get
-+		 * any better.
-+		 */
-+		if (drm_edid || !--tries ||
-+		    (!intel_dp->aux.i2c_nack_count && !intel_dp->aux.i2c_defer_count))
-+			return drm_edid;
-+
-+		drm_dbg_kms(display->drm, "[CONNECTOR:%d:%s] EDID read failed, retrying\n",
-+			    connector->base.base.id, connector->base.name);
-+		msleep(INTEL_DP_EDID_READ_RETRY_MS);
-+	}
- }
- 
- static void
-@@ -6478,7 +6505,7 @@ intel_dp_update_420(struct intel_dp *intel_dp)
- }
- 
- static void
--intel_dp_set_edid(struct intel_dp *intel_dp)
-+intel_dp_set_edid(struct intel_dp *intel_dp, bool retry)
- {
- 	struct intel_display *display = to_intel_display(intel_dp);
- 	struct intel_connector *connector = intel_dp->attached_connector;
-@@ -6486,7 +6513,7 @@ intel_dp_set_edid(struct intel_dp *intel_dp)
- 	bool vrr_capable;
- 
- 	intel_dp_unset_edid(intel_dp);
--	drm_edid = intel_dp_get_edid(intel_dp);
-+	drm_edid = intel_dp_get_edid(intel_dp, retry);
- 	connector->detect_edid = drm_edid;
- 
- 	/* Below we depend on display info having been updated */
-@@ -6740,7 +6767,8 @@ intel_dp_detect(struct drm_connector *_connector,
- 	intel_dp->aux.i2c_nack_count = 0;
- 	intel_dp->aux.i2c_defer_count = 0;
- 
--	intel_dp_set_edid(intel_dp);
-+	/* only retry if the DPCD says there is a sink */
-+	intel_dp_set_edid(intel_dp, status == connector_status_connected);
- 	if (intel_dp_is_edp(intel_dp) || connector->detect_edid)
- 		status = connector_status_connected;
- 
-@@ -6782,7 +6810,7 @@ intel_dp_force(struct drm_connector *_connector)
- 	if (connector->base.status != connector_status_connected)
- 		return;
- 
--	intel_dp_set_edid(intel_dp);
-+	intel_dp_set_edid(intel_dp, false);
- 
- 	intel_dp_dpcd_set_probe(intel_dp, false);
- }
--- 
-2.34.1
+This patch retries EDID reads in intel_dp_get_edid() up to four times,
+100 ms apart, when DPCD detection indicates a connected sink and the
+failed read recorded I2C NACKs or DEFERs.
 
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
+15/display/intel_dp.c
+> index bc7d86d83cc91..2f763e08a1f64 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+
+[ ... ]
+
+> @@ -6383,7 +6389,28 @@ intel_dp_get_edid(struct intel_dp *intel_dp)
+>  		return drm_edid_dup(fixed_edid);
+>  	}
+> =20
+> -	return drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
+> +	while (true) {
+> +		/* Count the NACKs and DEFERs of the last read only */
+> +		if (retry) {
+> +			intel_dp->aux.i2c_nack_count =3D 0;
+> +			intel_dp->aux.i2c_defer_count =3D 0;
+> +		}
+
+[Severity: Medium]
+Can these accesses to intel_dp->aux.i2c_nack_count and i2c_defer_count
+race with concurrent I2C transfers on aux->ddc?
+
+drm_dp_aux_register() exposes aux->ddc as a /dev/i2c-* adapter, and
+drm_dp_i2c_xfer() serializes transfers with aux->hw_mutex rather than
+mode_config.connection_mutex.  intel_dp_get_edid() resets and reads these
+plain unsigned counters without holding aux->hw_mutex:
+
+CPU0                              CPU1
+intel_dp_get_edid()
+  aux.i2c_nack_count =3D 0
+  drm_edid_read_ddc()
+                                  i2c_transfer()  (/dev/i2c-*)
+                                    lock(&aux->hw_mutex)
+                                    drm_dp_i2c_do_msg()
+                                      aux->i2c_nack_count++  <-- data race
+                                    unlock(&aux->hw_mutex)
+  if (... && !aux.i2c_nack_count)  <-- sees CPU1's NACK, sleeps 100 ms
+
+Besides the data race on the counters, an unrelated /dev/i2c-* NACK or
+DEFER (for example from ddcutil) can make intel_dp_get_edid() misattribute
+the failure and sleep up to 300 ms under global KMS locks.
+
+> +
+> +		drm_edid =3D drm_edid_read_ddc(&connector->base, &intel_dp->aux.ddc);
+> +
+> +		/*
+> +		 * Only a sink that NACKed or deferred the read may answer later.
+> +		 * A corrupt EDID, a disconnect or a forced off connector won't get
+> +		 * any better.
+> +		 */
+> +		if (drm_edid || !--tries ||
+> +		    (!intel_dp->aux.i2c_nack_count && !intel_dp->aux.i2c_defer_count))
+> +			return drm_edid;
+
+[Severity: Medium]
+Will checking aux.i2c_defer_count still retry corrupt EDIDs and mid-read
+disconnects?
+
+In drm_dp_i2c_do_msg(), aux->i2c_defer_count is incremented on every
+DP_AUX_I2C_REPLY_DEFER and never cleared when the transfer completes with
+DP_AUX_I2C_REPLY_ACK.  Because DP AUX is much faster than DDC I2C,
+DP_AUX_I2C_REPLY_DEFER is routine flow control during a 128-byte EDID
+read.
+
+When a connected sink returns a corrupt or all-zero EDID,
+_drm_do_get_edid() sets connector->edid_corrupt, logs the bad EDID, and
+returns NULL while i2c_defer_count is still non-zero.  intel_dp_get_edid()
+then repeats drm_edid_read_ddc() four times, amplifying reads up to 16
+full block transfers, adding 300 ms of sleep, and quadrupling
+bad_edid_counter and null_edid_counter.
+
+Similarly, if the cable disconnects mid-read after an earlier chunk saw a
+DEFER or NACK, intel_dp_aux_xfer() aborts with -ENXIO but the stale counts
+still trigger an extra 100 ms sleep and retry.  Checking
+connector->base.edid_corrupt and whether the port is still connected, or
+distinguishing failed I2C transfers from completed ones, would avoid these
+retries.
+
+> +
+> +		drm_dbg_kms(display->drm, "[CONNECTOR:%d:%s] EDID read failed, retryin=
+g\n",
+> +			    connector->base.base.id, connector->base.name);
+> +		msleep(INTEL_DP_EDID_READ_RETRY_MS);
+> +	}
+
+[Severity: Medium]
+Is it safe to sleep up to 300 ms synchronously here while global KMS locks
+are held?
+
+intel_dp_detect() holds mode_config.connection_mutex, and callers such as
+i915_hotplug_work_func() and drm_mode_getconnector() also hold
+mode_config.mutex.  Sleeping across retries stalls concurrent atomic
+commits touching connector state on unrelated healthy displays via
+drm_atomic_get_connector_state(), and blocks hotplug handling and probing
+for all other connectors.
+
+For a sink that persistently replies DP_AUX_I2C_REPLY_DEFER, each
+drm_edid_read_ddc() attempt itself takes roughly 77-120 ms, pushing a
+single intel_dp_detect() call to ~610-780 ms.  On Type-C ports,
+intel_ddi_hotplug() can also schedule up to five INTEL_HOTPLUG_RETRY runs,
+multiplying the stall.
+
+Could this retry asynchronously like INTEL_HOTPLUG_RETRY in
+intel_ddi_hotplug(), releasing the KMS locks between attempts?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224044913.3058=
+476-1-suraj.kandpal@intel.com?part=3D1
