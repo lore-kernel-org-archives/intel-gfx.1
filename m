@@ -2,52 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC119606A31F
-	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:26:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=WwGcA5Ot
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B76606A31F
+	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:53:43 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECB5110FE51;
-	Thu, 24 Dec 2026 09:26:49 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBC7A10FE51;
- Thu, 24 Dec 2026 09:26:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
- Subject:Cc:To:From:Date:From:Reply-To;
- bh=Q5NoQeMgj3mjhvtCdaxy7wOpXJ7fqBACk7EP9LJRwSo=; t=1798104403; x=2113464403; 
- b=WwGcA5Ot5b1c6PHNY7r5MltDXgrnl2xvVGS0GbzAVrGPoIkiJ69uVwRiNAVA9AOJzoGsOBxvndy
- iJjGXzrDpve1U14ucZH/Kjau6/NbQeSTZE5LqBXsm1JvvanV59ysohay/pjZjgMhqhBmFC+CyPX2r
- VF3RlAyJ/3OHwivLJXybCYyu41Fx8hoDB/O4Gmiy0a1ZO4atvNIEdoLalhvbXtJOF92APS59BANyM
- lfem/6dUgdPSgH7SGAPmBMfEn/1+D+vyyHro01CgWe3rHWgWaqAC16OlKUb+w+FNIN/WGPqMMWt9U
- TzSvV5BlzKYcNGQceZKvDh9o+GTMGpfrXzNQ==;
-Received: from [81.79.79.1] (helo=localhost)
- by fanzine2.igalia.com with utf8esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <tursulin@igalia.com>) id 1xgf5o-00000009kZP-28AG;
- Thu, 24 Dec 2026 10:26:36 +0100
-Date: Thu, 24 Dec 2026 09:26:35 +0000
-From: Tvrtko Ursulin <tursulin@igalia.com>
-To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
-Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Matthew Brost <matthew.brost@intel.com>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dim-tools@lists.freedesktop.org
-Subject: [PULL] drm-intel-next-fixes
-Message-ID: <ayzlSyIkZ1RIC2pt@localhost.localdomain>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D9F1D10EB9C;
+	Thu, 24 Dec 2026 09:53:42 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7EE6F10E43C;
+ Thu, 24 Dec 2026 09:53:41 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============4605716926498265522=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_drm/i915/dp=3A_Add_suppor?=
+ =?utf-8?q?t_for_the_DP_symbol_based_timing_generator_=28rev8=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Arun R Murthy" <arun.r.murthy@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Thu, 24 Dec 2026 09:53:41 -0000
+Message-ID: <179810602151.57694.8316523348154479803@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,74 +34,170 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+--===============4605716926498265522==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Hi Dave, Sima,
+== Series Details ==
 
-A misc collection of fixes for the merge window, mostly security stuff
-and two in display.
+Series: drm/i915/dp: Add support for the DP symbol based timing generator (rev8)
+URL   : https://patchwork.freedesktop.org/series/177002/
+State : success
 
-Thanks,
+== Summary ==
 
-Tvrtko
+CI Bug Log - changes from CI_DRM_19812 -> Patchwork_177002v8
+====================================================
 
-drm-intel-next-fixes-2026-12-24:
-- Sanity check GuC-reported hwconfig table size [guc] (Umesh Nerlige Ramappa)
-- Don't WARN for a missing DPLL0 override bit on SKL/derivatives [cdclk] (Ville Syrjälä)
-- Validate the CPD entry offset before manifest read [huc] (Jesus Narvaez)
-- Validate the CPD entry offset before manifest read [gsc] (Jesus Narvaez)
-- Fix OOB access of reset_engine_count for compute class (Alan Previn)
-- Bump surface alignment to 32k on MTL for async flips (Ville Syrjälä)
-- Fix error handling onion in intel_framebuffer_init() [fb] (Ville Syrjälä)
-The following changes since commit d38fec6627e2e412506457d1c17f38a68e9bce38:
+Summary
+-------
 
-  Merge tag 'drm-xe-next-fixes-2026-12-17' of https://gitlab.freedesktop.org/drm/xe/kernel into drm-next (2026-12-21 07:14:39 +1000)
+  **SUCCESS**
 
-are available in the Git repository at:
+  No regressions found.
 
-  https://gitlab.freedesktop.org/drm/i915/kernel.git tags/drm-intel-next-fixes-2026-12-24
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html
 
-for you to fetch changes up to 360a577d91c4c9e46d4b4d1de6952186819c95ac:
+Participating hosts (40 -> 39)
+------------------------------
 
-  drm/i915/fb: Fix error handling onion in intel_framebuffer_init() (2026-12-22 09:23:29 +0000)
+  Missing    (1): bat-dg2-13 
 
-----------------------------------------------------------------
-- Sanity check GuC-reported hwconfig table size [guc] (Umesh Nerlige Ramappa)
-- Don't WARN for a missing DPLL0 override bit on SKL/derivatives [cdclk] (Ville Syrjälä)
-- Validate the CPD entry offset before manifest read [huc] (Jesus Narvaez)
-- Validate the CPD entry offset before manifest read [gsc] (Jesus Narvaez)
-- Fix OOB access of reset_engine_count for compute class (Alan Previn)
-- Bump surface alignment to 32k on MTL for async flips (Ville Syrjälä)
-- Fix error handling onion in intel_framebuffer_init() [fb] (Ville Syrjälä)
+Known issues
+------------
 
-----------------------------------------------------------------
-Alan Previn (1):
-      drm/i915: Fix OOB access of reset_engine_count for compute class
+  Here are the changes found in Patchwork_177002v8 that come from known issues:
 
-Jesus Narvaez (2):
-      drm/i915/huc: Validate the CPD entry offset before manifest read
-      drm/i915/gsc: Validate the CPD entry offset before manifest read
+### IGT changes ###
 
-Umesh Nerlige Ramappa (1):
-      drm/i915/guc: Sanity check GuC-reported hwconfig table size
+#### Issues hit ####
 
-Ville Syrjälä (3):
-      drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on SKL/derivatives
-      drm/i915: Bump surface alignment to 32k on MTL for async flips
-      drm/i915/fb: Fix error handling onion in intel_framebuffer_init()
+  * igt@i915_module_load@reload:
+    - bat-apl-1:          [PASS][1] -> [DMESG-WARN][2] ([i915#13735] / [i915#180]) +3 other tests dmesg-warn
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_module_load@reload.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_module_load@reload.html
 
- drivers/gpu/drm/i915/display/intel_cdclk.c         | 16 +++++++++----
- drivers/gpu/drm/i915/display/intel_fb.c            |  2 +-
- drivers/gpu/drm/i915/display/skl_universal_plane.c |  9 ++++++++
- drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c          | 27 ++++++++++++++++++----
- drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.c    | 18 +++++++++++++++
- drivers/gpu/drm/i915/gt/uc/intel_huc_fw.c          | 14 +++++++++--
- drivers/gpu/drm/i915/i915_gpu_error.h              |  2 +-
- 7 files changed, 75 insertions(+), 13 deletions(-)
+  * igt@i915_selftest@live@sanitycheck:
+    - bat-apl-1:          [PASS][3] -> [DMESG-WARN][4] ([i915#13735]) +77 other tests dmesg-warn
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html
+
+  * igt@kms_pm_rpm@basic-pci-d3-state:
+    - bat-apl-1:          [PASS][5] -> [DMESG-WARN][6] ([i915#13735] / [i915#180] / [i915#18010]) +45 other tests dmesg-warn
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html
+
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [PASS][7] -> [DMESG-WARN][8] ([i915#13400])
+   [7]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-rpls-4/igt@vgem_basic@unload.html
+   [8]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-rpls-4/igt@vgem_basic@unload.html
+
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#13735]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735
+  [i915#180]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180
+  [i915#18010]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010
+
+
+Build changes
+-------------
+
+  * Linux: CI_DRM_19812 -> Patchwork_177002v8
+
+  CI-20190529: 20190529
+  CI_DRM_19812: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9262: 9262
+  Patchwork_177002v8: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html
+
+--===============4605716926498265522==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>drm/i915/dp: Add support for the DP symbol based timing generator (rev8)</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/177002/">https://patchwork.freedesktop.org/series/177002/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19812 -&gt; Patchwork_177002v8</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_177002v8 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>
+<p>igt@i915_module_load@reload:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_module_load@reload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_module_load@reload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a>) +3 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@i915_selftest@live@sanitycheck:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@i915_selftest@live@sanitycheck.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a>) +77 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@kms_pm_rpm@basic-pci-d3-state:</p>
+<ul>
+<li>bat-apl-1:          <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-apl-1/igt@kms_pm_rpm@basic-pci-d3-state.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13735">i915#13735</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/180">i915#180</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18010">i915#18010</a>) +45 other tests dmesg-warn</li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19812/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_177002v8/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>)</li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19812 -&gt; Patchwork_177002v8</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19812: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9262: 9262<br />
+  Patchwork_177002v8: 93af8c8d341bdfb08d720c08c30929639d3ae3ce @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============4605716926498265522==--
