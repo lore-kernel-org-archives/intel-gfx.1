@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A1D606A31A
-	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:03:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01EE3606A31F
+	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:11:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OjHuTVAO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLJYgJvI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F2A3D10FDEF;
-	Thu, 24 Dec 2026 09:03:01 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 886ED10FDC0;
- Thu, 24 Dec 2026 09:02:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102961; x=1829638961;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=itO7hUERB4IyqN3yutL6ghzvumnqGWtOjl0i8yxwHw4=;
- b=OjHuTVAOjrcPfliRL5flJ1MjuY6SkQ4O104U5bSTwvc9+lPuJDp2s1pE
- KV60z3OSNzaVaG+xeC4Sa0KL2zlVap77+Pf+VwIdDXlWwWhW3cH2e/uFo
- LsZecgLjqe4rXRRjiIUhCfYqHRbW1Uy5hk/Hqcjc/mJQ0PsUjCiDoVGvF
- yUlp9bdYrDq1KWiR14J8qAk6iY7r004Atp1PnmTYbQQnlx8Fb7p73KBhQ
- /cfzOgAFqkTX5qTmSAgUuDR/RI2oY05McWHoZi1cJypJvyjpG040Z3fxx
- x6qg6cx6uIfDhsA7O8P3TbTMmrUIJPw+t75w6uqX1o+UrUXP1C33mMg/G A==;
-X-CSE-ConnectionGUID: Kxys2LUQRMGQiFvvwGAr3w==
-X-CSE-MsgGUID: Z164z+yBRS+gJyUuRPLyDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354355"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354355"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:41 -0800
-X-CSE-ConnectionGUID: Y5bikOyzQ6umQZhB2E7BAA==
-X-CSE-MsgGUID: oB3ylLyWRw2NtZvLcFaO1w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274871"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:39 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:27:04 +0530
-Subject: [PATCH v8 19/19] drm/i915/dp: Add a connector debugfs knob to
- disable the DP symbol TG
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8FEB610FE07;
+	Thu, 24 Dec 2026 09:11:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3B2F10FE02;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AE7934445B;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698F61F000D9;
+ Thu, 24 Dec 2026 09:11:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798103478;
+ bh=36awEGJKOXajResmYcq4QV2jipO3qIFZmmd3g6r6KKI=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=jLJYgJvIEyvarXcpKKmP89ThHGjq1RTqdDbanHa3Jy2x2lkD70AXIlNKCxwv7ers7
+ PEIkyzd95LuUQFm2qesClXxmXI4XVWylha7b9EXUFzk1gSwi/VMiN4I5AOyMYVJPg4
+ DXhEDaWBtYcKkm0uqIi8p24X3IXuWpnp6C3u+0994Wqt7MSukDSluGR6NCM0ZWk0gA
+ 1Oy9QnWxcDuOQ9HFt1+gRlaFROCJbi2JuR4yLRArJ7KesBs46bOJ97t7GUgaf4BCDY
+ kqDbgM+4lLddEPU1edS01Xwrn5Z2xUaL09VLdgui9eo4DezsxbBmFxURLNQ0Jv2bk7
+ ZRr9Nw9FUMDJQ==
+Message-ID: <sashiko-outbox-287107@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 03/19] drm/i915/display: Add the DP symbol timing
+ generator crtc state
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
+ <20261224-vlk-64036-dp-symbol-tg-v8-3-c193173c6215@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-19-c193173c6215@intel.com>
-References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+Date: Thu, 24 Dec 2026 09:11:17 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,86 +51,86 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the i915_dp_disable_symbol_tg debugfs file to the DP connectors, to
-use the pixel based timing generator instead of the symbol based one for
-the stream of that connector. This allows testing and falling back per
-connector, for instance for a single MST stream or sink.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/i915/display: asymmetric dp_symbol_tg gate in
+  intel_pipe_config_compare()
+- [Low] drm/i915/display: leaked PIPE_CONF_CHECK_LLX macro in
+  intel_display.c
+--
 
-v6: The global knob was dropped (Jani N), see the enable patch
-v8: Add the knob back as a per connector one, as it allows testing and
-    falling back per connector (Chaitanya)
+commit 3cee985f41c4317ab58f6dcb1321398cf5a85eff
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-Bspec: 68922
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_display_debugfs.c | 3 +++
- drivers/gpu/drm/i915/display/intel_display_types.h   | 3 +++
- drivers/gpu/drm/i915/display/intel_dp.c              | 9 +++++++--
- 3 files changed, 13 insertions(+), 2 deletions(-)
+drm/i915/display: Add the DP symbol timing generator crtc state
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-index 3289535650aa2a8126b6adae7567d1f0665ce29c..48c3b1ddae688ff0086a17508714b4c893ef9165 100644
---- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-+++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-@@ -1354,6 +1354,9 @@ void intel_connector_debugfs_add(struct intel_connector *connector)
- 	    connector_type == DRM_MODE_CONNECTOR_eDP) {
- 		debugfs_create_file("i915_joiner_force_enable", 0644, root,
- 				    connector, &i915_joiner_fops);
-+
-+		debugfs_create_bool("i915_dp_disable_symbol_tg", 0644, root,
-+				    &connector->dp.disable_symbol_tg);
- 	}
- 
- 	if (connector_type == DRM_MODE_CONNECTOR_DSI ||
-diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
-index 3551186b7d22de0a306b1290ef902d15acc47a9a..33f53df6c42f80b7e193deb03f66b9d93ddca4e9 100644
---- a/drivers/gpu/drm/i915/display/intel_display_types.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_types.h
-@@ -558,6 +558,9 @@ struct intel_connector {
- 		u8 dsc_throughput_quirk:1;
- 		u8 dsc_decompression_enabled:1;
- 
-+		/* Debugfs knob: use the pixel based DP timing generator instead */
-+		bool disable_symbol_tg;
-+
- 		struct {
- 			struct {
- 				int rgb_yuv444;
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 0eaa10267ec3a384f6ac39edb5c2b931ec3a4d8d..5094c2a0cc14b4d66268cd4ca878613f2b27ef9a 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -1307,13 +1307,18 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
- 	return true;
- }
- 
--/* The symbol based timing generator is used for 8b/10b MST and 128b/132b SST/MST */
-+/*
-+ * The symbol based timing generator is used for 8b/10b MST and 128b/132b
-+ * SST/MST, unless disabled by the i915_dp_disable_symbol_tg connector debugfs
-+ * knob.
-+ */
- bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
- 			    bool is_mst, bool is_uhbr)
- {
- 	struct intel_display *display = to_intel_display(connector);
- 
--	return HAS_DP_SYMBOL_TG(display) && (is_mst || is_uhbr);
-+	return HAS_DP_SYMBOL_TG(display) && !connector->dp.disable_symbol_tg &&
-+		(is_mst || is_uhbr);
- }
- 
- static int
+This commit adds the DP link layer symbol timing generator parameters to
+struct intel_crtc_state, dumps them in intel_crtc_state_dump(), and
+compares them in intel_pipe_config_compare().
 
--- 
-2.25.1
+> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
+rm/i915/display/intel_display.c
+> index 91dd9d3c9f351..402b42ad35162 100644
+> --- a/drivers/gpu/drm/i915/display/intel_display.c
+> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+> @@ -5306,6 +5306,16 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+>  	} \
+>  } while (0)
+> =20
+> +#define PIPE_CONF_CHECK_LLX(name) do { \
+> +	if (current_config->name !=3D pipe_config->name) { \
+> +		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
+> +				     "(expected 0x%016llx, found 0x%016llx)", \
+> +				     current_config->name, \
+> +				     pipe_config->name); \
+> +		ret =3D false; \
+> +	} \
+> +} while (0)
+> +
 
+[Severity: Low]
+Should PIPE_CONF_CHECK_LLX also be undefined in the #undef block at the
+end of intel_pipe_config_compare()?  The sibling PIPE_CONF_CHECK_LLI
+macro is undefined there, so leaving PIPE_CONF_CHECK_LLX defined leaks
+the function-local macro into the rest of intel_display.c.
+
+[ ... ]
+
+> @@ -5483,6 +5493,17 @@ intel_pipe_config_compare(const struct intel_crtc_=
+state *current_config,
+> =20
+>  	PIPE_CONF_CHECK_I(min_hblank);
+> =20
+> +	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
+> +	if (pipe_config->dp_symbol_tg.enable) {
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
+> +		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[1]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[0]);
+> +		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[1]);
+> +	}
+
+[Severity: Low]
+Should this condition check both current_config->dp_symbol_tg.enable and
+pipe_config->dp_symbol_tg.enable?
+
+When intel_crtc_check_fastset() transitions from a non-symbol-TG mode to
+a symbol-TG mode, gating only on pipe_config runs all seven subfield
+checks against zeroed current_config fields and logs redundant mismatch
+messages, whereas the reverse transition only logs the enable mismatch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-vlk-64036-=
+dp-symbol-tg-v8-0-c193173c6215@intel.com?part=3D3
