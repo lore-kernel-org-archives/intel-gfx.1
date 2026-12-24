@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA58606A693
-	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8356E606A31A
+	for <intel-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4YX2Iv6
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HxEIZCdO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18AE910FDDC;
-	Thu, 24 Dec 2026 09:02:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E795610FDE2;
+	Thu, 24 Dec 2026 09:02:46 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E86D410FDC5;
- Thu, 24 Dec 2026 09:02:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 09C4D10FDD7;
+ Thu, 24 Dec 2026 09:02:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798102946; x=1829638946;
+ t=1798102955; x=1829638955;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=A7H09xCPGNZT+DfH5aO2DbyEZxdAT9lc/GymWxtUFQ0=;
- b=d4YX2Iv6IshC4ezluhgQT5Bvfqr/qyuUoKtjOJWc+6IF0a+AcRGTBL8H
- XAcUdbjbA2QuTSx8+JJZP7J14TZ9QGSIzHXh8DxIk5NDZuABc4bILbFNc
- 2HIyHreNwjJGvpv/ILYkXyPDAFSayPQhGIsSQFZfI6c7JR2rr4xOmcEGt
- EatWv9oGIdzLQVp8mi6MGHyzfokG1OFnXJD3SF5syoNWfJp9qGWNsfTqB
- uGHwWZ3FzmhxMGhSb3KqhNuxKWCGsaqS0wzWAEvu3MRzJ7WyujNKJfnAC
- iyil3CZZcwDfo5cRdgxAie2WvZMtzwz0Hh8/gRhKaH6YRb0ecmXzPt/q/ A==;
-X-CSE-ConnectionGUID: 3KeBIaT7QFigIBm9PbfmpQ==
-X-CSE-MsgGUID: n2fPZTyER5m104jP9MYcXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354314"
+ bh=athGvqg0KptLxcZl5ZDaJcEGf3Lpt9LZA5Eyhne19Y8=;
+ b=HxEIZCdOMzB3XzPQAsojro5eNxapLkqI7BDaQ+xu5v99MuCXRqHTLj5i
+ jvtJcl+haP+XeSl5bFKWIjVw0v6jy2/nw3SEv6UQEEPVeoDVICkbckc1m
+ +crNwVkY5Dm9W9Imf8ahZgXvqepDc8sUrJjiDhU65E9HHFNCFVuEeGbQQ
+ KVaL0qGWF4bHMAxY3hVnclVSphxaB2eKCeISJF73CK4R+pBe3i+mxIAmc
+ sd3VAbueO9qHU3U8bStofI0Rbh2GKwjqjJItGJSpxNpytokKulbHAd7Qs
+ sZedCJAFNLZAhEaOrC+ODocDdKWiDi32UQHgDr1Tdgfys7CR3gJ88dNpj Q==;
+X-CSE-ConnectionGUID: VbXz+vB3QKuI8CVyl2jcWQ==
+X-CSE-MsgGUID: 4fXOmI/yTlqITjDvyPcVfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7354336"
 X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7354314"
+   d="scan'208";a="7354336"
 Received: from orviesa009.jf.intel.com ([10.64.159.149])
  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 24 Dec 2026 01:02:26 -0800
-X-CSE-ConnectionGUID: ET78F7wRRKm2L59StTeGFA==
-X-CSE-MsgGUID: AjCxvPMJTJyD34NeRlkeFQ==
+ 24 Dec 2026 01:02:35 -0800
+X-CSE-ConnectionGUID: xglL+KlPS66PIW3e3fWpmw==
+X-CSE-MsgGUID: lT733Fs0RyyR7l2zmhdieQ==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274815"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; d="scan'208";a="17274848"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:24 -0800
+ by orviesa009.jf.intel.com with ESMTP; 24 Dec 2026 01:02:33 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Thu, 24 Dec 2026 14:26:57 +0530
-Subject: [PATCH v8 12/19] drm/i915/dpll: Add a hook to query if a DPLL
- state has SSC enabled
+Date: Thu, 24 Dec 2026 14:27:01 +0530
+Subject: [PATCH v8 16/19] drm/i915/audio: Program the Hblank Early count
+ for the symbol TG
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-12-c193173c6215@intel.com>
+Message-Id: <20261224-vlk-64036-dp-symbol-tg-v8-16-c193173c6215@intel.com>
 References: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 In-Reply-To: <20261224-vlk-64036-dp-symbol-tg-v8-0-c193173c6215@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,91 +74,184 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an is_ssc_enabled() DPLL manager hook and
-intel_dpll_hw_state_ssc_enabled() to query if a DPLL state has SSC
-enabled, implemented for the xe3plpd DPLLs. This is needed to select the
-Data M/N of the DP symbol based timing generator matching the PLL used.
+The Hblank Early count of the audio and the Early Count Scaling of the
+transcoder are a pair: with the symbol based timing generator the count
+is in symbols, 96 of them (rolled down to fit the Hactive symbol count)
+with x1 scaling. Program the count along with the scaling, and clear the
+scaling again when disabling the transcoder.
 
-v8: Split from the Data M/N selection patch (Chaitanya)
+Run the audio programming also for MST streams using the symbol timing
+generator, and program the samples per line limit for it as for the 4k
+DSC case. Clear the per-transcoder audio state when disabling the audio,
+so that it doesn't leak to the next mode.
 
+v4: Program the Hblank Early count paired with the x1 scaling
+v5: Audio: pick the Hblank Early count in symbols, rolled down to fit the
+    Hactive symbol count of the symbol TG, in enable_audio_dsc_wa()
+v8: Run the audio WA also for the symbol TG on MST (Suraj, Sashiko)
+    Clear the per-transcoder AUD_CONFIG_BE fields on audio disable
+    (Sashiko)
+    Program the samples per line limit for the symbol TG as for 4k DSC
+    (Sashiko)
+    Split from the timing generator programming patch (Chaitanya)
+
+Bspec: 68849, 68922, 68943, 69961
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dpll_mgr.c | 27 +++++++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_dpll_mgr.h |  2 ++
- 2 files changed, 29 insertions(+)
+ drivers/gpu/drm/i915/display/intel_audio.c   | 57 ++++++++++++++++++++++++++--
+ drivers/gpu/drm/i915/display/intel_display.c | 22 ++++++++---
+ 2 files changed, 69 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-index b28fa4785c60a7b0edc38a2fce54653ee92080bd..91df89a321327a0c94d98f37d0ba32a88b92296d 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-+++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
-@@ -120,6 +120,7 @@ struct intel_dpll_mgr {
- 			      const struct intel_dpll_hw_state *dpll_hw_state);
- 	bool (*compare_hw_state)(const struct intel_dpll_hw_state *a,
- 				 const struct intel_dpll_hw_state *b);
-+	bool (*is_ssc_enabled)(const struct intel_dpll_hw_state *dpll_hw_state);
- };
- 
- static void
-@@ -4726,6 +4727,11 @@ static bool xe3plpd_compare_hw_state(const struct intel_dpll_hw_state *_a,
- 	return intel_lt_phy_pll_compare_hw_state(a, b);
+diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
+index 32f8c5e55319fbbf5a10558d067cc5e05f242b01..3363d4fd7cce48b5b05a0d7d1758dc085e9fb359 100644
+--- a/drivers/gpu/drm/i915/display/intel_audio.c
++++ b/drivers/gpu/drm/i915/display/intel_audio.c
+@@ -401,6 +401,24 @@ static void intel_audio_sdp_split_update(const struct intel_crtc_state *crtc_sta
+ 		     enable && crtc_state->sdp_split_enable ? AUD_ENABLE_SDP_SPLIT : 0);
  }
  
-+static bool xe3plpd_is_ssc_enabled(const struct intel_dpll_hw_state *dpll_hw_state)
++static void disable_audio_dsc_wa(struct intel_display *display,
++				 enum transcoder cpu_transcoder)
 +{
-+	return dpll_hw_state->ltpll.ssc_enabled;
++	u32 clear = HBLANK_START_COUNT_MASK(cpu_transcoder) |
++		NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
++
++	if (DISPLAY_VER(display) < 11)
++		return;
++
++	if (DISPLAY_VER(display) == 11)
++		clear |= HBLANK_EARLY_ENABLE_ICL(cpu_transcoder);
++	else
++		clear |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
++
++	/* Don't leave the per-transcoder state behind for the next mode */
++	intel_de_rmw(display, AUD_CONFIG_BE, clear, 0);
 +}
 +
- static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
- 	.dpll_info = xe3plpd_plls,
- 	.compute_dplls = xe3plpd_compute_dplls,
-@@ -4735,6 +4741,7 @@ static const struct intel_dpll_mgr xe3plpd_pll_mgr = {
- 	.update_ref_clks = icl_update_dpll_ref_clks,
- 	.dump_hw_state = xe3plpd_dump_hw_state,
- 	.compare_hw_state = xe3plpd_compare_hw_state,
-+	.is_ssc_enabled = xe3plpd_is_ssc_enabled,
- };
+ static void hsw_audio_codec_disable(struct intel_encoder *encoder,
+ 				    const struct intel_crtc_state *old_crtc_state,
+ 				    const struct drm_connector_state *old_conn_state)
+@@ -438,6 +456,8 @@ static void hsw_audio_codec_disable(struct intel_encoder *encoder,
+ 	if (intel_display_wa(display, INTEL_DISPLAY_WA_14020863754))
+ 		intel_de_rmw(display, AUD_CHICKENBIT_REG3, DACBE_DISABLE_MIN_HBLANK_FIX, 0);
  
- enum intel_dpll_id dg2_port_to_pll_id(enum port port)
-@@ -5107,6 +5114,26 @@ void intel_dpll_release(struct intel_atomic_state *state,
- 	dpll_mgr->put_dplls(state, crtc);
++	disable_audio_dsc_wa(display, cpu_transcoder);
++
+ 	intel_audio_sdp_split_update(old_crtc_state, false);
+ 
+ 	mutex_unlock(&display->audio.mutex);
+@@ -506,6 +526,20 @@ static unsigned int calc_samples_room(const struct intel_crtc_state *crtc_state)
+ 		(pixel_clk * (48 / lanes + 2));
  }
  
-+/**
-+ * intel_dpll_hw_state_ssc_enabled - check if a DPLL state has SSC enabled
-+ * @display: intel_display device
-+ * @dpll_hw_state: the DPLL state to check
-+ *
-+ * Returns:
-+ * True if the DPLL state is for a DPLL with spread spectrum clocking enabled,
-+ * false otherwise, or if this isn't tracked for the platform's DPLLs.
-+ */
-+bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
-+				     const struct intel_dpll_hw_state *dpll_hw_state)
++static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg *tg)
 +{
-+	const struct intel_dpll_mgr *dpll_mgr = display->dpll.mgr;
-+
-+	if (drm_WARN_ON_ONCE(display->drm, !dpll_mgr || !dpll_mgr->is_ssc_enabled))
-+		return false;
-+
-+	return dpll_mgr->is_ssc_enabled(dpll_hw_state);
++	if (tg->hactive >= 96)
++		return HBLANK_START_COUNT_96;
++	else if (tg->hactive >= 64)
++		return HBLANK_START_COUNT_64;
++	else if (tg->hactive >= 32)
++		return HBLANK_START_COUNT_32;
++	else if (tg->hactive >= 16)
++		return HBLANK_START_COUNT_16;
++	else
++		return HBLANK_START_COUNT_8;
 +}
 +
- /**
-  * intel_dpll_update_active - update the active DPLL for a CRTC/encoder
-  * @state: atomic state
-diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-index f4b84733a58c420491e29313cc1265a9ceaea2f8..6a1d7786f07ef41bdd9bd70f554632e6ceafb7ec 100644
---- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-+++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.h
-@@ -463,6 +463,8 @@ void intel_dpll_update_ref_clks(struct intel_display *display);
- void intel_dpll_readout_hw_state(struct intel_display *display);
- void intel_dpll_sanitize_state(struct intel_display *display);
+ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
+ 				const struct intel_crtc_state *crtc_state)
+ {
+@@ -513,6 +547,7 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
+ 	enum transcoder cpu_transcoder = crtc_state->cpu_transcoder;
+ 	unsigned int hblank_early_prog, samples_room;
+ 	unsigned int val;
++	bool set_samples_per_line = false;
  
-+bool intel_dpll_hw_state_ssc_enabled(struct intel_display *display,
-+				     const struct intel_dpll_hw_state *dpll_hw_state);
- void intel_dpll_dump_hw_state(struct intel_display *display,
- 			      struct drm_printer *p,
- 			      const struct intel_dpll_hw_state *dpll_hw_state);
+ 	if (DISPLAY_VER(display) < 11)
+ 		return;
+@@ -524,9 +559,18 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
+ 	else if (DISPLAY_VER(display) >= 12)
+ 		val |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
+ 
+-	if (crtc_state->dsc.compression_enable &&
+-	    crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
+-	    crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
++	if (crtc_state->dp_symbol_tg.enable) {
++		/*
++		 * The Hblank Early count and the Early Count Scaling (x1,
++		 * programmed in intel_enable_transcoder()) are a pair.
++		 */
++		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
++		val |= HBLANK_START_COUNT(cpu_transcoder,
++					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
++		set_samples_per_line = true;
++	} else if (crtc_state->dsc.compression_enable &&
++		   crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
++		   crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
+ 		/* Get hblank early enable value required */
+ 		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
+ 		hblank_early_prog = calc_hblank_early_prog(encoder, crtc_state);
+@@ -539,6 +583,10 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
+ 		else
+ 			val |= HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
+ 
++		set_samples_per_line = true;
++	}
++
++	if (set_samples_per_line) {
+ 		/* Get samples room value required */
+ 		val &= ~NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
+ 		samples_room = calc_samples_room(crtc_state);
+@@ -562,7 +610,8 @@ static void hsw_audio_codec_enable(struct intel_encoder *encoder,
+ 	mutex_lock(&display->audio.mutex);
+ 
+ 	/* Enable Audio WA for 4k DSC usecases */
+-	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP))
++	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP) ||
++	    crtc_state->dp_symbol_tg.enable)
+ 		enable_audio_dsc_wa(encoder, crtc_state);
+ 
+ 	intel_audio_sdp_split_update(crtc_state, true);
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 9c426f9ecacc543f5bac35da253a089b0c4a302a..b6f718988c64ecde7329e9dcfbb20736ce34a097 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -521,9 +521,18 @@ void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
+ 		return;
+ 	}
+ 
+-	/* Wa_1409098942:adlp+ */
+-	if (DISPLAY_VER(display) >= 13 &&
+-	    new_crtc_state->dsc.compression_enable) {
++	/*
++	 * The Hblank Early count is in symbols with the DP symbol TG, no scaling.
++	 * The matching count is programmed by the audio code, see
++	 * enable_audio_dsc_wa().
++	 */
++	if (new_crtc_state->dp_symbol_tg.enable) {
++		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
++		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
++				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
++	} else if (DISPLAY_VER(display) >= 13 &&
++		   new_crtc_state->dsc.compression_enable) {
++		/* Wa_1409098942:adlp+ */
+ 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
+ 		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
+ 				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
+@@ -575,9 +584,10 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
+ 	if (!display->platform.i830)
+ 		val &= ~TRANSCONF_ENABLE;
+ 
+-	/* Wa_1409098942:adlp+ */
+-	if (DISPLAY_VER(display) >= 13 &&
+-	    old_crtc_state->dsc.compression_enable)
++	/* Wa_1409098942:adlp+, and the Hblank Early scaling of the DP symbol TG */
++	if ((DISPLAY_VER(display) >= 13 &&
++	     old_crtc_state->dsc.compression_enable) ||
++	    old_crtc_state->dp_symbol_tg.enable)
+ 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
+ 
+ 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
 
 -- 
 2.25.1
