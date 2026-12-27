@@ -2,44 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24F6606A31A
-	for <intel-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7E5606A31A
+	for <intel-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 13:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emGz4knA
+	dkim=pass (1024-bit key, unprotected) header.d=insanityinside.net header.i=@insanityinside.net header.a=rsa-sha256 header.s=google header.b=VOq1vsMa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6571F10F3AF;
-	Fri, 25 Dec 2026 09:50:58 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A035F10F3AC;
- Fri, 25 Dec 2026 09:50:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 12CA660DB5;
- Fri, 25 Dec 2026 09:50:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994C11F000D9;
- Fri, 25 Dec 2026 09:50:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798192245;
- bh=TRBQQNkHvo3IRoaft8kJjhPTO0Onvs+7a9vD5U1Bx/U=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=emGz4knAb5SLFwbxCHQ5JU/1fP7HOrLt4FhDSTIR3Ly+pVvpkSAsGv0jxifkl1ojQ
- VpoyY3BKF5AZS/I2j23Teipwz0qlsvjZif0nERhaxBkilRzhlhB4NQgE/3ZIqR13Jr
- NOsJXhj8IH1KQAFq9KKN9b9Ghi+RPLe6HPvLao1Hx6xwb2GBZni9SLGn2y17JKVkJL
- bncYlaC+LTSoa876zISn48WvCNeqt5+IM7IpWEbLZD+GVEz1EnWag3dYQOUBybu4zy
- J8ac5rgauv4PgNOOsB0UKOcudPdACOvhJ0KxMk1DlEsCZHFEZ0oF2+QS633bfYsq2P
- 9o73+hdQf7fDA==
-Message-ID: <sashiko-outbox-288136@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] drm/i915/dp: Use an exact link M/N for the dotclock
-To: "Sheridan Hutchinson" <sheridan.ph.hutchinson@gmail.com>
-Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org
-In-Reply-To: <20261223230251.259-1-sheridan.ph.hutchinson@gmail.com>
-References: <20261223230251.259-1-sheridan.ph.hutchinson@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id E89E810E00B;
+	Sun, 27 Dec 2026 13:33:23 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 74FAA10E00B
+ for <intel-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 13:33:17 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bc37c1b6deso41164585e9.3
+ for <intel-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 05:33:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=insanityinside.net; s=google; t=1798378396; x=1798983196;
+ darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3wRB5A5UqIAUDfPhnFQI7Tpqc5YTMEiqYSjzprG3ppI=;
+ b=VOq1vsMaCMyMUjB7PFx8WwQFJ19U4Owoo37Ror8ozRe/R6ouwsydAmlftlSFTYCmly
+ XgactFCZvRqHi+w5KXqXwXbHUdvZwz+aSk2AGJuBpbY+Cr9dIb5g35ni6wCHVpbdXDGv
+ IgQbsaStkGwPqA562iIMVDGJ+twI+zJqjjesM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798378396; x=1798983196;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=3wRB5A5UqIAUDfPhnFQI7Tpqc5YTMEiqYSjzprG3ppI=;
+ b=VcIyFIbxJIpMesBDnQrrxCMA5UL4lBS+z7ZLm3Gx+a5ImTKTgmChanDTHx/a1sd+7T
+ pfuT5oMTVXFtV/OZM2kFEV40vhmI0E30IjvtHZpzyEfy1s9kVkRRRZGsljEINIIZjZKG
+ cinUdb7KfUOR1MkIIMPJCytdAQS3sJylFNNrnSpY+n/EBinrsJezGKWY5pmlECYsOJRH
+ zXn6/RPrSjynbK7PpLweO0MqMYx1h5ncTUbQwHUMQT5U4pHHaK8Fuu4teEm635FI9WQu
+ xZs+lbISnXEwWvQ/3YZpTuDI11iky0m7qAyOQOgYLOZGN3EsfB9bkf2zjtJr4MUrWrM9
+ MwIQ==
+X-Gm-Message-State: AB4q+uFUPBKlSjnvl95CvA0F+fBfXE3sKQtbSKwYDZMCMdiz2v9N3dey
+ x0pLZuaUp4wWd6ltD7YKntkBc5nYs3Z/KB9volJq1p8oevGh8rulmJ8MIlvQTVA+e/uOrfA9zWP
+ EFODaYpumMA==
+X-Gm-Gg: AZFdTZf8e7EvpW3v6kRkVU4n8iR+Z1UpiAtd94ZcDuk5wNwJkDs5Aew0bIwRufmr8dA
+ yA5k2fgU7ou2whmvTogLe4OHjpJpKAKQDtvMQno6mKRHPMlycheb3kw65cFALdWfFivvVEDyjHU
+ npMd1+rE3uBi890RGcxqxLbl4wwyl0eSFKByUO9zAmfPHK/dXLuUxvztUE0+XhGED7zD+T2eZHo
+ xluOlf//8eqhCnhN+hoHZ1l+BKbwShEkifiktGVYp5AyB6ovPNhFoqbsHl7a9aZ26roaB/G+oVe
+ UaoE1TcDEPqmN2p/FWILKio7SRe0Mt6E7Wr2KykHCOyjLFK+7QeSymnaWdJKQ5VptkTyh3x/ELp
+ uP3LKhUK8eXjmwvWMDiy0Vyy28XeAowjL/qGHxBtcoJTKrydIzrVyOa8L9l/sBAfBgT3sXuellC
+ qDf6PcefCwSBgUF7Pc+dTYhGJTGKPcBUV0/q7z8KLYoRY7WosWQdG3RrsF/O7u7Prq453mq5faR
+ obWm9oPK3y9GyQjmcop4LE4559mgUrGKeqaj5gumVZDHDhI19F2K0Eds9uLl9k/knRQ9eYocr5O
+ OAhg2esCz0UC2LIcXGQ3rRbs7WReVv+RDCCTsSB/OMvnO/Go5o99/VWL/JV1WENwaN3rvb9tSYE
+ QlnwA4mOc
+X-Received: by 2002:a05:600c:83c8:b0:4bd:c650:f6c4 with SMTP id
+ 5b1f17b1804b1-4bdcf8c6e6bmr280689945e9.14.1798378395665; 
+ Sun, 27 Dec 2026 05:33:15 -0800 (PST)
+Received: from RICK-LEGION.ricknet ([63.135.75.51])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdcebd9c2csm342257825e9.2.2026.12.27.05.33.14
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 27 Dec 2026 05:33:15 -0800 (PST)
+From: Richard Aspden <rick@insanityinside.net>
+To: intel-gfx@lists.freedesktop.org
+Cc: joonas.lahtinen@linux.intel.com, rodrigo.vivi@intel.com,
+ tursulin@ursulin.net, uma.shankar@intel.com, ville.syrjala@linux.intel.com,
+ andi.shyti@linux.intel.com
+Subject: [PATCH] drm/i915/rps: Keep CPUs out of deep C-states while CHV GT is
+ unparked
+Date: Sun, 27 Dec 2026 13:33:09 +0000
+Message-ID: <20261227133311.10705-1-rick@insanityinside.net>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:50:45 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,222 +82,219 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/i915/dp: PCH DP dp_m_n diverges from CPU pipe FDI fdi_m_n
-  on ILK/SNB/IVB
-- [Medium] drm/i915/dp: non-power-of-two link N risks unquirked external
-  sink regressions
-- [Medium] drm/i915/dp: flawed 74250 kHz 1000/1001 heuristic and
-  data_m/link_m mismatch
-- [Medium] drm/i915/dp: exact link M/N breaks fastboot fastset on
-  external DP outputs
-- [Low] drm/i915/display: intel_dotclock_calculate() misrounds
-  non-0x80000 BIOS M/N
---
+On Braswell/Cherryview the system hard-hangs during GPU activity when
+the CPU cores are allowed into C6S or deeper. The hang is total: no
+oops, the NMI watchdog stays silent, netconsole output stops, and only
+a power cycle recovers the machine. Long-standing reports of random
+freezes on these SoCs, commonly worked around with
+intel_idle.max_cstate=1 (or =2), match this.
 
-commit a16a59f97367a6ac6fb3024dff44d1039b890b12
-Author: Sheridan Hutchinson <sheridan.ph.hutchinson@gmail.com>
+On a Toshiba Satellite L50-C (Pentium N3700, Insyde BIOS 5.40,
+2016-03-28) the hang reproduces within minutes with full-screen video
+playback, on the Ubuntu 7.0 and 7.3 OEM kernels and on drm-tip.
 
-drm/i915/dp: Use an exact link M/N for the dotclock
+Testing showed:
+ - Hangs need both GT frequency/voltage changes with RC6 enabled and
+   CPUs allowed into C6S or C7. Pinning the GT frequency, blocking RC6,
+   or disabling C6S/C7/C7S while keeping C1/C6N each prevents them.
+ - Applying the VLV-only CPU QoS workaround in __vlv_punit_get() to CHV
+   reduces the hang rate ~50x but does not eliminate it, as the Punit
+   also commits GT frequency/voltage changes by itself on GT wake.
+ - Holding a CPU latency limit while the GT is unparked has no effect
+   unless the CPUs are also kicked: a core already in C6S/C7 is not
+   woken by the QoS update alone.
 
-This commit computes an exact link M/N ratio up to 0x80000 for external
-8b/10b DP outputs, deriving 1000/1001 rates from CTA-861 base clocks, and
-switches intel_dotclock_calculate() to round to the nearest kHz when
-link_n differs from INTEL_LINK_N.
+Hold a 150us CPU latency QoS request (permitting C1/C6N, excluding C6S
+and deeper per the intel_idle CHT table) from GT unpark until after the
+idle frequency request at park, kick all CPUs when applying it, and
+drop it when RPS is disabled.
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/d=
-rm/i915/display/intel_display.c
-> index 91dd9d3c9f351..7bc6056403281 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display.c
+Hang rate with full-screen video playback, all C-states enabled, on
+drm-tip (v7.4) with the Ubuntu 7.0 config:
+  without patch: 8 hangs in 1.0 hours (8/hour, 95% CI 4-16)
+  with patch:    0 hangs in 16.7 hours (95% upper bound 0.22/hour),
+                 re-tested clean on a later drm-tip
+Ubuntu 7.0.0-48 with the same change: 0 hangs in 17.5 hours, against
+27/hour without it. No measurable change in package power at idle or
+under load (RAPL).
 
-[ ... ]
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18138
+Signed-off-by: Richard Aspden <rick@insanityinside.net>
+---
 
-> @@ -4282,6 +4282,16 @@ int intel_dotclock_calculate(int link_freq,
->  	if (!m_n->link_n)
->  		return 0;
-> =20
-> +	/*
-> +	 * With INTEL_LINK_N, which the BIOS uses too, link M was rounded
-> +	 * down, so round up here. Any other N should be one from
-> +	 * intel_dp_compute_exact_link_m_n(). Only the 1000/1001 rates then
-> +	 * have a fraction, which the mode rounds to the closest kHz.
-> +	 */
-> +	if (m_n->link_n !=3D INTEL_LINK_N)
-> +		return DIV_ROUND_CLOSEST_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
-> +					     m_n->link_n * intel_dp_link_symbol_size(link_freq));
-> +
->  	return DIV_ROUND_UP_ULL(mul_u32_u32(m_n->link_m, link_freq * 10),
->  				m_n->link_n * intel_dp_link_symbol_size(link_freq));
->  }
+Notes:
+    Testing:
+     - Ubuntu 7.0.0-48 and drm-tip: hang reproduction
+       and soak tests via an automated power-cycling harness; raw data and
+       method in the issue.
+     - drm-tip debug build (PROVE_LOCKING, DEBUG_ATOMIC_SLEEP, DEBUG_PREEMPT,
+       DEBUG_MUTEXES, DEBUG_SPINLOCK, PROVE_RCU, DEBUG_OBJECTS_RCU_HEAD,
+       SLUB_DEBUG, DEBUG_PAGEALLOC, DRM_I915_DEBUG; booted preempt=full):
+       video, idle, suspend/resume and reboot with no warnings.
+     - No new allocations, so fault injection is not applicable.
+     - checkpatch --strict, W=1 and sparse: no new warnings.
+     - Build-tested, and briefly run, with CONFIG_SMP=n.
+    
+    Soak tested on drm-tip f848bcad7d08; final version re-tested on
+    drm-tip 0b89fc9f83f8 (v7.4), and applies unchanged to the base-commit
+    below, where it ran 1 h of video and several suspend/resume cycles
+    cleanly.
+    
+    Tool use: most of this patch, including the code and the commit message, was
+    drafted by an LLM (Claude) over a long interactive session, as were the test
+    harness and most of the experiment design. I directed the investigation, ran
+    every test on the hardware and fed back the results, reviewed the code, and
+    decided what went into the final version. I understand the change and take
+    responsibility for it.
+    
+    Not tested: Cherry Trail (also matched by IS_CHERRYVIEW()), and
+    Braswell machines with newer Punit firmware.
 
-[Severity: Low]
-Can m_n->link_n !=3D INTEL_LINK_N misround hardware dotclock readout when
-firmware programs a different link_n with a floored link_m?
+ drivers/gpu/drm/i915/gt/intel_rps.c       | 47 ++++++++++++++++++++++-
+ drivers/gpu/drm/i915/gt/intel_rps_types.h |  7 ++++
+ 2 files changed, 53 insertions(+), 1 deletion(-)
 
-intel_dotclock_calculate() is shared across DP, eDP, MST, and FDI readout
-paths, where Coreboot or older VBIOS can program another power-of-two
-link_n (such as 0x8000 or 0x100000) with a truncated link_m.  When
-truncation loss exceeds 0.5 kHz (for example link_n =3D 0x100000,
-link_freq =3D 810000 kHz, dotclock =3D 148500 kHz, floored link_m =3D 19223=
-8),
-DIV_ROUND_CLOSEST_ULL() returns 148499 kHz instead of 148500 kHz.
+diff --git a/drivers/gpu/drm/i915/gt/intel_rps.c b/drivers/gpu/drm/i915/gt/intel_rps.c
+index 0f9b4f1dd3cb..8ab58b26c188 100644
+--- a/drivers/gpu/drm/i915/gt/intel_rps.c
++++ b/drivers/gpu/drm/i915/gt/intel_rps.c
+@@ -3,6 +3,7 @@
+  * Copyright © 2019 Intel Corporation
+  */
+ 
++#include <linux/smp.h>
+ #include <linux/string_helpers.h>
+ 
+ #include <drm/intel/display_parent_interface.h>
+@@ -863,11 +864,45 @@ static int rps_set(struct intel_rps *rps, u8 val, bool update)
+ 	return 0;
+ }
+ 
++/*
++ * On CHV, CPU cores entering or leaving C6S or deeper while the Punit
++ * changes GT frequency/voltage (including changes it commits itself as
++ * the GT wakes from RC6) have been observed to hard-hang the SoC. Limit
++ * the CPUs to C1/C6N while the GT is unparked, and kick them when the
++ * limit is applied: a core already in a deeper state is not woken by the
++ * QoS update alone. The request only exists on CHV, between driver
++ * register and unregister, so the helpers below check it is active.
++ * See also __vlv_punit_get().
++ */
++#define CHV_GT_ACTIVE_CPU_LATENCY_US 150
++
++static void chv_cpu_qos_kick(void *info)
++{
++}
++
++static void chv_cpu_qos_hold(struct intel_rps *rps)
++{
++	if (!cpu_latency_qos_request_active(&rps->chv_cpu_qos))
++		return;
++
++	cpu_latency_qos_update_request(&rps->chv_cpu_qos,
++				       CHV_GT_ACTIVE_CPU_LATENCY_US);
++	on_each_cpu(chv_cpu_qos_kick, NULL, 1);
++}
++
++static void chv_cpu_qos_release(struct intel_rps *rps)
++{
++	if (cpu_latency_qos_request_active(&rps->chv_cpu_qos))
++		cpu_latency_qos_update_request(&rps->chv_cpu_qos,
++					       PM_QOS_DEFAULT_VALUE);
++}
++
+ void intel_rps_unpark(struct intel_rps *rps)
+ {
+ 	if (!intel_rps_is_enabled(rps))
+ 		return;
+ 
++	chv_cpu_qos_hold(rps);
+ 	GT_TRACE(rps_to_gt(rps), "unpark:%x\n", rps->cur_freq);
+ 
+ 	/*
+@@ -909,8 +944,10 @@ void intel_rps_park(struct intel_rps *rps)
+ 	if (intel_rps_has_interrupts(rps))
+ 		rps_disable_interrupts(rps);
+ 
+-	if (rps->last_freq <= rps->idle_freq)
++	if (rps->last_freq <= rps->idle_freq) {
++		chv_cpu_qos_release(rps);
+ 		return;
++	}
+ 
+ 	/*
+ 	 * The punit delays the write of the frequency and voltage until it
+@@ -928,6 +965,7 @@ void intel_rps_park(struct intel_rps *rps)
+ 	intel_uncore_forcewake_get(rps_to_uncore(rps), FORCEWAKE_MEDIA);
+ 	rps_set(rps, rps->idle_freq, false);
+ 	intel_uncore_forcewake_put(rps_to_uncore(rps), FORCEWAKE_MEDIA);
++	chv_cpu_qos_release(rps);
+ 
+ 	/*
+ 	 * Since we will try and restart from the previously requested
+@@ -1618,6 +1656,7 @@ void intel_rps_disable(struct intel_rps *rps)
+ 	intel_rps_clear_enabled(rps);
+ 	intel_rps_clear_interrupts(rps);
+ 	intel_rps_clear_timer(rps);
++	chv_cpu_qos_release(rps);
+ 
+ 	if (GRAPHICS_VER(i915) >= 6)
+ 		gen6_rps_disable(rps);
+@@ -2754,6 +2793,9 @@ void intel_rps_driver_register(struct intel_rps *rps)
+ {
+ 	struct intel_gt *gt = rps_to_gt(rps);
+ 
++	if (IS_CHERRYVIEW(rps_to_i915(rps)))
++		cpu_latency_qos_add_request(&rps->chv_cpu_qos, PM_QOS_DEFAULT_VALUE);
++
+ 	/*
+ 	 * We only register the i915 ips part with intel-ips once everything is
+ 	 * set up, to avoid intel-ips sneaking in and reading bogus values.
+@@ -2769,6 +2811,9 @@ void intel_rps_driver_unregister(struct intel_rps *rps)
+ {
+ 	if (rcu_access_pointer(ips_mchdev) == rps_to_i915(rps))
+ 		rcu_assign_pointer(ips_mchdev, NULL);
++
++	if (cpu_latency_qos_request_active(&rps->chv_cpu_qos))
++		cpu_latency_qos_remove_request(&rps->chv_cpu_qos);
+ }
+ 
+ static struct drm_i915_private *mchdev_get(void)
+diff --git a/drivers/gpu/drm/i915/gt/intel_rps_types.h b/drivers/gpu/drm/i915/gt/intel_rps_types.h
+index ece445109305..80293e8d1d73 100644
+--- a/drivers/gpu/drm/i915/gt/intel_rps_types.h
++++ b/drivers/gpu/drm/i915/gt/intel_rps_types.h
+@@ -9,6 +9,7 @@
+ #include <linux/atomic.h>
+ #include <linux/ktime.h>
+ #include <linux/mutex.h>
++#include <linux/pm_qos.h>
+ #include <linux/types.h>
+ #include <linux/workqueue.h>
+ 
+@@ -94,6 +95,12 @@ struct intel_rps {
+ 	u8 rp0_freq;		/* Non-overclocked max frequency. */
+ 	u16 gpll_ref_freq;	/* vlv/chv GPLL reference frequency */
+ 
++	/*
++	 * CHV: CPU latency request held while the GT is unparked, keeping the
++	 * CPUs out of C6S and deeper while the Punit changes GT frequency/voltage.
++	 */
++	struct pm_qos_request chv_cpu_qos;
++
+ 	int last_adj;
+ 
+ 	struct {
 
-[ ... ]
+base-commit: 4b9c67380a7208f3971c49497528f077295fd9e1
+-- 
+2.53.0
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index bc7d86d83cc91..9e1d26594bba5 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-
-[ ... ]
-
-> @@ -3562,6 +3563,49 @@ static bool intel_dp_has_audio(struct intel_encode=
-r *encoder,
->  		return intel_conn_state->force_audio =3D=3D HDMI_AUDIO_ON;
->  }
-> =20
-> +/*
-> + * INTEL_LINK_N with a truncated M leaves the dotclock several ppm off, =
-while
-> + * the audio sample clock is exact. Audio and video then drift apart for=
- as
-> + * long as the stream plays. Find an M/N that gives the exact dotclock i=
-nstead.
-> + */
-> +static void intel_dp_compute_exact_link_m_n(struct intel_dp *intel_dp,
-> +					    int pixel_clock, int link_symbol_clock,
-> +					    struct intel_link_m_n *m_n)
-> +{
-> +	u32 m =3D pixel_clock, n =3D link_symbol_clock;
-> +	u32 clock, div;
-> +
-> +	/*
-> +	 * eDP panels gain nothing from this, should keep the M/N of the BIOS
-> +	 * for fastboot, and at least one goes black with any other N.
-> +	 */
-> +	if (intel_dp_is_edp(intel_dp) ||
-> +	    drm_dp_has_quirk(&intel_dp->desc, DP_DPCD_QUIRK_CONSTANT_N))
-> +		return;
-
-[Severity: Medium]
-Does DP_DPCD_QUIRK_CONSTANT_N actually cover the external sinks that
-regressed when link M/N was changed?
-
-In dpcd_quirk_list[], DP_DPCD_QUIRK_CONSTANT_N only matches the Analogix
-7737 dongle and one LG eDP panel.  Commit b31e85eda38c ("drm/i915: Detect
-USB-C specific dongles before reducing M and N") did not quirk the
-external sinks that regressed under 9a86cda07af2 ("drm/i915/dp: reduce
-link M/N parameters"); it reverted universal M/N reduction so other sinks
-kept standard power-of-two N.  Programming arbitrary non-power-of-two
-link_n values on every unquirked external DP sink, even when
-pipe_config->has_audio is false, risks display blanking or clock-recovery
-regressions and contradicts the commit message's claim about
-DP_DPCD_QUIRK_CONSTANT_N.
-
-In addition, drm_dp_read_desc() leaves desc->quirks untouched on AUX read
-failure (and intel_dp_get_dpcd() ignores its error return), so quirk
-detection can be missing or stale.  The comment in
-intel_link_compute_m_n() stating that i915 always follows Windows/BIOS
-fixed M/N values is also left contradicting this change.
-
-> +	/*
-> +	 * The mode has the dotclocks of the 1000/1001 rates rounded to 1 kHz.
-> +	 * Start from the CTA-861 dotclock that they derive from.
-> +	 */
-> +	clock =3D DIV_ROUND_CLOSEST_ULL(mul_u32_u32(pixel_clock, 1001), 1000);
-> +	if (clock % 74250 =3D=3D 0 && clock <=3D U32_MAX / 1000 &&
-> +	    DIV_ROUND_CLOSEST(clock * 1000, 1001) =3D=3D pixel_clock) {
-> +		m =3D clock * 1000;
-> +		n =3D link_symbol_clock * 1001;
-> +	}
-
-[Severity: Medium]
-Is checking clock % 74250 =3D=3D 0 sufficient to identify CTA-861 1000/1001
-modes, and does raising link_m/link_n without updating data_m/data_n
-under-provision the data rate?
-
-cea_mode_alternate_clock() applies 1000/1001 scaling to all CEA modes
-with vrefresh % 6 =3D=3D 0, including non-74250 base clocks such as 59400 k=
-Hz
-(1280x720 at 23.976/29.97 Hz, rounded to 59341 kHz vs exact 59340.659 kHz,
-leaving +5.7 ppm drift), 99000, 118800, 198000, and 25200 kHz.
-Conversely, any non-CTA or custom mode that intentionally requests a
-matching integer clock (such as 74176 or 148352 kHz) is silently detuned
-to clock * 1000 / 1001 instead of checking drm_match_cea_mode().
-
-Also, when adjusted_mode->crtc_clock rounded down from the exact
-1000/1001 rate (for example 3840x2160 at 23.976 Hz: 296703 kHz vs
-296703.297 kHz), intel_link_compute_m_n() computes data_m/data_n from
-296703 kHz with zero upward margin at 24 bpp without FEC, leaving
-data_m/data_n slightly below the actual pixel data rate.
-
-> +	div =3D gcd(m, n);
-> +	m /=3D div;
-> +	n /=3D div;
-> +
-> +	/* Some converters fail with a larger N. */
-> +	if (n > INTEL_LINK_N)
-> +		return;
-> +
-> +	m_n->link_m =3D m * (INTEL_LINK_N / n);
-> +	m_n->link_n =3D n * (INTEL_LINK_N / n);
-> +}
-
-[Severity: Medium]
-Should this avoid overriding BIOS-compatible INTEL_LINK_N values when
-pipe_config->has_audio is false so fastboot fastset is not broken on
-external DP?
-
-For standard modes (such as 1920x1080 at 60 Hz, where 148500/270000
-reduces to 11/20 and yields link_n =3D 0x7fff8), link_n no longer matches
-the BIOS-programmed 0x80000.  Because has_seamless_m_n() is restricted to
-eDP DRRS panels, pipe_config->update_m_n stays false on external DP, so
-intel_pipe_config_compare() fails PIPE_CONF_CHECK_M_N(dp_m_n) and forces
-a full modeset on boot handover.  This regression is also omitted from
-the commit message body (only noted below the --- separator).
-
-[ ... ]
-
-> @@ -3867,6 +3911,9 @@ intel_dp_compute_config(struct intel_atomic_state *=
-state,
->  				       pipe_config->port_clock,
->  				       intel_dp_bw_fec_overhead(pipe_config->fec_enable),
->  				       &pipe_config->dp_m_n);
-> +		intel_dp_compute_exact_link_m_n(intel_dp, adjusted_mode->crtc_clock,
-> +						intel_dp_link_symbol_clock(pipe_config->port_clock),
-> +						&pipe_config->dp_m_n);
-> =20
->  		intel_dp_check_m_n_ratio(pipe_config, &pipe_config->dp_m_n);
->  	}
-
-[Severity: Medium]
-Won't calling intel_dp_compute_exact_link_m_n() unconditionally here
-cause dp_m_n to diverge from fdi_m_n on ILK/SNB/IVB external PCH DP?
-
-For external DP on HAS_PCH_SPLIT platforms, g4x_dp_compute_config() sets
-crtc_state->has_pch_encoder =3D true before calling
-intel_dp_compute_config().  Later, intel_crtc_compute_config() calls
-ilk_fdi_compute_config(), which still computes fdi_m_n with fixed
-INTEL_LINK_N and truncated link_m from the integer-rounded crtc_clock.
-At modeset enable, ilk_configure_cpu_transcoder() programs fdi_m_n into
-the CPU pipe while ilk_pch_enable() programs the exact dp_m_n into the
-PCH transcoder, risking FDI/PCH FIFO underrun or overflow and
-contradicting the commit message claim that FDI links are unchanged.
-Skipping pipe_config->has_pch_encoder outputs or updating fdi_m_n
-consistently would avoid the mismatch.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223230251.259-=
-1-sheridan.ph.hutchinson@gmail.com?part=3D1
