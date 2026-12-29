@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE280606A683
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03714606A330
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 10:25:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a2HoMGVE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jtH7GxNO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 39C5010F4FC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9359010F4FA;
 	Tue, 29 Dec 2026 10:25:36 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6C58910F4CD;
- Tue, 29 Dec 2026 10:24:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5AE3510F4CD;
+ Tue, 29 Dec 2026 10:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539895; x=1830075895;
+ t=1798539902; x=1830075902;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=/ojWV2UPORKUmb/ELlU/WBzvfug/5QdJQqhFuAc0x60=;
- b=a2HoMGVEvAaHF7Sd55McK2Fo49lnHHuAU6dm/MGJpWER/p0hjRFPIpkM
- fHNUa7MJTC4fgYnEPXqv0gpgGrOcrEYP64CJ5VN+rxBhz5PnFWaTDMA/+
- eGbdHMsofgc3OvP/MBZ2gDdexNnt/VzaPqwQYkQKeG8lmVRHbrEzDWNYQ
- LDAzNiScVwLyanWaBqRoeHykM1qFEY6Hm8WLCt6Vk3QLNv+YWywhduxj2
- g92oArhKl4RWzooQkUlS+HFfUD8OKyslXc2E0xnGG42SQ/PcplKKGVnKQ
- ehNSoX7EiHFNNSgTp4AI4vs+TMRn/WFrlryHH1828+kfo43Y/eUXnYl7j Q==;
-X-CSE-ConnectionGUID: R1m4CY7DQVuGk3kdCJldNg==
-X-CSE-MsgGUID: 5AkjtNp4SBKXiM1zUdbYgw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366981"
+ bh=thmqQQ9gy6qnNTVbICTTfCMI335bA66kMCDBBUPME1Q=;
+ b=jtH7GxNOPfcpSIhzXq9IFjxxbE+NaMUO0FLhlvhaLDKF0rBtwiy0wfyb
+ sjdjOvZTQNUgwfG8N16BkC8PW46CChVX7oWXMloXmx7NUVbCnMlYw1Ebf
+ nLiB+VMK1NO9ddjU6m5iCrnWz+rdVOAmd3KYRF+PMHZ4lHZUamwEgWckY
+ r4DKbUO+IezX6f1bb5srU3nSRMu76DMNwLr8CxjekEAhE/HLedW+VzmN0
+ Q9DHJfyQzUI2l94SxgGZyvk1sirUUsDGPTBKZfQI5DlGf1xa0bWURYZyf
+ R55FAoi3467qRXv3kJChMntI8VyNY2m0vjf21ulWgG0OBdbFWywWJ0pN7 A==;
+X-CSE-ConnectionGUID: nSpgConsRiKAw8bW8alulw==
+X-CSE-MsgGUID: zGiiisbfTdaaBVPDPa2pMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7366995"
 X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7366981"
+   d="scan'208";a="7366995"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:24:54 -0800
-X-CSE-ConnectionGUID: 9s02FG0oRoGNVMBBgcyd9Q==
-X-CSE-MsgGUID: odmlz9/JSAatE7gg+6DAOg==
+ 29 Dec 2026 02:25:01 -0800
+X-CSE-ConnectionGUID: gQtpJEUnS2WwtlWV5y3SGw==
+X-CSE-MsgGUID: cwGjLJZASb+ObCAxK/5wNw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488537"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488562"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:51 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:24:59 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:36 +0530
-Subject: [PATCH v9 11/19] drm/i915/dp: Don't compute the Min Hblank with
- the symbol TG
+Date: Tue, 29 Dec 2026 15:48:39 +0530
+Subject: [PATCH v9 14/19] drm/i915/display: Keep the symbol TG Data M/N
+ across fastsets
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-11-b7226080d648@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-14-b7226080d648@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,35 +74,46 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Min Hblank mechanism must not be used together with the symbol based
-timing generator, which has its own Hblank handling. Skip computing the
-Min Hblank for a stream using the symbol timing generator, leaving it 0.
+The active port DPLL, and with it the symbol TG Data M/N, is updated at
+commit time. For fastsets the DPLL state is copied from the old crtc
+state at that point, as the new state may have been duplicated before
+the preceding commit updated it. Do the same for the Data M/N, as it
+depends on the DPLL state.
 
-v5: Skip computing min_hblank if the symbol TG is used, instead of
-    clearing it (Chaitanya)
-v8: Split from the symbol TG parameter computation patch (Chaitanya)
+v8: Copy the symbol TG Data M/N from the old crtc state for fastsets in
+    intel_encoders_update_prepare(), like the DPLL state (Sashiko)
+    Split from the Data M/N selection patch (Chaitanya)
 
-Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_dp.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/i915/display/intel_display.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 1c2774bb1826b6706e8eac5d5ef1d3b52bdbae60..893629a810bbef8feac204f62f8319ee52e9008f 100644
---- a/drivers/gpu/drm/i915/display/intel_dp.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -3862,6 +3862,10 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
- 	if (DISPLAY_VER(display) < 30)
- 		return;
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index e6d9f3645ad9f14098995a64790c2eee6e3ec579..2919e04d9ae89b21f22ddaaf7afe4e3d97416c6a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -1366,6 +1366,20 @@ static void intel_encoders_update_prepare(struct intel_atomic_state *state)
  
-+	/* The Min Hblank mechanism must not be used with the symbol based timing generator */
-+	if (crtc_state->dp_symbol_tg.enable)
-+		return;
+ 			new_crtc_state->intel_dpll = old_crtc_state->intel_dpll;
+ 			new_crtc_state->dpll_hw_state = old_crtc_state->dpll_hw_state;
 +
- 	/* MIN_HBLANK should be set only for 8b/10b MST or for 128b/132b SST/MST */
- 	if (!is_mst && !intel_dp_is_uhbr(crtc_state))
- 		return;
++			/*
++			 * The symbol TG Data M/N depends on the SSC state of the
++			 * active DPLL, so it needs to be kept in sync with it.
++			 */
++			if (old_crtc_state->dp_symbol_tg.enable &&
++			    new_crtc_state->dp_symbol_tg.enable) {
++				memcpy(new_crtc_state->dp_symbol_tg.data_m,
++				       old_crtc_state->dp_symbol_tg.data_m,
++				       sizeof(new_crtc_state->dp_symbol_tg.data_m));
++				memcpy(new_crtc_state->dp_symbol_tg.data_n,
++				       old_crtc_state->dp_symbol_tg.data_n,
++				       sizeof(new_crtc_state->dp_symbol_tg.data_n));
++			}
+ 		}
+ 	}
+ }
 
 -- 
 2.25.1
