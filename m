@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 410B7606A335
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:43:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7021D606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:44:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SE7waatd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZuA76QXt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C9C4810F6F0;
-	Tue, 29 Dec 2026 15:43:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E409710F729;
+	Tue, 29 Dec 2026 15:43:58 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 293F210F6A4;
- Tue, 29 Dec 2026 15:43:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3343510F6D0;
+ Tue, 29 Dec 2026 15:43:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798559024; x=1830095024;
+ t=1798559026; x=1830095026;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=MMsyEhKaKvoCCW7UsrUnupOh3LEBUGFPFUtPBm8WboI=;
- b=SE7waatd0ocxVxq5x5DHfba3EJKgDKjd/1EuaWAWfelS6pQj9DCEP2Z3
- p6e/ONB41yaOE7WCMOG+9NXuaxGXLpEtgnryLodnIMbeQQp010Zz2lWKh
- l8+LuGYaqZRUcRvVLeQF6SRni09KybQVjCaE1mfBpfdcQvx9z5UdJM6x/
- ADQsL986pB4LDqTMfHNl+XpaQNos0iTlU6VCY0lPNj7MlkMDZTKexsT2Q
- N1FMTG6oTbXhf6b8WxLEsH4ukLwVVROd6l/JGnLQ7DQuQ7F8b5aMlanoS
- 8SUVML5Wv4tNK6eQ8ZkIbSgAWpT5728GERvJKpDSOcFywmRxHDHyEYzqX g==;
-X-CSE-ConnectionGUID: Q9XTNElYRnWKTmJujPyuHg==
-X-CSE-MsgGUID: zpwC44auSM2vTWRHtHwaCQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429173"
+ bh=OJo9c7ba0ShQTsy4c8J+ZeP1fmAWhE4So7OQML9z6lk=;
+ b=ZuA76QXtZcpXmDGJJdQi9jb6p9cjp8IZq7ZE0kftGD3ArIsBVq7+H2mB
+ n2peTJWwWIQEx5q3wo8bAnIh3hZZyqfz5/Kdr9XttIdEbKK5F2INtxWCU
+ YbfXn1B1+lMQ5SbMwsrNRI14jizI9EJCPGJ7XP3lhd4KnXP7toSaZq0dS
+ hdSaITJZ4U+0Kqs+aCgUT+5JGMyMBiW7cI0gnhIuGWxQTGieCo1afxtsn
+ LYotuyXl5lZVU6/AaHs0kr59Au88LKnpVEXnANGHMqA8nlmu5l7/UZLH2
+ lc90mv0k5AfZxmjP12Vfv0XLceerJjF+Kg7BBk8/H04/ewW9XwSTzx5yj g==;
+X-CSE-ConnectionGUID: 6jbEb7qYS+S4nWKG7iLc6A==
+X-CSE-MsgGUID: agAeFOvNQ5e9xYocP0a1Og==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7429176"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7429173"
+   d="scan'208";a="7429176"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:43:44 -0800
-X-CSE-ConnectionGUID: awjCAx1iQ/eL3VV0enPRXQ==
-X-CSE-MsgGUID: pYSDf3wwTaGWcqALJSNBqg==
+ 29 Dec 2026 07:43:46 -0800
+X-CSE-ConnectionGUID: +MBFmSIOSwucv3GxzM6qaA==
+X-CSE-MsgGUID: 8UZIA0RpRxy54K8YAfiltw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249413"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20249438"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:42 -0800
+ by orviesa004.jf.intel.com with ESMTP; 29 Dec 2026 07:43:44 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 21:07:36 +0530
-Subject: [PATCH v11 02/19] drm/i915/display: Add the DP link layer symbol
- timing generator registers
+Date: Tue, 29 Dec 2026 21:07:37 +0530
+Subject: [PATCH v11 03/19] drm/i915/display: Add the DP symbol timing
+ generator crtc state
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-2-e306d093b529@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v11-3-e306d093b529@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v11-0-e306d093b529@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -69,86 +69,132 @@ Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the definitions of the registers of the DP link layer (LL) symbol
-based timing generator.
+Add the DP link layer (LL) symbol based timing generator parameters to
+the crtc state. Dump them in the crtc state dump and compare them in
+the pipe config checker.
 
-v3: change MMIO -> MMIO_TRANS2 (Suraj)
-v5: Update bspec references (Chaitanya)
+v8: Check the 128-bit Data M/N limbs with an unsigned hex macro to
+    match the state dump format (Sashiko)
+v9: Undefine PIPE_CONF_CHECK_LLX at the end of the checker
+    Compare the symbol TG parameters only if it is enabled in both the
+    current and the new state (Sashiko)
 
-Bspec: 74606, 74607, 74609, 74747, 74748, 76160, 76161, 69961
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_display_regs.h | 38 +++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ .../gpu/drm/i915/display/intel_crtc_state_dump.c   | 11 +++++++++++
+ drivers/gpu/drm/i915/display/intel_display.c       | 22 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_display_types.h | 22 ++++++++++++++++++++++
+ 3 files changed, 55 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_display_regs.h b/drivers/gpu/drm/i915/display/intel_display_regs.h
-index 679ec7bb595a465a89ca3fd1354a4cd8e36deaea..d402dd411f61ac5e6800a273f6df653a722d85a3 100644
---- a/drivers/gpu/drm/i915/display/intel_display_regs.h
-+++ b/drivers/gpu/drm/i915/display/intel_display_regs.h
-@@ -879,6 +879,7 @@
- #define   TRANSCONF_DSI_PLL_LOCKED		REG_BIT(29) /* vlv & pipe A only */
- #define   TRANSCONF_FRAME_START_DELAY_MASK	REG_GENMASK(28, 27) /* pre-hsw */
- #define   TRANSCONF_FRAME_START_DELAY(x)		REG_FIELD_PREP(TRANSCONF_FRAME_START_DELAY_MASK, (x)) /* pre-hsw: 0-3 */
-+#define   TRANSCONF_DP_SYMBOL_TG_ENABLE		REG_BIT(28) /* xe3p+ */
- #define   TRANSCONF_PIPE_LOCKED			REG_BIT(25)
- #define   TRANSCONF_FORCE_BORDER			REG_BIT(25)
- #define   TRANSCONF_GAMMA_MODE_MASK_I9XX		REG_BIT(24) /* gmch */
-@@ -930,6 +931,7 @@
- #define   TRANSCONF_DITHER_TYPE_TEMP		REG_FIELD_PREP(TRANSCONF_DITHER_TYPE_MASK, 3)
- #define   TRANSCONF_PIXEL_COUNT_SCALING_MASK	REG_GENMASK(1, 0)
- #define   TRANSCONF_PIXEL_COUNT_SCALING_X4	1
-+#define   TRANSCONF_PIXEL_COUNT_SCALING_X1	3 /* xe3p+ */
+diff --git a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+index 70613e8ae28c83f7b41bc5f3a4b3cb8146baf5af..75594554df8d0abc27b8ca1e2a71aaac4f3ba819 100644
+--- a/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
++++ b/drivers/gpu/drm/i915/display/intel_crtc_state_dump.c
+@@ -268,6 +268,17 @@ void intel_crtc_state_dump(const struct intel_crtc_state *pipe_config,
+ 			   pipe_config->dip.pps_sdp_tl,
+ 			   pipe_config->dip.vsc_sdp_tl,
+ 			   pipe_config->dip.vsc_ext_sdp_tl);
++
++		drm_printf(&p,
++			   "dp symbol tg: %s, hactive: %d, htotal: %d, chunk size: %d, data m: 0x%016llx%016llx, data n: 0x%016llx%016llx\n",
++			   str_enabled_disabled(pipe_config->dp_symbol_tg.enable),
++			   pipe_config->dp_symbol_tg.hactive,
++			   pipe_config->dp_symbol_tg.htotal,
++			   pipe_config->dp_symbol_tg.chunk_size,
++			   pipe_config->dp_symbol_tg.data_m[1],
++			   pipe_config->dp_symbol_tg.data_m[0],
++			   pipe_config->dp_symbol_tg.data_n[1],
++			   pipe_config->dp_symbol_tg.data_n[0]);
+ 	}
  
- #define _PIPEASTAT		0x70024
- #define PIPESTAT(dev_priv, pipe)		_MMIO_PIPE2(dev_priv, pipe, _PIPEASTAT)
-@@ -2332,6 +2334,42 @@
- #define _DP_MIN_HBLANK_CTL_B			0x610ac
- #define DP_MIN_HBLANK_CTL(trans)		_MMIO_TRANS(trans, _DP_MIN_HBLANK_CTL_A, _DP_MIN_HBLANK_CTL_B)
+ 	drm_printf(&p, "audio: %i, infoframes: %i, infoframes enabled: 0x%x\n",
+diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
+index 2c61f42771bf9859c5935a35477409f06a8a2688..e6d9f3645ad9f14098995a64790c2eee6e3ec579 100644
+--- a/drivers/gpu/drm/i915/display/intel_display.c
++++ b/drivers/gpu/drm/i915/display/intel_display.c
+@@ -5314,6 +5314,16 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ 	} \
+ } while (0)
  
-+/* DP link layer (LL) symbol based timing generator, display version 35+ */
-+#define _TRANS_LLSYM_HACT_A			0x600dc
-+#define TRANS_LLSYM_HACT(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HACT_A)
-+#define   TRANS_LLSYM_HACT_MASK			REG_GENMASK(14, 0)
-+#define   TRANS_LLSYM_HACT_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HACT_MASK, (x))
++#define PIPE_CONF_CHECK_LLX(name) do { \
++	if (current_config->name != pipe_config->name) { \
++		pipe_config_mismatch(&p, fastset, crtc, __stringify(name), \
++				     "(expected 0x%016llx, found 0x%016llx)", \
++				     current_config->name, \
++				     pipe_config->name); \
++		ret = false; \
++	} \
++} while (0)
 +
-+#define _TRANS_LLSYM_HTOTAL_A			0x600e0
-+#define TRANS_LLSYM_HTOTAL(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_HTOTAL_A)
-+#define   TRANS_LLSYM_HTOTAL_MASK		REG_GENMASK(14, 0)
-+#define   TRANS_LLSYM_HTOTAL_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_HTOTAL_MASK, (x))
+ #define PIPE_CONF_CHECK_BOOL(name) do { \
+ 	if (current_config->name != pipe_config->name) { \
+ 		BUILD_BUG_ON_MSG(!__same_type(current_config->name, bool), \
+@@ -5491,6 +5501,17 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ 
+ 	PIPE_CONF_CHECK_I(min_hblank);
+ 
++	PIPE_CONF_CHECK_BOOL(dp_symbol_tg.enable);
++	if (current_config->dp_symbol_tg.enable && pipe_config->dp_symbol_tg.enable) {
++		PIPE_CONF_CHECK_I(dp_symbol_tg.hactive);
++		PIPE_CONF_CHECK_I(dp_symbol_tg.htotal);
++		PIPE_CONF_CHECK_I(dp_symbol_tg.chunk_size);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[0]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_m[1]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[0]);
++		PIPE_CONF_CHECK_LLX(dp_symbol_tg.data_n[1]);
++	}
 +
-+#define _TRANS_LLSYM_CHUNK_SIZE_A		0x600e4
-+#define TRANS_LLSYM_CHUNK_SIZE(display, trans) \
-+	_MMIO_TRANS2(display, trans, _TRANS_LLSYM_CHUNK_SIZE_A)
-+#define   TRANS_LLSYM_CHUNK_SIZE_MASK		REG_GENMASK(11, 0)
-+#define   TRANS_LLSYM_CHUNK_SIZE_VAL(x)		REG_FIELD_PREP(TRANS_LLSYM_CHUNK_SIZE_MASK, (x))
+ 	if (HAS_DOUBLE_BUFFERED_M_N(display)) {
+ 		if (!fastset || !pipe_config->update_m_n)
+ 			PIPE_CONF_CHECK_M_N(dp_m_n);
+@@ -5708,6 +5729,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
+ #undef PIPE_CONF_CHECK_X
+ #undef PIPE_CONF_CHECK_I
+ #undef PIPE_CONF_CHECK_LLI
++#undef PIPE_CONF_CHECK_LLX
+ #undef PIPE_CONF_CHECK_BOOL
+ #undef PIPE_CONF_CHECK_P
+ #undef PIPE_CONF_CHECK_FLAGS
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index fbc8e80c76593226ae6822eebde313fa378b6e29..7dddff9d73837f43681409f3ef8a858e35d12f6a 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -1186,6 +1186,28 @@ struct intel_crtc_state {
+ 	int max_pipe_bpp;	/* in 1 bpp units */
+ 	int pipe_bpp;		/* in 1 bpp units */
+ 	int min_hblank;
 +
-+/* Data M/N value DW0/DW1 at the base offset, DW2/DW3 in the _EXT register */
-+#define _DP_LLSYM_DATAM_A			0x60024
-+#define DP_LLSYM_DATAM(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_A + (dw) * 4)
++	/* DP link layer (LL) symbol based timing generator, 8b/10b MST and 128b/132b SST/MST */
++	struct intel_dp_symbol_tg {
++		bool enable;
++		/* in LL symbol cycles, as opposed to the zero based register values */
++		u16 hactive;
++		u16 htotal;
++		u16 chunk_size;
++		/* 128 bit Data M/N as {low 64 bits, high 64 bits}, the one for the active PLL */
++		u64 data_m[2];
++		u64 data_n[2];
++		/*
++		 * The Data M/N depends on if the PLL uses SSC, which is known only
++		 * once the active PLL is selected. These are the computed values,
++		 * for the SSC disabled (0) and SSC enabled (1) case.
++		 */
++		struct intel_dp_symbol_tg_mn {
++			u64 data_m[2];
++			u64 data_n[2];
++		} mn[2];
++	} dp_symbol_tg;
 +
-+#define _DP_LLSYM_DATAN_A			0x60038
-+#define DP_LLSYM_DATAN(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_A + (dw) * 4)
-+
-+#define _DP_LLSYM_DATAM_EXT_A			0x60470
-+#define DP_LLSYM_DATAM_EXT(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAM_EXT_A + (dw) * 4)
-+
-+#define _DP_LLSYM_DATAN_EXT_A			0x60478
-+#define DP_LLSYM_DATAN_EXT(display, trans, dw) \
-+	_MMIO_TRANS2(display, trans, _DP_LLSYM_DATAN_EXT_A + (dw) * 4)
-+
- /* SNB eDP training params */
- /* SNB A-stepping */
- #define  EDP_LINK_TRAIN_400MV_0DB_SNB_A		(0x38 << 22)
+ 	struct intel_link_m_n dp_m_n;
+ 
+ 	/* m2_n2 for eDP downclock */
 
 -- 
 2.25.1
