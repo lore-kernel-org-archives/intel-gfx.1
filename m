@@ -2,51 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CFB606A31F
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 14:54:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFE7606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 14:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a66MYQtq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VGjCi9bv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C74910F67E;
-	Tue, 29 Dec 2026 14:54:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 641EC10F6A5;
+	Tue, 29 Dec 2026 14:54:55 +0000 (UTC)
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98C6110F669;
- Tue, 29 Dec 2026 14:54:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6BB110F692;
+ Tue, 29 Dec 2026 14:54:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798556076; x=1830092076;
+ t=1798556083; x=1830092083;
  h=from:date:subject:mime-version:content-transfer-encoding:
  message-id:references:in-reply-to:to:cc;
- bh=vKTS+FLm7DZw/ciTYbrL536zi+CojEm/fBKZwqUbk7A=;
- b=a66MYQtqrMMMQqAxbMh/WDcTCH9JM/2QNT9h59L0z6yrBel4ZLjf327d
- auuCtTeOWPmVo1Ddj9uyX4pqJglA04JQbaKOkdD3NeALwk6SwnWde1xLB
- L7pp5sT9zYTxHrktUec/behRkWiiuV18bCaHgU1bydX+gXcOm3af/6VC1
- aLLc992zhWKjrWGAj/ARs4jUSnuk3FgSn1v34aJjQWRZQ/Om7k62x5LPw
- Hw9vwtGLGKx5v2i0NX8vTbrPSMuPo6MZWstZa1O5YT1cs442v6SrHrKNy
- Isxh5MtPXgrwv1+St/uKvVUOzQU+rkkO/j45/8A9x0GX3WwF+p35vW7IO Q==;
-X-CSE-ConnectionGUID: h+USwb+jTDC+GJ/ed2Aa1A==
-X-CSE-MsgGUID: 4u3R03B6SJmaPuBR8Zfa9A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359334"
+ bh=RWnXx6ta4w+T7DnRIbTfOUj4lN9QBA2KJKWYH/lBRjg=;
+ b=VGjCi9bvJd1P9U5pjCscBRb8X7jg4ouKTyt8qyAW4/eLL9U0ialVK4un
+ axHoAhqgHS8kj7wKkyiY9LoCGz+3AxhB9fYC7xfErS3TgGEjY3dY6yLfl
+ tdVyGPDe1bnBbtq+OBNlnLcdKxtircIc8XqazuTSkbAaM2jhqInl95ZUV
+ wYv4gwBbbwtBZQLtdBesp+6Q85URmOYdztGGG+2qBfW8Jr3+QaSWUIV2C
+ ZRnoWpRavmOzAEF9+itFouh+BwEbwCBVeFBni1yVZHU0QzxNMrPpmByvl
+ pwtE7lExDNxlIRaCQwU35JOAtwCGEVuQDxfCoOOt6i8aYyGJFFcEVwnF2 Q==;
+X-CSE-ConnectionGUID: hP7aHTmlQlOqa6B/grck8g==
+X-CSE-MsgGUID: 9oiJvnnLSEmeEBnObwfm4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7359354"
 X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7359334"
+   d="scan'208";a="7359354"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 06:54:36 -0800
-X-CSE-ConnectionGUID: tr9uU4x8T2WkP4scJq9AWw==
-X-CSE-MsgGUID: 3QVWAvpaQLGtzkhw2z301Q==
+ 29 Dec 2026 06:54:42 -0800
+X-CSE-ConnectionGUID: gV1A9DF6QGGayIVHFgMcZg==
+X-CSE-MsgGUID: 65Ev4F4tS7yzGpGxGL55yg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528498"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="20528513"
 Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:34 -0800
+ by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 06:54:41 -0800
 From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 20:18:14 +0530
-Subject: [PATCH v10 16/19] drm/i915/audio: Program the Hblank Early count
- for the symbol TG
+Date: Tue, 29 Dec 2026 20:18:17 +0530
+Subject: [PATCH v10 19/19] drm/i915/dp: Add a connector debugfs knob to
+ disable the DP symbol TG
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-16-cdaa1f51f953@intel.com>
+Message-Id: <20261229-vlk-64036-dp-symbol-tg-v10-19-cdaa1f51f953@intel.com>
 References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
 To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
@@ -74,280 +74,293 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Hblank Early count of the audio and the Early Count Scaling of the
-transcoder are a pair: with the symbol based timing generator the count
-is in symbols, 96 of them (rolled down to fit the Hactive symbol count)
-with x1 scaling. Program the count along with the scaling, and clear the
-scaling again when disabling the transcoder.
+Add the i915_dp_disable_symbol_tg debugfs file to the DP connectors, to
+use the pixel based timing generator instead of the symbol based one for
+the stream of that connector. This allows testing and falling back per
+connector, for instance for a single MST stream or sink.
 
-Run the audio programming also for MST streams using the symbol timing
-generator, and program the samples per line limit for it as for the 4k
-DSC case. Clear the per-transcoder audio state when disabling the audio,
-so that it doesn't leak to the next mode.
+v6: The global knob was dropped (Jani N), see the enable patch
+v8: Add the knob back as a per connector one, as it allows testing and
+    falling back per connector (Chaitanya)
+v9: Create the knob only on platforms with the symbol TG
+    Write the knob under the connection mutex, to serialize it against
+    the atomic checks
+    Calculate the initial DP tunnel BW of an active stream with the timing
+    generator the stream uses, not with the current knob state (Sashiko)
+v10: Log the required link rate after the symbol TG is computed, so that it
+    matches the timing generator in use (Sashiko)
 
-v4: Program the Hblank Early count paired with the x1 scaling
-v5: Audio: pick the Hblank Early count in symbols, rolled down to fit the
-    Hactive symbol count of the symbol TG, in enable_audio_dsc_wa()
-v8: Run the audio WA also for the symbol TG on MST (Suraj, Sashiko)
-    Clear the per-transcoder AUD_CONFIG_BE fields on audio disable
-    (Sashiko)
-    Program the samples per line limit for the symbol TG as for 4k DSC
-    (Sashiko)
-    Split from the timing generator programming patch (Chaitanya)
-v9: Calculate the samples room in 64 bit, to avoid the overflow with the
-    high UHBR link clocks and the underflow with a narrow Hblank (Sashiko)
-v10: Calculate the samples room with the link symbol clock, the MST time
-     slots and the crtc timings, and keep the limit at 1 for a narrow Hblank
-     Convert the Hactive LL symbol cycles to symbols for the Hblank Early
-     count
-     Force a full modeset for the symbol TG read out from the BIOS, the Early
-     Count Scaling is not read out (Sashiko)
-
-Bspec: 68849, 68922, 68943, 69961
+Bspec: 68922
 Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
 ---
- drivers/gpu/drm/i915/display/intel_audio.c   | 91 ++++++++++++++++++++++++----
- drivers/gpu/drm/i915/display/intel_display.c | 22 +++++--
- drivers/gpu/drm/i915/display/intel_dp.c      | 15 ++++-
- drivers/gpu/drm/i915/display/intel_dp.h      |  4 ++
- 4 files changed, 112 insertions(+), 20 deletions(-)
+ .../gpu/drm/i915/display/intel_display_debugfs.c   |  42 +++++++++
+ drivers/gpu/drm/i915/display/intel_display_types.h |   3 +
+ drivers/gpu/drm/i915/display/intel_dp.c            | 102 ++++++++++++---------
+ drivers/gpu/drm/i915/display/intel_dp.h            |   5 +
+ 4 files changed, 111 insertions(+), 41 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319fbbf5a10558d067cc5e05f242b01..d78be6b67143b970a3c09cd0a7532a05599b6a76 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -401,6 +401,24 @@ static void intel_audio_sdp_split_update(const struct intel_crtc_state *crtc_sta
- 		     enable && crtc_state->sdp_split_enable ? AUD_ENABLE_SDP_SPLIT : 0);
- }
+diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+index de9291a900d02bf0b4e0fb333eada84fdcfa0be2..5146e273935ac12a08f11dc7c3508f25a401ea15 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
++++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
+@@ -1329,6 +1329,44 @@ static const struct file_operations i915_joiner_fops = {
+ 	.write = i915_joiner_write
+ };
  
-+static void disable_audio_dsc_wa(struct intel_display *display,
-+				 enum transcoder cpu_transcoder)
++static int i915_dp_disable_symbol_tg_show(struct seq_file *m, void *data)
 +{
-+	u32 clear = HBLANK_START_COUNT_MASK(cpu_transcoder) |
-+		NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
++	struct intel_connector *connector = m->private;
 +
-+	if (DISPLAY_VER(display) < 11)
-+		return;
++	seq_printf(m, "%d\n", connector->dp.disable_symbol_tg);
 +
-+	if (DISPLAY_VER(display) == 11)
-+		clear |= HBLANK_EARLY_ENABLE_ICL(cpu_transcoder);
-+	else
-+		clear |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
-+
-+	/* Don't leave the per-transcoder state behind for the next mode */
-+	intel_de_rmw(display, AUD_CONFIG_BE, clear, 0);
++	return 0;
 +}
 +
- static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 				    const struct intel_crtc_state *old_crtc_state,
- 				    const struct drm_connector_state *old_conn_state)
-@@ -438,6 +456,8 @@ static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 	if (intel_display_wa(display, INTEL_DISPLAY_WA_14020863754))
- 		intel_de_rmw(display, AUD_CHICKENBIT_REG3, DACBE_DISABLE_MIN_HBLANK_FIX, 0);
- 
-+	disable_audio_dsc_wa(display, cpu_transcoder);
-+
- 	intel_audio_sdp_split_update(old_crtc_state, false);
- 
- 	mutex_unlock(&display->audio.mutex);
-@@ -493,17 +513,51 @@ static unsigned int calc_hblank_early_prog(struct intel_encoder *encoder,
- 
- static unsigned int calc_samples_room(const struct intel_crtc_state *crtc_state)
- {
-+	const struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
- 	unsigned int h_active, h_total, pixel_clk;
--	unsigned int link_clk, lanes;
-+	u64 link_clk, hblank_room;
-+	unsigned int lanes;
- 
--	h_active = crtc_state->hw.adjusted_mode.hdisplay;
--	h_total = crtc_state->hw.adjusted_mode.htotal;
--	pixel_clk = crtc_state->hw.adjusted_mode.clock;
--	link_clk = crtc_state->port_clock;
-+	h_active = adjusted_mode->crtc_hdisplay;
-+	h_total = adjusted_mode->crtc_htotal;
-+	pixel_clk = adjusted_mode->crtc_clock;
- 	lanes = crtc_state->lane_count;
- 
--	return ((h_total - h_active) * link_clk - 12 * pixel_clk) /
--		(pixel_clk * (48 / lanes + 2));
-+	/* The 128b/132b symbol clock is lower than the 8b/10b one for the same rate */
-+	link_clk = intel_dp_link_symbol_clock(crtc_state->port_clock);
-+
-+	/* An MST stream gets only its allocated share (time slots) of the link */
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST))
-+		link_clk = div_u64(link_clk * min(crtc_state->dp_m_n.tu, 64u), 64);
-+
-+	/* Do the math in 64 bit, the hblank * link_clk product can overflow 32 bit */
-+	hblank_room = (u64)(h_total - h_active) * link_clk;
-+	if (hblank_room <= 12ULL * pixel_clk)
-+		return 1;
-+
-+	/*
-+	 * 0 would mean "All Samples available in buffer", i.e. no throttling,
-+	 * so keep the limit at 1 sample for a narrow Hblank.
-+	 */
-+	return max_t(u64, 1, div64_u64(hblank_room - 12ULL * pixel_clk,
-+				       (u64)pixel_clk * (48 / lanes + 2)));
-+}
-+
-+static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg *tg)
++static ssize_t i915_dp_disable_symbol_tg_write(struct file *file,
++					       const char __user *ubuf,
++					       size_t len, loff_t *offp)
 +{
-+	/* The Hblank Early count is in symbols, tg->hactive in LL symbol cycles */
-+	int hactive_symbols = tg->hactive * LL_SYMBOLS_PER_CYCLE;
++	struct seq_file *m = file->private_data;
++	struct intel_connector *connector = m->private;
++	struct intel_display *display = to_intel_display(connector);
++	bool disable;
++	int ret;
 +
-+	if (hactive_symbols >= 96)
-+		return HBLANK_START_COUNT_96;
-+	else if (hactive_symbols >= 64)
-+		return HBLANK_START_COUNT_64;
-+	else if (hactive_symbols >= 32)
-+		return HBLANK_START_COUNT_32;
-+	else if (hactive_symbols >= 16)
-+		return HBLANK_START_COUNT_16;
-+	else
-+		return HBLANK_START_COUNT_8;
- }
- 
- static void enable_audio_dsc_wa(struct intel_encoder *encoder,
-@@ -513,6 +567,7 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	enum transcoder cpu_transcoder = crtc_state->cpu_transcoder;
- 	unsigned int hblank_early_prog, samples_room;
- 	unsigned int val;
-+	bool set_samples_per_line = false;
- 
- 	if (DISPLAY_VER(display) < 11)
- 		return;
-@@ -524,9 +579,18 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	else if (DISPLAY_VER(display) >= 12)
- 		val |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
- 
--	if (crtc_state->dsc.compression_enable &&
--	    crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
--	    crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
-+	if (crtc_state->dp_symbol_tg.enable) {
-+		/*
-+		 * The Hblank Early count and the Early Count Scaling (x1,
-+		 * programmed in intel_enable_transcoder()) are a pair.
-+		 */
-+		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
-+		val |= HBLANK_START_COUNT(cpu_transcoder,
-+					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
-+		set_samples_per_line = true;
-+	} else if (crtc_state->dsc.compression_enable &&
-+		   crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
-+		   crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
- 		/* Get hblank early enable value required */
- 		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
- 		hblank_early_prog = calc_hblank_early_prog(encoder, crtc_state);
-@@ -539,6 +603,10 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 		else
- 			val |= HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
- 
-+		set_samples_per_line = true;
-+	}
++	ret = kstrtobool_from_user(ubuf, len, &disable);
++	if (ret < 0)
++		return ret;
 +
-+	if (set_samples_per_line) {
- 		/* Get samples room value required */
- 		val &= ~NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
- 		samples_room = calc_samples_room(crtc_state);
-@@ -562,7 +630,8 @@ static void hsw_audio_codec_enable(struct intel_encoder *encoder,
- 	mutex_lock(&display->audio.mutex);
- 
- 	/* Enable Audio WA for 4k DSC usecases */
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP))
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP) ||
-+	    crtc_state->dp_symbol_tg.enable)
- 		enable_audio_dsc_wa(encoder, crtc_state);
- 
- 	intel_audio_sdp_split_update(crtc_state, true);
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index a08a448c8945e3d4aa9da690aa576de3f7c86506..ecd3b2dcb1770ad313887d257bdeb2695dda2f06 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -529,9 +529,18 @@ void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
- 		return;
++	/* Serialize against the atomic checks, which read the flag in several steps. */
++	ret = drm_modeset_lock_single_interruptible(&display->drm->mode_config.connection_mutex);
++	if (ret)
++		return ret;
++
++	connector->dp.disable_symbol_tg = disable;
++
++	drm_modeset_unlock(&display->drm->mode_config.connection_mutex);
++
++	*offp += len;
++
++	return len;
++}
++DEFINE_SHOW_STORE_ATTRIBUTE(i915_dp_disable_symbol_tg);
++
+ /**
+  * intel_connector_debugfs_add - add i915 specific connector debugfs files
+  * @connector: pointer to a registered intel_connector
+@@ -1376,6 +1414,10 @@ void intel_connector_debugfs_add(struct intel_connector *connector)
+ 	    connector_type == DRM_MODE_CONNECTOR_eDP) {
+ 		debugfs_create_file("i915_joiner_force_enable", 0644, root,
+ 				    connector, &i915_joiner_fops);
++
++		if (HAS_DP_SYMBOL_TG(display))
++			debugfs_create_file("i915_dp_disable_symbol_tg", 0644, root,
++					    connector, &i915_dp_disable_symbol_tg_fops);
  	}
  
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    new_crtc_state->dsc.compression_enable) {
-+	/*
-+	 * The Hblank Early count is in symbols with the DP symbol TG, no scaling.
-+	 * The matching count is programmed by the audio code, see
-+	 * enable_audio_dsc_wa().
-+	 */
-+	if (new_crtc_state->dp_symbol_tg.enable) {
-+		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
-+		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
-+				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
-+	} else if (DISPLAY_VER(display) >= 13 &&
-+		   new_crtc_state->dsc.compression_enable) {
-+		/* Wa_1409098942:adlp+ */
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
- 				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
-@@ -583,9 +592,10 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
- 	if (!display->platform.i830)
- 		val &= ~TRANSCONF_ENABLE;
+ 	if (connector_type == DRM_MODE_CONNECTOR_DSI ||
+diff --git a/drivers/gpu/drm/i915/display/intel_display_types.h b/drivers/gpu/drm/i915/display/intel_display_types.h
+index 7dddff9d73837f43681409f3ef8a858e35d12f6a..9e3354bb56cb20744b75abed9babdca322c431e4 100644
+--- a/drivers/gpu/drm/i915/display/intel_display_types.h
++++ b/drivers/gpu/drm/i915/display/intel_display_types.h
+@@ -556,6 +556,9 @@ struct intel_connector {
+ 		u8 dsc_throughput_quirk:1;
+ 		u8 dsc_decompression_enabled:1;
  
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    old_crtc_state->dsc.compression_enable)
-+	/* Wa_1409098942:adlp+, and the Hblank Early scaling of the DP symbol TG */
-+	if ((DISPLAY_VER(display) >= 13 &&
-+	     old_crtc_state->dsc.compression_enable) ||
-+	    old_crtc_state->dp_symbol_tg.enable)
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 
- 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
++		/* Debugfs knob: use the pixel based DP timing generator instead */
++		bool disable_symbol_tg;
++
+ 		struct {
+ 			struct {
+ 				int rgb_yuv444;
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index fa80bb147e5a1457ad5b2ae80e177bab3ec76e02..0222062519592aabadf5faefd2c827740299e960 100644
+index 9187f378477ed137e8bb7366a39adb45c7224d76..b89afc1f7922079a8d7ea9712687e56a28ff59a5 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
-@@ -3917,9 +3917,6 @@ void intel_dp_compute_min_hblank(struct intel_crtc_state *crtc_state)
- 	crtc_state->min_hblank = min_hblank;
- }
+@@ -1305,14 +1305,15 @@ bool intel_dp_has_dsc(const struct intel_connector *connector)
  
--/* Number of symbols the transcoder link layer processes in a symbol cycle */
--#define LL_SYMBOLS_PER_CYCLE	4
--
- struct intel_dp_symbol_tg_cycles {
- 	int hactive;
- 	int hblank;
-@@ -4755,6 +4752,18 @@ bool intel_dp_initial_fastset_check(struct intel_encoder *encoder,
- 		fastset = false;
+ /*
+  * The symbol based timing generator is used for 8b/10b MST and 128b/132b
+- * SST/MST, but not with eDP MSO, which is only supported with 8b/10b SST.
++ * SST/MST, unless disabled by the i915_dp_disable_symbol_tg connector debugfs
++ * knob. It is not used with eDP MSO, which is only supported with 8b/10b SST.
+  */
+ bool intel_dp_use_symbol_tg(const struct intel_connector *connector,
+ 			    bool is_mst, bool is_uhbr)
+ {
+ 	struct intel_display *display = to_intel_display(connector);
+ 
+-	if (!HAS_DP_SYMBOL_TG(display))
++	if (!HAS_DP_SYMBOL_TG(display) || connector->dp.disable_symbol_tg)
+ 		return false;
+ 
+ 	/*
+@@ -3196,7 +3197,6 @@ int intel_dp_config_required_rate(struct intel_connector *connector,
+ 		intel_dp_output_format_link_bpp_x16(crtc_state->output_format,
+ 						    crtc_state->pipe_bpp);
+ 	int dsc_slice_count = 0;
+-	bool is_mst = intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP_MST);
+ 	int required_rate;
+ 
+ 	if (crtc_state->dsc.compression_enable) {
+@@ -3212,17 +3212,22 @@ int intel_dp_config_required_rate(struct intel_connector *connector,
+ 						       vdsc_cfg->slice_width);
  	}
  
+-	required_rate = intel_dp_stream_link_required(connector, is_mst,
+-						      crtc_state->port_clock,
+-						      crtc_state->lane_count,
+-						      adjusted_mode->crtc_clock,
+-						      adjusted_mode->hdisplay,
+-						      adjusted_mode->htotal,
+-						      dsc_slice_count,
+-						      crtc_state->output_format,
+-						      link_bpp_x16, 0);
+-	if (required_rate >= 0)
+-		return required_rate;
 +	/*
-+	 * The Early Count Scaling paired with the audio Hblank Early count is
-+	 * not read out, so the BIOS state can't be trusted for a fastset.
++	 * Use the timing generator the stream is computed/read out with, not
++	 * the current state of the debugfs knob.
 +	 */
 +	if (crtc_state->dp_symbol_tg.enable) {
-+		drm_dbg_kms(display->drm,
-+			    "[ENCODER:%d:%s] Forcing full modeset due to the DP symbol TG being enabled\n",
-+			    encoder->base.base.id, encoder->base.name);
-+		crtc_state->uapi.mode_changed = true;
-+		fastset = false;
++		required_rate = intel_dp_symbol_tg_link_required(intel_attached_dp(connector),
++								 crtc_state->port_clock,
++								 adjusted_mode->crtc_clock,
++								 adjusted_mode->hdisplay,
++								 adjusted_mode->htotal,
++								 dsc_slice_count,
++								 crtc_state->output_format,
++								 link_bpp_x16, 0);
++		if (required_rate >= 0)
++			return required_rate;
 +	}
+ 
+ 	return intel_dp_link_required(crtc_state->port_clock, crtc_state->lane_count,
+ 				      adjusted_mode->crtc_clock, adjusted_mode->hdisplay,
+@@ -3328,17 +3333,6 @@ intel_dp_compute_link_for_joined_pipes(struct intel_atomic_state *state,
+ 			return -EINVAL;
+ 	}
+ 
+-	drm_dbg_kms(display->drm,
+-		    "DP lane count %d clock %d bpp input %d compressed " FXP_Q4_FMT " HDR %s link rate required %d available %d\n",
+-		    pipe_config->lane_count, pipe_config->port_clock,
+-		    pipe_config->pipe_bpp,
+-		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
+-		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
+-		    intel_dp_config_required_rate(connector, pipe_config),
+-		    intel_dp_max_link_data_rate(intel_dp,
+-						pipe_config->port_clock,
+-						pipe_config->lane_count));
+-
+ 	return 0;
+ }
+ 
+@@ -4120,22 +4114,15 @@ int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
+  * based timing generator, if that is used. Returns -EINVAL if the stream
+  * doesn't fit the symbol based timing generator.
+  */
+-int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+-				  int link_clock, int lane_count,
+-				  int mode_clock, int mode_hdisplay, int mode_htotal,
+-				  int dsc_slice_count,
+-				  enum intel_output_format output_format,
+-				  int link_bpp_x16, unsigned long bw_overhead_flags)
++int intel_dp_symbol_tg_link_required(struct intel_dp *intel_dp, int link_clock,
++				     int mode_clock, int mode_hdisplay, int mode_htotal,
++				     int dsc_slice_count,
++				     enum intel_output_format output_format,
++				     int link_bpp_x16, unsigned long bw_overhead_flags)
+ {
+-	struct intel_dp *intel_dp = intel_attached_dp(connector);
+ 	bool is_uhbr = drm_dp_is_uhbr_rate(link_clock);
+ 	int bw_bpp_x16, bw_overhead, ret;
+ 
+-	if (!intel_dp_use_symbol_tg(connector, is_mst, is_uhbr))
+-		return intel_dp_link_required(link_clock, lane_count,
+-					      mode_clock, mode_hdisplay,
+-					      link_bpp_x16, bw_overhead_flags);
+-
+ 	ret = intel_dp_symbol_tg_bw_params(intel_dp, mode_hdisplay, mode_htotal,
+ 					   link_bpp_x16, dsc_slice_count,
+ 					   output_format, is_uhbr, bw_overhead_flags,
+@@ -4146,6 +4133,24 @@ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst
+ 	return intel_dp_effective_data_rate(mode_clock, bw_bpp_x16, bw_overhead);
+ }
+ 
++int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
++				  int link_clock, int lane_count,
++				  int mode_clock, int mode_hdisplay, int mode_htotal,
++				  int dsc_slice_count,
++				  enum intel_output_format output_format,
++				  int link_bpp_x16, unsigned long bw_overhead_flags)
++{
++	if (!intel_dp_use_symbol_tg(connector, is_mst, drm_dp_is_uhbr_rate(link_clock)))
++		return intel_dp_link_required(link_clock, lane_count,
++					      mode_clock, mode_hdisplay,
++					      link_bpp_x16, bw_overhead_flags);
 +
- 	if (CAN_PANEL_REPLAY(intel_dp)) {
- 		drm_dbg_kms(display->drm,
- 			    "[ENCODER:%d:%s] Forcing full modeset to compute panel replay state\n",
++	return intel_dp_symbol_tg_link_required(intel_attached_dp(connector), link_clock,
++						mode_clock, mode_hdisplay, mode_htotal,
++						dsc_slice_count, output_format,
++						link_bpp_x16, bw_overhead_flags);
++}
++
+ /* 64 x 64 -> 128 bit multiplication, result as {lo, hi} */
+ static void intel_dp_mul_u64_u64(u64 a, u64 b, u64 res[2])
+ {
+@@ -4376,6 +4381,25 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		link_bpp_x16 = intel_dp_output_format_link_bpp_x16(pipe_config->output_format,
+ 								   pipe_config->pipe_bpp);
+ 
++	ret = intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
++	if (ret)
++		return ret;
++
++	/*
++	 * Log the link rate only after the symbol TG is computed, so that the
++	 * required rate matches the timing generator in use.
++	 */
++	drm_dbg_kms(display->drm,
++		    "DP lane count %d clock %d bpp input %d compressed " FXP_Q4_FMT " HDR %s link rate required %d available %d\n",
++		    pipe_config->lane_count, pipe_config->port_clock,
++		    pipe_config->pipe_bpp,
++		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
++		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
++		    intel_dp_config_required_rate(connector, pipe_config),
++		    intel_dp_max_link_data_rate(intel_dp,
++						pipe_config->port_clock,
++						pipe_config->lane_count));
++
+ 	if (intel_dp->mso_link_count) {
+ 		int n = intel_dp->mso_link_count;
+ 		int overlap = intel_dp->mso_pixel_overlap;
+@@ -4410,10 +4434,6 @@ intel_dp_compute_config(struct intel_atomic_state *state,
+ 		intel_dp_check_m_n_ratio(connector, pipe_config, &pipe_config->dp_m_n);
+ 	}
+ 
+-	ret = intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
+-	if (ret)
+-		return ret;
+-
+ 	intel_dp_compute_min_hblank(pipe_config);
+ 
+ 	/* FIXME: abstract this better */
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.h b/drivers/gpu/drm/i915/display/intel_dp.h
-index 0f92cf6ad0acd3307b9af662ac43043c63ec6fee..e80d0a2713e7ab63af663ce95acac261cd8c9390 100644
+index 8975d2379ad2acc72bf3822731c6c06bf00485c7..0dfbe5f7a195ede71a4a7dac6d2e0995fb7e0b61 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.h
 +++ b/drivers/gpu/drm/i915/display/intel_dp.h
-@@ -97,6 +97,10 @@ bool intel_dp_is_uhbr(const struct intel_crtc_state *crtc_state);
- bool intel_dp_has_dsc(const struct intel_connector *connector);
- int intel_dp_link_symbol_size(int rate);
- int intel_dp_link_symbol_clock(int rate);
-+
-+/* Number of symbols the transcoder link layer processes in a symbol cycle */
-+#define LL_SYMBOLS_PER_CYCLE	4
-+
- bool intel_dp_is_port_edp(struct intel_display *display, enum port port);
- enum irqreturn intel_dp_hpd_pulse(struct intel_digital_port *dig_port,
- 				  bool long_hpd);
+@@ -230,6 +230,11 @@ int intel_dp_symbol_tg_bw_params(struct intel_dp *intel_dp,
+ 				 enum intel_output_format output_format,
+ 				 bool is_uhbr, unsigned long bw_overhead_flags,
+ 				 int *bw_bpp_x16, int *bw_overhead);
++int intel_dp_symbol_tg_link_required(struct intel_dp *intel_dp, int link_clock,
++				     int mode_clock, int mode_hdisplay, int mode_htotal,
++				     int dsc_slice_count,
++				     enum intel_output_format output_format,
++				     int link_bpp_x16, unsigned long bw_overhead_flags);
+ int intel_dp_stream_link_required(struct intel_connector *connector, bool is_mst,
+ 				  int link_clock, int lane_count,
+ 				  int mode_clock, int mode_hdisplay, int mode_htotal,
 
 -- 
 2.25.1
