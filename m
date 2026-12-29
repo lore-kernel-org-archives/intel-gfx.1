@@ -2,59 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E1BF606A31F
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 10:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC33606A330
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 10:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R+wk9BnN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joB8NUKT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 92C5B10F525;
-	Tue, 29 Dec 2026 10:25:57 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1929610F4DB;
- Tue, 29 Dec 2026 10:25:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798539907; x=1830075907;
- h=from:date:subject:mime-version:content-transfer-encoding:
- message-id:references:in-reply-to:to:cc;
- bh=9CWiYhOveIvo2O9a5Ltc8DeqSKf5p94vRrP21v4suJk=;
- b=R+wk9BnNwd1H+HyDn7p7rVwmjA+NimltBk59cbGZVsQiVE4NTHUX6Jv3
- XGlvrfYEtkFwpP+bkaadPrO18vSyDRT+zVxpWmDPmE+BBiFZ8AFlL/v0v
- lJcNNV14FfVDeo0N01zpd6UZrd+O0DUxjMJHt9L+oNL6pKpF+oQGsv37H
- cDCseJJvXBWgOXBX6pIKFX7ddDKwZyOyHY1GDEMe78ntyEXHoFQpU3dVy
- AqrjfkvG8/9GiUNq2kHRb84nINXLpmxjTQ/S8u21aPzNbThQ3ltZ5d4fx
- gfE/eEKacRAEjUauLhoBIwnS5bhGXd1LdD+Niy+wGKBGTmf/wjSUFaEF4 Q==;
-X-CSE-ConnectionGUID: EKEI3Lp/RCmzs8inkWq3jw==
-X-CSE-MsgGUID: D6rotaygSgCe/aGl5EtArA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7367002"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7367002"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 02:25:06 -0800
-X-CSE-ConnectionGUID: bj/BfpKjQcadhT2stDHzxQ==
-X-CSE-MsgGUID: MEElfHuxTPClWDwyaFRiMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; d="scan'208";a="20488577"
-Received: from srr4-3-linux-106-armuthy.iind.intel.com ([10.190.238.56])
- by fmviesa005.fm.intel.com with ESMTP; 29 Dec 2026 02:25:03 -0800
-From: Arun R Murthy <arun.r.murthy@intel.com>
-Date: Tue, 29 Dec 2026 15:48:41 +0530
-Subject: [PATCH v9 16/19] drm/i915/audio: Program the Hblank Early count
- for the symbol TG
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA8CA10F528;
+	Tue, 29 Dec 2026 10:37:10 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BF86610E11F;
+ Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9333341111;
+ Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E771F000DA;
+ Tue, 29 Dec 2026 10:37:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798540624;
+ bh=iRrzILRs1V9pN6ZK7QXi6H//up7mwEO2caewjhTtK0s=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=joB8NUKTY0Qm/M37dkzXdaG3K9Sx/c+nwJNUVW3oq6xAtArA4KzOYqMrfJGtjDyR9
+ rYiar2yl83qt6WCv24pS/xbvSRheGIgWIqwGNpv9mEzrNLp5yE7lJqqNnaAlV40Ot2
+ OOR5lZB0EhFgBi6bteachMDuqJOOz25c0F+6byfNJpwg9NdJDJH0MVvojVTfC+QYFa
+ pjKNhu/O1upcWzdj4pDy75SDyApLzeRy/W/C/L4v7LX6ogjhXrInyhpsvbiBh9LSiI
+ Z1h7EOHXIDbCwZ0NZCwE5UXikCXgwoe86xwecH3p+Ca9irCT99C8MmXurhZHui98ap
+ HMdj9yRDFInZw==
+Message-ID: <sashiko-outbox-291364@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 06/19] drm/i915/dp: Pass the stream timings to the BW
+ calculations
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-6-b7226080d648@intel.com>
+References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
+ <20261229-vlk-64036-dp-symbol-tg-v9-6-b7226080d648@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-vlk-64036-dp-symbol-tg-v9-16-b7226080d648@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v9-0-b7226080d648@intel.com>
-To: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org
-Cc: Jani Nikula <jani.nikula@linux.intel.com>, 
- chaitanya.kumar.borah@intel.com, uma.shankar@intel.com, 
- suraj.kandpal@intel.com, Arun R Murthy <arun.r.murthy@intel.com>
-X-Mailer: b4 0.15-dev
+Date: Tue, 29 Dec 2026 10:37:03 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,213 +51,105 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Hblank Early count of the audio and the Early Count Scaling of the
-transcoder are a pair: with the symbol based timing generator the count
-is in symbols, 96 of them (rolled down to fit the Hactive symbol count)
-with x1 scaling. Program the count along with the scaling, and clear the
-scaling again when disabling the transcoder.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/dp: FEC overhead leaks into uncompressed MST
+  mode_rate check
+--
 
-Run the audio programming also for MST streams using the symbol timing
-generator, and program the samples per line limit for it as for the 4k
-DSC case. Clear the per-transcoder audio state when disabling the audio,
-so that it doesn't leak to the next mode.
+commit f57d7b1f25af91d2d8efa4b82bbec270cd517777
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-v4: Program the Hblank Early count paired with the x1 scaling
-v5: Audio: pick the Hblank Early count in symbols, rolled down to fit the
-    Hactive symbol count of the symbol TG, in enable_audio_dsc_wa()
-v8: Run the audio WA also for the symbol TG on MST (Suraj, Sashiko)
-    Clear the per-transcoder AUD_CONFIG_BE fields on audio disable
-    (Sashiko)
-    Program the samples per line limit for the symbol TG as for 4k DSC
-    (Sashiko)
-    Split from the timing generator programming patch (Chaitanya)
-v9: Calculate the samples room in 64 bit, to avoid the overflow with the
-    high UHBR link clocks and the underflow with a narrow Hblank (Sashiko)
+drm/i915/dp: Pass the stream timings to the BW calculations
 
-Bspec: 68849, 68922, 68943, 69961
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
----
- drivers/gpu/drm/i915/display/intel_audio.c   | 67 +++++++++++++++++++++++++---
- drivers/gpu/drm/i915/display/intel_display.c | 22 ++++++---
- 2 files changed, 77 insertions(+), 12 deletions(-)
+This patch adds intel_dp_stream_link_required() taking stream timings,
+output format, DSC slice count, and MST status, and switches DP mode
+validation, link configuration, and tunnel bandwidth callers to use it.
 
-diff --git a/drivers/gpu/drm/i915/display/intel_audio.c b/drivers/gpu/drm/i915/display/intel_audio.c
-index 32f8c5e55319fbbf5a10558d067cc5e05f242b01..26c4e042d86550a25735447ee5ac79e3b4c6282b 100644
---- a/drivers/gpu/drm/i915/display/intel_audio.c
-+++ b/drivers/gpu/drm/i915/display/intel_audio.c
-@@ -401,6 +401,24 @@ static void intel_audio_sdp_split_update(const struct intel_crtc_state *crtc_sta
- 		     enable && crtc_state->sdp_split_enable ? AUD_ENABLE_SDP_SPLIT : 0);
- }
- 
-+static void disable_audio_dsc_wa(struct intel_display *display,
-+				 enum transcoder cpu_transcoder)
-+{
-+	u32 clear = HBLANK_START_COUNT_MASK(cpu_transcoder) |
-+		NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
-+
-+	if (DISPLAY_VER(display) < 11)
-+		return;
-+
-+	if (DISPLAY_VER(display) == 11)
-+		clear |= HBLANK_EARLY_ENABLE_ICL(cpu_transcoder);
-+	else
-+		clear |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
-+
-+	/* Don't leave the per-transcoder state behind for the next mode */
-+	intel_de_rmw(display, AUD_CONFIG_BE, clear, 0);
-+}
-+
- static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 				    const struct intel_crtc_state *old_crtc_state,
- 				    const struct drm_connector_state *old_conn_state)
-@@ -438,6 +456,8 @@ static void hsw_audio_codec_disable(struct intel_encoder *encoder,
- 	if (intel_display_wa(display, INTEL_DISPLAY_WA_14020863754))
- 		intel_de_rmw(display, AUD_CHICKENBIT_REG3, DACBE_DISABLE_MIN_HBLANK_FIX, 0);
- 
-+	disable_audio_dsc_wa(display, cpu_transcoder);
-+
- 	intel_audio_sdp_split_update(old_crtc_state, false);
- 
- 	mutex_unlock(&display->audio.mutex);
-@@ -495,6 +515,7 @@ static unsigned int calc_samples_room(const struct intel_crtc_state *crtc_state)
- {
- 	unsigned int h_active, h_total, pixel_clk;
- 	unsigned int link_clk, lanes;
-+	u64 hblank_room;
- 
- 	h_active = crtc_state->hw.adjusted_mode.hdisplay;
- 	h_total = crtc_state->hw.adjusted_mode.htotal;
-@@ -502,8 +523,27 @@ static unsigned int calc_samples_room(const struct intel_crtc_state *crtc_state)
- 	link_clk = crtc_state->port_clock;
- 	lanes = crtc_state->lane_count;
- 
--	return ((h_total - h_active) * link_clk - 12 * pixel_clk) /
--		(pixel_clk * (48 / lanes + 2));
-+	/* Do the math in 64 bit, the hblank * link_clk product can overflow 32 bit */
-+	hblank_room = (u64)(h_total - h_active) * link_clk;
-+	if (hblank_room <= 12ULL * pixel_clk)
-+		return 0;
-+
-+	return div64_u64(hblank_room - 12ULL * pixel_clk,
-+			 (u64)pixel_clk * (48 / lanes + 2));
-+}
-+
-+static int symbol_tg_hblank_start_count(const struct intel_dp_symbol_tg *tg)
-+{
-+	if (tg->hactive >= 96)
-+		return HBLANK_START_COUNT_96;
-+	else if (tg->hactive >= 64)
-+		return HBLANK_START_COUNT_64;
-+	else if (tg->hactive >= 32)
-+		return HBLANK_START_COUNT_32;
-+	else if (tg->hactive >= 16)
-+		return HBLANK_START_COUNT_16;
-+	else
-+		return HBLANK_START_COUNT_8;
- }
- 
- static void enable_audio_dsc_wa(struct intel_encoder *encoder,
-@@ -513,6 +553,7 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	enum transcoder cpu_transcoder = crtc_state->cpu_transcoder;
- 	unsigned int hblank_early_prog, samples_room;
- 	unsigned int val;
-+	bool set_samples_per_line = false;
- 
- 	if (DISPLAY_VER(display) < 11)
- 		return;
-@@ -524,9 +565,18 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 	else if (DISPLAY_VER(display) >= 12)
- 		val |= HBLANK_EARLY_ENABLE_TGL(cpu_transcoder);
- 
--	if (crtc_state->dsc.compression_enable &&
--	    crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
--	    crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
-+	if (crtc_state->dp_symbol_tg.enable) {
-+		/*
-+		 * The Hblank Early count and the Early Count Scaling (x1,
-+		 * programmed in intel_enable_transcoder()) are a pair.
-+		 */
-+		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
-+		val |= HBLANK_START_COUNT(cpu_transcoder,
-+					  symbol_tg_hblank_start_count(&crtc_state->dp_symbol_tg));
-+		set_samples_per_line = true;
-+	} else if (crtc_state->dsc.compression_enable &&
-+		   crtc_state->hw.adjusted_mode.hdisplay >= 3840 &&
-+		   crtc_state->hw.adjusted_mode.vdisplay >= 2160) {
- 		/* Get hblank early enable value required */
- 		val &= ~HBLANK_START_COUNT_MASK(cpu_transcoder);
- 		hblank_early_prog = calc_hblank_early_prog(encoder, crtc_state);
-@@ -539,6 +589,10 @@ static void enable_audio_dsc_wa(struct intel_encoder *encoder,
- 		else
- 			val |= HBLANK_START_COUNT(cpu_transcoder, HBLANK_START_COUNT_128);
- 
-+		set_samples_per_line = true;
-+	}
-+
-+	if (set_samples_per_line) {
- 		/* Get samples room value required */
- 		val &= ~NUMBER_SAMPLES_PER_LINE_MASK(cpu_transcoder);
- 		samples_room = calc_samples_room(crtc_state);
-@@ -562,7 +616,8 @@ static void hsw_audio_codec_enable(struct intel_encoder *encoder,
- 	mutex_lock(&display->audio.mutex);
- 
- 	/* Enable Audio WA for 4k DSC usecases */
--	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP))
-+	if (intel_crtc_has_type(crtc_state, INTEL_OUTPUT_DP) ||
-+	    crtc_state->dp_symbol_tg.enable)
- 		enable_audio_dsc_wa(encoder, crtc_state);
- 
- 	intel_audio_sdp_split_update(crtc_state, true);
-diff --git a/drivers/gpu/drm/i915/display/intel_display.c b/drivers/gpu/drm/i915/display/intel_display.c
-index a08a448c8945e3d4aa9da690aa576de3f7c86506..ecd3b2dcb1770ad313887d257bdeb2695dda2f06 100644
---- a/drivers/gpu/drm/i915/display/intel_display.c
-+++ b/drivers/gpu/drm/i915/display/intel_display.c
-@@ -529,9 +529,18 @@ void intel_enable_transcoder(const struct intel_crtc_state *new_crtc_state)
- 		return;
- 	}
- 
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    new_crtc_state->dsc.compression_enable) {
-+	/*
-+	 * The Hblank Early count is in symbols with the DP symbol TG, no scaling.
-+	 * The matching count is programmed by the audio code, see
-+	 * enable_audio_dsc_wa().
-+	 */
-+	if (new_crtc_state->dp_symbol_tg.enable) {
-+		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
-+		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
-+				      TRANSCONF_PIXEL_COUNT_SCALING_X1);
-+	} else if (DISPLAY_VER(display) >= 13 &&
-+		   new_crtc_state->dsc.compression_enable) {
-+		/* Wa_1409098942:adlp+ */
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 		val |= REG_FIELD_PREP(TRANSCONF_PIXEL_COUNT_SCALING_MASK,
- 				      TRANSCONF_PIXEL_COUNT_SCALING_X4);
-@@ -583,9 +592,10 @@ void intel_disable_transcoder(const struct intel_crtc_state *old_crtc_state)
- 	if (!display->platform.i830)
- 		val &= ~TRANSCONF_ENABLE;
- 
--	/* Wa_1409098942:adlp+ */
--	if (DISPLAY_VER(display) >= 13 &&
--	    old_crtc_state->dsc.compression_enable)
-+	/* Wa_1409098942:adlp+, and the Hblank Early scaling of the DP symbol TG */
-+	if ((DISPLAY_VER(display) >= 13 &&
-+	     old_crtc_state->dsc.compression_enable) ||
-+	    old_crtc_state->dp_symbol_tg.enable)
- 		val &= ~TRANSCONF_PIXEL_COUNT_SCALING_MASK;
- 
- 	intel_de_write(display, TRANSCONF(display, cpu_transcoder), val);
+> diff --git a/drivers/gpu/drm/i915/display/intel_dp_mst.c b/drivers/gpu/dr=
+m/i915/display/intel_dp_mst.c
+> index d9e2de24907e3..f7151120ac7cf 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dp_mst.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dp_mst.c
 
--- 
-2.25.1
+[ ... ]
 
+> @@ -1626,9 +1624,10 @@ mst_connector_mode_valid_ctx(struct drm_connector =
+*_connector,
+>  			if (!drm_dp_is_uhbr_rate(max_link_clock))
+>  				bw_overhead_flags |=3D DRM_DP_BW_OVERHEAD_FEC;
+> =20
+> -			dsc =3D intel_dp_mode_valid_with_dsc(connector,
+> +			dsc =3D intel_dp_mode_valid_with_dsc(connector, true,
+>  							   max_link_clock, max_lanes,
+>  							   target_clock, mode->hdisplay,
+> +							   mode->htotal,
+>  							   num_joined_pipes,
+>  							   INTEL_OUTPUT_FORMAT_RGB, pipe_bpp,
+>  							   bw_overhead_flags);
+> @@ -1639,7 +1638,28 @@ mst_connector_mode_valid_ctx(struct drm_connector =
+*_connector,
+>  			continue;
+>  		}
+> =20
+> -		if (mode_rate > max_rate && !dsc) {
+> +		/*
+> +		 * The compressed stream's slice count depends on the joiner
+> +		 * candidate, so calculate the required BW for each of them.
+> +		 * Without a usable slice count the stream can't be compressed.
+> +		 */
+> +		if (min_link_bpp_is_compressed && dsc_slice_count) {
+> +			rate_slice_count =3D dsc_slice_count;
+> +			rate_bpp_x16 =3D min_link_bpp_x16;
+> +		} else {
+> +			rate_slice_count =3D 0;
+> +			rate_bpp_x16 =3D fxp_q4_from_int(18);
+> +		}
+> +
+> +		mode_rate =3D intel_dp_stream_link_required(connector, true,
+> +							  max_link_clock, max_lanes,
+> +							  mode->clock, mode->hdisplay,
+> +							  mode->htotal,
+> +							  rate_slice_count,
+> +							  INTEL_OUTPUT_FORMAT_RGB,
+> +							  rate_bpp_x16,
+> +							  bw_overhead_flags);
+> +		if (mode_rate < 0 || mode_rate > max_rate) {
+>  			*status =3D MODE_CLOCK_HIGH;
+>  			continue;
+>  		}
+
+[Severity: Medium]
+Does moving mode_rate into the loop leak DRM_DP_BW_OVERHEAD_FEC into the
+uncompressed stream check?
+
+On an 8b/10b MST link with a DSC- and FEC-capable hub that lacks
+passthrough_aux, the supports_dsc block sets DRM_DP_BW_OVERHEAD_FEC in the
+function-scoped bw_overhead_flags before the else branch computes mode_rate
+for an uncompressed 18 bpp stream (rate_slice_count =3D=3D 0).
+
+intel_dp_link_bw_overhead() then applies the FEC overhead floor (~2.85%)
+even though intel_dp_needs_8b10b_fec() does not enable FEC for uncompressed
+8b/10b streams without DSC.
+
+Since the old !dsc guard on mode_rate > max_rate is also gone, valid
+uncompressed modes near the link bandwidth ceiling can be rejected with
+MODE_CLOCK_HIGH, contradicting the no-functional-change claim in the commit
+message.
+
+Keeping DRM_DP_BW_OVERHEAD_FEC in a local flags variable for compressed
+calculations, as intel_dp_mode_valid_format() does, would avoid tainting the
+uncompressed check.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
+dp-symbol-tg-v9-0-b7226080d648@intel.com?part=3D6
