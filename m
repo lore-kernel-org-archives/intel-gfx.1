@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 625FB606A31F
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:11:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcOB+k7W
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2A4606A31F
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:26 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EED7610F6C4;
-	Tue, 29 Dec 2026 15:11:25 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 322E910F6C8;
- Tue, 29 Dec 2026 15:11:20 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F11CA400D5;
- Tue, 29 Dec 2026 15:11:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B022A1F000DB;
- Tue, 29 Dec 2026 15:11:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798557079;
- bh=pXdX0bqfco9ikdRQTWxG9fVY7E1DjPtRDiObFTe7gRw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lcOB+k7W+7H8rEgrpzTP0FEaEyw1c5Z/etkpFUaTmuafou3d1k3Q6lUtxR7kKApTy
- jYIixfl6CvPaJkH18B7hWVvAdzijAKIYNWnsjv9DU36ar1MIUUGc6dYAkCFLFcUnWe
- 1gEEZo2M9aP4e3t+hiFMIHt8vNmU+xk40lYWIvVlbb4W0t4jTGUc+IshawRZiztAbi
- HfSYPqvpuyDFLARn2njT3mktZ+WgpEihuhCzSH67h0AGBggWASVKQNWCvihmb8n6um
- tZwGpKA3rWPy6pPrQTufzTEyThfYes+wvQmTs9mgtRhz8wChh2eF8XVGUh46a/o/D8
- llGqsBYm2Hu7g==
-Message-ID: <sashiko-outbox-291690@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 19/19] drm/i915/dp: Add a connector debugfs knob to
- disable the DP symbol TG
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-19-cdaa1f51f953@intel.com>
-References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
- <20261229-vlk-64036-dp-symbol-tg-v10-19-cdaa1f51f953@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 68D3110F6C6;
+	Tue, 29 Dec 2026 15:14:26 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 21F6010F6C0;
+ Tue, 29 Dec 2026 15:14:25 +0000 (UTC)
+Content-Type: multipart/alternative;
+ boundary="===============7380395496476990839=="
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:11:19 +0000
+Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_ALSA=3A_hda=3A_intel=3A_R?=
+ =?utf-8?q?elease_HSW/BDW_display_power_when_delayed_probe_fails?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Jani Saarinen" <jani.saarinen@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Tue, 29 Dec 2026 15:14:25 -0000
+Message-ID: <179855726512.69388.10560068451189068837@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261229134228.1155669-1-jani.saarinen@intel.com>
+In-Reply-To: <20261229134228.1155669-1-jani.saarinen@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,208 +34,164 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] drm/i915/dp: missing commit flush in
-  i915_dp_disable_symbol_tg_write()
-- [Low] drm/i915/dp: unlocked read in i915_dp_disable_symbol_tg_show()
-- [Low] drm/i915/dp: intel_dp_compute_symbol_tg() runs before
-  splitter.enable is set
-- [Low] drm/i915/dp: non-static intel_dp_symbol_tg_link_required() and
-  stale comment
---
+--===============7380395496476990839==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-commit a717b7739c006186b05b9880e71cb3960545dc1c
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+== Series Details ==
 
-drm/i915/dp: Add a connector debugfs knob to disable the DP symbol TG
+Series: ALSA: hda: intel: Release HSW/BDW display power when delayed probe fails
+URL   : https://patchwork.freedesktop.org/series/182914/
+State : success
 
-This commit adds the per-connector i915_dp_disable_symbol_tg debugfs file to
-force the pixel based DP timing generator instead of the symbol based one.
-It also updates intel_dp_config_required_rate() to follow crtc_state rather
-than the knob and moves the link rate debug print after symbol TG
-computation.
+== Summary ==
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_display_debugfs.c b/drive=
-rs/gpu/drm/i915/display/intel_display_debugfs.c
-> index 3289535650aa2..470906cc69312 100644
-> --- a/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> +++ b/drivers/gpu/drm/i915/display/intel_display_debugfs.c
-> @@ -1307,6 +1307,44 @@ static const struct file_operations i915_joiner_fo=
-ps =3D {
->  	.write =3D i915_joiner_write
->  };
-> =20
-> +static int i915_dp_disable_symbol_tg_show(struct seq_file *m, void *data)
-> +{
-> +	struct intel_connector *connector =3D m->private;
-> +
-> +	seq_printf(m, "%d\n", connector->dp.disable_symbol_tg);
-> +
-> +	return 0;
-> +}
+CI Bug Log - changes from CI_DRM_19818 -> Patchwork_182914v1
+====================================================
 
-[Severity: Low]
-Can this unlocked read of connector->dp.disable_symbol_tg race with
-i915_dp_disable_symbol_tg_write()?
+Summary
+-------
 
-i915_dp_disable_symbol_tg_write() updates the field under connection_mutex,
-while i915_dp_disable_symbol_tg_show() reads it without holding that lock or
-using READ_ONCE()/WRITE_ONCE(), producing a KCSAN data race on concurrent
-debugfs reads and writes.  Acquiring connection_mutex here (as sibling
-debugfs readers like i915_dp_force_lane_count_show() do) or pairing
-READ_ONCE()/WRITE_ONCE() avoids the race.
+  **SUCCESS**
 
-> +static ssize_t i915_dp_disable_symbol_tg_write(struct file *file,
-> +					       const char __user *ubuf,
-> +					       size_t len, loff_t *offp)
-> +{
-> +	struct seq_file *m =3D file->private_data;
-> +	struct intel_connector *connector =3D m->private;
-> +	struct intel_display *display =3D to_intel_display(connector);
-> +	bool disable;
-> +	int ret;
-> +
-> +	ret =3D kstrtobool_from_user(ubuf, len, &disable);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* Serialize against the atomic checks, which read the flag in several =
-steps. */
-> +	ret =3D drm_modeset_lock_single_interruptible(&display->drm->mode_confi=
-g.connection_mutex);
-> +	if (ret)
-> +		return ret;
-> +
-> +	connector->dp.disable_symbol_tg =3D disable;
-> +
-> +	drm_modeset_unlock(&display->drm->mode_config.connection_mutex);
+  No regressions found.
 
-[Severity: Low]
-Should this call intel_dp_flush_connector_commits(connector) under
-connection_mutex before writing connector->dp.disable_symbol_tg?
+  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html
 
-For a nonblocking atomic modeset, intel_atomic_commit() queues
-intel_atomic_commit_tail() on display->wq.modeset and releases
-connection_mutex before the commit tail runs.  If eDP link training fails
-during that commit tail (once intel_dp->use_max_params is set), fallback
-evaluation reads connector->dp.disable_symbol_tg without holding
-connection_mutex:
+Participating hosts (40 -> 39)
+------------------------------
 
-CPU0                          kworker (wq.modeset)
-intel_atomic_commit()
-  queue_work(&commit_work)
-  unlock(connection_mutex)
-                              intel_atomic_commit_tail()
-                                intel_dp_start_link_train()
-                                  ...
-                                  intel_dp_can_link_train_fallback_for_edp()
-                                    intel_dp_stream_link_required()
-i915_dp_disable_symbol_tg_write()
-  lock(connection_mutex)
-  disable_symbol_tg =3D disable
-                                      intel_dp_use_symbol_tg()
-                                        read disable_symbol_tg  <-- data ra=
-ce
-  unlock(connection_mutex)
+  Missing    (1): bat-dg2-13 
 
-This produces a KCSAN data race and lets the in-flight commit tail observe
-an unsynchronized timing-generator selection.  Sibling DP debugfs writers
-such as i915_dp_force_link_rate_write() call
-intel_dp_flush_connector_commits(connector) under connection_mutex first.
+Known issues
+------------
 
-[ ... ]
+  Here are the changes found in Patchwork_182914v1 that come from known issues:
 
-> diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i9=
-15/display/intel_dp.c
-> index c1199038b73fb..a58cc415db43f 100644
-> --- a/drivers/gpu/drm/i915/display/intel_dp.c
-> +++ b/drivers/gpu/drm/i915/display/intel_dp.c
+### IGT changes ###
 
-[ ... ]
+#### Issues hit ####
 
-> @@ -4116,22 +4110,15 @@ int intel_dp_symbol_tg_bw_params(struct intel_dp =
-*intel_dp,
->   * based timing generator, if that is used. Returns -EINVAL if the stream
->   * doesn't fit the symbol based timing generator.
->   */
-> -int intel_dp_stream_link_required(struct intel_connector *connector, boo=
-l is_mst,
-> -				  int link_clock, int lane_count,
-> -				  int mode_clock, int mode_hdisplay, int mode_htotal,
-> -				  int dsc_slice_count,
-> -				  enum intel_output_format output_format,
-> -				  int link_bpp_x16, unsigned long bw_overhead_flags)
-> +int intel_dp_symbol_tg_link_required(struct intel_dp *intel_dp, int link=
-_clock,
-> +				     int mode_clock, int mode_hdisplay, int mode_htotal,
-> +				     int dsc_slice_count,
-> +				     enum intel_output_format output_format,
-> +				     int link_bpp_x16, unsigned long bw_overhead_flags)
+  * igt@i915_selftest@live:
+    - fi-bsw-n3050:       [PASS][1] -> [ABORT][2] ([i915#17765] / [i915#17881] / [i915#18069]) +1 other test abort
+   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-bsw-n3050/igt@i915_selftest@live.html
+   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-bsw-n3050/igt@i915_selftest@live.html
 
-[Severity: Low]
-Can intel_dp_symbol_tg_link_required() be made static and dropped from
-intel_dp.h?  Its only callers are intel_dp_config_required_rate() and
-intel_dp_stream_link_required() in intel_dp.c.
+  
+#### Possible fixes ####
 
-Also, the comment above it still describes the conditional behavior ("if
-that is used") that now lives in intel_dp_stream_link_required(), whereas
-intel_dp_symbol_tg_link_required() unconditionally computes the symbol TG
-bandwidth.
+  * igt@i915_pm_rpm@module-reload:
+    - fi-hsw-4770:        [SKIP][3] ([i915#18072]) -> [PASS][4]
+   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html
+   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html
 
-[ ... ]
+  * igt@vgem_basic@unload:
+    - bat-rpls-4:         [DMESG-WARN][5] ([i915#13400]) -> [PASS][6]
+   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/bat-rpls-4/igt@vgem_basic@unload.html
+   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/bat-rpls-4/igt@vgem_basic@unload.html
 
-> @@ -4372,6 +4377,25 @@ intel_dp_compute_config(struct intel_atomic_state =
-*state,
->  		link_bpp_x16 =3D intel_dp_output_format_link_bpp_x16(pipe_config->outp=
-ut_format,
->  								   pipe_config->pipe_bpp);
-> =20
-> +	ret =3D intel_dp_compute_symbol_tg(intel_dp, pipe_config, conn_state);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * Log the link rate only after the symbol TG is computed, so that the
-> +	 * required rate matches the timing generator in use.
-> +	 */
-> +	drm_dbg_kms(display->drm,
-> +		    "DP lane count %d clock %d bpp input %d compressed " FXP_Q4_FMT " =
-HDR %s link rate required %d available %d\n",
-> +		    pipe_config->lane_count, pipe_config->port_clock,
-> +		    pipe_config->pipe_bpp,
-> +		    FXP_Q4_ARGS(pipe_config->dsc.compressed_bpp_x16),
-> +		    str_yes_no(intel_dp_in_hdr_mode(conn_state)),
-> +		    intel_dp_config_required_rate(connector, pipe_config),
-> +		    intel_dp_max_link_data_rate(intel_dp,
-> +						pipe_config->port_clock,
-> +						pipe_config->lane_count));
-> +
->  	if (intel_dp->mso_link_count) {
->  		int n =3D intel_dp->mso_link_count;
->  		int overlap =3D intel_dp->mso_pixel_overlap;
+  
+  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
+  [i915#17765]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765
+  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
+  [i915#18069]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069
+  [i915#18072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18072
 
-[Severity: Low]
-Does moving intel_dp_compute_symbol_tg() above the mso_link_count block turn
-the splitter.enable guard inside intel_dp_compute_symbol_tg() into dead
-code?
 
-This block is the only place in the atomic compute path that sets
-pipe_config->splitter.enable =3D true, so crtc_state->splitter.enable in
-intel_dp_compute_symbol_tg()'s drm_WARN_ON() is now always false.
-intel_dp_use_symbol_tg() still excludes eDP MSO via mso_link_count today,
-but checking intel_dp->mso_link_count in intel_dp_compute_symbol_tg() (or
-setting pipe_config->splitter.enable before calling it) preserves the guard.
+Build changes
+-------------
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com?part=3D19
+  * Linux: CI_DRM_19818 -> Patchwork_182914v1
+
+  CI-20190529: 20190529
+  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux
+  IGT_9262: 9262
+  Patchwork_182914v1: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux
+
+== Logs ==
+
+For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html
+
+--===============7380395496476990839==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <title>Project List - Patchwork</title>
+  <style id="css-table-select" type="text/css">
+   td { padding: 2pt; }
+  </style>
+</head>
+<body>
+
+
+<b>Patch Details</b>
+<table>
+<tr><td><b>Series:</b></td><td>ALSA: hda: intel: Release HSW/BDW display power when delayed probe fails</td></tr>
+<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182914/">https://patchwork.freedesktop.org/series/182914/</a></td></tr>
+<tr><td><b>State:</b></td><td>success</td></tr>
+
+    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html</a></td></tr>
+
+</table>
+
+
+    <h1>CI Bug Log - changes from CI_DRM_19818 -&gt; Patchwork_182914v1</h1>
+<h2>Summary</h2>
+<p><strong>SUCCESS</strong></p>
+<p>No regressions found.</p>
+<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html</p>
+<h2>Participating hosts (40 -&gt; 39)</h2>
+<p>Missing    (1): bat-dg2-13 </p>
+<h2>Known issues</h2>
+<p>Here are the changes found in Patchwork_182914v1 that come from known issues:</p>
+<h3>IGT changes</h3>
+<h4>Issues hit</h4>
+<ul>
+<li>igt@i915_selftest@live:<ul>
+<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-bsw-n3050/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-bsw-n3050/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765">i915#17765</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) +1 other test abort</li>
+</ul>
+</li>
+</ul>
+<h4>Possible fixes</h4>
+<ul>
+<li>
+<p>igt@i915_pm_rpm@module-reload:</p>
+<ul>
+<li>fi-hsw-4770:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18072">i915#18072</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html">PASS</a></li>
+</ul>
+</li>
+<li>
+<p>igt@vgem_basic@unload:</p>
+<ul>
+<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
+</ul>
+</li>
+</ul>
+<h2>Build changes</h2>
+<ul>
+<li>Linux: CI_DRM_19818 -&gt; Patchwork_182914v1</li>
+</ul>
+<p>CI-20190529: 20190529<br />
+  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
+  IGT_9262: 9262<br />
+  Patchwork_182914v1: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
+
+</body>
+</html>
+
+--===============7380395496476990839==--
