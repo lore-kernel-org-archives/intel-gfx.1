@@ -2,28 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782C4606A31F
-	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F922606A682
+	for <intel-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:15:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3fCVrLc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1068410F6D7;
-	Tue, 29 Dec 2026 15:14:40 +0000 (UTC)
-Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78DC710F6D9;
- Tue, 29 Dec 2026 15:14:36 +0000 (UTC)
-Content-Type: multipart/alternative;
- boundary="===============7135888240332876821=="
+	by gabe.freedesktop.org (Postfix) with ESMTP id 32E5510F6D6;
+	Tue, 29 Dec 2026 15:15:16 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2004310F6D6;
+ Tue, 29 Dec 2026 15:15:10 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 4244460EFD;
+ Tue, 29 Dec 2026 15:15:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C611C1F000DA;
+ Tue, 29 Dec 2026 15:15:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798557309;
+ bh=ACLW7oZwLyK3tM/zHppd5T8YK7ZmSBiezfpdnnuhSRU=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=I3fCVrLcM/tRGy0aEf/Nn1xY1nkZfJobh0FXoAIy6u89jF35Gkm13mipwTKKFkugo
+ EKM6rkBo0pLXaagw3uGZkljvc1OkO7MprIQKUnPt4yoxhgVlE7a086vmnZPxw6kDum
+ aLPyQADhLzaoIsYgaI8eAGDzXJbAo3Aix1v9hEK5iVn1mKsn0MztuBYmq2l51FGyVo
+ F7pTg+yo96qvTkZJHJ/szBkrtki4ijsFR6OZa7P/vlQuNpnRiqA5vMlZdo2DcA9kDf
+ 7R4MKdfFgyj232IUOUny6ifqGUmWQSggKFsa7wif7I70Es7NDnNdx7UquX0nukbOsF
+ NHColqSO+N6JA==
+Message-ID: <sashiko-outbox-291697@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 13/19] drm/i915/dp: Select the symbol TG Data M/N
+ matching the active PLL
+To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-vlk-64036-dp-symbol-tg-v10-13-cdaa1f51f953@intel.com>
+References: <20261229-vlk-64036-dp-symbol-tg-v10-0-cdaa1f51f953@intel.com>
+ <20261229-vlk-64036-dp-symbol-tg-v10-13-cdaa1f51f953@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: =?utf-8?q?=E2=9C=93_i915=2ECI=2EBAT=3A_success_for_ALSA=3A_hda=3A_intel=3A_R?=
- =?utf-8?q?elease_HSW/BDW_display_power_when_delayed_probe_fails?=
-From: Patchwork <patchwork@emeril.freedesktop.org>
-To: "Jani Saarinen" <jani.saarinen@intel.com>
-Cc: intel-gfx@lists.freedesktop.org
-Date: Tue, 29 Dec 2026 15:14:36 -0000
-Message-ID: <179855727648.68975.12232576203333574886@4e37c511c3a2>
-X-Patchwork-Hint: ignore
-References: <20261229134228.1155669-1-jani.saarinen@intel.com>
-In-Reply-To: <20261229134228.1155669-1-jani.saarinen@intel.com>
+Date: Tue, 29 Dec 2026 15:15:08 +0000
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -34,164 +51,87 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: intel-gfx@lists.freedesktop.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,HTML_MESSAGE,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============7135888240332876821==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/i915/dp: unlocked dp_symbol_tg M/N mutation in
+  icl_set_active_port_dpll()
+--
 
-== Series Details ==
+commit 00bd9f0e7fc7268c8307e6885e05aca744f7b921
+Author: Arun R Murthy <arun.r.murthy@intel.com>
 
-Series: ALSA: hda: intel: Release HSW/BDW display power when delayed probe fails
-URL   : https://patchwork.freedesktop.org/series/182914/
-State : success
+drm/i915/dp: Select the symbol TG Data M/N matching the active PLL
 
-== Summary ==
+This commit adds intel_dp_symbol_tg_select_mn() and calls it from
+icl_set_active_port_dpll() to populate dp_symbol_tg.data_m and data_n
+from the SSC-disabled or SSC-enabled variant matching the active PLL.
 
-CI Bug Log - changes from CI_DRM_19818 -> Patchwork_182914v1
-====================================================
+> diff --git a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c b/drivers/gpu/=
+drm/i915/display/intel_dpll_mgr.c
+> index 2601c3b903984..eca0189843e14 100644
+> --- a/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
+> +++ b/drivers/gpu/drm/i915/display/intel_dpll_mgr.c
 
-Summary
--------
+[ ... ]
 
-  **SUCCESS**
+> @@ -3314,6 +3315,9 @@ void icl_set_active_port_dpll(struct intel_crtc_sta=
+te *crtc_state,
+> =20
+>  	crtc_state->intel_dpll =3D port_dpll->pll;
+>  	crtc_state->dpll_hw_state =3D port_dpll->hw_state;
+> +
+> +	/* The DP symbol TG Data M/N depends on if the active PLL uses SSC */
+> +	intel_dp_symbol_tg_select_mn(crtc_state);
+>  }
+> =20
+>  static void icl_update_active_dpll(struct intel_atomic_state *state,
 
-  No regressions found.
+[Severity: Medium]
+Can calling intel_dp_symbol_tg_select_mn() here race with concurrent
+readers of crtc->base.state->dp_symbol_tg?
 
-  External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html
+During a non-blocking Type-C modeset, intel_atomic_commit() publishes
+new_crtc_state into crtc->base.state and drops crtc->base.mutex before
+commit_work runs intel_atomic_commit_tail().  icl_set_active_port_dpll()
+then writes all four 64-bit data_m and data_n fields without any lock:
 
-Participating hosts (40 -> 39)
-------------------------------
+CPU0 (commit A)                   CPU1 (commit B)
+intel_atomic_commit()
+  intel_atomic_swap_state()
+  queue_work(modeset, ...)
+  /* drops crtc->base.mutex */
 
-  Missing    (1): bat-dg2-13 
+/* modeset workqueue */
+intel_atomic_commit_tail()
+  ...
+  intel_ddi_pre_pll_enable()
+    icl_set_active_port_dpll()
+      intel_dp_symbol_tg_set_mn()
+        tg->data_m[0] =3D ...       intel_crtc_duplicate_state()
+        tg->data_m[1] =3D ...         kmemdup(old_crtc_state, ...) <-- race
+        tg->data_n[0] =3D ...       intel_pipe_config_compare()
+        tg->data_n[1] =3D ...         reads dp_symbol_tg.data_m/n
+  drm_atomic_helper_commit_hw_done()
 
-Known issues
-------------
+A concurrent atomic ioctl such as DRM_MODE_ATOMIC_TEST_ONLY or a fastset
+can duplicate or compare crtc->base.state before commit A signals hw_done
+and see a torn mix of SSC-enabled and SSC-disabled Data M/N halves.  That
+can cause spurious fastset mismatches or failed test-only checks.
 
-  Here are the changes found in Patchwork_182914v1 that come from known issues:
+The later commit "drm/i915/display: Keep the symbol TG Data M/N across
+fastsets" copies these fields after hw_done for fastsets, but does not
+prevent this unlocked race during concurrent state duplication or
+comparison.
 
-### IGT changes ###
-
-#### Issues hit ####
-
-  * igt@i915_selftest@live:
-    - fi-bsw-n3050:       [PASS][1] -> [ABORT][2] ([i915#17765] / [i915#17881] / [i915#18069]) +1 other test abort
-   [1]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-bsw-n3050/igt@i915_selftest@live.html
-   [2]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-bsw-n3050/igt@i915_selftest@live.html
-
-  
-#### Possible fixes ####
-
-  * igt@i915_pm_rpm@module-reload:
-    - fi-hsw-4770:        [SKIP][3] ([i915#18072]) -> [PASS][4]
-   [3]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html
-   [4]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html
-
-  * igt@vgem_basic@unload:
-    - bat-rpls-4:         [DMESG-WARN][5] ([i915#13400]) -> [PASS][6]
-   [5]: https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/bat-rpls-4/igt@vgem_basic@unload.html
-   [6]: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/bat-rpls-4/igt@vgem_basic@unload.html
-
-  
-  [i915#13400]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400
-  [i915#17765]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765
-  [i915#17881]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881
-  [i915#18069]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069
-  [i915#18072]: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18072
-
-
-Build changes
--------------
-
-  * Linux: CI_DRM_19818 -> Patchwork_182914v1
-
-  CI-20190529: 20190529
-  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux
-  IGT_9262: 9262
-  Patchwork_182914v1: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux
-
-== Logs ==
-
-For more details see: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html
-
---===============7135888240332876821==
-Content-Type: text/html; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
- <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-  <title>Project List - Patchwork</title>
-  <style id="css-table-select" type="text/css">
-   td { padding: 2pt; }
-  </style>
-</head>
-<body>
-
-
-<b>Patch Details</b>
-<table>
-<tr><td><b>Series:</b></td><td>ALSA: hda: intel: Release HSW/BDW display power when delayed probe fails</td></tr>
-<tr><td><b>URL:</b></td><td><a href="https://patchwork.freedesktop.org/series/182914/">https://patchwork.freedesktop.org/series/182914/</a></td></tr>
-<tr><td><b>State:</b></td><td>success</td></tr>
-
-    <tr><td><b>Details:</b></td><td><a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html">https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html</a></td></tr>
-
-</table>
-
-
-    <h1>CI Bug Log - changes from CI_DRM_19818 -&gt; Patchwork_182914v1</h1>
-<h2>Summary</h2>
-<p><strong>SUCCESS</strong></p>
-<p>No regressions found.</p>
-<p>External URL: https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/index.html</p>
-<h2>Participating hosts (40 -&gt; 39)</h2>
-<p>Missing    (1): bat-dg2-13 </p>
-<h2>Known issues</h2>
-<p>Here are the changes found in Patchwork_182914v1 that come from known issues:</p>
-<h3>IGT changes</h3>
-<h4>Issues hit</h4>
-<ul>
-<li>igt@i915_selftest@live:<ul>
-<li>fi-bsw-n3050:       <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-bsw-n3050/igt@i915_selftest@live.html">PASS</a> -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-bsw-n3050/igt@i915_selftest@live.html">ABORT</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17765">i915#17765</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/17881">i915#17881</a> / <a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18069">i915#18069</a>) +1 other test abort</li>
-</ul>
-</li>
-</ul>
-<h4>Possible fixes</h4>
-<ul>
-<li>
-<p>igt@i915_pm_rpm@module-reload:</p>
-<ul>
-<li>fi-hsw-4770:        <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html">SKIP</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/18072">i915#18072</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/fi-hsw-4770/igt@i915_pm_rpm@module-reload.html">PASS</a></li>
-</ul>
-</li>
-<li>
-<p>igt@vgem_basic@unload:</p>
-<ul>
-<li>bat-rpls-4:         <a href="https://intel-gfx-ci.01.org/tree/drm-tip/CI_DRM_19818/bat-rpls-4/igt@vgem_basic@unload.html">DMESG-WARN</a> (<a href="https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/13400">i915#13400</a>) -&gt; <a href="https://intel-gfx-ci.01.org/tree/drm-tip/Patchwork_182914v1/bat-rpls-4/igt@vgem_basic@unload.html">PASS</a></li>
-</ul>
-</li>
-</ul>
-<h2>Build changes</h2>
-<ul>
-<li>Linux: CI_DRM_19818 -&gt; Patchwork_182914v1</li>
-</ul>
-<p>CI-20190529: 20190529<br />
-  CI_DRM_19818: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux<br />
-  IGT_9262: 9262<br />
-  Patchwork_182914v1: 78c966a2e7f0bd843a462099370be13a308bee17 @ git://anongit.freedesktop.org/gfx-ci/linux</p>
-
-</body>
-</html>
-
---===============7135888240332876821==--
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-vlk-64036-=
+dp-symbol-tg-v10-0-cdaa1f51f953@intel.com?part=3D13
