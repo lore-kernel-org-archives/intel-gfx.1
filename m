@@ -2,45 +2,28 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD32606A31F
-	for <intel-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 09:43:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Ijj+hF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9401A606A698
+	for <intel-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:03:06 +0000 (UTC)
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC6A010E139;
-	Wed, 30 Dec 2026 09:43:42 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 037A010E139;
- Wed, 30 Dec 2026 09:43:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B271343E30;
- Wed, 30 Dec 2026 09:43:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 780D51F000D9;
- Wed, 30 Dec 2026 09:43:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798623815;
- bh=DCRk2jF8FTo3XeSzQyGKknHjhC9MszsN2I917GoWTVY=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=M0Ijj+hFZMX+kJ3pR1w60EW29Pgl4SdSmrGOkd+NB6M7B2KKHTFp8bDQ5BiO3I0AI
- dnbbFW4+m5QYlpTeIECRnkpKmwmj714FNEE0f4OKODpB0fR+cLp7w2EF06RtCwau4l
- nDLoT8BeWZPthH7SSYDD9ZwvHROoIA68elctY6mECWQ7Yrhk+uDTNAWEo6GJxJA1o9
- ou5eplQKu3f5i60B5wWLu1bo1bEgOQj3j44aLkQKqxmJhyQu2LfdM+ueNXnREW8B3V
- Pjv/NJhPTYqoRpQVxo5fggTcC17wnqGU7fJye2TRVfKMqxxemzCimK0mjmxqV0LGjn
- lCvrGUuIKPeMw==
-Message-ID: <sashiko-outbox-292632@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/i915/display: Conditionally allow odd
- ypan/ysize on semiplanar
-To: "Arun R Murthy" <arun.r.murthy@intel.com>, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org
-In-Reply-To: <20261230-nv12-odd-ysize-v1-2-7614626309f4@intel.com>
-References: <20261230-nv12-odd-ysize-v1-0-7614626309f4@intel.com>
- <20261230-nv12-odd-ysize-v1-2-7614626309f4@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3345F10E097;
+	Wed, 30 Dec 2026 10:03:06 +0000 (UTC)
+Received: from 4e37c511c3a2 (emeril.freedesktop.org [131.252.210.167])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DF73F10E097;
+ Wed, 30 Dec 2026 10:03:04 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:43:35 +0000
+Content-Transfer-Encoding: 7bit
+Subject: =?utf-8?q?=E2=9C=97_Fi=2ECI=2EBUILD=3A_failure_for_drm/xe=3A_Fix_the_BIOS_FB?=
+ =?utf-8?q?_takeover_=28rev3=29?=
+From: Patchwork <patchwork@emeril.freedesktop.org>
+To: "Kandpal, Suraj" <suraj.kandpal@intel.com>
+Cc: intel-gfx@lists.freedesktop.org
+Date: Wed, 30 Dec 2026 10:03:04 -0000
+Message-ID: <179862498490.72803.6191546526162365547@4e37c511c3a2>
+X-Patchwork-Hint: ignore
+References: <20261224035412.3035032-1-suraj.kandpal@intel.com>
+In-Reply-To: <20261224035412.3035032-1-suraj.kandpal@intel.com>
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,44 +34,33 @@ List-Post: <mailto:intel-gfx@lists.freedesktop.org>
 List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: intel-gfx@lists.freedesktop.org
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.0 required=3.0 tests=BAYES_00,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/i915/display: missing Fixes trailer for commit c128c31393ba
---
+== Series Details ==
 
-commit 14109c23c07a6f768587212d6aa674af873b564c
-Author: Arun R Murthy <arun.r.murthy@intel.com>
+Series: drm/xe: Fix the BIOS FB takeover (rev3)
+URL   : https://patchwork.freedesktop.org/series/182567/
+State : failure
 
-> drm/i915/display: Conditionally allow odd ypan/ysize on semiplanar
->
-> Commit c128c31393ba ("drm/i915/xe3p_lpd: Don't allow odd ypan or ysize
-> with semiplanar format") unconditionally disallows odd ypan/ysize for
-> semiplanar formats on display ver 35. Per Bspec an odd vertical size/pan
-> only needs to be rejected when the chroma upsampler can't get a 1 line
-> window between the end of V. Active and the start of the delayed V. Blank,
-> i.e. when the plane touches the bottom of the pipe source with no delayed
-> vblank and neither pipe nor plane scaling in use.
->
-> Bspec: 68903
-> Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
+== Summary ==
 
-[Severity: Low]
-This fixes the overly restrictive check on display version 35 that
-unconditionally rejected valid odd ypan/ysize semiplanar plane
-configurations.  Should this include:
+Error: patch https://patchwork.freedesktop.org/api/1.0/series/182567/revisions/3/mbox/ not applied
+Applying: drm/xe: Derive the initial FB stolen offset from its GGTT PTE
+Applying: drm/i915/display: Reuse a shared initial FB before allocating it again
+Applying: drm/xe: Let callers keep a fixed BO's GGTT binding clear of a range
+Applying: drm/xe/display: Don't bind the initial FB over the firmware's GGTT range
+error: corrupt patch at line 35
+error: could not build fake ancestor
+hint: Use 'git am --show-current-patch=diff' to see the failed patch
+Patch failed at 0004 drm/xe/display: Don't bind the initial FB over the firmware's GGTT range
+When you have resolved this problem, run "git am --continue".
+If you prefer to skip this patch, run "git am --skip" instead.
+To restore the original branch and stop patching, run "git am --abort".
+Build failed, no error log produced
 
-  Fixes: c128c31393ba ("drm/i915/xe3p_lpd: Don't allow odd ypan or ysize wi=
-th semiplanar format")
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-nv12-odd-y=
-size-v1-0-7614626309f4@intel.com?part=3D2
