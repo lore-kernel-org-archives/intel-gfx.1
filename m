@@ -2,57 +2,117 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADF7606A31F
-	for <intel-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 12:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7EA606A686
+	for <intel-gfx@archiver.kernel.org>; Fri,  1 Jan 2027 14:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eGAPw2Ri
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O4G8ZUzy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j35Ktc0A;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=O4G8ZUzy;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=j35Ktc0A
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6933610E4F7;
-	Fri,  1 Jan 2027 12:33:28 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A1B110E4AD;
- Fri,  1 Jan 2027 12:33:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8E43360242;
- Fri,  1 Jan 2027 12:33:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C08A1F000CA;
- Fri,  1 Jan 2027 12:33:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798806800;
- bh=jk0xhNYnpGPLaTiZNts9THFTiAhArtGkrvLKeb9g7bM=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=eGAPw2RihwgHgRKgIW2FKzdN13T11B6JEVQaPJzLDfSnHA2Lc39HxcQdha3kyW96U
- s/LXsZc8dba1RH+CVu95jsZQVv/cJD93HYofZdQPhbkpnfYEbUZTmnpnj1RmJDHWpK
- kW+fEPWWrCDpL1SeCnbfa6lGwwIfm4BVTEPNCu3ks1RJHHXQ1vg6SC1JqwIDXT/LO6
- VhEjVFetJ/817C6QH/ggnR/7+ngrTtmOzvSZrUk172NGYb/SoXSPziegW89zLUMkZ+
- q//66GTKq9sTG639UrpNn2c4RvGSe4ydUT85SYp8k0KT+TSadF8hpIeTKrIeRITTUS
- sYmRDHCHNbgEg==
-Message-ID: <5c2f8a7a-7095-4934-b5d1-0efc61e52474@kernel.org>
-Date: Fri, 1 Jan 2027 13:33:14 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1A77410E636;
+	Fri,  1 Jan 2027 14:05:31 +0000 (UTC)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1107110E636;
+ Fri,  1 Jan 2027 14:05:20 +0000 (UTC)
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 8DEC61F74B;
+ Fri,  1 Jan 2027 14:05:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1798812301; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=O4G8ZUzy65iuxY+rdlFH4YLcNAwTrpWvZGFhtgh1+4AEB9xTWwgLmRmu0yWNzQcRewgCrO
+ hdFhGDGokh7pklAC3cVy7fKmsKIhs/eCkdxN0l6Z9MPF2FaI5CFaPdUWz8MYe4D90TMzOu
+ rLkefVwg4Txzpf+KKbrUK9gNTfOU80U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1798812301;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=j35Ktc0AGsUxfzunqrGFPbaCbt6yZ5gweqOrNp4HZeSVcwjgt8HklithX+Xwi04FrfReUU
+ T3IwaqhpLNMgr+AA==
+Authentication-Results: smtp-out2.suse.de;
+ dkim=pass header.d=suse.de header.s=susede2_rsa header.b=O4G8ZUzy;
+ dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=j35Ktc0A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+ t=1798812301; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=O4G8ZUzy65iuxY+rdlFH4YLcNAwTrpWvZGFhtgh1+4AEB9xTWwgLmRmu0yWNzQcRewgCrO
+ hdFhGDGokh7pklAC3cVy7fKmsKIhs/eCkdxN0l6Z9MPF2FaI5CFaPdUWz8MYe4D90TMzOu
+ rLkefVwg4Txzpf+KKbrUK9gNTfOU80U=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+ s=susede2_ed25519; t=1798812301;
+ h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=fCcMNe6GBJFyR81sxMmHciXYzpPw8y8XoQ+KjQCedyg=;
+ b=j35Ktc0AGsUxfzunqrGFPbaCbt6yZ5gweqOrNp4HZeSVcwjgt8HklithX+Xwi04FrfReUU
+ T3IwaqhpLNMgr+AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 09BF0134A7;
+ Fri,  1 Jan 2027 14:05:01 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id +zLtN4yyN2uVUwAAD6G6ig
+ (envelope-from <tzimmermann@suse.de>); Fri, 01 Jan 2027 14:05:01 +0000
+Date: Fri, 1 Jan 2027 15:04:59 +0100
+From: Thomas Zimmermann <tzimmermann@suse.de>
+To: Dave Airlie <airlied@gmail.com>, Simona Vetter <simona.vetter@ffwll.ch>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Uma Shankar <uma.shankar@intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+ Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dim-tools@lists.freedesktop.org
+Subject: [PULL] drm-misc-fixes
+Message-ID: <20270101140459.GA13251@linux.fritz.box>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/i915/dsi: Use owned panel/backlight GPIOs in VLV MIPI
- sequences
-To: Michael Anderson <mwwa919@gmail.com>,
- =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, intel-gfx@lists.freedesktop.org,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, brgl@kernel.org
-References: <20261018-vlv-dsi-owned-gpios-v1-1-3ca18bcda670@gmail.com>
- <atYPlC-f2AQEjYWS@intel.com>
- <CAL-Wm=OR8FRGC6Vv-5+4u6aUrnPH=jP8RfSOqKXjvwhEyXWREA@mail.gmail.com>
- <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <CAL-Wm=Oe8WjkpjsET0z6Zw1egRAue73piKoDjm_go+2f8hxamA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.51 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ NEURAL_HAM_SHORT(-0.20)[-1.000];
+ R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ MIME_GOOD(-0.10)[text/plain]; MX_GOOD(-0.01)[];
+ FREEMAIL_ENVRCPT(0.00)[gmail.com];
+ DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+ FREEMAIL_TO(0.00)[gmail.com,ffwll.ch];
+ RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
+ SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+ ARC_NA(0.00)[]; RCPT_COUNT_TWELVE(0.00)[16];
+ MIME_TRACE(0.00)[0:+]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ RCVD_TLS_ALL(0.00)[]; DKIM_TRACE(0.00)[suse.de:+];
+ RCVD_COUNT_TWO(0.00)[2]; FROM_EQ_ENVFROM(0.00)[];
+ FROM_HAS_DN(0.00)[]; TO_DN_SOME(0.00)[];
+ DNSWL_BLOCKED(0.00)[2a07:de40:b281:106:10:150:64:167:received,2a07:de40:b281:104:10:150:64:97:from];
+ RCVD_VIA_SMTP_AUTH(0.00)[];
+ RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+ MISSING_XM_UA(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim, imap1.dmz-prg2.suse.org:helo,
+ imap1.dmz-prg2.suse.org:rdns, suse.com:url]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 8DEC61F74B
 X-BeenThere: intel-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,302 +124,116 @@ List-Help: <mailto:intel-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/intel-gfx>,
  <mailto:intel-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "Intel-gfx" <intel-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Dave, Sima,
 
-On 1-Jan-27 11:10, Michael Anderson wrote:
-> Hi Ville, all,
-> 
-> I hope everyone had a joyous holiday season. The open question was
-> whether to skip
-> requesting the panel/backlight GPIOs when the VBT sequences drive
-> them, keyed on the GPIO numbers the sequences actually use. On this
-> tablet that is pin 10 only.
-> 
-> If that approach sounds right, I'm happy to write it up as v2 and
-> test it on the WT8-B. The VBT and logs are in
-> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
+a Happy New Year to both of you. This is the first pull request from
+drm-misc-fixes in 2027. It has the usual set of small driver fixes.
 
-Sorry for being slow to respond.
+Best regards
+Thomas
 
-Yes skipping "requesting the panel/backlight GPIOs when the VBT
-sequences drive them" sounds like the correct fix to me.
+drm-misc-fixes-2027-01-01:
+Short summary of fixes pull:
 
-Let me also answer a question from further down the thread:
+bridge:
+- dw-mipi-dsi: Fix disabling
+- inno-hdmi: Fix SYNC polarity; Fix hotplug reporting; No OF node for
+  DDC adapter
+- lt9611: Fix sleeping
+- tda998x: Fix CEC calibration
 
->>> Hans, do you still have these funky VLV DSI machines around, and if so
->>> can you check whether they would need this kind of hybrid approach?
+ethosu:
+- Add read fence for input buffers
+- Fix NPU ID checks
 
-Yes I still have quite a few of these tablets. But I don't have a VBT
-database of them. And powering them all up one by one is quite a bit
-of work...
+imx:
+- dc: Fix interrupt regmap locking; Disable invisible planes
 
-For v2 I would prefer for the patch to only skip the GPIOs which are
-actually used in the VBT sequences and keep the manual control of
-the other GPIOs to keep the change of regressions as small as possible.
+nouveau:
+- Revert GPU-quiescence fix
+The following changes since commit a937be36652714990f2cef7c31e5e321345414a8:
 
-Regards,
+  accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu() (2026-12-22 08:43:38 -0800)
 
-Hans
+are available in the Git repository at:
 
+  https://gitlab.freedesktop.org/drm/misc/kernel.git tags/drm-misc-fixes-2027-01-01
 
+for you to fetch changes up to 4d4037e1b5ea09666552b2c8f4ee79b312c021d1:
 
-> On Mon, Oct 19, 2026 at 7:21 PM Michael Anderson <mwwa919@gmail.com> wrote:
->>
->> On Mon, Oct 19, 2026 at 03:39:48PM +0300, Ville Syrjälä wrote:
->>> Please file a bug
->>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
->>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
->>> we can all see what it looks like.
->>
->> Done: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17402
->> with the VBT dump (raw and decoded), i915_display_info and a full
->> drm.debug=0xe dmesg from the unpatched driver.
->>
->>> I think what we should do is stop using .gpio_panel and/or
->>> .gpio_backlight when the VBT expects to control them via the
->>> sequences.
->>
->> One wrinkle with keying it on which sequences exist: on this tablet the
->> reset sequences drive pin 10, the one i915 owns as "backlight", and the
->> VBT has no BACKLIGHT_ON/OFF sequences at all:
->>
->>   DISPLAY_OFF:     GPIO 10 -> 0
->>   ASSERT_RESET:    GPIO 10 -> 0
->>   DEASSERT_RESET:  GPIO 10 -> 1, 0, 1
->>   (GPIO 11 is never used)
->>
->> So with your sketch want_panel_gpio would go false (freeing pin 11,
->> which the VBT doesn't touch) but want_backlight_gpio would stay true and
->> pin 10 would still be busy. Would it make sense to scan the sequences for
->> the GPIO numbers they actually use, and skip requesting pin 10 and/or 11
->> when a sequence references it?
->>
->>> The big question here is whether we need to keep some kind of
->>> hybrid approach where one pin is controlled by the sequence and
->>> the other explicitly by the driver.
->>
->> This machine looks like that case: pin 10 is driven by the VBT, pin 11
->> only by the driver. I don't know whether the panel actually needs pin 11
->> driven; the GOP leaves it high. I can test a build that leaves pin 11
->> alone if that helps.
->>
->> Bart pointed out that a timed pulse like DEASSERT_RESET is beyond what
->> reset-gpio or gpio-shared-proxy can do, so not requesting the pins the
->> VBT drives looks like the simpler fix to me. If you agree I'll do a v2
->> along those lines and test it here.
->>
->> Thanks,
->> Mike
->>
->> On Mon, Oct 19, 2026 at 8:39 AM Ville Syrjälä
->> <ville.syrjala@linux.intel.com> wrote:
->>>
->>> On Sun, Oct 18, 2026 at 04:12:40PM -0400, Mike Anderson via B4 Relay wrote:
->>>> From: Mike Anderson <mwwa919@gmail.com>
->>>>
->>>> On VLV with PPS_BLC_SOC, intel_dsi_vbt_gpio_init() requests the
->>>> backlight and panel enable GPIOs (INT33FC:01 pins 10 and 11) for i915
->>>> itself. Since commit 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV
->>>> GPIOs behind the driver's back") the GPIO elements of the VBT MIPI
->>>> sequences also request their pin through gpiolib, so when a sequence
->>>> toggles one of these two pins the request fails and the toggle is
->>>> dropped:
->>>>
->>>>   i915 0000:00:02.0: [drm] *ERROR* GPIO index 10 request failed (-EBUSY)
->>>>
->>>> Before that commit the pad registers were written directly, so the
->>>> sequences could still drive the pins i915 owned.
->>>>
->>>> The Toshiba Encore 2 WT8-B (Bay Trail, DSI panel) uses pin 10 as the
->>>> panel reset line: MIPI_SEQ_ASSERT_RESET drives it low and
->>>> MIPI_SEQ_DEASSERT_RESET pulses it high-low-high. With every toggle
->>>> failing, the panel is never reset after i915 sends MIPI_SEQ_DISPLAY_OFF
->>>> during takeover and stays black, even though the backlight PWM and both
->>>> enable GPIOs read back as on. The tablet only has a usable display
->>>> with nomodeset.
->>>>
->>>> When a VLV MIPI sequence targets pin 10 or 11 and i915 holds the
->>>> corresponding descriptor, set it through that descriptor instead of
->>>> requesting the pin a second time.
->>>>
->>>> Fixes: 8241b55f1ded ("drm/i915/dsi: Replace poking of VLV GPIOs behind the driver's back")
->>>> Cc: stable@vger.kernel.org
->>>> Assisted-by: LLM sparse
->>>> Signed-off-by: Mike Anderson <mwwa919@gmail.com>
->>>> ---
->>>> This patch was developed with an AI coding assistant (Claude Code,
->>>> Claude Opus 5.5): it ran the debugging session on the tablet (drm.debug
->>>> log, gpio/pwm debugfs), traced the -EBUSY to 8241b55f1ded, and wrote the
->>>> change and the changelog; I reviewed it and tested it on the hardware.
->>>>
->>>> Testing, Toshiba Encore 2 WT8-B (Atom Z3735F, BIOS 2.10, VBT MIPI
->>>> sequence block v2, PPS_BLC_SOC):
->>>> - Arch Linux v7.2.11-arch1 with this patch backported (applies as is):
->>>>   the panel lights up at i915 takeover and the Xorg login screen shows;
->>>>   no "GPIO index ... request failed" errors; gpio-10/11 stay owned as
->>>>   "backlight"/"panel". Unpatched v7.2.11 and v6.18.57 give a black
->>>>   panel with five -EBUSY errors during boot.
->>>> - drm-intel-next: built intel_dsi_vbt.o for i915 (=m and =y) and for
->>>>   xe (=m) with W=1 and sparse (C=2, sparse v0.6.5-rc1): no new
->>>>   warnings.
->>>>
->>>> Not tested: other VLV machines with PPS_BLC_SOC. Their behaviour only
->>>> changes when their VBT sequences touch pin 10 or 11, which currently
->>>> fails with -EBUSY anyway.
->>>> ---
->>>>  drivers/gpu/drm/i915/display/intel_dsi_vbt.c | 32 +++++++++++++++++++++++-----
->>>>  1 file changed, 27 insertions(+), 5 deletions(-)
->>>>
->>>> diff --git a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> index fe12041e9..85d1cdc6e 100644
->>>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>>> @@ -54,6 +54,10 @@
->>>>  #define MIPI_VIRTUAL_CHANNEL_SHIFT   1
->>>>  #define MIPI_PORT_SHIFT                      3
->>>>
->>>> +/* VLV NC pins of the backlight and panel enable GPIOs, see soc_panel_gpio_table */
->>>> +#define VLV_GPIO_NC_BACKLIGHT                10
->>>> +#define VLV_GPIO_NC_PANEL            11
->>>> +
->>>>  struct i2c_adapter_lookup {
->>>>       u16 target_addr;
->>>>       struct intel_dsi *intel_dsi;
->>>> @@ -247,10 +251,12 @@ static void soc_opaque_gpio_set_value(struct intel_connector *connector,
->>>>       kfree(lookup);
->>>>  }
->>>>
->>>> -static void vlv_gpio_set_value(struct intel_connector *connector,
->>>> +static void vlv_gpio_set_value(struct intel_dsi *intel_dsi,
->>>>                              u8 gpio_source, u8 gpio_index, bool value)
->>>>  {
->>>> -     struct intel_display *display = to_intel_display(connector);
->>>> +     struct intel_display *display = to_intel_display(&intel_dsi->base);
->>>> +     struct intel_connector *connector = intel_dsi->attached_connector;
->>>> +     struct gpio_desc *gpio_desc = NULL;
->>>>
->>>>       /* XXX: this assumes vlv_gpio_table only has NC GPIOs. */
->>>>       if (connector->panel.vbt.dsi.seq_version < 3) {
->>>> @@ -265,6 +271,22 @@ static void vlv_gpio_set_value(struct intel_connector *connector,
->>>>               }
->>>>       }
->>>>
->>>> +     /*
->>>> +      * With PPS_BLC_SOC, intel_dsi_vbt_gpio_init() already owns these pins,
->>>> +      * so requesting them again fails with -EBUSY. Some VBTs still toggle
->>>> +      * them in their MIPI sequences, e.g. as the panel reset line, so drive
->>>> +      * them through the descriptors we hold.
->>>> +      */
->>>> +     if (gpio_index == VLV_GPIO_NC_BACKLIGHT)
->>>> +             gpio_desc = intel_dsi->gpio_backlight;
->>>> +     else if (gpio_index == VLV_GPIO_NC_PANEL)
->>>> +             gpio_desc = intel_dsi->gpio_panel;
->>>
->>> Please file a bug
->>> https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items and
->>> attach a copy of /sys/kernel/debug/dri/0/i915_vbt there so that
->>> we can all see what it looks like.
->>>
->>> I think what we should do is stop using .gpio_panel and/or
->>> .gpio_backlight when the VBT expects to control them via the
->>> sequences.
->>>
->>> The big question here is whether we need to keep some kind of
->>> hybrid approach where one pin is controlled by the sequence and
->>> the other explicitly by the driver.
->>>
->>> For example https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/14605
->>> has a VBT where the reset pin is controlled by the VBT but there is no
->>> backlight stuff whatsoever in there. Well, unless some of those DCS
->>> commands has something to do with the backlight, but IIRC DCS has no
->>> standard stuff for backlight so it would all be panel specific. So
->>> it's not clear if a backlight GPIO pin is needed at all there, of if
->>> the DCS and/or the PWM alone is sufficient.
->>>
->>> Hans, do you still have these funky VLV DSI machines around, and if so
->>> can you check whether they would need this kind of hybrid approach?
->>> Sadly all I have is old stuff that doesn't use the VBT sequences at
->>> all.
->>>
->>> If we do need the hybrid approach then it could perhaps look something like this:
->>> --- a/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>> +++ b/drivers/gpu/drm/i915/display/intel_dsi_vbt.c
->>> @@ -917,8 +917,14 @@ void intel_dsi_vbt_gpio_init(struct intel_dsi *intel_dsi, bool panel_is_on)
->>>
->>>         if (display->platform.valleyview && mipi_config->pwm_blc == PPS_BLC_SOC) {
->>>                 gpiod_lookup_table = &soc_panel_gpio_table;
->>> -               want_panel_gpio = true;
->>> -               want_backlight_gpio = true;
->>> +
->>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_ASSERT_RESET] &&
->>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_DEASSERT_RESET])
->>> +                       want_panel_gpio = true;
->>> +
->>> +               if (!connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_OFF] &&
->>> +                   !connector->panel.vbt.dsi.sequence[MIPI_SEQ_BACKLIGHT_ON])
->>> +                       want_backlight_gpio = true;
->>>
->>>                 /* Ensure PWM0 pin is muxed as PWM instead of GPIO */
->>>                 ret = pinctrl_register_mappings(soc_pwm_pinctrl_map,
->>>
->>>> +
->>>> +     if (gpio_desc && connector->panel.vbt.dsi.config->pwm_blc == PPS_BLC_SOC) {
->>>> +             gpiod_set_value_cansleep(gpio_desc, value);
->>>> +             return;
->>>> +     }
->>>> +
->>>>       soc_opaque_gpio_set_value(connector, gpio_index,
->>>>                                 "INT33FC:01", "Panel N", gpio_index, value);
->>>>  }
->>>> @@ -430,7 +452,7 @@ static const u8 *mipi_exec_gpio(struct intel_dsi *intel_dsi, const u8 *data)
->>>>       else if (DISPLAY_VER(display) >= 9)
->>>>               bxt_gpio_set_value(connector, gpio_index, value);
->>>>       else if (display->platform.valleyview)
->>>> -             vlv_gpio_set_value(connector, gpio_source, gpio_number, value);
->>>> +             vlv_gpio_set_value(intel_dsi, gpio_source, gpio_number, value);
->>>>       else if (display->platform.cherryview)
->>>>               chv_gpio_set_value(connector, gpio_source, gpio_number, value);
->>>>
->>>> @@ -886,8 +908,8 @@ static struct gpiod_lookup_table pmic_panel_gpio_table = {
->>>>  static struct gpiod_lookup_table soc_panel_gpio_table = {
->>>>       .dev_id = "0000:00:02.0",
->>>>       .table = {
->>>> -             GPIO_LOOKUP("INT33FC:01", 10, "backlight", GPIO_ACTIVE_HIGH),
->>>> -             GPIO_LOOKUP("INT33FC:01", 11, "panel", GPIO_ACTIVE_HIGH),
->>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_BACKLIGHT, "backlight", GPIO_ACTIVE_HIGH),
->>>> +             GPIO_LOOKUP("INT33FC:01", VLV_GPIO_NC_PANEL, "panel", GPIO_ACTIVE_HIGH),
->>>>               { }
->>>>       },
->>>>  };
->>>>
->>>> ---
->>>> base-commit: 0507cc5a476af0b6d037b19248bdd20dbe27487d
->>>> change-id: 20261018-vlv-dsi-owned-gpios-cd127ba137e7
->>>>
->>>> Best regards,
->>>> --
->>>> Mike Anderson <mwwa919@gmail.com>
->>>>
->>>
->>> --
->>> Ville Syrjälä
->>> Intel
->>
->>
->>
->> --
->> Michael Anderson
-> 
-> 
-> 
-> --
-> Michael Anderson
+  Revert "nouveau: pci: quiesce GPU on shutdown" (2026-12-31 21:46:47 +0100)
 
+----------------------------------------------------------------
+Short summary of fixes pull:
+
+bridge:
+- dw-mipi-dsi: Fix disabling
+- inno-hdmi: Fix SYNC polarity; Fix hotplug reporting; No OF node for
+  DDC adapter
+- lt9611: Fix sleeping
+- tda998x: Fix CEC calibration
+
+ethosu:
+- Add read fence for input buffers
+- Fix NPU ID checks
+
+imx:
+- dc: Fix interrupt regmap locking; Disable invisible planes
+
+nouveau:
+- Revert GPU-quiescence fix
+
+----------------------------------------------------------------
+Icenowy Zheng (1):
+      drm/bridge: dw-mipi-dsi: fix cmd mode transition when disabling
+
+Liu Ying (1):
+      drm/imx: dc-plane: Disable plane when it is invisible
+
+Marek Szyprowski (1):
+      drm/bridge: lt9611: Don't override ADDR strap when strapped low
+
+Marek Vasut (1):
+      Revert "nouveau: pci: quiesce GPU on shutdown"
+
+Michal Wilczynski (3):
+      drm/bridge: inno-hdmi: fix swapped HSYNC and VSYNC polarity
+      drm/bridge: inno-hdmi: Report hotplug through drm_bridge_hpd_notify()
+      drm/bridge: inno-hdmi: Don't give the DDC adapter an OF node
+
+Nguyen Cong Thanh (1):
+      accel: ethosu: Read the NPU ID before configuring AXI
+
+Nhat Tran (1):
+      drm/bridge: tda998x: Fix CEC calibration with lazy IRQ disable
+
+ShanShanZhang (1):
+      drm/imx/dc: use raw spinlock for interrupt regmap
+
+Suyuan Wang (1):
+      accel: ethosu: Add read fences for input buffers
+
+ drivers/accel/ethosu/ethosu_drv.c             | 13 ++++++-
+ drivers/accel/ethosu/ethosu_job.c             |  8 +++-
+ drivers/gpu/drm/bridge/inno-hdmi.c            | 24 +++++++-----
+ drivers/gpu/drm/bridge/lontium-lt9611.c       | 24 ++++++++++--
+ drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi.c | 23 ++++++++----
+ drivers/gpu/drm/bridge/tda998x_drv.c          | 14 ++++++-
+ drivers/gpu/drm/imx/dc/dc-ic.c                |  1 +
+ drivers/gpu/drm/imx/dc/dc-plane.c             | 54 ++++++++++++++++-----------
+ drivers/gpu/drm/nouveau/nouveau_drm.c         | 32 ----------------
+ 9 files changed, 113 insertions(+), 80 deletions(-)
+
+-- 
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 N�rnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG N�rnberg)
